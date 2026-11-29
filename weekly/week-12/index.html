@@ -360,7 +360,8 @@ const PAGES = {
   dict:{href:"../../arabic/quiz-2/index.html#dict", label:"Dictation practice"},
   quiz2:{href:"../../review/quiz-2/index.html", label:"All of Quiz 2"},
   quranq:{href:"../../review/quiz-2/index.html#quran", label:"Qur'an Quiz 2 verses"},
-  florder:{href:"../../math/factors-expressions/index.html#/zone/4", label:"Factor Lab: order of operations"},
+  xlab35:{href:"../../math/algebraic-expressions/index.html#/zone/3", label:"Expression Lab: evaluate expressions"},
+  xlab36:{href:"../../math/algebraic-expressions/index.html#/zone/5", label:"Expression Lab: equivalent expressions"},
   engixl:{href:"../../english/quiz-2/index.html#ixl", label:"English IXL grammar skills"},
   ixl:{href:"../../ixl/index.html", label:"IXL plan"},
   w11:{href:"../week-11/index.html", label:"Week 11 plan"}
@@ -384,13 +385,13 @@ const TIMETABLE = {
      paper:"L2: two parents; sexual and asexual reproduction, pros and cons"},
     {s:"sci", topic:SCI_L2 + "A Closer Look: Cloning and the Future. Lesson Review.", paper:"L2: cloning and the future; Lesson Review"},
     {s:"soc", topic:{ar:"أئمة الدولة السعودية الثانية"}},
-    {s:"math", topic:L35 + " (Part 1)", page:"florder"},
+    {s:"math", topic:L35 + " (Part 1)", page:"xlab35"},
     {s:"ar", topic:{ar:ALA + " ص 105"}},
     {s:"well", topic:"Unit 2: My Inner Lens · Understanding and Managing My Emotions, pp. 28–29", paper:"Unit 2: managing my emotions, pp. 28–29"},
     {s:"eng", topic:G81}
   ],
   mon:[
-    {s:"math", topic:L35 + " (Part 2)", page:"florder"},
+    {s:"math", topic:L35 + " (Part 2)", page:"xlab35"},
     {s:"isl", topic:{ar:"الفقه / الكسوف والخسوف"}},
     {s:"pe", topic:{ar:PE_SHOT}, paper:{ar:"التصويب بوجه القدم الداخلي"}},
     {s:"quran", topic:{ar:"حفظ سورة القلم 44-48"}},
@@ -403,7 +404,7 @@ const TIMETABLE = {
   tue:[
     {s:"isl", topic:{ar:"الفقه / صفة صلاة الكسوف والخسوف"}},
     {s:"eng", topic:VW5, test:"soc"},
-    {s:"math", topic:L35 + " (Part 3)", page:"florder"},
+    {s:"math", topic:L35 + " (Part 3)", page:"xlab35"},
     {s:"quran", topic:{ar:"تلاوة سورة الكهف 30-34"}},
     {s:"art", topic:{ar:"شرح نظري لكيفية رسم الكاريكاتير"}, bring:["art"]},
     {s:"sci", topic:SCI_L3 + "Explain the Phenomenon.", paper:"L3: Explain the Phenomenon"},
@@ -416,12 +417,12 @@ const TIMETABLE = {
     {s:"eng", topic:RUNON},
     {s:"sci", topic:SCI_L3 + "How do animals find mates?", paper:"L3: how animals find mates"},
     {s:"eng", topic:RUNON},
-    {s:"math", topic:L36 + " (Part 1)"},
-    {s:"math", topic:L36 + " (Part 2)"},
+    {s:"math", topic:L36 + " (Part 1)", page:"xlab36"},
+    {s:"math", topic:L36 + " (Part 2)", page:"xlab36"},
     {s:"quran", topic:{ar:"تقييم تلاوة سورة الكهف 30-34"}, test:"kahf"}
   ],
   thu:[
-    {s:"math", topic:L36 + " (Part 3)"},
+    {s:"math", topic:L36 + " (Part 3)", page:"xlab36"},
     {s:"eng", topic:"Building Stronger Reading Skills: IXL", test:"ar"},
     {s:"sci", topic:SCI_L3 + "Careers in Science: The Spider Mating Dance.", paper:"L3: Careers in Science, the spider mating dance"},
     {s:"ict", topic:"MECHA 3"},
@@ -705,7 +706,7 @@ function renderStudy(){
     {cls:"s-soc", page:"socq", title:"Social Studies Quiz 2 review", text:"Tuesday's quiz: the Arabian Peninsula before the first Saudi state, its founding and its four imams, with a timeline, practice for each lesson and a practice test."},
     {cls:"s-ar", page:"arq", title:"Arabic Quiz 2 review", text:"Thursday's quiz: the hamza rules (with ibn and ibna) and kana and her sisters, with practice and a mock test of 20 questions."},
     {cls:"s-ar", page:"dict", title:"Dictation trainer", text:"The quiz's dictation passage, read aloud phrase by phrase like a teacher, then checked word by word."},
-    {cls:"s-math", page:"florder", title:"Factor Lab", text:"Lesson 3-5 puts numbers into an expression and works it out in the right order: zone 4 practises the order of operations."},
+    {cls:"s-math", page:"xlab35", title:"Expression Lab", text:"Lessons 3-5 and 3-6: put numbers into an expression (whole numbers, decimals and fractions), and make equivalent expressions with the Distributive Property."},
     {cls:"s-quran", page:"quranq", title:"Qur'an Quiz 2 verses", text:"Qur'an Quiz 2 is in the first week back: recitation of Al-Kahf 21–34 and memorisation of Al-Qalam 31–47."},
     {cls:"s-eng", page:"engixl", title:"English IXL grammar", text:"The five IXL skills the English Department sent for Quiz 2 (nouns and pronouns), now extra review."},
     {cls:"s-ixl", page:"ixl", title:"IXL plan", text:"Week 3 of the 16-week MAP plan runs from Sunday 15/11 to Saturday 21/11: the plan page shows each day's skills and their targets."}
