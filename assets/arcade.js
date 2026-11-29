@@ -112,6 +112,8 @@
      parts: function (v) { return keys(v && v.mastered).filter(function (m) { return SOC[m]; }).map(function (m) { return ["soc-" + m, "الاجتماعيات: " + SOC[m]]; }); }},
     {key: "numberline-envision-2-1-2-3-v1", page: "math/integers-rational/index.html", title: "رياضيات: الأعداد الصحيحة", rule: "3 نجوم في المنطقة، أو 80% في التحدي النهائي",
      zones: {z1: "Integer Island", z2: "Rational Road", z3: "Absolute Value Bridge"}, pre: "nll"},
+    {key: "exprlab-envision-3-4-3-6-v1", page: "math/algebraic-expressions/index.html", title: "رياضيات: التعابير الجبرية", rule: "3 نجوم في المنطقة، أو 80% في التحدي النهائي",
+     zones: {z1: "Word Workshop", z2: "Story Studio", z3: "Plug-In Station", z4: "Decimal Dock", z5: "Equivalence Engine"}, pre: "xl"},
     {key: "factorlab-envision-3-2-3-3-v1", page: "math/factors-expressions/index.html", title: "رياضيات: العوامل والمضاعفات", rule: "3 نجوم في المنطقة، أو 80% في التحدي النهائي",
      zones: {z1: "Factor Finder", z2: "Multiple Mountain", z3: "Party Planner", z4: "Order Station", z5: "Expression Builder"}, pre: "fl"},
     {key: "powerlab-envision-3-1-v1", page: "math/exponents/index.html", title: "رياضيات: الأسس", rule: "3 نجوم في المنطقة، أو 80% في التحدي النهائي",
