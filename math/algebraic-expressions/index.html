@@ -57,6 +57,8 @@ sup.qm{display:inline-block;font-size:.8em;min-width:1.2em;padding:0 .12em;borde
 .keys span{font-size:12px;font-weight:700;color:var(--ink-2);margin-right:4px}
 .key{min-width:44px;height:40px;padding:0 10px;border:2px solid var(--ink);border-radius:9px;background:var(--page);font-weight:800;font-size:18px;box-shadow:2px 2px 0 var(--ink)}
 .key:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+:root{--c6:#0E8C9E;--c6t:#D3F2F6}
+.land-c6{--col:var(--c6);--tint:var(--c6t)}
 .hw-lesson{display:grid;gap:10px}
 .hw-lesson+.hw-lesson{margin-top:8px}
 .hw-lesson h3{font-size:24px}
@@ -391,7 +393,7 @@ sup.qm{display:inline-block;font-size:.8em;min-width:1.2em;padding:0 .12em;borde
   <div class="topbar-in">
     <button class="logo" data-act="home" aria-label="Back to the lab map">
       <span class="logo-mark">EXPRESSION LAB</span>
-      <span class="unit-chip">enVision · 3-4 to 3-6</span>
+      <span class="unit-chip">enVision · 3-4 to 3-7</span>
     </button>
     <span class="spacer"></span>
     <span class="xp" id="xpBox" title="Your XP points"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#FFD23F" stroke="#14163A" stroke-width="2" stroke-linejoin="round"/></svg><b id="xpVal">0</b> XP</span>
@@ -414,10 +416,11 @@ sup.qm{display:inline-block;font-size:.8em;min-width:1.2em;padding:0 .12em;borde
 <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
 <script>
 "use strict";
-/* Expression Lab (math/algebraic-expressions): Lessons 3-4, 3-5 and 3-6 of enVision Mathematics, Volume 1 (Write Algebraic Expressions,
-   Evaluate Algebraic Expressions, Generate Equivalent Expressions), built on Factor Lab's engine. Progress is saved in
+/* Expression Lab (math/algebraic-expressions): Lessons 3-4 to 3-7 of enVision Mathematics, Volume 1 (Write Algebraic Expressions,
+   Evaluate Algebraic Expressions, Generate Equivalent Expressions, Simplify Algebraic Expressions), built on Factor Lab's engine. Progress is saved in
    exprlab-envision-3-4-3-6-v1 (synced by assets/sync.js; its xp counts towards the rewards, once per question). A zone at 3 stars and
-   the Final Challenge at 80% are arcade parts (assets/arcade.js, prefix "xl"). The IXL skills are the six the Math Department sent on 27/11. */
+   the Final Challenge at 80% are arcade parts (assets/arcade.js, prefix "xl"). The IXL list has the six skills the Math Department sent on 27/11
+   and H.W. 13.1 (Lesson 3-7), whose tick is shared with the dashboard (monmon-done-v1). */
 
 /* ---------- CORE HELPERS ---------- */
 const INK = "#14163A";
@@ -927,6 +930,84 @@ const G = {
         why:(t[2] ? yes : no) + (t[2] ? " So they are <b>equivalent</b>." : " So they are <b>not equivalent</b>."), ansText:t[2] ? "Yes" : "No"},
       t[2] ? [{h:yes}, {h:"No, because they look different.", tip:"Expressions can look different and still be equivalent: test them with numbers."}, {h:"No: they are only equal when " + AX(v) + " = 0.", tip:"Try " + AX(v) + " = 2: both are " + A + "."}]
            : [{h:no}, {h:"Yes, because they use the same numbers and letter.", tip:"Same numbers isn't enough. Test with " + AX(v) + " = 3: " + A3 + " and " + B3 + "."}, {h:"Yes: they are equal when " + AX(v) + " = 3.", tip:"When " + AX(v) + " = 3 they are " + A3 + " and " + B3 + ", which are not equal."}]);
+  },
+
+  /* ===== Zone 6 · Like Terms Lab (Lesson 3-7) ===== */
+  likeMC(){
+    const [u, w] = pick([["x", "y"], ["a", "b"], ["m", "n"], ["p", "t"]]);
+    let a, b; do { a = rnd(2, 9); b = rnd(2, 9); } while (a === b);
+    return mcQ({skill:"like", text:"Which pair are <b>like terms</b>?",
+        hint:"Like terms have exactly the same variable part: the same letters with the same exponents. The coefficients can be different.",
+        why:AX(cv(a, u)) + " and " + AX(cv(b, u)) + " have the same variable part, " + AX(u) + ", so they are <b>like terms</b>. Only the coefficients are different.", ansText:strip(AX(cv(a, u))) + " and " + strip(AX(cv(b, u)))},
+      [{h:AX(cv(a, u)) + " and " + AX(cv(b, u))},
+       {h:AX(cv(a, u)) + " and " + AX(cv(a, w)), tip:"Same coefficient, but different variables: " + AX(u) + " and " + AX(w) + " are not like terms."},
+       {h:AX(cv(b, u)) + " and " + AX(cv(b, u) + "^2"), tip:AX(u) + " and " + AX(u + "^2") + " have different exponents, so they are not like terms."},
+       {h:a + " and " + AX(cv(a, u)), tip:"A constant and a term with a variable are not like terms."}]);
+  },
+  likeFindMC(){
+    const [u, w] = pick([["x", "y"], ["a", "b"], ["m", "n"], ["p", "k"]]);
+    let a, b, c, k; do { a = rnd(2, 9); b = rnd(2, 9); c = rnd(2, 9); k = rnd(2, 12); } while (new Set([a, b, c, k]).size < 4);
+    const e = cv(a, u) + " + " + cv(b, w) + " + " + cv(c, u) + " + " + k;
+    return mcQ({skill:"like", text:"Which two terms are <b>like terms</b> in this expression? <span class=\"qx\">" + AX(e) + "</span>",
+        hint:"Look for two terms with the same letter (and the same exponent).",
+        why:AX(cv(a, u)) + " and " + AX(cv(c, u)) + " both have the variable " + AX(u) + ", so they are <b>like terms</b>. Together they make " + AX(cv(a + c, u)) + ".", ansText:strip(AX(cv(a, u))) + " and " + strip(AX(cv(c, u)))},
+      [{h:AX(cv(a, u)) + " and " + AX(cv(c, u))},
+       {h:AX(cv(a, u)) + " and " + AX(cv(b, w)), tip:AX(u) + " and " + AX(w) + " are different variables."},
+       {h:AX(cv(b, w)) + " and " + k, tip:k + " is a constant, with no variable."},
+       {h:AX(cv(c, u)) + " and " + k, tip:k + " is a constant, with no variable."}]);
+  },
+  combineNum(){
+    const u = pick(VARS); let a, b, c; do { a = rnd(4, 12); b = rnd(2, 9); c = rnd(1, 9); } while (a + b - c < 2 || c === b);
+    const e = cv(a, u) + " + " + cv(b, u) + " − " + cv(c, u), r = a + b - c;
+    return {skill:"simplify", kind:"num", num:r, text:"Fill in the missing coefficient: <span class=\"qx\">" + AX(e) + ' = <span class="slot">?</span>' + italic(u) + "</span>",
+      hint:"These are all like terms. Add and subtract the coefficients; the variable stays " + AX(u) + ".",
+      why:AX(e) + " = (" + a + " + " + b + " − " + c + ")" + AX(u) + " = <b>" + AX(cv(r, u)) + "</b>. The variable doesn't change.",
+      diag:g => (near(g, a + b + c) ? "The last term is subtracted: − " + AX(cv(c, u)) + "." : near(g, a + b) ? "Don't forget to subtract " + AX(cv(c, u)) + "." : ""), ansText:String(r)};
+  },
+  coefOneNum(){
+    const u = pick(VARS), T = pick([
+      () => { const a = rnd(2, 8); return {e:u + " + " + u + " + " + cv(a, u), r:a + 2, slip:a, tip:"Each " + AX(u) + " on its own is " + AX("1" + u) + ": 1 + 1 + " + a + " = " + (a + 2) + "."}; },
+      () => { const a = rnd(3, 9); return {e:cv(a, u) + " − " + u, r:a - 1, slip:a, tip:AX(u) + " on its own is " + AX("1" + u) + ", so subtract 1: " + a + " − 1 = " + (a - 1) + "."}; },
+      () => { const a = rnd(2, 8), b = rnd(2, 6); return {e:cv(a, u) + " + " + u + " + " + cv(b, u), r:a + b + 1, slip:a + b, tip:"The " + AX(u) + " in the middle counts as " + AX("1" + u) + "."}; }
+    ])();
+    return {skill:"simplify", kind:"num", num:T.r, text:"Fill in the missing coefficient: <span class=\"qx\">" + AX(T.e) + ' = <span class="slot">?</span>' + italic(u) + "</span>",
+      hint:"A variable with no number in front has a coefficient of 1: " + AX(u) + " = " + AX("1" + u) + ".",
+      why:"Write each " + AX(u) + " as " + AX("1" + u) + " and combine the coefficients: " + AX(T.e) + " = <b>" + AX(cv(T.r, u)) + "</b>.",
+      diag:g => (near(g, T.slip) ? T.tip : ""), ansText:String(T.r)};
+  },
+  simplifyMC(){
+    const u = pick(VARS);
+    if (Math.random() < .5){
+      let a, b, c, d; do { a = rnd(2, 9); b = rnd(1, 9); c = rnd(2, 9); d = rnd(1, 9); } while (a + c === b + d || a === c);
+      const e = cv(a, u) + " + " + b + " + " + cv(c, u) + " + " + d, ok = lin(a + c, u, b + d);
+      return mcQ({skill:"simplify", text:"Which is the <b>simplest form</b> of this expression? <span class=\"qx\">" + AX(e) + "</span>",
+          hint:"Group the like terms: the " + AX(u) + " terms together, the numbers together. Then combine each group.",
+          why:"Group like terms: (" + AX(cv(a, u) + " + " + cv(c, u)) + ") + (" + b + " + " + d + ") = <b>" + AX(ok) + "</b>.", ansText:strip(AX(ok))},
+        uniq([{h:AX(ok)},
+         {h:AX(cv(a + b + c + d, u)), tip:"Constants are not like terms with " + AX(u) + " terms: keep " + (b + d) + " separate."},
+         {h:AX((a + c) + u + "^2 + " + (b + d)), tip:AX(cv(a, u)) + " + " + AX(cv(c, u)) + " is " + AX(cv(a + c, u)) + ": adding doesn't change the exponent."},
+         {h:AX(lin(b + d, u, a + c)), tip:"The " + AX(u) + " terms add to " + AX(cv(a + c, u)) + ", and the numbers add to " + (b + d) + "."}]));
+    }
+    let a, b, c, d; do { a = rnd(5, 12); b = rnd(2, 9); c = rnd(2, a - 2); d = rnd(2, 12); } while (d === b || b === c);
+    const e = cv(a, u) + " − " + b + " − " + cv(c, u) + " + " + d, k = d - b, ok = lin(a - c, u, k);
+    return mcQ({skill:"simplify", text:"Which is the <b>simplest form</b> of this expression? <span class=\"qx\">" + AX(e) + "</span>",
+        hint:"Keep each sign with the term after it: − " + b + ", − " + AX(cv(c, u)) + ", + " + d + ". Then combine the like terms.",
+        why:"The " + AX(u) + " terms: " + AX(cv(a, u)) + " − " + AX(cv(c, u)) + " = " + AX(cv(a - c, u)) + ". The numbers: −" + b + " + " + d + " = " + (k < 0 ? "−" + -k : k) + ". So it is <b>" + AX(ok) + "</b>.", ansText:strip(AX(ok))},
+      uniq([{h:AX(ok)},
+       {h:AX(cv(a + c, u) + (k >= 0 ? " + " + k : " − " + -k)), tip:"It's − " + AX(cv(c, u)) + ": subtract " + c + " from " + a + "."},
+       {h:AX(lin(a - c, u, -(b + d))), tip:"The " + d + " is added: −" + b + " + " + d + " = " + k + "."},
+       {h:AX(lin(a - c + d, u, -b)), tip:"The " + d + " is a number, not an " + AX(u) + " term: numbers and " + AX(u) + " terms are not like terms."}]));
+  },
+  distCombineMC(){
+    const u = pick(VARS); let k, c, d; do { k = rnd(2, 6); c = rnd(2, 9); d = rnd(2, 9); } while (k === d);
+    const e = k + "(" + u + " + " + c + ") + " + cv(d, u), ok = lin(k + d, u, k * c);
+    return mcQ({skill:"simplify", text:"Simplify this expression. <span class=\"qx\">" + AX(e) + "</span>",
+        hint:"First use the Distributive Property on the parentheses, then combine the like terms.",
+        why:"Distribute: " + AX(cv(k, u) + " + " + k * c + " + " + cv(d, u)) + ". Combine " + AX(cv(k, u)) + " and " + AX(cv(d, u)) + ": <b>" + AX(ok) + "</b>.", ansText:strip(AX(ok))},
+      uniq([{h:AX(ok)},
+       {h:AX(lin(k + d, u, c)), tip:"Multiply " + k + " by both terms in the parentheses: " + k + " × " + c + " = " + k * c + "."},
+       {h:AX(lin(k * d, u, k * c)), tip:"Combine like terms by adding the coefficients: " + k + " + " + d + " = " + (k + d) + ", not " + k + " × " + d + "."},
+       {h:AX(cv(k + d + k * c, u)), tip:k * c + " is a constant: it can't join the " + AX(u) + " terms."}]));
   }
 };
 const gen = name => G[name.includes("|") ? pick(name.split("|")) : name]();
@@ -944,7 +1025,9 @@ const SKILLS = {
   formula:{name:"Formulas", zone:3, tip:"Write the formula, replace each letter with its value, then calculate: P = 2l + 2w with l = 7.5 and w = 4 is 2 × 7.5 + 2 × 4 = 23."},
   dist:{name:"Distributive Property", zone:4, tip:"Multiply the number outside by each term inside: 4(x + 3) = 4x + 12, not 4x + 3."},
   factor:{name:"Factor with the GCF", zone:4, tip:"Take out the GCF of the terms: 18x + 24 = 6(3x + 4). Check by distributing: 6 × 3x + 6 × 4."},
-  equiv:{name:"Equivalent expressions & properties", zone:4, tip:"Equivalent expressions have the same value for every number. Order changes: commutative. Grouping changes: associative. 3(x + 2) = 3x + 6: distributive."}
+  equiv:{name:"Equivalent expressions & properties", zone:4, tip:"Equivalent expressions have the same value for every number. Order changes: commutative. Grouping changes: associative. 3(x + 2) = 3x + 6: distributive."},
+  like:{name:"Like terms", zone:5, tip:"Like terms have the same variable part: 3x and 7x are like terms; 3x and 3y are not, and neither are x and x²."},
+  simplify:{name:"Simplify expressions", zone:5, tip:"Add or subtract the coefficients of like terms; the variable stays: 7x + 3x = 10x, not 10x². A lone x is 1x. Distribute first, then combine: 3(x + 2) + 4x = 7x + 6."}
 };
 const SKILL_ORDER = Object.keys(SKILLS);
 
@@ -963,10 +1046,13 @@ const ZONES = [
    set:["evalDecNum", "evalDecNum", "evalFracNum", "evalFracNum", "fracMC", "formulaNum"]},
   {key:"z5", col:"c5", name:"Equivalence Engine", tag:"Distributive Property, GCF and properties", icon:"peak", lesson:"Lesson 3-6 · pp. 161–166",
    intro:"Two expressions are equivalent when they have the same value for every number. Make them with the Distributive Property, factor out the GCF, and name the property.",
-   set:["distMC", "distNum", "factorNum", "factorMC", "propertyMC", "equivTestMC"]}
+   set:["distMC", "distNum", "factorNum", "factorMC", "propertyMC", "equivTestMC"]},
+  {key:"z6", col:"c6", name:"Like Terms Lab", tag:"Like terms and simplifying expressions", icon:"tiles", lesson:"Lesson 3-7",
+   intro:"Terms with the same variable part are like terms, and they can be put together. Find them, combine them, and simplify an expression until no like terms are left.",
+   set:["likeMC", "likeFindMC", "combineNum", "coefOneNum", "simplifyMC", "distCombineMC"]}
 ];
 const FINAL_SET = [["partsMC", "wordsMC", "wordsMC", "exprWordsMC"], ["storyMC", "storyMC", "tableMC", "storyNum"], ["evalNum", "evalTwoNum", "evalMC", "errorEvalMC"],
-  ["evalDecNum", "evalFracNum", "fracMC", "formulaNum"], ["distMC|distNum", "factorNum", "factorMC", "propertyMC|equivTestMC"]];
+  ["evalDecNum", "evalFracNum", "fracMC", "formulaNum"], ["distMC|distNum", "factorNum", "factorMC", "propertyMC|equivTestMC"], ["likeMC|likeFindMC", "combineNum|coefOneNum", "simplifyMC", "distCombineMC"]];
 
 /* ---------- PICTURES (SVG) ---------- */
 const svgBox = (w, h, body, label) => '<div class="viz"><svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '">' + body + '</svg></div>';
@@ -999,6 +1085,23 @@ function vizDist(){
   s += tx(x0 + w1 / 2, y0 + h / 2 + 7, "3" + it("x"), "vb", "middle") + tx(x0 + w1 + w2 / 2, y0 + h / 2 + 7, "6", "vb", "middle");
   s += tx(210, y0 + h + 34, "3(" + it("x") + " + 2) = 3" + it("x") + " + 6", "vt", "middle");
   return svgBox(420, y0 + h + 50, s, "An area model: a rectangle 3 tall and x plus 2 wide. The parts are 3 times x, which is 3x, and 3 times 2, which is 6. So 3(x + 2) = 3x + 6.");
+}
+
+/* algebra tiles: 3x + 2 + 2x + 4 put together is 5x + 6 */
+function vizTiles(){
+  const bar = (x, y) => '<rect class="tile" x="' + x + '" y="' + y + '" width="14" height="54" rx="3"/>';
+  const sq = (x, y) => '<rect class="sun" x="' + x + '" y="' + y + '" width="14" height="14" rx="2"/>';
+  let s = "", x = 0;
+  /* one row of tiles, centred: "b3" = three x-tiles, "s2" = two ones, "+" = a plus sign */
+  const width = parts => parts.reduce((w, p) => w + (p === "+" ? 26 : +p.slice(1) * 18 + 6), 0);
+  const row = (y, parts) => { x = (420 - width(parts)) / 2; parts.forEach(p => { if (p === "+"){ s += tx(x + 11, y + 40, "+", "vb", "middle"); x += 26; } else { for (let i = 0; i < +p.slice(1); i++){ s += p[0] === "b" ? bar(x, y) : sq(x, y + 40); x += 18; } x += 6; } }); };
+  row(16, ["b3", "s2", "+", "b2", "s4"]);
+  s += tx(210, 96, "3" + it("x") + " + 2 + 2" + it("x") + " + 4", "vt", "middle");
+  s += '<path class="ln" d="M210 106 V124 M202 116 l8 8 8 -8"/>';
+  row(132, ["b5", "s6"]);
+  s += tx(210, 214, "5" + it("x") + " + 6", "vb", "middle");
+  s += tx(210, 240, "long tile = " + it("x") + " · small square = 1", "vs", "middle");
+  return svgBox(420, 254, s, "Algebra tiles: 3 x-tiles and 2 ones, plus 2 x-tiles and 4 ones, make 5 x-tiles and 6 ones. So 3x + 2 + 2x + 4 = 5x + 6.");
 }
 
 /* ---------- LESSON CARDS ---------- */
@@ -1052,6 +1155,18 @@ const LESSONS = [
      note:AX("3(6x + 8)") + " is equivalent too, but 6 and 8 still share 2: use the greatest common factor."},
     {t:"Properties of operations", table:[["Property", "Example"], ["Commutative (order changes)", AX("5 + 3y = 3y + 5") + ", " + AX("y × 4 = 4y")], ["Associative (grouping changes)", AX("2 × (3x) = (2 × 3)x = 6x")], ["Distributive", AX("4(a + 2) = 4a + 8")]],
      note:"Each property makes an equivalent expression."}
+  ],
+  [
+    {t:"Like terms", b:"<b>Like terms</b> have the same variable part: the same letters, with the same exponents. Only their coefficients can be different. Constants are like terms with each other.",
+     table:[["Terms", "Like terms?", "Why"], [AX("3x") + " and " + AX("7x"), "yes", "both are " + AX("x")], [AX("3x") + " and " + AX("3y"), "no", "different variables"], [AX("4x") + " and " + AX("4x^2"), "no", "different exponents"], ["5 and 8", "yes", "both constants"]]},
+    {t:"Combine like terms", b:"Add or subtract the <b>coefficients</b> of like terms. The variable part stays the same.",
+     ex:{h:"Example", q:"Simplify " + AX("7x + 3x − 2x"), steps:["All three are like terms.", "Combine the coefficients: 7 + 3 − 2 = 8", AX("7x + 3x − 2x = 8x")]},
+     note:AX("7x + 3x") + " is " + AX("10x") + ", not " + AX("10x^2") + ". A variable on its own has a coefficient of 1: " + AX("x + 4x = 5x") + ".",
+     viz:vizTiles},
+    {t:"Simplify step by step", ex:{h:"Example", q:"Simplify " + AX("4a + 3 + 2a + 5"), steps:["Group the like terms (you may change the order of terms that are added): " + AX("4a + 2a + 3 + 5"), "Combine: " + AX("4a + 2a = 6a") + " and 3 + 5 = 8", "Simplest form: " + AX("6a + 8")]},
+     note:"An expression is in simplest form when no like terms are left and there are no parentheses."},
+    {t:"Distribute, then combine", ex:{h:"Example", q:"Simplify " + AX("3(x + 2) + 4x"), steps:["Distribute: " + AX("3x + 6 + 4x"), "Combine the " + AX("x") + " terms: " + AX("3x + 4x = 7x"), "Simplest form: " + AX("7x + 6")]},
+     note:"With subtraction, keep each sign with the term after it: " + AX("9n − 4 − 3n + 7") + " = " + AX("6n") + " + 3."}
   ]
 ];
 
@@ -1062,6 +1177,7 @@ const ICONS = {
   gift:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="14" width="22" height="14" rx="1.5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><rect x="3.5" y="9.5" width="25" height="5.5" rx="1.5" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.5"/><path d="M16 9.5V28" stroke="' + INK + '" stroke-width="2.5"/><path d="M16 9.5c-2-5-8.5-5-7.2-1.4.9 2.4 7.2 1.4 7.2 1.4zM16 9.5c2-5 8.5-5 7.2-1.4-.9 2.4-7.2 1.4-7.2 1.4z" fill="#fff" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/></svg>',
   steps:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28v-6h6v-6h6v-6h6V4h6v24z" fill="#fff" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 4h6v6h-6z" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/></svg>',
   blocks:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="17" width="11" height="11" rx="1.5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><rect x="17" y="17" width="11" height="11" rx="1.5" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.5"/><rect x="10.5" y="4" width="11" height="11" rx="1.5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><path d="M13 9.5h6M16 6.5v6" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  tiles:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="6" height="24" rx="1.5" fill="#fff" stroke="' + INK + '" stroke-width="2.3"/><rect x="12" y="4" width="6" height="24" rx="1.5" fill="#fff" stroke="' + INK + '" stroke-width="2.3"/><rect x="21" y="16" width="7" height="7" rx="1.5" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.3"/><rect x="21" y="6" width="7" height="7" rx="1.5" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.3"/></svg>',
   trophy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#FFD23F" stroke="#fff" stroke-width="1.8"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 14v4M8 20h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
 };
 const STAR = on => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="' + (on ? "#FFD23F" : "#fff") + '" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -1080,10 +1196,18 @@ const IXL = [
   {id:"evaluate-expressions-with-variables", lesson:"3-5", name:"Evaluate expressions with variables", zone:2},
   {id:"evaluate-variable-expressions-with-decimals-fractions-and-mixed-numbers", lesson:"3-5", name:"Evaluate variable expressions with decimals, fractions and mixed numbers", zone:3},
   {id:"multiply-using-the-distributive-property", lesson:"3-6", name:"Multiply using the distributive property", zone:4},
-  {id:"factor-variable-expressions-using-the-distributive-property", lesson:"3-6", name:"Factor variable expressions using the distributive property", zone:4}
+  {id:"factor-variable-expressions-using-the-distributive-property", lesson:"3-6", name:"Factor variable expressions using the distributive property", zone:4},
+  {id:"add-and-subtract-like-terms", lesson:"3-7", name:"H.W. 13.1 · Add and subtract like terms", note:"Homework: 70% or more, due Saturday 5/12", zone:5, ep:"2026-11-30-F6948CCBFAD547788419"}
 ];
-const ixlDone = id => !!(S.ixl && S.ixl[id]);
-function setIxlDone(id, on){ if (!S.ixl || typeof S.ixl !== "object") S.ixl = {}; S.ixl[id] = on ? 1 : 0; save(); }
+/* H.W. 13.1 is also on the dashboard: its tick is the dashboard's homework tick (monmon-done-v1, keyed by the EduPage item id) */
+const DONE_KEY = "monmon-done-v1";
+function epDone(ep){ try { const v = JSON.parse(localStorage.getItem(DONE_KEY) || "null"); return !!(v && v.done && v.done[ep]); } catch (e) { return false; } }
+const ixlDone = id => { const x = IXL.find(i => i.id === id); return x && x.ep ? epDone(x.ep) : !!(S.ixl && S.ixl[id]); };
+function setIxlDone(id, on){
+  const x = IXL.find(i => i.id === id);
+  if (x && x.ep){ try { const v = JSON.parse(localStorage.getItem(DONE_KEY) || "null") || {done:{}}; v.done = v.done || {}; if (on) v.done[x.ep] = true; else delete v.done[x.ep]; localStorage.setItem(DONE_KEY, JSON.stringify(v)); } catch (e) {} return; }
+  if (!S.ixl || typeof S.ixl !== "object") S.ixl = {}; S.ixl[id] = on ? 1 : 0; save();
+}
 const WEEK_PLAN = "../../weekly/week-12/index.html";
 
 /* ---------- SOUND (tiny synth, no files) ---------- */
@@ -1187,13 +1311,14 @@ function renderHome(){
   const stars = ZONES.reduce((m, z) => m + ((S.zones[z.key] || {}).stars || 0), 0);
   const fs = finals(), best = fs.reduce((m, a) => Math.max(m, a.pct), 0);
   let h = '<div class="panel hero"><div><h1>Expression <span>Lab</span></h1>'
-    + '<p>Lessons 3-4, 3-5 and 3-6 of enVision Mathematics (Volume 1): Write Algebraic Expressions, Evaluate Algebraic Expressions, and Generate Equivalent Expressions. Write expressions with variables, plug in numbers, and make equivalent expressions. Learn each zone, win its 6-question practice, then take the Final Challenge.</p></div>'
-    + '<div class="stats"><div class="stat"><b>' + stars + '/15</b><span>Stars</span></div><div class="stat"><b>' + S.xp + '</b><span>XP</span></div><div class="stat"><b>' + (fs.length ? best + "%" : "–") + '</b><span>Best final</span></div></div></div>';
+    + '<p>Lessons 3-4 to 3-7 of enVision Mathematics (Volume 1): Write Algebraic Expressions, Evaluate Algebraic Expressions, Generate Equivalent Expressions, and Simplify Algebraic Expressions. Write expressions with variables, plug in numbers, make equivalent expressions and combine like terms. Learn each zone, win its 6-question practice, then take the Final Challenge.</p></div>'
+    + '<div class="stats"><div class="stat"><b>' + stars + '/' + ZONES.length * 3 + '</b><span>Stars</span></div><div class="stat"><b>' + S.xp + '</b><span>XP</span></div><div class="stat"><b>' + (fs.length ? best + "%" : "–") + '</b><span>Best final</span></div></div></div>';
   const n = IXL.filter(x => ixlDone(x.id)).length;
-  h += '<div class="panel banner' + (S.last && S.last.pct < 70 ? " alert" : "") + '"><p><b>IXL practice from the Math Department:</b> 6 skills for Lessons 3-4 to 3-6, two per lesson. '
-    + (n === 6 ? "All 6 are ticked. Well done!" : n ? n + " of 6 ticked." : "None ticked yet.") + '</p><div class="row"><button class="btn btn-sm btn-go" data-act="tohw">IXL practice</button>'
+  const hw = IXL.find(x => x.ep), hwOk = ixlDone(hw.id);
+  h += '<div class="panel banner' + (S.last && S.last.pct < 70 ? " alert" : "") + '"><p><b>H.W. 13.1 (Lesson 3-7), due Saturday 5/12:</b> IXL “Add and subtract like terms”, 70% or more. ' + (hwOk ? "Marked done. Well done!" : "Not marked done yet.")
+    + ' <b>IXL practice:</b> ' + (n === IXL.length ? "all " + n + " skills ticked." : n + " of " + IXL.length + " skills ticked.") + '</p><div class="row"><button class="btn btn-sm btn-go" data-act="tohw">IXL practice</button>'
     + (S.last ? '<button class="btn btn-sm" data-act="lastreport">Last report (' + S.last.pct + '%)</button>' : "") + '<a class="btn btn-sm" href="../factors-expressions/index.html">Factor Lab: 3-2 and 3-3</a></div></div>';
-  h += '<div class="sec-title"><h2>The Lab Map</h2><p>Five zones. Read the lesson, then win the practice.</p></div><div class="trail">';
+  h += '<div class="sec-title"><h2>The Lab Map</h2><p>' + ZONES.length + ' zones. Read the lesson, then win the practice.</p></div><div class="trail">';
   ZONES.forEach((z, i) => {
     const Z = S.zones[z.key] || {}, st = zoneStatus(i);
     const sticker = st === "low" ? '<span class="sticker">Review me!</span>' : st === "good" ? '<span class="sticker ok">Mastered</span>' : "";
@@ -1203,7 +1328,7 @@ function renderHome(){
       + '<div class="row"><button class="btn btn-sm" data-act="zone" data-z="' + i + '">Lesson</button><button class="btn btn-sm ' + (Z.stars ? "" : "btn-go") + '" data-act="practice" data-z="' + i + '">' + (Z.plays ? "Practice again" : "Practice") + '</button></div></div></div>';
   });
   h += '</div><div class="panel final"><div class="badge">' + ICONS.trophy + '</div><div><div class="land-num">The boss level</div><h3>Final Challenge</h3>'
-    + '<p>20 mixed questions from all five zones, no hints. At the end you get a skill-by-skill report and a study plan.</p></div>'
+    + '<p>' + FINAL_SET.flat().length + ' mixed questions from all ' + ZONES.length + ' zones, no hints. At the end you get a skill-by-skill report and a study plan.</p></div>'
     + '<div class="row"><button class="btn btn-ink" data-act="final">Start the Final Challenge</button>' + (S.last ? '<button class="btn btn-sm" data-act="lastreport">See my last report</button>' : "") + '</div></div>';
   h += renderHW();
   h += '<div class="row foot-links"><a class="btn btn-sm" href="../../index.html">← Dashboard</a><a class="btn btn-sm" href="' + WEEK_PLAN + '">Week 12 plan</a></div>';
@@ -1217,11 +1342,11 @@ function zoneStatus(i){
   const p = c / n; return p >= .85 ? "good" : p < .6 ? "low" : "";
 }
 function renderHW(){
-  const LN = {"3-4":"Lesson 3-4 · Write Algebraic Expressions", "3-5":"Lesson 3-5 · Evaluate Algebraic Expressions", "3-6":"Lesson 3-6 · Generate Equivalent Expressions"};
-  return '<div class="sec-title" id="hw"><h2>IXL Practice</h2><p>Sent by the Math Department on 27/11. Warm up here, then tick each skill when it\'s done.</p></div><div class="panel hw">'
-    + ["3-4", "3-5", "3-6"].map(l => '<div class="hw-lesson"><h3>' + LN[l] + '</h3>' + IXL.filter(x => x.lesson === l).map(x =>
+  const LN = {"3-4":"Lesson 3-4 · Write Algebraic Expressions", "3-5":"Lesson 3-5 · Evaluate Algebraic Expressions", "3-6":"Lesson 3-6 · Generate Equivalent Expressions", "3-7":"Lesson 3-7 · Simplify Algebraic Expressions"};
+  return '<div class="sec-title" id="hw"><h2>IXL Practice</h2><p>Lessons 3-4 to 3-6: the skills the Math Department sent on 27/11. Lesson 3-7: this week\'s homework, ticked on the dashboard too. Warm up here, then tick each one when it\'s done.</p></div><div class="panel hw">'
+    + ["3-4", "3-5", "3-6", "3-7"].map(l => '<div class="hw-lesson"><h3>' + LN[l] + '</h3>' + IXL.filter(x => x.lesson === l).map(x =>
         '<div class="hw-item ' + (ixlDone(x.id) ? "done" : "") + '"><input type="checkbox" class="hw-check" id="hw-' + x.id + '" data-hw="' + x.id + '" ' + (ixlDone(x.id) ? "checked" : "") + '>'
-        + '<div class="hw-body"><label for="hw-' + x.id + '"><b>' + x.name + '</b></label><div class="row"><a class="btn btn-sm" href="https://www.ixl.com/math/grade-6/' + x.id + '" target="_blank" rel="noopener">Open on IXL ↗</a>'
+        + '<div class="hw-body"><label for="hw-' + x.id + '"><b>' + x.name + '</b></label>' + (x.note ? '<span class="due">' + x.note + '</span>' : "") + '<div class="row"><a class="btn btn-sm" href="https://www.ixl.com/math/grade-6/' + x.id + '" target="_blank" rel="noopener">Open on IXL ↗</a>'
         + '<button class="btn btn-sm" data-act="practice" data-z="' + x.zone + '">Warm up: ' + ZONES[x.zone].name + '</button></div></div></div>').join("") + '</div>').join("")
     + '</div>';
 }
@@ -1381,7 +1506,7 @@ function zoneResult(){
 /* ---------- FINAL CHALLENGE ---------- */
 function renderFinalIntro(){
   $("#scr-final").innerHTML = '<div class="land-c1"><div class="lesson-top"><button class="btn btn-sm" data-act="home">← Map</button></div><div class="panel test-intro"><h2>Final Challenge</h2>'
-    + '<p>20 questions from every zone, with new numbers each time. There are no hints, but every answer comes with an explanation. At the end you\'ll see which skills are strong and what to practice before the IXL practice.</p><ol class="rounds">'
+    + '<p>' + FINAL_SET.flat().length + ' questions from every zone, with new numbers each time. There are no hints, but every answer comes with an explanation. At the end you\'ll see which skills are strong and what to practice before the IXL practice.</p><ol class="rounds">'
     + ZONES.map((z, i) => '<li><span><b>' + z.name + '</b><br><small>' + z.tag + '</small></span><small>' + FINAL_SET[i].length + ' Qs</small></li>').join("")
     + '</ol><div class="row"><button class="btn btn-go" data-act="startfinal">Start →</button></div></div></div>';
   show("final"); setHash("#/final");
@@ -1501,11 +1626,12 @@ const PS_QS = [
   {q:"Use " + X("P = 2l + 2w") + " to find the perimeter of a rectangle when " + X("l") + " = 7.5 cm and " + X("w") + " = 4 cm.", line:true, key:"2 × 7.5 + 2 × 4 = 23 cm"},
   {q:"Use the Distributive Property.", blanks:["a) " + X("4(x + 3)"), "b) " + X("6(2y − 5)")], wide:true, key:"a) " + X("4x + 12") + " b) " + X("12y − 30")},
   {q:"Factor using the GCF.", blanks:["a) " + X("18x + 24"), "b) " + X("12n + 30")], wide:true, key:"a) " + X("6(3x + 4)") + " b) " + X("6(2n + 5)")},
-  {q:"Are " + X("3(x + 2)") + " and " + X("3x + 2") + " equivalent? Test with " + X("x") + " = 1 and explain.", line:true, line2:true, key:"No. When " + X("x") + " = 1: 3(1 + 2) = 9, but 3 × 1 + 2 = 5."}
+  {q:"Are " + X("3(x + 2)") + " and " + X("3x + 2") + " equivalent? Test with " + X("x") + " = 1 and explain.", line:true, line2:true, key:"No. When " + X("x") + " = 1: 3(1 + 2) = 9, but 3 × 1 + 2 = 5."},
+  {q:"Simplify.", blanks:["a) " + X("7x + 3x − 2x"), "b) " + X("4a + 3 + 2a + 5"), "c) " + X("3(y + 2) + 4y")], wide:true, key:"a) " + X("8x") + " b) " + X("6a + 8") + " c) " + X("7y + 6")}
 ];
 function renderPrintSheet(){
   const el = $("#printSheet"); if (!el) return;
-  const head = (title, sub) => '<header class="ps-head"><div><h1>' + title + '</h1><p class="ps-sub">' + sub + '</p></div><p class="ps-meta">Grade 6 · Lessons 3-4 to 3-6</p></header>';
+  const head = (title, sub) => '<header class="ps-head"><div><h1>' + title + '</h1><p class="ps-sub">' + sub + '</p></div><p class="ps-meta">Grade 6 · Lessons 3-4 to 3-7</p></header>';
   const box = (title, body) => '<div class="ps-box"><h3>' + title + '</h3>' + body + '</div>';
   const rules = [
     ["Parts", "In " + X("4n + 9") + ": variable " + X("n") + ", coefficient 4, constant 9, two terms"],
@@ -1515,9 +1641,10 @@ function renderPrintSheet(){
     ["Fractions", M("1/4") + " + " + M("2/3") + " = " + M("3/12") + " + " + M("8/12") + " = " + M("11/12")],
     ["Distributive Property", X("4(x + 3) = 4x + 12") + ", not " + X("4x + 3")],
     ["Factor with the GCF", X("18x + 24 = 6(3x + 4)")],
-    ["Equivalent", "the same value for every number: test with " + X("x") + " = 1, then another number"]
+    ["Equivalent", "the same value for every number: test with " + X("x") + " = 1, then another number"],
+    ["Like terms", X("7x + 3x = 10x") + ", not " + X("10x^2") + " &nbsp;·&nbsp; " + X("x") + " alone is " + X("1x")]
   ];
-  el.innerHTML = keep(head("Algebraic Expressions: Study Sheet", "enVision Mathematics, Volume 1 · Lessons 3-4 (pp. 145–150), 3-5 (pp. 151–156) and 3-6 (pp. 161–166)")
+  el.innerHTML = keep(head("Algebraic Expressions: Study Sheet", "enVision Mathematics, Volume 1 · Lessons 3-4 (pp. 145–150), 3-5 (pp. 151–156), 3-6 (pp. 161–166) and 3-7")
     + '<div class="ps-row"><figure class="ps-fig">' + vizDist() + '<figcaption>An area model: ' + X("3(x + 2) = 3x + 6") + '.</figcaption></figure>'
     + box("Words to know", '<ul><li><b>Variable:</b> a letter that stands for a number, like ' + X("n") + '.</li>'
       + '<li><b>Coefficient:</b> the number multiplied by a variable: 4 in ' + X("4n") + '.</li>'
@@ -1531,9 +1658,10 @@ function renderPrintSheet(){
     + box("3 · Plug-In Station", '<p>' + X("4a − b") + ' when ' + X("a") + ' = 6 and ' + X("b") + ' = 9: 4 × 6 − 9 = <b>15</b>.</p>')
     + box("4 · Decimal Dock", '<p>' + X("3/4x") + ' when ' + X("x") + ' = 12: ' + M("3/4") + ' × 12 = <b>9</b>. ' + X("A = lw") + ' with 6.5 m and 4 m: <b>26 m²</b>.</p>')
     + box("5 · Equivalence Engine", '<p>' + X("5(y − 3) = 5y − 15") + '. ' + X("12n + 18 = 6(2n + 3)") + '. ' + X("5 + 3y = 3y + 5") + ' (commutative).</p>')
-    + box("Common traps", '<ul><li>' + X("3x") + ' with ' + X("x") + ' = 5 is 15, not 35.</li><li>“7 less than ' + X("x") + '” is ' + X("x − 7") + '.</li><li>Multiply every term: ' + X("4(x + 3) = 4x + 12") + '.</li><li>Never add the denominators.</li></ul>')
+    + box("6 · Like Terms Lab", '<p>' + X("4a + 3 + 2a + 5") + ' = <b>' + X("6a + 8") + '</b>. ' + X("3(x + 2) + 4x") + ' = ' + X("3x + 6 + 4x") + ' = <b>' + X("7x + 6") + '</b>.</p>')
+    + box("Common traps", '<ul><li>' + X("3x") + ' with ' + X("x") + ' = 5 is 15, not 35.</li><li>“7 less than ' + X("x") + '” is ' + X("x − 7") + '.</li><li>Multiply every term: ' + X("4(x + 3) = 4x + 12") + '.</li><li>Never add the denominators.</li><li>Only like terms combine: ' + X("6a + 8") + ' is not ' + X("14a") + '.</li></ul>')
     + '</div>'
-    + '<h2>IXL practice from the Math Department</h2><ul class="ps-ixl">' + IXL.map(x => '<li>Lesson ' + x.lesson + ': ' + x.name + '</li>').join("") + '</ul>'
+    + '<h2>IXL practice and homework</h2><ul class="ps-ixl">' + IXL.map(x => '<li>Lesson ' + x.lesson + ': ' + x.name + '</li>').join("") + '</ul>'
     + '<section class="ps-page2">' + head("Algebraic Expressions: Practice", "Show your work. The answer key is at the bottom: cover it while you practice.")
     + '<ol class="ps-qs">' + PS_QS.map(q => '<li>' + q.q
       + (q.blanks ? '<span class="ps-fills">' + q.blanks.map(b => '<span class="ps-fill">' + b + '<span class="ps-blank' + (q.wide ? " w" : "") + '"></span></span>').join(" ") + '</span>' : "")
