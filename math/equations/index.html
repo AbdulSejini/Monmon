@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Equation Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%235FD9A9%22 stroke=%22%2314163A%22 stroke-width=%225%22/%3E%3Cpath d=%22M18 26h28M18 38h28%22 stroke=%22%2314163A%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Lexend:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --ink:#14163A; --ink-2:#4A4D78; --ink-3:#8A8DB0;
+  --paper:#FFFFFF; --page:#E4F2FF; --dot:rgba(20,22,58,.07);
+  --sun:#FFD23F; --sun-2:#FFF3C4;
+  --good:#12A15E; --good-bg:#DCF7E9;
+  --bad:#E23D45; --bad-bg:#FFE1E2;
+  --warn:#C77700; --warn-bg:#FFF0D1;
+  --c1:#2F7DE1; --c1t:#DCEBFF;
+  --c2:#F39200; --c2t:#FFE8C2;
+  --c3:#9A4FE0; --c3t:#EEE0FF;
+  --c4:#119C77; --c4t:#D2F4E8;
+  --c5:#E23F66; --c5t:#FFDDE6;
+  --col:var(--c1); --tint:var(--c1t);
+  --shadow:4px 4px 0 var(--ink); --shadow-sm:3px 3px 0 var(--ink);
+  --r:14px; --r-sm:10px;
+  --display:"Bangers","Impact","Arial Black",sans-serif;
+  --body:"Lexend","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--page);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.7px);background-size:18px 18px;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.03em;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--c1);font-weight:700;overflow-wrap:anywhere}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+.land-c1{--col:var(--c1);--tint:var(--c1t)} .land-c2{--col:var(--c2);--tint:var(--c2t)} .land-c3{--col:var(--c3);--tint:var(--c3t)}
+.land-c4{--col:var(--c4);--tint:var(--c4t)} .land-c5{--col:var(--c5);--tint:var(--c5t)}
+
+/* math type: powers and stacked fractions */
+sup{font-size:.62em;line-height:0;position:relative;vertical-align:baseline;top:-.62em;font-weight:inherit}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.8em;line-height:1.08;margin:0 .1em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fr .nu{border-bottom:.1em solid currentColor;padding:0 .14em}
+.fr .de{padding:0 .14em}
+.fr .sl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fp{font-size:1.3em;line-height:1;font-weight:400;vertical-align:-.1em}
+sup.qm{display:inline-block;font-size:.8em;min-width:1.2em;padding:0 .12em;border:2px dashed var(--ink-2);border-radius:5px;text-align:center;line-height:1.2;top:-.45em;color:var(--ink-2);margin-left:.14em}
+.t,.nw{white-space:nowrap}
+/* algebra: italic variables, a small table in a question, extra keys for fractions */
+.var{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;padding:0 .04em}
+.qtable{border-collapse:collapse;margin:10px 0 2px;font-variant-numeric:tabular-nums;font-size:17px}
+.qtable th,.qtable td{border:2px solid var(--ink);padding:4px 12px;text-align:center}
+.qtable th{background:var(--tint);font-weight:800}
+.keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.keys span{font-size:12px;font-weight:700;color:var(--ink-2);margin-right:4px}
+.key{min-width:44px;height:40px;padding:0 10px;border:2px solid var(--ink);border-radius:9px;background:var(--page);font-weight:800;font-size:18px;box-shadow:2px 2px 0 var(--ink)}
+.key:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.slot{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin:0 .15em;border:2px dashed var(--ink-2);border-radius:50%;vertical-align:middle;font-size:.9em;font-weight:800;color:var(--ink-2);line-height:1}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:3px solid var(--ink)}
+.topbar-in{max-width:900px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0}
+.logo-mark{font-family:var(--display);font-size:28px;letter-spacing:.05em;color:var(--sun);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg);white-space:nowrap}
+.unit-chip{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:#fff;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.spacer{flex:1}
+.xp{display:flex;align-items:center;gap:6px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--sun-2);border:2px solid var(--ink);border-radius:999px;padding:3px 12px 3px 6px;white-space:nowrap}
+.xp svg{width:20px;height:20px}
+.xp.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{50%{transform:scale(1.18)}}
+.icon-btn{flex:none;width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:2px 2px 0 var(--ink);padding:0}
+.icon-btn svg{width:22px;height:22px}
+@media (max-width:520px){.unit-chip{display:none}.logo-mark{font-size:24px}}
+@media (max-width:400px){.topbar-in{gap:8px}.logo-mark{font-size:22px}.xp{padding:3px 9px 3px 5px}}
+/* phones: the site strip above has the way home, so this bar keeps its room for the XP */
+@media (max-width:400px){.topbar a.icon-btn{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font-weight:800;font-size:16px;line-height:1.2;text-decoration:none;box-shadow:var(--shadow-sm);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn-go{background:var(--sun)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-col{background:var(--col);color:#fff;text-shadow:1px 1px 0 var(--ink)}
+.btn-sm{min-height:38px;padding:6px 12px;font-size:14px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:var(--shadow-sm)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow)}
+.screen{animation:enter .35s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* home */
+.hero{margin-top:20px;padding:20px;display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(42px,7vw,66px)}
+.hero h1 span{color:var(--c1);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink)}
+.hero p{margin-top:10px;max-width:50ch;color:var(--ink-2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border:2px solid var(--ink);border-radius:10px;padding:10px 6px;background:var(--page);text-align:center}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:32px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+@media (max-width:680px){.hero{grid-template-columns:1fr}}
+.banner{margin-top:16px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--sun-2)}
+.banner.alert{background:var(--bad-bg)}
+.banner p{flex:1 1 260px}
+.sec-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:34px 0 14px}
+.sec-title h2{font-size:36px}
+.sec-title p{color:var(--ink-2);font-size:14px}
+
+/* quest trail */
+.trail{position:relative;display:grid;gap:20px;padding-block:4px}
+.trail::before{content:"";position:absolute;top:0;bottom:-20px;left:50%;border-left:4px dashed var(--ink-3);transform:translateX(-2px)}
+.land{position:relative;width:calc(50% - 26px);display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:14px;text-align:left;background:var(--tint);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);transition:transform .12s}
+.land:nth-child(odd){justify-self:start}
+.land:nth-child(even){justify-self:end}
+.land:hover{transform:translateY(-3px) rotate(-.4deg)}
+.land::after{content:"";position:absolute;top:24px;width:22px;height:22px;border-radius:50%;background:var(--col);border:3px solid var(--ink)}
+.land:nth-child(odd)::after{right:-40px}
+.land:nth-child(even)::after{left:-40px}
+@media (max-width:680px){.trail::before{left:18px}.land{width:calc(100% - 44px);justify-self:end!important}.land::after{left:-40px!important;right:auto!important}}
+.badge{width:56px;height:56px;border-radius:50%;background:var(--col);border:3px solid var(--ink);display:grid;place-items:center;box-shadow:2px 2px 0 var(--ink)}
+.badge svg{width:32px;height:32px}
+.land-num{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2)}
+.land h3{font-size:30px}
+.land .sub{font-size:14px;color:var(--ink-2)}
+.land-foot{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.progress-note{font-size:13px;font-weight:700;color:var(--ink-2)}
+.stars{display:flex;gap:2px}
+.stars svg{width:24px;height:24px}
+.sticker{position:absolute;top:-19px;right:12px;font-family:var(--display);font-size:18px;letter-spacing:.05em;background:var(--bad);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:2px 8px;transform:rotate(4deg);box-shadow:2px 2px 0 var(--ink)}
+.sticker.ok{background:var(--good)}
+.final{position:relative;margin:36px auto 0;max-width:560px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--sun)}
+.final h3{font-size:34px}
+.final p{font-size:14px;color:var(--ink)}
+.final .row{grid-column:1 / -1}
+.final .badge{background:var(--ink)}
+
+/* homework */
+.hw{padding:16px;display:grid;gap:14px}
+.hw-item{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start;padding:14px;border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--paper)}
+.hw-item.done{background:var(--good-bg)}
+.hw-check{width:30px;height:30px;margin:2px 0 0;accent-color:var(--good);cursor:pointer}
+.hw-item h3{font-size:24px}
+.hw-item .due{font-size:13px;font-weight:800;color:var(--bad);text-transform:uppercase;letter-spacing:.06em}
+.hw-item ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.hw-body{grid-column:2;display:grid;gap:8px;min-width:0}
+.hw-note{font-size:13px;color:var(--ink-2)}
+.foot-note{margin-top:28px;text-align:center;font-size:13px;color:var(--ink-2)}
+.foot-links{justify-content:center;margin-top:28px}
+.link-btn{background:none;border:0;padding:0;color:var(--ink-2);text-decoration:underline;font-size:13px}
+
+/* lesson */
+.lesson-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chip-land{font-family:var(--display);font-size:22px;letter-spacing:.04em;padding:3px 12px;border:3px solid var(--ink);border-radius:10px;background:var(--col);color:#fff;-webkit-text-stroke:.5px var(--ink);text-shadow:2px 2px 0 var(--ink)}
+.intro{margin-top:14px;padding:22px;display:grid;gap:14px;background:var(--tint)}
+.intro h2{font-size:clamp(40px,8vw,64px);color:var(--col);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink)}
+.intro p{font-size:18px;max-width:60ch}
+.lcards{display:grid;gap:18px;margin-top:18px}
+.lcard{padding:16px;display:grid;gap:14px}
+.lcard-num{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.lcard h3{font-size:32px;color:var(--col);-webkit-text-stroke:1px var(--ink);text-shadow:2px 2px 0 var(--ink)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 20px;align-items:center}
+.lgrid.solo{grid-template-columns:1fr}
+@media (max-width:720px){.lgrid{grid-template-columns:1fr}}
+.ltext{display:grid;gap:12px;min-width:0;font-size:17px;line-height:1.6}
+.ltext b{background:var(--sun-2);padding:0 4px;border-radius:4px}
+.trick-inline{display:block;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--sun-2);transform:rotate(-.6deg);box-shadow:2px 2px 0 var(--ink);font-weight:500}
+.ex{border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--page);padding:12px 14px}
+.ex h4{margin:0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2)}
+.ex .ex-q{margin-top:2px;font-weight:800;font-size:18px}
+.ex ol{margin:8px 0 0;padding-left:22px;display:grid;gap:4px}
+.note{font-size:15px;padding:10px 12px;border-left:6px solid var(--col);background:var(--tint);border-radius:0 10px 10px 0}
+.tscroll{overflow-x:auto;max-width:100%}
+.rtable{width:100%;border-collapse:separate;border-spacing:0;border:2px solid var(--ink);border-radius:10px;overflow:hidden;font-size:15px;background:var(--paper)}
+.rtable th,.rtable td{padding:7px 10px;text-align:left;border-bottom:2px solid var(--page)}
+.rtable th{background:var(--ink);color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.rtable tr:last-child td{border-bottom:0}
+.rtable td:first-child{font-weight:800;white-space:nowrap}
+@media (max-width:420px){.rtable{font-size:14px}.rtable th,.rtable td{padding:6px 7px}}
+.lesson-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* lesson pictures */
+.viz{width:100%;max-width:440px;margin:0 auto;border:3px solid var(--ink);border-radius:var(--r-sm);background:#fff;overflow:hidden;box-shadow:var(--shadow-sm)}
+.viz svg{display:block;width:100%;height:auto}
+.viz .vt{font-family:var(--body);font-size:15px;font-weight:700;fill:var(--ink)}
+.viz .vs{font-family:var(--body);font-size:13px;font-weight:600;fill:var(--ink-2)}
+.viz .vb{font-family:var(--body);font-size:21px;font-weight:800;fill:var(--ink)}
+.viz .vd{font-family:var(--display);fill:var(--ink);letter-spacing:.02em}
+.viz .vcap{font-family:var(--body);font-size:12px;font-weight:800;letter-spacing:.08em;fill:var(--ink-2)}
+.viz .ln{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.viz .lt{stroke:var(--ink-3);stroke-width:1.2;fill:none}
+.viz .tile{fill:var(--tint);stroke:var(--ink);stroke-width:2.5}
+.viz .hot{fill:var(--col);stroke:var(--ink);stroke-width:2.5}
+.viz .sun{fill:var(--sun-2);stroke:var(--ink);stroke-width:2.5}
+.viz .wht{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+
+/* questions */
+.test-top{display:grid;gap:10px;margin-top:16px}
+.test-top .row{justify-content:space-between}
+.round-name{font-family:var(--display);font-size:26px;letter-spacing:.04em}
+.counter{font-weight:800;font-variant-numeric:tabular-nums}
+.progress{height:16px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--sun);border-right:2px solid var(--ink);transition:width .4s}
+.q-card{margin-top:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.q-kicker{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.q-text{font-size:20px;line-height:1.55;font-weight:500;overflow-wrap:anywhere}
+.q-text:focus,.q-text:focus-visible{outline:none}
+.q-text b{background:var(--sun-2);padding:0 5px;border-radius:5px;box-shadow:inset 0 -3px 0 var(--sun);white-space:nowrap}
+.qx{display:block;margin-top:8px;padding:8px 12px;border:2px dashed var(--ink-3);border-radius:10px;background:var(--page);font-size:22px;font-weight:700;line-height:1.7;font-variant-numeric:tabular-nums}
+@media (max-width:420px){.q-text{font-size:19px}.qx{font-size:20px;padding:6px 10px}}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:420px){.opts.two{grid-template-columns:1fr}.opts.four{grid-template-columns:1fr 1fr}}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;min-height:56px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);font-weight:600;font-size:18px;line-height:1.35;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s;font-variant-numeric:tabular-nums;min-width:0}
+.opt:hover:not([disabled]){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.opt:active:not([disabled]){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:8px;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--page)}
+.opt.big{justify-content:center;font-family:var(--display);font-size:34px;font-weight:400;letter-spacing:.04em;min-height:64px;text-align:center}
+.opt.big .fr{font-size:.72em}
+.opt.big.sym{font-family:var(--body);font-weight:800;font-size:36px}
+.opt[disabled]{cursor:default}
+.opt.right{background:var(--good-bg);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.opt.right .k{background:var(--good);color:#fff}
+.opt.wrong{background:var(--bad-bg);animation:shake .4s}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.5}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes pop{50%{transform:scale(1.04)}}
+.ans-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.type-in{min-width:0;font:inherit;font-size:22px;font-weight:700;letter-spacing:.02em;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.type-in:focus{outline:none;box-shadow:0 0 0 4px var(--sun)}
+.type-in.ok{background:var(--good-bg)} .type-in.no{background:var(--bad-bg);animation:shake .4s}
+.type-in.num{width:10em;max-width:100%}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);display:block;text-align:center}
+.unit{font-weight:800;font-size:18px;color:var(--ink-2)}
+/* the power input: a big base box with a small raised exponent box */
+.pow-in{display:flex;align-items:flex-start;gap:4px}
+.pow-b{display:grid;justify-items:center;gap:2px;margin-top:30px}
+.pow-e{display:grid;justify-items:center;gap:2px}
+.type-in.base{width:5.4em;font-size:28px;text-align:center;padding:10px 8px}
+.type-in.exp{width:2.8em;font-size:18px;text-align:center;padding:6px 4px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.keys span{font-size:12px;font-weight:700;color:var(--ink-2);margin-right:4px}
+.key{min-width:44px;height:40px;padding:0 10px;border:2px solid var(--ink);border-radius:9px;background:var(--page);font-weight:800;font-size:18px;box-shadow:2px 2px 0 var(--ink)}
+.key:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.input-msg{font-size:14px;font-weight:700;color:var(--bad);min-height:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.hint-box{padding:10px 14px;border:2px dashed var(--ink);border-radius:10px;background:var(--sun-2);font-size:16px;animation:slideUp .3s ease-out}
+.hint-box b.tag,.tip b.tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:#fff;padding:2px 7px;border-radius:5px;margin-right:6px}
+.fb{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:start;padding:12px 14px;border:3px solid var(--ink);border-radius:12px;animation:slideUp .3s ease-out}
+.fb.ok{background:var(--good-bg)} .fb.no{background:var(--bad-bg)}
+.fb .burst{font-family:var(--display);font-size:30px;line-height:1;transform:rotate(-4deg);-webkit-text-stroke:1px var(--ink);white-space:nowrap}
+.fb.ok .burst{color:var(--good)} .fb.no .burst{color:var(--bad)}
+.fb .fb-body{font-size:16px;display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
+.fb .row{grid-column:1 / -1;justify-content:flex-end}
+@media (max-width:480px){.fb{grid-template-columns:1fr}}
+.tip{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.7);border:2px solid var(--ink);font-weight:600}
+.your{font-size:14px;color:var(--ink-2)}
+@keyframes slideUp{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+
+/* results */
+.splash{margin-top:16px;padding:28px 20px;text-align:center;display:grid;gap:14px;justify-items:center;background:var(--tint)}
+.splash .big{font-family:var(--display);font-size:clamp(46px,10vw,78px);line-height:1;color:var(--col);-webkit-text-stroke:2px var(--ink);text-shadow:5px 5px 0 var(--ink);animation:zoomIn .6s cubic-bezier(.3,1.6,.5,1)}
+.splash p{max-width:46ch;font-size:17px}
+@keyframes zoomIn{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+.result-stars{display:flex;gap:10px;justify-content:center}
+.result-stars span{display:inline-block;animation:starIn .6s cubic-bezier(.3,1.6,.5,1) both}
+.result-stars svg{width:64px;height:64px;display:block}
+@keyframes starIn{0%{transform:scale(0) rotate(-40deg)}100%{transform:none}}
+.miss-list{display:grid;gap:12px;margin-top:16px}
+.miss{padding:14px;display:grid;gap:6px;background:var(--paper);overflow-wrap:anywhere}
+.miss .q{font-weight:600}
+.miss .a{font-size:14px;color:var(--ink-2)}
+.miss .w{font-size:15px}
+.test-intro{margin-top:16px;padding:22px;display:grid;gap:16px}
+.test-intro h2{font-size:clamp(40px,8vw,60px)}
+.rounds{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:r}
+.rounds li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--page);counter-increment:r}
+.rounds li::before{content:counter(r);width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800}
+.rounds small{color:var(--ink-2);font-size:13px}
+
+/* report */
+.report-head{margin-top:16px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+@media (max-width:600px){.report-head{grid-template-columns:1fr;justify-items:center;text-align:center}.report-head .row{justify-content:center}}
+.ring{width:156px;height:156px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;align-content:center;font-family:var(--display);font-size:46px;line-height:1}
+.ring .num small{font-family:var(--body);font-size:12px;font-weight:800;color:var(--ink-2);letter-spacing:.06em}
+.rank{font-family:var(--display);font-size:clamp(36px,6vw,54px);line-height:1}
+.report-head p{margin-top:6px;color:var(--ink-2)}
+.bars{padding:16px;display:grid;gap:14px}
+.bar-row{display:grid;grid-template-columns:minmax(130px,230px) 1fr auto;gap:10px 12px;align-items:center}
+.bar-label{font-weight:700;line-height:1.25}
+.bar-label small{display:block;font-weight:500;font-size:12px;color:var(--ink-2)}
+.bar{height:22px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--col);border-right:2px solid var(--ink);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar i.zero{border-right:0}
+.bar-end{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.pct{font-weight:800;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.status{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;border:2px solid var(--ink);white-space:nowrap}
+.status.good{background:var(--good-bg)} .status.mid{background:var(--warn-bg)} .status.low{background:var(--bad-bg)}
+@media (max-width:600px){.bar-row{grid-template-columns:1fr auto}.bar-row .bar{grid-column:1 / -1;grid-row:2}}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:p}
+.plan li{counter-increment:p;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start;padding:14px;background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+.plan li::before{content:counter(p);grid-row:span 3;width:40px;height:40px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:24px}
+.plan li > *{grid-column:2;min-width:0}
+.plan .row{margin-top:4px}
+.history{padding:16px;display:flex;align-items:flex-end;gap:10px;min-height:170px;overflow-x:auto}
+.hcol{flex:0 0 52px;display:grid;justify-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--ink-2)}
+.hbar{width:34px;background:var(--c1);border:2px solid var(--ink);border-radius:6px 6px 0 0}
+.hcol b{color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.answers{padding:6px 16px 16px}
+.answers summary{cursor:pointer;font-weight:800;padding:10px 0}
+.ans{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 0;border-top:2px dashed var(--ink-3);font-size:14px}
+.ans > div{min-width:0;overflow-wrap:anywhere}
+.ans .mark{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;color:#fff}
+.ans .mark.ok{background:var(--good)} .ans .mark.no{background:var(--bad)}
+.ans small{color:var(--ink-2)}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.xp-float{position:fixed;z-index:60;font-family:var(--display);font-size:32px;color:var(--sun);-webkit-text-stroke:1.5px var(--ink);text-shadow:2px 2px 0 var(--ink);pointer-events:none;animation:floatUp 1s ease-out forwards}
+@keyframes floatUp{0%{transform:translate(-50%,0) scale(.6);opacity:0}20%{opacity:1;transform:translate(-50%,-10px) scale(1.1)}100%{transform:translate(-50%,-72px) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .screen,.splash .big,.result-stars span,.fb,.opt,.hint-box,.type-in,.xp.bump{animation:none!important}
+  .btn,.opt,.land,.bar i,.progress i{transition:none!important}
+  .land:hover{transform:none}
+}
+/* ---------- PRINT: an A4 study sheet replaces the interactive page ---------- */
+.print-sheet{display:none}
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important;background-image:none!important}
+  body > :not(.print-sheet){display:none!important}
+  .print-sheet{display:block;color:#111;font-family:var(--body);font-size:10pt;line-height:1.38}
+  .print-sheet *{animation:none!important;transition:none!important;box-shadow:none!important}
+  .print-sheet h1,.print-sheet h2,.print-sheet h3{font-family:var(--body);font-weight:800;letter-spacing:0;line-height:1.2;color:#111}
+  .print-sheet h1{font-size:16pt}
+  .print-sheet h2{font-size:13pt;margin:7pt 0 3pt;break-after:avoid}
+  .print-sheet h3{font-size:10.5pt;margin:0 0 2pt;break-after:avoid}
+  .print-sheet p{margin:0 0 3pt}
+  .print-sheet ul,.print-sheet ol{margin:0;padding-left:13pt}
+  .print-sheet li{margin:0 0 2pt}
+  .print-sheet b{font-weight:800}
+  .ps-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10pt;border-bottom:0.75pt solid #999;padding-bottom:4pt;margin-bottom:5pt}
+  .ps-sub{font-size:9.5pt;color:#333;margin:1pt 0 0}
+  .ps-meta{font-size:9.5pt;font-weight:700;white-space:nowrap;text-align:right;margin:0}
+  .ps-page2{break-before:page}
+  .ps-row{display:grid;grid-template-columns:72mm 1fr;gap:6mm;align-items:start}
+  .ps-fig{margin:0}
+  .ps-fig figcaption{font-size:8.5pt;color:#333;margin-top:2pt}
+  .ps-box{border:0.75pt solid #999;border-radius:3pt;padding:4pt 7pt;break-inside:avoid}
+  .ps-box p:last-child{margin-bottom:0}
+  .ps-table{width:100%;border-collapse:collapse;font-size:9.5pt;break-inside:avoid}
+  .ps-table th,.ps-table td{border:0.75pt solid #999;padding:2.5pt 5pt;text-align:left;vertical-align:middle}
+  .ps-two{display:grid;grid-template-columns:1fr 1fr;gap:3mm 5mm;margin:3pt 0}
+  .ps-check{display:grid;grid-template-columns:auto 1fr;gap:6pt;align-items:start;margin:0 0 4pt;break-inside:avoid}
+  .ps-check .box{width:10pt;height:10pt;border:1pt solid #333;margin-top:2pt}
+  .ps-traps{columns:2;column-gap:8mm}
+  .print-sheet .viz{max-width:none;border:0.75pt solid #999;border-radius:3pt}
+  .print-sheet .fr{font-size:.85em}
+  .print-sheet .slot{border:1pt solid #666;width:1.3em;height:1.3em;color:#666}
+  .ps-qs{columns:2;column-gap:8mm;padding-left:15pt}
+  .ps-qs li{break-inside:avoid;margin-bottom:6pt}
+  .ps-line{display:block;height:8.5mm;border-bottom:0.75pt solid #999}
+  .ps-fills{display:block;margin-top:3pt;line-height:2.6}
+  .ps-fill{display:inline-block;white-space:nowrap;margin-right:4mm}
+  .print-sheet sup.qm{display:inline;border:0;min-width:0;padding:0;margin:0;color:inherit;font-size:.62em;line-height:0;top:-.62em}
+  .ps-blank{display:inline-block;width:20mm;border-bottom:0.75pt solid #999;margin:0 3mm 0 1mm;vertical-align:baseline}
+  .ps-blank.w{width:30mm}
+  .ps-key{margin-top:6pt;border-top:0.75pt dashed #999;padding-top:3pt;font-size:8.5pt;line-height:1.4;color:#333;break-inside:avoid}
+  .ps-key h3{font-size:9.5pt}
+  .ps-key ol{columns:2;column-gap:8mm}
+}
+</style>
+</head><body>
+<script src="../../assets/sync.js"></script>
+<script src="../../assets/answers.js"></script>
+<script src="../../assets/site-nav.js" data-root="../../"></script>
+<script src="../../assets/rewards.js" data-root="../../"></script>
+<script src="../../assets/arcade.js" data-root="../../"></script>
+<script src="../../assets/fx.js"></script>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="logo" data-act="home" aria-label="Back to the lab map">
+      <span class="logo-mark">EQUATION LAB</span>
+      <span class="unit-chip">enVision · 4-1</span>
+    </button>
+    <span class="spacer"></span>
+    <span class="xp" id="xpBox" title="Your XP points"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#FFD23F" stroke="#14163A" stroke-width="2" stroke-linejoin="round"/></svg><b id="xpVal">0</b> XP</span>
+    <a class="icon-btn" href="../../index.html" aria-label="Home: homework dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#14163A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+    </a>
+    <button class="icon-btn" id="soundBtn" data-act="sound" aria-label="Turn sound off"></button>
+  </div>
+</header>
+<main class="wrap">
+  <section id="scr-home" class="screen"></section>
+  <section id="scr-zone" class="screen" hidden></section>
+  <section id="scr-quiz" class="screen" hidden></section>
+  <section id="scr-result" class="screen" hidden></section>
+  <section id="scr-final" class="screen" hidden></section>
+  <section id="scr-report" class="screen" hidden></section>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+<script>
+"use strict";
+/* Equation Lab (math/equations): enVision Mathematics, Volume 1, Topic 4, starting with Lesson 4-1 (Understand Equations and Solutions),
+   built on Factor Lab's engine. Progress is saved in eqlab-envision-topic-4-v1 (synced by assets/sync.js; its xp counts towards the rewards,
+   once per question). A zone at 3 stars and the Final Challenge at 80% are arcade parts (assets/arcade.js, prefix "eq").
+   The homework check is H.W. 13.2; its tick is the dashboard's (monmon-done-v1, keyed by the EduPage item id). */
+
+/* ---------- CORE HELPERS ---------- */
+const INK = "#14163A";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduceMotion = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+const finePointer = !!(window.matchMedia && matchMedia("(pointer: fine)").matches);
+const pctOf = (a, b) => b ? Math.round(a / b * 100) : 0;
+const fmtDate = t => { try { return new Date(t).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); } catch (e) { return ""; } };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* ---------- NUMBERS ---------- */
+const near = (a, b) => Math.abs(a - b) < 1e-9;
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const isWhole = v => near(v, Math.round(v));
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+/* exact whole-number power (all values here stay far below 2^53) */
+const ipow = (b, e) => { let v = 1; for (let i = 0; i < e; i++) v *= b; return v; };
+/* 1234567 → "1,234,567" */
+const fmtInt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+/* Reads 81, 0.09, 4/9, 2 1/2, 1,000,000, "36 cm²" … and returns NaN if it can't.
+   A comma between groups of three digits is a thousands separator (1,000,000);
+   any other comma between digits is a decimal comma (0,09). */
+function parseNum(raw){
+  let s = String(raw == null ? "" : raw).trim().toLowerCase();
+  s = s.replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x6F0));
+  s = s.replace(/٬/g, ",").replace(/٫/g, ".");
+  s = s.replace(/[−‒–—﹣－]/g, "-").replace(/[⁄∕÷]/g, "/").replace(/[()]/g, " ").replace(/°/g, " ");   /* "21 °C" reads as 21 */
+  s = s.replace(/½/g, " 1/2").replace(/¼/g, " 1/4").replace(/¾/g, " 3/4");
+  s = s.replace(/([a-z])[²³]/g, "$1");
+  s = s.replace(/[a-z]+\.?/g, " ").replace(/\s+/g, " ").trim().replace(/^\+\s*/, "").replace(/^-\s+/, "-");
+  s = s.replace(/(^|[^\d.,])([1-9]\d{0,2}(?:,\d{3})+)(?![\d,])/g, (m, a, n) => a + n.replace(/,/g, ""));
+  if (/^-?[1-9]\d{0,2}( \d{3})+$/.test(s)) s = s.replace(/ /g, "");
+  s = s.replace(/(\d),(\d)/g, "$1.$2");
+  let m;
+  if ((m = s.match(/^(-?)(\d+\.?\d*|\.\d+)$/))) return (m[1] ? -1 : 1) * parseFloat(m[2]);
+  if ((m = s.match(/^(-?)(\d+) (\d+) ?\/ ?(\d+)$/)) && +m[4]) return (m[1] ? -1 : 1) * (+m[2] + +m[3] / +m[4]);
+  if ((m = s.match(/^(-?)(\d+) ?\/ ?(\d+)$/)) && +m[3]) return (m[1] ? -1 : 1) * (+m[2] / +m[3]);
+  return NaN;
+}
+
+/* ---------- MATH TEXT ----------
+   A tiny markup for maths: "6^4", "(2/3)^2", "1/16".
+   M() turns it into HTML (raised exponents, stacked fractions); T() into plain text ("6⁴", "(2/3)²"). */
+const SUPC = {"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","n":"ⁿ"};
+const supT = e => { const s = String(e); return s.split("").every(c => SUPC[c]) ? s.split("").map(c => SUPC[c]).join("") : "^" + s; };
+const sup = e => e === "?" ? '<sup class="qm">?</sup>' : "<sup>" + e + "</sup>";
+/* a stacked fraction; the hidden slash (and hidden brackets around a product) keep the plain text right: "(2 × 2)/(3 × 3)" */
+const hp = x => /\s/.test(String(x)) ? '<span class="sl">(</span>' + x + '<span class="sl">)</span>' : x;
+const fr = (n, d) => '<span class="fr"><span class="nu">' + hp(n) + '</span><span class="sl">/</span><span class="de">' + hp(d) + '</span></span>';
+const FPO = '<span class="fp">(</span>', FPC = '<span class="fp">)</span>';
+function M(s){
+  return String(s).replace(/\(([\d ×]+)\)\/\(([\d ×]+)\)/g, (m, a, b) => fr(a.trim(), b.trim()))
+    .replace(/\((\d+)\/(\d+)\)/g, (m, a, b) => FPO + fr(a, b) + FPC)
+    .replace(/(\d+)\/(\d+)/g, (m, a, b) => fr(a, b))
+    .replace(/\^(\d+|\?|n)/g, (m, e) => sup(e));
+}
+const T = s => String(s).replace(/\^(\d+|\?|n)/g, (m, e) => supT(e));
+/* HTML → plain text for the answer lists and the screen-reader announcements */
+const strip = h => String(h).replace(/<sup[^>]*>(.*?)<\/sup>/g, (m, e) => supT(e.replace(/<[^>]*>/g, "")))
+  .replace(/<br\s*\/?>/g, " ").replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+  .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+/* Line breaks: keep "(5 × 10³)" terms and "fraction + full stop" together. Applied to each screen's HTML. */
+const NW_FR = /<b><span class="fr">(?:(?!<\/span><\/span>).)*<\/span><\/span><\/b>[.,;:?!]|<span class="fr">(?:(?!<\/span><\/span>).)*<\/span><\/span>[.,;:?!]/g;
+const TERM10 = /\(?\d[\d,]* × 10<sup[^>]*>[^<]*<\/sup>\)?/g;
+const keep = h => String(h).replace(NW_FR, m => '<span class="nw">' + m + '</span>').replace(TERM10, m => '<span class="t">' + m + '</span>');
+const NAMES = ["Sami", "Lina", "Omar", "Huda", "Yousef", "Reem", "Faisal", "Noura", "Ziad", "Dana"];
+
+/* multiple choice: items[0] is the right answer; each wrong item can carry a tip for that slip */
+function mcQ(o, items, layout){
+  const order = shuffle(items.map((it, i) => i));
+  return Object.assign({kind:"mc", layout:layout || "list", opts:order.map(i => items[i].h), optTips:order.map(i => items[i].tip || ""), ans:order.indexOf(0)}, o);
+}
+
+/* ---------- EXPRESSIONS ----------
+   An expression is a string such as "3 + 2^3 × 4" or "[20 − (6 − 2)] ÷ 4": whole numbers, + − × ÷, ^ for an exponent,
+   ( ) and [ ]. solve() follows the order of operations one step at a time and keeps every step for the explanation.
+   It can also make the usual slips on purpose, to recognise a wrong answer:
+   ltr  = everything from left to right (powers still first), flat = parentheses ignored,
+   pm   = × before ÷ and + before − (a PEMDAS mix-up), expx = a^b read as a × b. */
+const OPEN = {"(":")", "[":"]"};
+const tokens = s => String(s).match(/\d+|[-+×÷^()[\]−]/g).map(t => t === "-" ? "−" : t).map(t => /^\d+$/.test(t) ? +t : t);
+const showT = t => t.map(String).join(" ").replace(/([([]) /g, "$1").replace(/ ([)\]])/g, "$1").replace(/ \^ /g, "^");
+const applyOp = (a, op, b) => op === "+" ? a + b : op === "−" ? a - b : op === "×" ? a * b : op === "÷" ? a / b : Math.pow(a, b);
+const OPNAME = {"^":"the exponent", "×":"multiply", "÷":"divide", "+":"add", "−":"subtract"};
+/* drop repeated choices (the right answer is first, so it always stays) */
+const uniq = items => items.filter((o, i) => items.findIndex(x => x.h === o.h) === i);
+/* drop a pair of brackets around a single number: "(7)" → "7" */
+function unwrap(t){
+  for (let i = 0; i + 2 < t.length; i++) if (OPEN[t[i]] && typeof t[i + 1] === "number" && t[i + 2] === OPEN[t[i]]) return unwrap(t.slice(0, i).concat([t[i + 1]], t.slice(i + 3)));
+  return t;
+}
+function step(t, mode){
+  const close = t.findIndex(x => x === ")" || x === "]");
+  let lo = 0, hi = t.length;
+  const inner = close < 0 ? "" : t[close] === ")" ? "parentheses" : "brackets";
+  if (close >= 0){ let open = close - 1; while (open > 0 && !OPEN[t[open]]) open--; lo = open + 1; hi = close; }
+  const seg = t.slice(lo, hi), find = ops => seg.findIndex(x => ops.includes(x));
+  let k = find(["^"]);
+  if (k < 0) k = mode.ltr ? find(["×", "÷", "+", "−"]) : mode.pm ? [["×"], ["÷"], ["+"], ["−"]].map(find).find(i => i >= 0) : find(["×", "÷"]);
+  if (k == null || k < 0) k = mode.ltr || mode.pm ? -1 : find(["+", "−"]);
+  if (k < 0) return null;
+  const a = seg[k - 1], op = seg[k], b = seg[k + 1], v = applyOp(a, op, b);
+  return {t:unwrap(t.slice(0, lo + k - 1).concat([v], t.slice(lo + k + 2))), a, op, b, v, inner};
+}
+function solve(s, mode){
+  mode = mode || {};
+  let t = tokens(s);
+  if (mode.flat) t = t.filter(x => !OPEN[x] && x !== ")" && x !== "]");
+  if (mode.expx) t = t.map(x => x === "^" ? "×" : x);
+  t = unwrap(t);
+  const chain = [showT(t)], notes = [];
+  let ok = true, st, guard = 0;
+  while ((st = step(t, mode)) && guard++ < 30){
+    if (!isWhole(st.v) || st.v < 0) ok = false;
+    t = st.t; chain.push(showT(t));
+    notes.push({op:st.op, inner:st.inner, h:(st.op === "^" ? M(st.a + "^" + st.b) : st.a + " " + st.op + " " + st.b) + " = " + fmtInt(st.v)});
+  }
+  return {v:t.length === 1 ? t[0] : NaN, ok:ok && t.length === 1, chain, notes};
+}
+/* "Inside the parentheses: 3 + 4 = 7. Then multiply: 7 × 5 = 35." */
+function stepWords(notes){
+  return notes.map((n, i) => (i ? "Then " : "") + (n.inner ? (i ? "inside the " : "Inside the ") + n.inner : (i ? OPNAME[n.op] : cap(OPNAME[n.op]))) + ": " + n.h + ".").join(" ");
+}
+const chainM = r => r.chain.map(c => M(c)).join(" = ");
+function exprWhy(s){ const r = solve(s); return stepWords(r.notes) + " So <b>" + M(s) + " = " + fmtInt(r.v) + "</b>."; }
+/* tips for a typed value of expression s */
+function exprDiag(g, s){
+  const v = solve(s).v, hasP = /[([]/.test(s), hasE = s.includes("^");
+  const slip = mode => { const r = solve(s, mode); return isFinite(r.v) && !near(r.v, v) && near(g, r.v); };
+  if (hasP && slip({flat:true})) return "You skipped the parentheses. Work inside the parentheses (and brackets) first.";
+  if (hasE && slip({expx:true})) return "An exponent is not a multiplication by the exponent: " + M("4^2") + " = 4 × 4 = 16, not 4 × 2. Work out the powers first.";
+  if (slip({ltr:true})) return "You worked from left to right. Multiply and divide before you add and subtract: " + chainM(solve(s)) + ".";
+  if (slip({pm:true})) return "Multiplication and division are a team: do them in the order they appear, from left to right. Addition and subtraction too.";
+  return "";
+}
+/* build an expression from a template until it is valid: whole-number steps, never negative, not too big */
+function makeExpr(templates, max){
+  let s, r, tries = 0;
+  do { s = pick(templates)(); r = solve(s); } while ((!r.ok || r.v > (max || 999)) && tries++ < 200);
+  return s;
+}
+
+/* ---------- ALGEBRA TEXT ----------
+   Algebraic expressions use a small markup: "3x + 7", "x^2", "{x/4}" (a stacked fraction with a variable), "3/4"
+   (a number fraction) and "2 1/2" (a mixed number). AX() turns one into HTML with italic variables. */
+const VARS = ["x", "y", "n", "m", "a", "b", "k", "p", "t", "w"];
+/* every letter of an expression is a variable (3x, ab, A = lw): set each in italic, outside the HTML tags */
+const italic = h => String(h).replace(/(<[^>]*>|&[a-z]+;)|([A-Za-z])/g, (m, tag, v) => tag ? tag : '<i class="var">' + v + '</i>');
+function AX(s){
+  const h = M(String(s).replace(/\{([^{}\/]+)\/([^{}]+)\}/g, (m, a, b) => "\u0001" + a + "\u0002" + b + "\u0003"));
+  return italic(h).replace(/\u0001([^\u0002]*)\u0002([^\u0003]*)\u0003/g, (m, a, b) => frv(a, b));
+}
+/* a stacked fraction of algebra: the hidden brackets (for the plain text) only around a part with a space in it, like x + 2 */
+function frv(a, b){
+  const w = x => /\s/.test(x.replace(/<[^>]*>/g, "")) ? '<span class="sl">(</span>' + x + '<span class="sl">)</span>' : x;
+  return '<span class="fr"><span class="nu">' + w(a) + '</span><span class="sl">/</span><span class="de">' + w(b) + '</span></span>';
+}
+/* the coefficient c in front of variable v: 1v is v */
+const cv = (c, v) => (c === 1 ? "" : String(c)) + v;
+/* a·v + b, with the sign written out: "3x + 7", "3x − 7", "x + 2" */
+const lin = (a, v, b) => cv(a, v) + (b ? (b > 0 ? " + " + b : " − " + -b) : "");
+
+/* ---------- EXACT FRACTIONS ----------
+   Q(n, d) is a fraction in lowest terms. Decimals and mixed numbers are fractions too, so every answer is exact. */
+function Q(n, d){ d = d || 1; if (d < 0){ n = -n; d = -d; } const g = gcd(Math.abs(n), d) || 1; return {n:n / g, d:d / g}; }
+const qAdd = (a, b) => Q(a.n * b.d + b.n * a.d, a.d * b.d), qSub = (a, b) => Q(a.n * b.d - b.n * a.d, a.d * b.d);
+const qMul = (a, b) => Q(a.n * b.n, a.d * b.d), qDiv = (a, b) => Q(a.n * b.d, a.d * b.n);
+const qVal = a => a.n / a.d;
+/* markup: "3/4", "2 1/2", "5" */
+function qTxt(a){ if (a.d === 1) return String(a.n); const w = Math.trunc(a.n / a.d), r = Math.abs(a.n % a.d); return (w ? w + " " : (a.n < 0 ? "−" : "")) + r + "/" + a.d; }
+const qImp = a => a.n + "/" + a.d;   /* improper: "7/4" */
+/* a decimal as a fraction: dq(2.75) = 11/4 */
+const dq = x => Q(Math.round(x * 100), 100);
+/* a fraction as a decimal, when it is one with up to 2 decimal places: "2.75" */
+const qDec = a => { const v = qVal(a); return near(v * 100, Math.round(v * 100)) ? String(Math.round(v * 100) / 100) : qTxt(a); };
+/* ---------- QUESTION GENERATORS ---------- */
+/* an equation in algebra type, kept on one line */
+const EQ = s => '<span class="nw">' + AX(s) + '</span>';
+/* "3 × 5 + 2" worked out, as "3 × 5 + 2 = 15 + 2 = 17" */
+const work = s => chainM(solve(s));
+/* a story's name: every {who} */
+const W = (s, who) => String(s).split("{who}").join(who);
+const G = {
+  /* ===== Zone 1 · Equal Signs ===== */
+  eqOrExprMC(){
+    const v = pick(VARS), a = rnd(2, 9), b = rnd(1, 15), c = a * rnd(2, 9) + b;
+    const e = lin(a, v, b), eq = e + " = " + c, eq2 = c + " = " + e;
+    const ask = pick(["eq", "expr", "not"]);
+    if (ask === "eq") return mcQ({skill:"eqexpr", text:"Which of these is an <b>equation</b>?",
+        hint:"An equation is a sentence that says two things are equal: it has an equals sign (=).",
+        why:EQ(eq) + " has an equals sign, so it is an <b>equation</b>. " + EQ(e) + " is an expression: it has no equals sign.", ansText:strip(AX(eq))},
+      [{h:EQ(eq)}, {h:EQ(e), tip:"No equals sign, so " + EQ(e) + " is an expression, not an equation."},
+       {h:EQ(e + " + " + c), tip:"Still no equals sign: it is a longer expression."}, {h:String(c), tip:"A number on its own is not an equation."}], "four");
+    if (ask === "expr") return mcQ({skill:"eqexpr", text:"Which of these is an <b>expression</b>, not an equation?",
+        hint:"An expression has no equals sign.",
+        why:EQ(e) + " has no equals sign, so it is an <b>expression</b>. The others are equations.", ansText:strip(AX(e))},
+      [{h:EQ(e)}, {h:EQ(eq), tip:"That has an equals sign, so it is an equation."}, {h:EQ(eq2), tip:"The equals sign can be on either side: this is still an equation."},
+       {h:EQ(cv(a, v) + " = " + a * 3), tip:"That has an equals sign, so it is an equation."}], "four");
+    return mcQ({skill:"eqexpr", text:"Which of these is <b>not</b> an equation?",
+        hint:"Look for the one without an equals sign.",
+        why:EQ(e + " + " + c) + " has no equals sign, so it is an expression, <b>not an equation</b>.", ansText:strip(AX(e + " + " + c))},
+      [{h:EQ(e + " + " + c)}, {h:EQ(eq2), tip:"It has an equals sign: the variable can be on the right side."}, {h:EQ(eq), tip:"It has an equals sign, so it is an equation."},
+       {h:EQ(a + " × 3 = " + a * 3), tip:"An equation can have only numbers. It has an equals sign."}], "four");
+  },
+  trueFalseMC(){
+    const a = rnd(3, 9), b = rnd(3, 9), p = a * b, k = rnd(2, Math.min(12, p - 1)), ok = Math.random() < .5, off = pick([-2, -1, 1, 2]);
+    const T = pick([
+      () => [a + " × " + b, (p - k) + " + " + (ok ? k : k + off)],
+      () => [p + " ÷ " + a, ok ? String(b) : String(b + off)],
+      () => [(p + k) + " − " + k, a + " × " + (ok ? b : b + off)]
+    ])();
+    const L = solve(T[0]).v, Rv = solve(T[1]).v, tr = near(L, Rv), eq = T[0] + " = " + T[1];
+    const sides = "Left side: " + work(T[0]) + ". Right side: " + work(T[1]) + ".";
+    return mcQ({skill:"truefalse", text:"Is this equation true or false? <span class=\"qx\">" + EQ(eq) + "</span>",
+        hint:"Work out each side on its own. The equation is true only if both sides have the same value.",
+        why:sides + " " + (tr ? "Both sides are " + L + ", so it is <b>true</b>." : L + " ≠ " + Rv + ", so it is <b>false</b>."), ansText:tr ? "True" : "False"},
+      tr ? [{h:"True"}, {h:"False", tip:"Work out both sides: " + sides + " They are equal."}]
+         : [{h:"False"}, {h:"True", tip:"Work out both sides: " + sides + " They are not equal."}], "four");
+  },
+  trueWhichMC(){
+    const make = good => { const a = rnd(3, 9), b = rnd(3, 9), k = rnd(2, 9), off = pick([-1, 1, 2]);
+      return pick([[a + " × " + b + " = " + (a * b + (good ? 0 : off))], [(a * b) + " ÷ " + a + " = " + (b + (good ? 0 : off))], [a + " + " + b + " = " + (a + b + k) + " − " + (k + (good ? 0 : off))]])[0]; };
+    const right = make(true), wrongs = [make(false), make(false), make(false)];
+    const val = e => { const [l, r] = e.split(" = "); return work(l) + " and " + work(r); };
+    return mcQ({skill:"truefalse", text:"Which equation is <b>true</b>?",
+        hint:"Work out both sides of each equation. Find the one where the two sides are equal.",
+        why:"In " + EQ(right) + ", the sides are " + val(right) + ": the same value, so it is <b>true</b>.", ansText:right},
+      uniq([{h:EQ(right)}].concat(wrongs.map(w => ({h:EQ(w), tip:"The sides are " + val(w) + ": not equal."})))), "four");
+  },
+  balanceNum(){
+    const a = rnd(3, 12), b = rnd(3, 12), c = rnd(2, a + b - 1), ans = a + b - c;
+    return {skill:"truefalse", kind:"num", num:ans, text:"What number goes in the box to make this equation true? <span class=\"qx\">" + a + " + " + b + ' = <span class="slot">?</span> + ' + c + "</span>",
+      hint:"The equals sign means both sides have the same value. The left side is " + (a + b) + ", so what plus " + c + " is " + (a + b) + "?",
+      why:"The left side is " + a + " + " + b + " = " + (a + b) + ". The right side must be " + (a + b) + " too: " + ans + " + " + c + " = " + (a + b) + ". So the number is <b>" + ans + "</b>.",
+      diag:g => (near(g, a + b) ? "The = sign doesn't mean “write the answer”: it means both sides are equal. " + (a + b) + " + " + c + " would be " + (a + b + c) + ", not " + (a + b) + "." : near(g, a + b + c) ? "Both sides must be equal: ? + " + c + " = " + (a + b) + "." : ""),
+      ansText:String(ans)};
+  },
+
+  /* ===== Zone 2 · Solution Checker ===== */
+  checkMC(){
+    const v = pick(VARS), T = pick([
+      () => { const a = rnd(2, 9), x = rnd(2, 9), b = rnd(1, 15); return {e:lin(a, v, b), s:y => a + " × " + y + " + " + b, x}; },
+      () => { const a = rnd(3, 9), x = rnd(3, 9), b = rnd(1, a * 3 - 1); return {e:lin(a, v, -b), s:y => a + " × " + y + " − " + b, x}; },
+      () => { const k = rnd(2, 5), x = k * rnd(2, 9), b = rnd(1, 10); return {e:"{" + v + "/" + k + "} + " + b, s:y => y + " ÷ " + k + " + " + b, x, step:k}; },
+      () => { const a = rnd(2, 5), x = rnd(2, 8), b = rnd(1, 9); return {e:a + "(" + v + " + " + b + ")", s:y => a + " × (" + y + " + " + b + ")", x}; }
+    ])();
+    const isSol = Math.random() < .5, rhs = solve(T.s(T.x)).v;
+    /* a wrong value near the solution; with a division it moves by the divisor, so the work stays whole */
+    let test = T.x, tries = 0; if (!isSol) do { test = T.x + (T.step || 1) * pick([-2, -1, 1, 2]); } while ((test < 1 || !solve(T.s(test)).ok) && tries++ < 50);
+    const got = solve(T.s(test)).v, eq = T.e + " = " + rhs;
+    const yes = "Yes: " + work(T.s(test)) + ", so the equation is true.", no = "No: " + work(T.s(test)) + ", not " + rhs + ".";
+    return mcQ({skill:"check", text:"Is <b>" + AX(v) + " = " + test + "</b> a solution of this equation? <span class=\"qx\">" + EQ(eq) + "</span>",
+        hint:"Substitute " + test + " for " + AX(v) + " and work out the left side. Is it equal to " + rhs + "?",
+        why:"Substitute " + AX(v) + " = " + test + ": " + work(T.s(test)) + ". " + (isSol ? "That equals " + rhs + ", so " + AX(v) + " = " + test + " <b>is a solution</b>." : got + " is not " + rhs + ", so " + AX(v) + " = " + test + " <b>is not a solution</b>."),
+        ansText:strip(isSol ? yes : no)},
+      isSol ? [{h:yes}, {h:"No: " + test + " is not equal to " + rhs + ".", tip:"Don't compare " + test + " with " + rhs + ": substitute it and work out the left side."}, {h:"No: you can't tell without solving it first.", tip:"Substituting is the way to tell: put " + test + " in for " + AX(v) + "."}]
+            : [{h:no}, {h:"Yes: " + test + " is close to the answer.", tip:"Close isn't enough: the two sides have to be exactly equal."}, {h:"Yes: any whole number works.", tip:"Only the solution makes the equation true. Substitute and check."}]);
+  },
+  setMC(){
+    const v = pick(VARS), a = rnd(2, 9), x = rnd(3, 12), b = rnd(1, Math.min(20, a * 2));
+    const minus = Math.random() < .5, e = lin(a, v, minus ? -b : b), rhs = minus ? a * x - b : a * x + b;
+    const set = [x - 1, x, x + 1, x + 2].map(n => n + pick([0, 0])).sort((p, q) => p - q);
+    const s = y => a + " × " + y + (minus ? " − " : " + ") + b;
+    return mcQ({skill:"set", text:"Which value of " + AX(v) + " from the set {" + set.join(", ") + "} is a solution? <span class=\"qx\">" + EQ(e + " = " + rhs) + "</span>",
+        hint:"Try each value: substitute it and see which one makes the left side equal " + rhs + ".",
+        why:work(s(x)) + ", so <b>" + AX(v) + " = " + x + "</b> is the solution.", ansText:String(x)},
+      [{h:String(x)}].concat(set.filter(n => n !== x).map(n => ({h:String(n), tip:work(s(n)) + ", not " + rhs + "."}))), "four");
+  },
+  setNum(){
+    const v = pick(VARS), k = rnd(2, 6), x = k * rnd(2, 9), b = rnd(2, 12), rhs = x / k + b;
+    const set = shuffle([x, x + k, x - k, x + 2 * k].filter(n => n > 0)).slice(0, 4).sort((p, q) => p - q);
+    const s = y => y + " ÷ " + k + " + " + b;
+    return {skill:"set", kind:"num", num:x, text:"Which value of " + AX(v) + " from the set {" + set.join(", ") + "} makes this equation true? <span class=\"qx\">" + EQ("{" + v + "/" + k + "} + " + b + " = " + rhs) + "</span>",
+      hint:"Substitute each value from the set. Divide by " + k + " first, then add " + b + ".",
+      why:work(s(x)) + ", so <b>" + AX(v) + " = " + x + "</b>.",
+      diag:g => (set.includes(g) && g !== x ? "Check it: " + work(s(g)) + ", not " + rhs + "." : !set.includes(g) ? "Choose a value from the set {" + set.join(", ") + "}." : ""), ansText:String(x)};
+  },
+  whichEqMC(){
+    const v = pick(VARS), x = rnd(2, 9);
+    const mk = (a, b, ok) => { const r = a * x + b; return [lin(a, v, b) + " = " + (ok ? r : r + pick([-3, -2, 2, 3])), a + " × " + x + (b < 0 ? " − " + -b : " + " + b)]; };
+    const right = mk(rnd(2, 6), rnd(1, 9), true), wrongs = [mk(rnd(2, 6), rnd(1, 9), false), mk(rnd(2, 6), -rnd(1, 5), false), mk(rnd(2, 6), rnd(1, 9), false)];
+    return mcQ({skill:"check", text:"Which equation has <b>" + AX(v) + " = " + x + "</b> as a solution?",
+        hint:"Substitute " + x + " into each equation. Only one is true.",
+        why:"Substitute " + AX(v) + " = " + x + " in " + EQ(right[0]) + ": " + work(right[1]) + ", which matches. So <b>" + strip(AX(right[0])) + "</b>.", ansText:strip(AX(right[0]))},
+      uniq([{h:EQ(right[0])}].concat(wrongs.map(w => ({h:EQ(w[0]), tip:"With " + AX(v) + " = " + x + ": " + work(w[1]) + ", which isn't " + w[0].split(" = ")[1] + "."})))));
+  },
+
+  /* ===== Zone 3 · Mental Math Solver ===== */
+  solveNum(){
+    const v = pick(VARS), T = pick([
+      () => { const x = rnd(3, 30), a = rnd(2, 20), b = x + a; return {e:v + " + " + a + " = " + b, x, f:g => g + a, sh:g => g + " + " + a, think:"What number plus " + a + " is " + b + "?", b}; },
+      () => { const x = rnd(10, 45), a = rnd(2, x - 2), b = x - a; return {e:v + " − " + a + " = " + b, x, f:g => g - a, sh:g => g + " − " + a, think:"What number minus " + a + " is " + b + "?", b}; },
+      () => { const x = rnd(2, 12), a = rnd(2, 12), b = a * x; return {e:cv(a, v) + " = " + b, x, f:g => a * g, sh:g => a + " × " + g, think:a + " times what number is " + b + "?", b}; },
+      () => { const q = rnd(2, 12), a = rnd(2, 9), x = q * a; return {e:"{" + v + "/" + a + "} = " + q, x, f:g => g / a, sh:g => g + " ÷ " + a, think:"What number divided by " + a + " is " + q + "?", b:q}; },
+      () => { const a = rnd(15, 50), x = rnd(2, a - 3), b = a - x; return {e:a + " − " + v + " = " + b, x, f:g => a - g, sh:g => a + " − " + g, think:a + " minus what number is " + b + "?", b}; }
+    ])();
+    return {skill:"solve", kind:"num", num:T.x, text:"What value of " + AX(v) + " makes this equation true? <span class=\"qx\">" + EQ(T.e) + "</span>",
+      hint:"Ask yourself: “" + T.think.replace(/\b([a-z])\b/g, '<i class="var">$1</i>') + "”",
+      why:"Think: " + T.think + " The answer is <b>" + T.x + "</b>. Check: " + T.sh(T.x) + " = " + T.b + ".",
+      diag:g => { const r = T.f(g); return isFinite(r) && !near(r, T.b) ? "Check it: " + T.sh(g) + " = " + (isWhole(r) ? r : Math.round(r * 100) / 100) + ", not " + T.b + "." : ""; },
+      ansText:String(T.x)};
+  },
+  solveDecNum(){
+    const v = pick(VARS);
+    if (Math.random() < .55){
+      const T = pick([
+        () => { const x = pick([1.5, 2.25, 3.75, 0.5, 4.2, 2.6]), a = pick([1.5, 2.5, 0.75, 3.25, 1.2]); return {e:v + " + " + a + " = " + qDec(qAdd(dq(x), dq(a))), x:dq(x), sh:g => g + " + " + a, f:g => g + a, b:qVal(qAdd(dq(x), dq(a)))}; },
+        () => { const a = pick([2, 4, 5]), x = pick([1.5, 2.5, 0.5, 3.5, 1.25]); return {e:cv(a, v) + " = " + qDec(qMul(Q(a), dq(x))), x:dq(x), sh:g => a + " × " + g, f:g => a * g, b:qVal(qMul(Q(a), dq(x)))}; }
+      ])();
+      return {skill:"solve", kind:"num", num:qVal(T.x), dec:true, text:"What value of " + AX(v) + " makes this equation true? <span class=\"qx\">" + EQ(T.e) + "</span>",
+        hint:"Think about the inverse: undo the operation on " + AX(v) + ". Line up the decimal points.",
+        why:"The answer is <b>" + qDec(T.x) + "</b>. Check: " + T.sh(qDec(T.x)) + " = " + qDec(Q(Math.round(T.b * 100), 100)) + ".",
+        diag:g => { const r = T.f(g); return !near(r, T.b) ? "Check it: " + T.sh(g) + " = " + Math.round(r * 100) / 100 + ", not " + qDec(Q(Math.round(T.b * 100), 100)) + "." : ""; },
+        ansText:qDec(T.x)};
+    }
+    const [a, b] = pick([[[1, 4], [3, 4]], [[1, 3], [5, 6]], [[1, 2], [7, 8]], [[2, 5], [9, 10]], [[1, 6], [2, 3]]]);
+    const x = qSub(Q(b[0], b[1]), Q(a[0], a[1]));
+    return {skill:"solve", kind:"num", num:qVal(x), frac:true, text:"What value of " + AX(v) + " makes this equation true? Give an exact fraction. <span class=\"qx\">" + EQ(v + " + " + a[0] + "/" + a[1] + " = " + b[0] + "/" + b[1]) + "</span>",
+      hint:"What fraction plus " + M(a[0] + "/" + a[1]) + " is " + M(b[0] + "/" + b[1]) + "? Use a common denominator.",
+      why:M(b[0] + "/" + b[1]) + " − " + M(a[0] + "/" + a[1]) + " = <b>" + M(qTxt(x)) + "</b>. Check: " + M(qTxt(x)) + " + " + M(a[0] + "/" + a[1]) + " = " + M(b[0] + "/" + b[1]) + ".",
+      diag:g => (near(g, qVal(qAdd(Q(b[0], b[1]), Q(a[0], a[1])))) ? "You added. The unknown plus " + M(a[0] + "/" + a[1]) + " is " + M(b[0] + "/" + b[1]) + ", so take " + M(a[0] + "/" + a[1]) + " away." : ""),
+      ansText:strip(M(qTxt(x)))};
+  },
+  thinkMC(){
+    const v = pick(VARS), a = rnd(3, 12), b = a * rnd(2, 6) + rnd(1, 5);
+    const T = pick([
+      [v + " + " + a + " = " + b, "What number plus " + a + " is " + b + "?", [["What is " + b + " plus " + a + "?", "That would answer " + EQ(v + " − " + a + " = " + b) + "."], ["What is " + a + " times " + b + "?", "Nothing is multiplied here."], ["What number minus " + a + " is " + b + "?", "The equation adds " + a + ", it doesn't subtract it."]]],
+      [cv(a, v) + " = " + a * 7, a + " times what number is " + a * 7 + "?", [["What is " + a * 7 + " plus " + a + "?", AX(cv(a, v)) + " means " + a + " times " + AX(v) + ", not plus."], ["What is " + a + " times " + a * 7 + "?", "That would be bigger than " + a * 7 + "."], ["What number minus " + a + " is " + a * 7 + "?", AX(cv(a, v)) + " is a multiplication."]]],
+      ["{" + v + "/" + a + "} = 6", "What number divided by " + a + " is 6?", [["What is 6 divided by " + a + "?", "The unknown is divided by " + a + ", so it is bigger than 6."], ["What is 6 plus " + a + "?", "It's a division, not an addition."], [a + " divided by what number is 6?", AX(v) + " is the number being divided."]]]
+    ]);
+    return mcQ({skill:"solve", text:"Which question helps you solve this equation with mental math? <span class=\"qx\">" + EQ(T[0]) + "</span>",
+        hint:"Read the equation in words, with “what number” in place of " + AX(v) + ".",
+        why:"Read " + EQ(T[0]) + " with “what number” for " + AX(v) + ": <b>" + T[1] + "</b>", ansText:T[1]},
+      [{h:T[1]}].concat(T[2].map(w => ({h:w[0], tip:w[1]}))));
+  },
+  guessMC(){
+    const who = pick(NAMES), v = pick(VARS), a = rnd(4, 9), x = rnd(5, 12), b = a * x;
+    const low = Math.random() < .5, tryV = low ? x - rnd(1, 3) : x + rnd(1, 3), got = a * tryV;
+    const right = low ? "Try a bigger number: " + got + " is less than " + b + "." : "Try a smaller number: " + got + " is more than " + b + ".";
+    return mcQ({skill:"solve", text:who + " is solving <span class=\"nw\">" + EQ(cv(a, v) + " = " + b) + "</span> by guess and check. " + who + " tries " + AX(v) + " = " + tryV + " and gets " + a + " × " + tryV + " = " + got + ". What should " + who + " do next?",
+        hint:"Compare " + got + " with " + b + ". Is the guess too small or too big?",
+        why:a + " × " + tryV + " = " + got + (low ? ", which is too small, so try a bigger number." : ", which is too big, so try a smaller number.") + " The solution is " + AX(v) + " = " + x + " (" + a + " × " + x + " = " + b + ").", ansText:right},
+      [{h:right}, {h:(low ? "Try a smaller number: " : "Try a bigger number: ") + got + " is " + (low ? "less" : "more") + " than " + b + ".", tip:"If the result is too " + (low ? "small" : "big") + ", the guess must go " + (low ? "up" : "down") + "."},
+       {h:"Stop: " + tryV + " is the solution.", tip:got + " is not " + b + ", so " + tryV + " doesn't make the equation true."},
+       {h:"Add " + (b - got > 0 ? b - got : got - b) + " to the guess.", tip:"The difference, " + Math.abs(b - got) + ", is in the result, not in the guess: each step of 1 in " + AX(v) + " changes the result by " + a + "."}]);
+  },
+
+  /* ===== Zone 4 · Story Equations ===== */
+  storyEqMC(){
+    const who = pick(NAMES), T = pick(STORIES)();
+    return mcQ({skill:"story", text:W(T.t, who),
+        hint:"Let the letter stand for the unknown amount. Then write the two amounts that are equal, with = between them.",
+        why:"The equation is <b>" + EQ(T.ok) + "</b>.", ansText:strip(AX(T.ok))},
+      uniq([{h:EQ(T.ok)}].concat(T.bad.map(b => ({h:EQ(b[0]), tip:W(b[1], who)})))));
+  },
+  storySolveNum(){
+    const who = pick(NAMES), T = pick(STORIES)();
+    return {skill:"story", kind:"num", num:T.x, unit:T.unit, text:W(T.t, who).replace(/Which equation[^?]*\?/, "Write an equation and find the value of " + AX(T.v) + "."),
+      hint:"The equation is " + EQ(T.ok) + ". Now use mental math: " + T.think,
+      why:"The equation is " + EQ(T.ok) + ". " + T.think + " " + AX(T.v) + " = <b>" + T.x + "</b>. Check: " + T.check + ".",
+      diag:g => (near(g, T.slip) ? "Check it in the story: that doesn't work. " + T.think : ""), ansText:T.x + " " + T.unit};
+  },
+  storyCheckMC(){
+    const who = pick(NAMES), T = pick(STORIES)(), wrongX = T.x + pick([-2, -1, 1, 2, T.x]);
+    const isRight = Math.random() < .5, said = isRight ? T.x : wrongX;
+    const right = isRight ? "Yes. " + T.check + "." : "No. The solution is " + AX(T.v) + " = " + T.x + ": " + T.check + ".";
+    return mcQ({skill:"story", text:W(T.t, who).replace(/Which equation[^?]*\?/, "The equation is <span class=\"nw\">" + EQ(T.ok) + "</span>.") + " A friend says the solution is <b>" + AX(T.v) + " = " + said + "</b>. Is that right?",
+        hint:"Substitute " + said + " for " + AX(T.v) + " in the equation. Is it true?",
+        why:(isRight ? "Substitute " + said + ": " + T.check + ". So <b>yes</b>." : "Substitute " + said + ": it doesn't make the equation true. " + T.check + ", so <b>no</b>."), ansText:strip(right)},
+      isRight ? [{h:right}, {h:"No. The answer should be bigger.", tip:"Check it: " + T.check + ". It works."}, {h:"No. You can't check a story answer.", tip:"You can: substitute it into the equation."}]
+              : [{h:right}, {h:"Yes. It is close enough.", tip:"It has to make the equation exactly true."}, {h:"Yes, because the friend used mental math.", tip:"Check any answer by substituting it."}]);
+  }
+};
+/* stories for zone 4: each gives the story, the equation, wrong equations with tips, the solution and its check */
+const STORIES = [
+  () => { const a = rnd(5, 15), b = rnd(8, 30), x = a + b; return {v:"s", x, unit:"stickers", slip:b - a, t:"{who} had some stickers, <i class=\"var\">s</i>, and gave away <b>" + a + "</b>. Now {who} has <b>" + b + "</b> left. Which equation shows this?",
+    ok:"s − " + a + " = " + b, bad:[["s + " + a + " = " + b, "Giving away means fewer: subtract " + a + "."], [a + " − s = " + b, "Start with what {who} had, " + AX("s") + ", then take " + a + " away."], [a + "s = " + b, "Nothing is multiplied: " + a + " stickers were given away once."]],
+    think:"What number minus " + a + " is " + b + "?", check:x + " − " + a + " = " + b}; },
+  () => { const k = rnd(3, 9), p = rnd(3, 9), t = k * p; return {v:"p", x:p, unit:"packs", slip:t - k, t:"Pens come in packs of <b>" + k + "</b>. {who} needs <b>" + t + " pens</b>. Which equation finds the number of packs, <i class=\"var\">p</i>?",
+    ok:k + "p = " + t, bad:[["p + " + k + " = " + t, "Each pack has " + k + " pens, so " + AX("p") + " packs have " + k + " × " + AX("p") + "."], ["{p/" + k + "} = " + t, "The packs are multiplied by " + k + ", not divided."], [t + "p = " + k, "The total, " + t + ", goes on its own side."]],
+    think:k + " times what number is " + t + "?", check:k + " × " + p + " = " + t}; },
+  () => { const n = rnd(3, 6), e = rnd(4, 9), t = n * e; return {v:"d", x:t, unit:"dates", slip:e, t:"Some dates, <i class=\"var\">d</i>, are shared equally by <b>" + n + " friends</b>, and each friend gets <b>" + e + "</b>. Which equation finds the number of dates?",
+    ok:"{d/" + n + "} = " + e, bad:[[n + "d = " + e, "Sharing equally is dividing: " + AX("d") + " ÷ " + n + "."], ["d − " + n + " = " + e, "Sharing among " + n + " is a division, not a subtraction."], ["{" + n + "/d} = " + e, "The dates are divided by " + n + ", so " + AX("d") + " goes on top."]],
+    think:"What number divided by " + n + " is " + e + "?", check:t + " ÷ " + n + " = " + e}; },
+  () => { const m = rnd(15, 45), g = rnd(5, 30), t = m + g; return {v:"g", x:g, unit:"riyals", slip:t + m, t:"{who} had <b>" + m + " riyals</b>. After a gift of <i class=\"var\">g</i> riyals, {who} has <b>" + t + " riyals</b>. Which equation finds the gift?",
+    ok:m + " + g = " + t, bad:[[m + " − g = " + t, "A gift adds money: + " + AX("g") + "."], [m + "g = " + t, "The gift is added, not multiplied."], ["g − " + m + " = " + t, "Start with the " + m + " riyals {who} had, then add the gift."]],
+    think:m + " plus what number is " + t + "?", check:m + " + " + g + " = " + t}; },
+  () => { const d = rnd(3, 9), f = rnd(12, 25), t = f + d; return {v:"t", x:t, unit:"°C", slip:f - d, t:"The temperature, <i class=\"var\">t</i>, fell by <b>" + d + " °C</b> at night, to <b>" + f + " °C</b>. Which equation finds the temperature before it fell?",
+    ok:"t − " + d + " = " + f, bad:[["t + " + d + " = " + f, "Falling means the temperature went down: subtract " + d + "."], [d + " − t = " + f, "Start with the temperature before, " + AX("t") + "."], [d + "t = " + f, "Falling by " + d + " is a subtraction."]],
+    think:"What number minus " + d + " is " + f + "?", check:t + " − " + d + " = " + f}; }
+];
+const gen = name => G[name.includes("|") ? pick(name.split("|")) : name]();
+
+/* ---------- SKILLS & ZONES ---------- */
+const SKILLS = {
+  eqexpr:{name:"Equation or expression?", zone:0, tip:"An equation has an equals sign: 3x + 4 = 19. An expression has none: 3x + 4."},
+  truefalse:{name:"True or false? The equals sign", zone:0, tip:"An equation is true when both sides have the same value. In 7 + 5 = ? + 4, the ? is 8: both sides must be 12."},
+  check:{name:"Is it a solution?", zone:1, tip:"Substitute the value for the variable and work out the side with the variable. If it equals the other side, it is a solution."},
+  set:{name:"Solution from a set", zone:1, tip:"Try each value in the set, one at a time. The solution is the one that makes the equation true."},
+  solve:{name:"Solve with mental math", zone:2, tip:"Read the equation as a question: x + 9 = 23 asks “what number plus 9 is 23?”, so x = 14. Then check by substituting."},
+  story:{name:"Equations for stories", zone:3, tip:"Let the letter stand for the unknown, write the two equal amounts with = between them, then solve and check in the story."}
+};
+const SKILL_ORDER = Object.keys(SKILLS);
+
+const ZONES = [
+  {key:"z1", col:"c1", name:"Equal Signs", tag:"Equations, expressions, and true or false", icon:"blocks", lesson:"Lesson 4-1",
+   intro:"An equation says that two things are equal. Tell equations from expressions, decide whether an equation is true, and see what the equals sign really means.",
+   set:["eqOrExprMC", "eqOrExprMC", "trueFalseMC", "trueFalseMC", "trueWhichMC", "balanceNum"]},
+  {key:"z2", col:"c2", name:"Solution Checker", tag:"Substitute to test a value", icon:"search", lesson:"Lesson 4-1",
+   intro:"A solution is a value that makes the equation true. Substitute it to check, and find the solution in a set of values.",
+   set:["checkMC", "checkMC", "setMC", "setMC", "setNum", "whichEqMC"]},
+  {key:"z3", col:"c4", name:"Mental Math Solver", tag:"Find the solution with mental math", icon:"steps", lesson:"Lesson 4-1",
+   intro:"Many equations can be solved in your head: read the equation as a question, answer it, then check by substituting.",
+   set:["solveNum", "solveNum", "solveNum", "thinkMC", "solveDecNum", "guessMC"]},
+  {key:"z4", col:"c5", name:"Story Equations", tag:"Write, solve and check an equation for a story", icon:"gift", lesson:"Lesson 4-1",
+   intro:"Stickers, pens, dates and money: write an equation for a story, find the solution, and check it in the story.",
+   set:["storyEqMC", "storyEqMC", "storyEqMC", "storySolveNum", "storySolveNum", "storyCheckMC"]}
+];
+const FINAL_SET = [["eqOrExprMC", "trueFalseMC|trueWhichMC", "trueFalseMC", "balanceNum"], ["checkMC", "checkMC|whichEqMC", "setMC", "setNum"],
+  ["solveNum", "solveNum", "thinkMC|guessMC", "solveDecNum"], ["storyEqMC", "storyEqMC", "storySolveNum", "storyCheckMC"]];
+
+/* ---------- PICTURES (SVG) ---------- */
+const svgBox = (w, h, body, label) => '<div class="viz"><svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '">' + body + '</svg></div>';
+const tx = (x, y, s, cls, anchor, extra) => '<text class="' + cls + '" x="' + x + '" y="' + y + '"' + (anchor ? ' text-anchor="' + anchor + '"' : "") + (extra || "") + '>' + s + '</text>';
+const it = s => '<tspan font-style="italic">' + s + '</tspan>';
+/* a balance: 3x + 2 on one pan and 17 on the other, level when x = 5 */
+function vizBalance(){
+  let s = '<path class="ln" d="M210 60 V170 M170 176 H250"/>' + '<path class="ln" d="M70 70 H350" style="stroke-width:4"/>' + '<circle class="hot" cx="210" cy="64" r="9"/>';
+  s += '<path class="ln" d="M100 70 L70 120 M100 70 L130 120 M320 70 L290 120 M320 70 L350 120"/>';
+  s += '<path class="tile" d="M48 120 H152 Q152 152 100 152 Q48 152 48 120 Z"/><path class="sun" d="M268 120 H372 Q372 152 320 152 Q268 152 268 120 Z"/>';
+  s += tx(100, 140, "3" + it("x") + " + 2", "vb", "middle", ' style="font-size:18px"') + tx(320, 140, "17", "vb", "middle", ' style="font-size:18px"');
+  s += tx(210, 206, "level when " + it("x") + " = 5: 3 × 5 + 2 = 17", "vt", "middle");
+  return svgBox(420, 220, s, "A balance with 3x + 2 on the left pan and 17 on the right. It is level when x = 5, because 3 times 5 plus 2 is 17.");
+}
+
+/* ---------- LESSON CARDS ---------- */
+const LESSONS = [
+  [
+    {t:"Equations and expressions", b:"An <b>equation</b> is a mathematical sentence that says two expressions are equal. It always has an <b>equals sign</b> (=). An expression has no equals sign.",
+     table:[["Example", "Type"], [EQ("3x + 4 = 19"), "equation"], [EQ("3x + 4"), "expression"], [EQ("18 = 2y"), "equation (= can be on either side)"], [EQ("6 × 4 = 24"), "equation (numbers only)"]],
+     viz:vizBalance},
+    {t:"True or false?", b:"An equation is <b>true</b> when both sides have the same value, and <b>false</b> when they don't.",
+     table:[["Equation", "Left", "Right", "True?"], [EQ("6 × 7 = 40 + 2"), "42", "42", "true"], [EQ("18 ÷ 3 = 5"), "6", "5", "false"], [EQ("25 − 9 = 4 × 4"), "16", "16", "true"]]},
+    {t:"What the equals sign means", b:"The equals sign does not mean “write the answer next”. It means <b>both sides balance</b>.",
+     ex:{h:"Example", q:"What number makes 7 + 5 = ? + 4 true?", steps:["The left side is 7 + 5 = 12.", "The right side must also be 12: what plus 4 is 12?", "8, because 8 + 4 = 12. (12 is a common mistake.)"]}}
+  ],
+  [
+    {t:"Solutions", b:"A <b>solution</b> of an equation is a value of the variable that makes the equation <b>true</b>. To check a value, <b>substitute</b> it for the variable.",
+     ex:{h:"Example", q:"Is x = 5 a solution of " + EQ("3x + 2 = 17") + "?", steps:["Substitute 5 for " + AX("x") + ": 3 × 5 + 2", "3 × 5 + 2 = 15 + 2 = 17", "17 = 17 is true, so x = 5 is a solution."]},
+     note:"Substituting works just like evaluating an expression (Lesson 3-5)."},
+    {t:"Choose from a set", b:"To find the solution in a set of values, try each one.",
+     table:[[AX("n"), AX("4n − 3"), "= 25?"], ["5", "17", "no"], ["6", "21", "no"], ["7", "25", "yes"], ["8", "29", "no"]],
+     note:"So n = 7 is the solution of " + EQ("4n − 3 = 25") + " from the set {5, 6, 7, 8}."}
+  ],
+  [
+    {t:"Read the equation as a question", b:"Put “what number” in place of the variable, then answer with mental math.",
+     table:[["Equation", "Ask", "Solution"], [EQ("x + 9 = 23"), "what plus 9 is 23?", AX("x") + " = 14"], [EQ("4n = 36"), "4 times what is 36?", AX("n") + " = 9"], [EQ("{y/3} = 6"), "what divided by 3 is 6?", AX("y") + " = 18"], [EQ("20 − m = 12"), "20 minus what is 12?", AX("m") + " = 8"]],
+     note:"Always check: substitute your answer back into the equation."},
+    {t:"Guess, check and revise", ex:{h:"Example", q:"Solve " + EQ("7x = 63"), steps:["Try 8: 7 × 8 = 56. Too small, so try a bigger number.", "Try 9: 7 × 9 = 63. That's it.", "The solution is x = 9."]},
+     note:"If the result is too small, make the guess bigger; if it is too big, make it smaller."},
+    {t:"Decimals and fractions", ex:{h:"Examples", q:"Solve " + EQ("x + 1.5 = 4.25") + " and " + EQ("x + 1/4 = 3/4"), steps:["What plus 1.5 is 4.25? 4.25 − 1.5 = 2.75, so x = 2.75.", "What plus " + M("1/4") + " is " + M("3/4") + "? " + M("3/4") + " − " + M("1/4") + " = " + M("2/4") + " = " + M("1/2") + ", so x = " + M("1/2") + "."]}}
+  ],
+  [
+    {t:"From a story to an equation", ex:{h:"Example", q:"Lina had some stickers, gave away 8, and has 15 left. Write an equation.", steps:["The unknown: the stickers she had. Call it " + AX("s") + ".", "She gave away 8: " + AX("s − 8") + ".", "That leaves 15: " + EQ("s − 8 = 15")]},
+     note:"Words like each and per usually mean multiply; shared equally means divide; gave away, fell and spent mean subtract."},
+    {t:"Solve and check in the story", ex:{h:"Example", q:"Solve " + EQ("s − 8 = 15"), steps:["What number minus 8 is 15? 23.", "Check: 23 − 8 = 15. True.", "In the story: Lina had 23 stickers, gave away 8 and has 15 left."]}}
+  ]
+];
+
+/* ---------- ICONS ---------- */
+const ICONS = {
+  search:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13.5" cy="13.5" r="8.5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><path d="M20 20l7.5 7.5" stroke="' + INK + '" stroke-width="3.6" stroke-linecap="round"/><path d="M9.8 11.8h7.4M9.8 15.4h4.6" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/></svg>',
+  peak:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28L13 11l5 8 3-4.5L29 28z" fill="#fff" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 11V3l7 2.8-7 2.8" fill="#FFD23F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/></svg>',
+  gift:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="14" width="22" height="14" rx="1.5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><rect x="3.5" y="9.5" width="25" height="5.5" rx="1.5" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.5"/><path d="M16 9.5V28" stroke="' + INK + '" stroke-width="2.5"/><path d="M16 9.5c-2-5-8.5-5-7.2-1.4.9 2.4 7.2 1.4 7.2 1.4zM16 9.5c2-5 8.5-5 7.2-1.4-.9 2.4-7.2 1.4-7.2 1.4z" fill="#fff" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/></svg>',
+  steps:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28v-6h6v-6h6v-6h6V4h6v24z" fill="#fff" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 4h6v6h-6z" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/></svg>',
+  blocks:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="17" width="11" height="11" rx="1.5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><rect x="17" y="17" width="11" height="11" rx="1.5" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.5"/><rect x="10.5" y="4" width="11" height="11" rx="1.5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><path d="M13 9.5h6M16 6.5v6" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#FFD23F" stroke="#fff" stroke-width="1.8"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 14v4M8 20h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+const STAR = on => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="' + (on ? "#FFD23F" : "#fff") + '" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/></svg>';
+const ICON_SOUND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#FFD23F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/><path d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICON_MUTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/></svg>';
+
+/* ---------- SAVED PROGRESS (this device only) ---------- */
+const KEY = "eqlab-envision-topic-4-v1";
+const fresh = () => ({xp:0, zones:{}, skills:{}, attempts:[], last:null, hw:{}, sound:true});
+let S = (() => { try { const raw = localStorage.getItem(KEY); if (raw) return Object.assign(fresh(), JSON.parse(raw)); } catch (e) {} return fresh(); })();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+/* The homework tick is shared with the dashboard, keyed by EduPage item id. */
+const DONE_KEY = "monmon-done-v1";
+const HW_EP = {book:"2026-12-03-BE7A0A50EDE1E5A99FED"};
+function hwDone(k){ try { const v = JSON.parse(localStorage.getItem(DONE_KEY) || "null"); return !!(v && v.done && v.done[HW_EP[k]]); } catch (e) { return !!S.hw[k]; } }
+function setHwDone(k, on){
+  S.hw[k] = on; save();
+  try { const v = JSON.parse(localStorage.getItem(DONE_KEY) || "null") || {done:{}}; v.done = v.done || {};
+    if (on) v.done[HW_EP[k]] = true; else delete v.done[HW_EP[k]];
+    localStorage.setItem(DONE_KEY, JSON.stringify(v)); } catch (e) {}
+}
+const WEEK_PLAN = "../algebraic-expressions/index.html";
+
+/* ---------- SOUND (tiny synth, no files) ---------- */
+const Sound = {
+  ctx:null,
+  get(){ try { if (!this.ctx){ const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; this.ctx = new AC(); }
+    if (this.ctx.state === "suspended") this.ctx.resume(); return this.ctx; } catch (e) { return null; } },
+  tone(f, at, dur, type, vol){ const c = this.get(); if (!c) return; try {
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + at;
+    o.type = type || "triangle"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05); } catch (e) {} },
+  good(){ if (!S.sound) return; this.tone(660, 0, .15); this.tone(990, .1, .25); },
+  bad(){ if (!S.sound) return; this.tone(196, 0, .28, "square", .05); this.tone(147, .12, .3, "square", .05); },
+  win(){ if (!S.sound) return; [523, 659, 784, 1047].forEach((f, i) => this.tone(f, i * .11, .3)); },
+  tap(){ if (!S.sound) return; this.tone(520, 0, .06, "sine", .05); }
+};
+
+/* ---------- CONFETTI ---------- */
+const FX = (() => {
+  const cv = $("#fx"), ctx = cv && cv.getContext ? cv.getContext("2d") : null;
+  let parts = [], raf = 0;
+  const COLS = ["#FFD23F", "#2F7DE1", "#F39200", "#9A4FE0", "#119C77", "#E23F66"];
+  function size(){ if (!cv) return; const d = window.devicePixelRatio || 1; cv.width = innerWidth * d; cv.height = innerHeight * d; }
+  size(); addEventListener("resize", size);
+  function tick(){
+    const d = window.devicePixelRatio || 1;
+    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.life < p.max);
+    parts.forEach(p => {
+      p.life++; p.vy += .25; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save(); ctx.globalAlpha = Math.max(0, 1 - p.life / p.max); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+      if (p.sq) ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); else { ctx.beginPath(); ctx.arc(0, 0, p.r / 2.6, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    });
+    raf = parts.length ? requestAnimationFrame(tick) : 0;
+  }
+  function burstAt(x, y, n){
+    if (reduceMotion || !ctx) return;
+    for (let i = 0; i < (n || 36); i++){ const a = Math.random() * Math.PI * 2, v = 3 + Math.random() * 7;
+      parts.push({x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 4, r:5 + Math.random() * 6, rot:Math.random() * 6, vr:(Math.random() - .5) * .4, c:COLS[i % COLS.length], life:0, max:55 + Math.random() * 40, sq:Math.random() < .55}); }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function burstEl(el, n){ if (!el) return; const r = el.getBoundingClientRect(); burstAt(r.left + r.width / 2, r.top + r.height / 2, n); }
+  function party(){ for (let k = 0; k < 5; k++) setTimeout(() => burstAt(innerWidth * (.15 + Math.random() * .7), innerHeight * (.2 + Math.random() * .25), 40), k * 170); }
+  return {burstEl, party};
+})();
+
+function floatXP(el, text){
+  if (!el || reduceMotion) return;
+  const r = el.getBoundingClientRect(), f = document.createElement("div");
+  f.className = "xp-float"; f.textContent = text; f.style.left = (r.left + r.width / 2) + "px"; f.style.top = (r.top - 6) + "px";
+  document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
+}
+/* points once per question: a right answer to a question already rewarded gives no new xp, so answering the same
+   questions again can't farm points. S.xq keeps short hashes of the questions already rewarded (synced with the page). */
+function xqKey(){ const s = Array.prototype.join.call(arguments, "|"); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function xpOnce(key, n, el){
+  if (!S.xq || typeof S.xq !== "object") S.xq = {};
+  if (S.xq[key]){ xqNote(); return false; }
+  S.xq[key] = 1; addXP(n, el); return true;
+}
+function xqNote(){
+  let t = document.getElementById("xqNote");
+  if (!t){
+    t = document.createElement("div"); t.id = "xqNote"; t.setAttribute("role", "status");
+    t.style.cssText = "position:fixed;z-index:66;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);padding:8px 14px;border-radius:999px;background:#14163A;color:#fff;font:700 14px/1.4 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:none;transition:opacity .3s;text-align:center";
+    document.body.appendChild(t);
+  }
+  t.textContent = "⭐ Already counted: no new points for a question you got right before · محسوبة من قبل";
+  t.style.opacity = "1"; clearTimeout(xqNote.t); xqNote.t = setTimeout(() => { t.style.opacity = "0"; }, 2600);
+}
+function addXP(n, el){
+  S.xp += n; save();
+  const v = $("#xpVal"); if (v) v.textContent = S.xp;
+  const box = $("#xpBox"); if (box){ box.classList.remove("bump"); void box.offsetWidth; box.classList.add("bump"); }
+  if (el) floatXP(el, "+" + n);
+}
+function announce(t){ const l = $("#live"); if (l) l.textContent = t; }
+
+/* ---------- SCREENS & LINKS ----------
+   Hash routes (all optional): #/zone/1–5 opens a lesson, #/practice/1–5 starts a practice round,
+   #/final the Final Challenge, #/report the last report, #/hw the Homework Check. */
+const SCREENS = ["home", "zone", "quiz", "result", "final", "report"];
+let current = "home";
+function show(name){
+  SCREENS.forEach(s => { $("#scr-" + s).hidden = s !== name; });
+  const el = $("#scr-" + name); el.classList.remove("screen"); void el.offsetWidth; el.classList.add("screen");
+  current = name; window.scrollTo(0, 0);
+}
+function setHash(h){ try { if ((location.hash || "") !== h) history.replaceState(null, "", h || location.pathname + location.search); } catch (e) {} }
+function renderSoundBtn(){
+  const b = $("#soundBtn"); b.innerHTML = S.sound ? ICON_SOUND : ICON_MUTE;
+  b.setAttribute("aria-label", S.sound ? "Turn sound off" : "Turn sound on");
+}
+const starRow = (n, label) => '<div class="stars" role="img" aria-label="' + (label || n + " of 3 stars") + '">' + [1, 2, 3].map(k => STAR(n >= k)).join("") + '</div>';
+const finals = () => S.attempts.filter(a => a.kind === "final");
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const stars = ZONES.reduce((m, z) => m + ((S.zones[z.key] || {}).stars || 0), 0);
+  const fs = finals(), best = fs.reduce((m, a) => Math.max(m, a.pct), 0);
+  let h = '<div class="panel hero"><div><h1>Equation <span>Lab</span></h1>'
+    + '<p>Lesson 4-1 of enVision Mathematics (Volume 1): Understand Equations and Solutions. Tell equations from expressions, decide whether an equation is true, check a solution by substituting, solve with mental math, and write equations for stories. Learn each zone, win its 6-question practice, then take the Final Challenge.</p></div>'
+    + '<div class="stats"><div class="stat"><b>' + stars + '/' + ZONES.length * 3 + '</b><span>Stars</span></div><div class="stat"><b>' + S.xp + '</b><span>XP</span></div><div class="stat"><b>' + (fs.length ? best + "%" : "–") + '</b><span>Best final</span></div></div></div>';
+  const n = Object.keys(HW_EP).filter(hwDone).length;
+  h += '<div class="panel banner' + (S.last && S.last.pct < 70 ? " alert" : "") + '"><p><b>Homework due Saturday 5/12:</b> H.W. 13.2 in the math notebook, page 189 (Questions 17, 18, 19) and page 190 (Questions 21, 25, 26). '
+    + (n ? "It is marked done. Well done!" : "Not marked done yet.") + '</p><div class="row"><button class="btn btn-sm btn-go" data-act="tohw">Homework check</button>'
+    + (S.last ? '<button class="btn btn-sm" data-act="lastreport">Last report (' + S.last.pct + '%)</button>' : "") + '<a class="btn btn-sm" href="' + WEEK_PLAN + '">Expression Lab: 3-4 to 3-7</a></div></div>';
+  h += '<div class="sec-title"><h2>The Lab Map</h2><p>' + ZONES.length + ' zones. Read the lesson, then win the practice.</p></div><div class="trail">';
+  ZONES.forEach((z, i) => {
+    const Z = S.zones[z.key] || {}, st = zoneStatus(i);
+    const sticker = st === "low" ? '<span class="sticker">Review me!</span>' : st === "good" ? '<span class="sticker ok">Mastered</span>' : "";
+    h += '<div class="land land-' + z.col + '">' + sticker + '<div class="badge">' + ICONS[z.icon] + '</div>'
+      + '<div><div class="land-num">Zone ' + (i + 1) + ' · ' + z.lesson.split(" · ")[0] + '</div><h3>' + z.name + '</h3><p class="sub">' + z.tag + '</p></div>'
+      + '<div class="land-foot">' + starRow(Z.stars || 0) + '<span class="progress-note">' + (Z.plays ? "Best: " + Z.best + "/6" : "Not started") + '</span>'
+      + '<div class="row"><button class="btn btn-sm" data-act="zone" data-z="' + i + '">Lesson</button><button class="btn btn-sm ' + (Z.stars ? "" : "btn-go") + '" data-act="practice" data-z="' + i + '">' + (Z.plays ? "Practice again" : "Practice") + '</button></div></div></div>';
+  });
+  h += '</div><div class="panel final"><div class="badge">' + ICONS.trophy + '</div><div><div class="land-num">The boss level</div><h3>Final Challenge</h3>'
+    + '<p>' + FINAL_SET.flat().length + ' mixed questions from all ' + ZONES.length + ' zones, no hints. At the end you get a skill-by-skill report and a study plan.</p></div>'
+    + '<div class="row"><button class="btn btn-ink" data-act="final">Start the Final Challenge</button>' + (S.last ? '<button class="btn btn-sm" data-act="lastreport">See my last report</button>' : "") + '</div></div>';
+  h += renderHW();
+  h += '<div class="row foot-links"><a class="btn btn-sm" href="../../index.html">← Dashboard</a><a class="btn btn-sm" href="' + WEEK_PLAN + '">Expression Lab</a></div>';
+  h += '<p class="foot-note">Progress is saved on this device, and on linked family devices. <button class="link-btn" data-act="reset">Reset progress</button></p>';
+  $("#scr-home").innerHTML = keep(h);
+}
+function zoneStatus(i){
+  const ks = Object.keys(SKILLS).filter(k => SKILLS[k].zone === i).map(k => S.skills[k]).filter(Boolean);
+  const n = ks.reduce((m, s) => m + s.n, 0), c = ks.reduce((m, s) => m + s.c, 0);
+  if (n < 4) return "";
+  const p = c / n; return p >= .85 ? "good" : p < .6 ? "low" : "";
+}
+function renderHW(){
+  const item = (key, title, due, body) => '<div class="hw-item ' + (hwDone(key) ? "done" : "") + '"><input type="checkbox" class="hw-check" id="hw-' + key + '" data-hw="' + key + '" ' + (hwDone(key) ? "checked" : "") + '>'
+    + '<div class="hw-body"><label for="hw-' + key + '"><h3>' + title + '</h3></label><span class="due">' + due + '</span>' + body + '</div></div>';
+  const warm = zs => '<div class="row">' + zs.map(i => '<button class="btn btn-sm" data-act="practice" data-z="' + i + '">Warm up: ' + ZONES[i].name + '</button>').join("") + '</div>';
+  return '<div class="sec-title" id="hw"><h2>Homework Check</h2><p>Tick it when it\'s done: it is ticked on the dashboard too.</p></div><div class="panel hw">'
+    + item("book", "H.W. 13.2 · Notebook", "Due Sat 5/12/2026",
+      '<p>Lesson 4-1: Understand Equations and Solutions. In the math notebook: <b>page 189</b> Questions 17, 18, 19 and <b>page 190</b> Questions 21, 25, 26.</p>'
+      + '<ul><li><b>Is it a solution?</b> Write the equation, substitute the value, and show the work: ' + EQ("3x + 2 = 17") + ', x = 5: 3 × 5 + 2 = 17. True.</li>'
+      + '<li><b>From a set:</b> test each value and write which one makes the equation true.</li>'
+      + '<li><b>Mental math:</b> read the equation as a question, answer it, then check by substituting.</li></ul>'
+      + warm([1, 2]))
+    + '</div>';
+}
+
+/* ---------- ZONE LESSON ---------- */
+let ZI = 0;
+function openZone(i){ ZI = i; renderZone(); show("zone"); setHash("#/zone/" + (i + 1)); }
+function renderZone(){
+  const z = ZONES[ZI], sec = $("#scr-zone");
+  let h = '<div class="land-' + z.col + '"><div class="lesson-top"><button class="btn btn-sm" data-act="home">← Map</button><span class="chip-land">Zone ' + (ZI + 1) + '</span><span class="spacer"></span><button class="btn btn-sm btn-go" data-act="practice" data-z="' + ZI + '">Skip to practice →</button></div>'
+    + '<div class="panel intro"><div class="land-num">' + z.lesson + '</div><h2>' + z.name + '</h2><p>' + z.intro + '</p></div><div class="lcards">';
+  LESSONS[ZI].forEach((c, k) => {
+    let text = "";
+    if (c.b) text += '<p>' + c.b + '</p>';
+    if (c.table) text += '<div class="tscroll"><table class="rtable"><thead><tr>' + c.table[0].map(t => '<th scope="col">' + t + '</th>').join("") + '</tr></thead><tbody>' + c.table.slice(1).map(r => '<tr>' + r.map(t => '<td' + (strip(t).length <= 14 ? ' class="nw"' : "") + '>' + t + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>';
+    if (c.ex) text += '<div class="ex"><h4>' + c.ex.h + '</h4><p class="ex-q">' + c.ex.q + '</p><ol>' + c.ex.steps.map(s => '<li>' + s + '</li>').join("") + '</ol></div>';
+    if (c.note) text += '<p class="note">' + c.note + '</p>';
+    h += '<article class="panel lcard"><div class="lcard-num">Card ' + (k + 1) + ' of ' + LESSONS[ZI].length + '</div><h3>' + c.t + '</h3>'
+      + '<div class="lgrid ' + (c.viz ? "" : "solo") + '"><div class="ltext">' + text + '</div>' + (c.viz ? c.viz() : "") + '</div></article>';
+  });
+  h += '</div><div class="lesson-nav">' + (ZI ? '<button class="btn" data-act="zone" data-z="' + (ZI - 1) + '">← ' + ZONES[ZI - 1].name + '</button>' : '<button class="btn" data-act="home">← Map</button>')
+    + '<button class="btn btn-go" data-act="practice" data-z="' + ZI + '">Start practice: 6 questions →</button></div></div>';
+  sec.innerHTML = keep(h);
+}
+
+/* ---------- RUNNING A ROUND ---------- */
+let R = null;
+function startPractice(i){
+  R = {mode:"practice", zi:i, qs:shuffle(ZONES[i].set.slice()).map(gen), i:0, res:[]};
+  show("quiz"); renderQ(); setHash("#/practice/" + (i + 1));
+}
+function startFinal(){
+  R = {mode:"final", qs:shuffle(FINAL_SET.flat()).map(gen), i:0, res:[]};
+  show("quiz"); renderQ(); setHash("#/final");
+}
+function qCol(q){ return R.mode === "practice" ? ZONES[R.zi].col : ZONES[SKILLS[q.skill].zone].col; }
+const KICK = {mc:"Choose one", num:"Type the answer"};
+const INPUT_ATTRS = ' autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric"';
+/* fractions need / and a space, so those questions get a text keyboard and two extra keys; decimals get a decimal keypad */
+const inputAttrs = q => INPUT_ATTRS.replace('inputmode="numeric"', 'inputmode="' + (q.frac ? "text" : q.dec ? "decimal" : "numeric") + '"');
+const keysRow = q => q.frac ? '<div class="keys" role="group" aria-label="Extra keys"><span>Keys:</span>' + [["/", "/", "fraction slash"], ["space", " ", "space"]].map(k => '<button class="key" data-act="key" data-k="' + k[1] + '" aria-label="Type ' + k[2] + '">' + k[0] + '</button>').join("") + '</div>' : "";
+
+function renderQ(){
+  const q = R.qs[R.i], n = R.qs.length, sec = $("#scr-quiz");
+  R.locked = false; R.hinted = false; R.lastInput = null;
+  if (window.MonmonAnswers) MonmonAnswers.ask();
+  const title = R.mode === "practice" ? "Zone " + (R.zi + 1) + " · " + ZONES[R.zi].name : "Final Challenge";
+  let h = '<div class="land-' + qCol(q) + '"><div class="test-top"><div class="row"><span class="round-name">' + title + '</span><span class="counter">' + (R.i + 1) + ' / ' + n + '</span></div>'
+    + '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + R.i + '" aria-label="Questions answered"><i style="width:' + pctOf(R.i, n) + '%"></i></div></div>'
+    + '<article class="panel q-card"><p class="q-kicker">' + (q.kick || SKILLS[q.skill].name) + ' · ' + KICK[q.kind] + '</p><p class="q-text" id="qtext" tabindex="-1">' + q.text + '</p>';
+  if (q.kind === "mc"){
+    const big = q.layout === "four" || q.layout === "three";
+    h += '<div class="opts ' + (q.layout === "list" ? "" : q.layout) + '" role="group" aria-labelledby="qtext">' + q.opts.map((o, i) => big
+      ? '<button class="opt big' + (q.layout === "three" ? " sym" : "") + '" data-act="mc" data-i="' + i + '" aria-label="' + esc(optLabel(o)) + '">' + o + '</button>'
+      : '<button class="opt" data-act="mc" data-i="' + i + '"><span class="k" aria-hidden="true">' + "ABCDE"[i] + '</span><span>' + o + '</span></button>').join("") + '</div>';
+  } else {
+    h += '<div class="ans-row"><input class="type-in num" id="inN" aria-label="Your answer' + (q.unit ? " in " + esc(strip(q.unit)) : "") + '"' + inputAttrs(q) + ' enterkeyhint="done">' + (q.unit ? '<span class="unit">' + q.unit + '</span>' : "") + '</div>' + keysRow(q);
+  }
+  h += '<p class="input-msg" id="imsg" aria-live="polite"></p>';
+  if (q.kind !== "mc") h += '<div class="actions">' + (R.mode === "practice" ? '<button class="btn btn-sm" data-act="hint" id="hintBtn">Hint</button>' : '<span class="your">No hints in the Final Challenge.</span>')
+    + '<button class="btn btn-go" data-act="check" id="checkBtn">Check</button></div>';
+  else if (R.mode === "practice") h += '<div class="actions"><button class="btn btn-sm" data-act="hint" id="hintBtn">Hint</button></div>';
+  h += '<div id="hintBox"></div><div id="fbBox"></div></article></div>';
+  sec.innerHTML = keep(h);
+  const first = $("#inN");
+  $$(".type-in", sec).forEach(inp => inp.addEventListener("focus", () => { R.lastInput = inp; }));
+  if (first) R.lastInput = first;
+  /* desktop: straight into the answer box; otherwise put focus on the question so the keyboard and screen readers start there */
+  if (first && finePointer) first.focus({preventScroll:true});
+  else $("#qtext").focus({preventScroll:true});
+}
+/* spoken names for the big comparison buttons */
+const optLabel = o => ({"&lt;":"less than", "&gt;":"greater than", "=":"equal to"}[o] || strip(o));
+
+function showHint(){
+  const q = R.qs[R.i]; if (R.locked || R.hinted) return;
+  R.hinted = true;
+  $("#hintBox").innerHTML = keep('<div class="hint-box"><b class="tag">Hint</b>' + q.hint + '</div>');
+  const b = $("#hintBtn"); if (b) b.disabled = true;
+  announce("Hint: " + strip(q.hint));
+}
+
+function check(){
+  const q = R.qs[R.i]; if (R.locked) return;
+  const msg = $("#imsg"), inp = $("#inN"), raw = inp.value, g = parseNum(raw);
+  if (isNaN(g)){ msg.textContent = q.frac ? "Type a number, a fraction like 3/4, or a mixed number like 2 1/2." : q.dec ? "Type a number, like 12 or 4.5." : "Type a whole number, like 12."; inp.focus(); return; }
+  const ok = near(g, q.num);
+  inp.classList.add(ok ? "ok" : "no");
+  finish(ok, raw.trim().replace(/\s+/g, " ") + (q.unit ? " " + strip(q.unit) : ""), ok ? "" : (q.diag ? q.diag(g) : ""));
+}
+function chooseMC(i){
+  const q = R.qs[R.i]; if (R.locked) return;
+  const ok = i === q.ans;
+  $$("#scr-quiz .opt").forEach((b, k) => { b.disabled = true; if (k === q.ans) b.classList.add("right"); else if (k === i) b.classList.add("wrong"); else b.classList.add("dim"); });
+  finish(ok, strip(q.opts[i]), ok ? "" : ((q.optTips && q.optTips[i]) || ""));
+}
+const YES = ["NAILED IT!", "BOOM!", "SPOT ON!", "YES!", "SHARP!"];
+function finish(ok, given, extra){
+  const q = R.qs[R.i];
+  R.locked = true;
+  /* no tip for this exact slip? fall back to the skill's own tip, so every wrong answer gets one */
+  if (!ok && !extra) extra = M(SKILLS[q.skill].tip);
+  R.res.push({ok, hinted:R.hinted, given, skill:q.skill, text:strip(q.text), correct:q.ansText, why:q.why});
+  /* every answer goes to the parent's report (assets/answers.js); a wrong answer keeps the tip about that exact slip */
+  if (window.MonmonAnswers) MonmonAnswers.log({tp:q.skill, tn:SKILLS[q.skill] ? SKILLS[q.skill].name : "", q:q.text, a:given, r:q.ansText, ok,
+    w:(R.hinted ? "Used a hint. " : "") + strip(q.why || "") + (!ok && extra ? " Tip: " + strip(extra) : "")});
+  const sk = S.skills[q.skill] || (S.skills[q.skill] = {c:0, n:0});
+  sk.n++; if (ok) sk.c++;
+  save();
+  $$("#scr-quiz .type-in").forEach(i => { i.readOnly = true; });
+  $$("#scr-quiz .key").forEach(b => { b.disabled = true; });
+  const cb = $("#checkBtn"); if (cb) cb.disabled = true;
+  const hb = $("#hintBtn"); if (hb) hb.disabled = true;
+  $("#imsg").textContent = "";
+  const burst = ok ? (R.hinted ? "GOT IT!" : pick(YES)) : "NOT QUITE";
+  const body = (ok ? "" : '<p class="your">Your answer: <b>' + esc(given) + '</b> · Correct: <b>' + esc(q.ansText) + '</b></p>')
+    + '<p>' + q.why + '</p>' + (extra ? '<p class="tip"><b class="tag">Tip</b>' + extra + '</p>' : "");
+  const last = R.i === R.qs.length - 1;
+  $("#fbBox").innerHTML = keep('<div class="fb ' + (ok ? "ok" : "no") + '"><span class="burst">' + burst + '</span><div class="fb-body">' + body + '</div>'
+    + '<div class="row"><button class="btn btn-ink" data-act="next" id="nextBtn">' + (last ? "See results →" : "Next →") + '</button></div></div>');
+  if (ok){ Sound.good(); xpOnce(xqKey("q", q.skill, strip(q.text), q.ansText), R.hinted ? 5 : 10, $("#nextBtn")); }
+  else Sound.bad();
+  announce((ok ? "Correct. " : "Not quite. The answer is " + q.ansText + ". ") + strip(q.why) + (extra ? " Tip: " + strip(extra) : ""));
+  $("#nextBtn").focus({preventScroll:true});
+  try { $("#fbBox").scrollIntoView({behavior:reduceMotion ? "auto" : "smooth", block:"nearest"}); } catch (e) {}
+}
+function next(){
+  if (!R) return;
+  if (R.i < R.qs.length - 1){ R.i++; renderQ(); window.scrollTo(0, 0); return; }
+  if (R.mode === "practice") zoneResult(); else finalReport();
+}
+
+/* ---------- PRACTICE RESULT ---------- */
+function zoneResult(){
+  const z = ZONES[R.zi], res = R.res, n = res.length;
+  const right = res.filter(r => r.ok).length, hinted = res.filter(r => r.ok && r.hinted).length;
+  const pts = right - hinted / 2, stars = pts >= 6 ? 3 : pts >= 4 ? 2 : pts >= 2 ? 1 : 0;
+  const Z = S.zones[z.key] || {};
+  S.zones[z.key] = {stars:Math.max(Z.stars || 0, stars), best:Math.max(Z.best || 0, right), plays:(Z.plays || 0) + 1};
+  S.attempts.push({kind:"practice", zone:R.zi, t:Date.now(), pct:pctOf(right, n)}); S.attempts = S.attempts.slice(-60);
+  save();
+  const big = stars === 3 ? "ZONE CLEAR!" : stars === 2 ? "GREAT WORK!" : stars === 1 ? "GOOD START!" : "KEEP GOING!";
+  const nextZ = R.zi < ZONES.length - 1 ? '<button class="btn btn-go" data-act="zone" data-z="' + (R.zi + 1) + '">Next: ' + ZONES[R.zi + 1].name + ' →</button>' : '<button class="btn btn-go" data-act="final">Final Challenge →</button>';
+  let h = '<div class="land-' + z.col + '"><div class="panel splash"><div class="land-num">Zone ' + (R.zi + 1) + ' · ' + z.name + '</div><div class="big">' + big + '</div>'
+    + '<div class="result-stars" role="img" aria-label="' + stars + ' of 3 stars">' + [1, 2, 3].map(k => '<span style="animation-delay:' + (k * .18) + 's">' + STAR(stars >= k) + '</span>').join("") + '</div>'
+    + '<p><b>' + right + ' of ' + n + '</b> correct' + (hinted ? " (" + hinted + " with a hint)" : "") + '. ' + (stars === 3 ? "Perfect round, no hints!" : "3 stars = all 6 right without hints.") + '</p>'
+    + '<div class="row" style="justify-content:center"><button class="btn" data-act="practice" data-z="' + R.zi + '">Practice again</button>' + nextZ + '<button class="btn btn-sm" data-act="home">Map</button></div></div>';
+  const miss = res.filter(r => !r.ok);
+  if (miss.length) h += '<div class="sec-title"><h2>Fix these</h2><p>Read why, then try a new round. The numbers change every time.</p></div><div class="miss-list">'
+    + miss.map(r => '<div class="panel miss"><p class="q">' + esc(r.text) + '</p><p class="a">You: <b>' + esc(r.given) + '</b> · Answer: <b>' + esc(r.correct) + '</b></p><p class="w">' + r.why + '</p></div>').join("") + '</div>';
+  else h += '<p class="foot-note">No mistakes this round. Want a different set of numbers? Practice again.</p>';
+  $("#scr-result").innerHTML = keep(h + '</div>');
+  show("result");
+  if (stars >= 2){ Sound.win(); FX.party(); }
+}
+
+/* ---------- FINAL CHALLENGE ---------- */
+function renderFinalIntro(){
+  $("#scr-final").innerHTML = '<div class="land-c1"><div class="lesson-top"><button class="btn btn-sm" data-act="home">← Map</button></div><div class="panel test-intro"><h2>Final Challenge</h2>'
+    + '<p>' + FINAL_SET.flat().length + ' questions from every zone, with new numbers each time. There are no hints, but every answer comes with an explanation. At the end you\'ll see which skills are strong and what to practice before the homework.</p><ol class="rounds">'
+    + ZONES.map((z, i) => '<li><span><b>' + z.name + '</b><br><small>' + z.tag + '</small></span><small>' + FINAL_SET[i].length + ' Qs</small></li>').join("")
+    + '</ol><div class="row"><button class="btn btn-go" data-act="startfinal">Start →</button></div></div></div>';
+  show("final"); setHash("#/final");
+}
+function finalReport(){
+  const res = R.res, n = res.length, right = res.filter(r => r.ok).length, pct = pctOf(right, n);
+  const skills = {};
+  res.forEach(r => { const s = skills[r.skill] || (skills[r.skill] = [0, 0]); s[1]++; if (r.ok) s[0]++; });
+  const rep = {t:Date.now(), pct, right, n, skills, items:res.map(r => ({ok:r.ok, skill:r.skill, text:r.text, given:r.given, correct:r.correct, why:r.why}))};
+  S.last = rep;
+  const prevFinal = S.attempts.filter(a => a && a.kind === "final").reduce((m, a) => Math.max(m, a.pct || 0), -1);
+  S.attempts.push({kind:"final", t:rep.t, pct}); S.attempts = S.attempts.slice(-60);
+  if (pct > prevFinal) addXP(20);   /* the final's +20 only with a new best */
+  save();
+  renderReport(rep);
+  show("report"); setHash("#/report");
+  if (pct >= 75){ Sound.win(); FX.party(); }
+}
+function renderReport(rep){
+  const C = 2 * Math.PI * 64, rank = rep.pct >= 90 ? "Equation Ace" : rep.pct >= 75 ? "Solution Expert" : rep.pct >= 50 ? "Lab Assistant" : "Scientist in Training";
+  const low = Object.keys(rep.skills).some(k => rep.skills[k][0] / rep.skills[k][1] < .5);
+  const ready = rep.pct >= 80 && !low ? "You're ready for H.W. 13.2. Show your steps in the notebook: substitute, then check."
+    : rep.pct >= 60 ? "Almost ready. Practice the skills marked below first, then do the homework." : "Practice the zones in the study plan below before the homework, then take the challenge again.";
+  let h = '<div class="land-c1"><div class="lesson-top"><button class="btn btn-sm" data-act="home">← Map</button><span class="your">' + fmtDate(rep.t) + '</span></div>'
+    + '<div class="panel report-head"><div class="ring"><svg viewBox="0 0 156 156" aria-hidden="true"><circle cx="78" cy="78" r="64" fill="none" stroke="#E4F2FF" stroke-width="16"/><circle cx="78" cy="78" r="64" fill="none" stroke="' + (rep.pct >= 75 ? "#12A15E" : rep.pct >= 50 ? "#F39200" : "#E23D45") + '" stroke-width="16" stroke-linecap="round" stroke-dasharray="' + (C * rep.pct / 100).toFixed(2) + ' ' + C.toFixed(2) + '"/></svg><div class="num">' + rep.pct + '%<small>' + rep.right + ' / ' + rep.n + '</small></div></div>'
+    + '<div><div class="land-num">Final Challenge result</div><div class="rank">' + rank + '</div><p>' + ready + '</p><div class="row" style="margin-top:12px"><button class="btn btn-go" data-act="startfinal">Try again</button><button class="btn btn-sm" data-act="tohw">Homework check</button></div></div></div>';
+  h += '<div class="sec-title"><h2>Skills</h2><p>Green 80%+ · Orange 50–79% · Red below 50%.</p></div><div class="panel bars">';
+  const order = SKILL_ORDER.filter(k => rep.skills[k]);
+  order.forEach(k => {
+    const [c, t] = rep.skills[k], p = pctOf(c, t), st = p >= 80 ? "good" : p >= 50 ? "mid" : "low";
+    h += '<div class="bar-row land-' + ZONES[SKILLS[k].zone].col + '"><div class="bar-label">' + SKILLS[k].name + '<small>' + ZONES[SKILLS[k].zone].name + ' · ' + c + '/' + t + '</small></div>'
+      + '<div class="bar" role="img" aria-label="' + p + ' percent"><i class="' + (p ? "" : "zero") + '" data-w="' + p + '"></i></div><div class="bar-end"><span class="pct">' + p + '%</span><span class="status ' + st + '">' + (st === "good" ? "Strong" : st === "mid" ? "Almost" : "Practice") + '</span></div></div>';
+  });
+  h += '</div>';
+  const weak = order.map(k => ({k, p:rep.skills[k][0] / rep.skills[k][1]})).filter(x => x.p < .8).sort((a, b) => a.p - b.p);
+  h += '<div class="sec-title"><h2>Study Plan</h2><p>' + (weak.length ? "Do these in order, weakest first. Each one takes about 5 minutes." : "No weak spots. Keep it fresh before the homework.") + '</p></div>';
+  if (weak.length){
+    h += '<ol class="plan">' + weak.map(x => {
+      const zi = SKILLS[x.k].zone;
+      return '<li><b>' + SKILLS[x.k].name + '</b> <span class="your">(' + Math.round(x.p * 100) + '%) · Zone ' + (zi + 1) + ': ' + ZONES[zi].name + '</span><p>' + M(SKILLS[x.k].tip) + '</p><div class="row"><button class="btn btn-sm" data-act="zone" data-z="' + zi + '">Re-read ' + ZONES[zi].name + '</button><button class="btn btn-sm btn-go" data-act="practice" data-z="' + zi + '">Practice ' + ZONES[zi].name + '</button></div></li>';
+    }).join("") + '</ol>';
+  } else h += '<ol class="plan"><li><b>Do the homework</b><p>H.W. 13.2 in the math notebook: page 189 (Questions 17, 18, 19) and page 190 (Questions 21, 25, 26). Show the steps.</p><div class="row"><button class="btn btn-sm btn-go" data-act="tohw">Homework check</button></div></li></ol>';
+  const fs = finals().slice(-8);
+  if (fs.length > 1) h += '<div class="sec-title"><h2>Progress</h2><p>Your last ' + fs.length + ' Final Challenges.</p></div><div class="panel history">'
+    + fs.map(a => '<div class="hcol"><b>' + a.pct + '%</b><div class="hbar" style="height:' + Math.max(6, a.pct * 1.1) + 'px"></div><span>' + fmtDate(a.t).split(",")[0] + '</span></div>').join("") + '</div>';
+  h += '<div class="sec-title"><h2>Every Answer</h2></div><div class="panel answers"><details><summary>Show all ' + rep.n + ' questions with explanations</summary>'
+    + rep.items.map((r, i) => '<div class="ans"><span class="mark ' + (r.ok ? "ok" : "no") + '" aria-label="' + (r.ok ? "correct" : "wrong") + '">' + (r.ok ? "✓" : "✗") + '</span><div><b>' + (i + 1) + '. ' + esc(r.text) + '</b><br><small>You: ' + esc(r.given) + ' · Answer: ' + esc(r.correct) + '</small><p>' + r.why + '</p></div></div>').join("")
+    + '</details></div></div>';
+  $("#scr-report").innerHTML = keep(h);
+  requestAnimationFrame(() => requestAnimationFrame(() => $$("#scr-report .bar i").forEach(i => { i.style.width = i.dataset.w + "%"; })));
+}
+
+/* ---------- EVENTS ---------- */
+function goHome(toHw){
+  renderHome(); show("home"); setHash(toHw ? "#/hw" : "");
+  if (toHw){ const t = $("#hw"); if (t) t.scrollIntoView({behavior:reduceMotion ? "auto" : "smooth"}); }
+}
+const ACT = {
+  home(){ goHome(false); },
+  zone(b){ openZone(+b.dataset.z); },
+  practice(b){ startPractice(+b.dataset.z); },
+  final(){ renderFinalIntro(); },
+  startfinal(){ startFinal(); },
+  mc(b){ chooseMC(+b.dataset.i); },
+  check(){ check(); },
+  hint(){ showHint(); },
+  next(){ next(); },
+  key(b){
+    const inp = R && R.lastInput; if (!inp || inp.readOnly) return;
+    const k = b.dataset.k, s = inp.selectionStart == null ? inp.value.length : inp.selectionStart, e = inp.selectionEnd == null ? s : inp.selectionEnd;
+    inp.value = inp.value.slice(0, s) + k + inp.value.slice(e);
+    inp.focus({preventScroll:true}); try { inp.setSelectionRange(s + k.length, s + k.length); } catch (err) {}
+  },
+  sound(){ S.sound = !S.sound; save(); renderSoundBtn(); if (S.sound) Sound.tap(); },
+  tohw(){ goHome(true); },
+  lastreport(){ if (S.last){ renderReport(S.last); show("report"); setHash("#/report"); } },
+  reset(){ if (confirm("Reset all Equation Lab progress? On a linked device this resets it on the family's other devices too.")){ const snd = S.sound; S = fresh(); S.sound = snd; save(); $("#xpVal").textContent = 0; renderHome(); } }
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b || b.disabled) return;
+  const f = ACT[b.dataset.act]; if (f) f(b, e);
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || current !== "quiz" || !R) return;
+  const t = e.target;
+  if (t.id === "inB" && !R.locked){ e.preventDefault(); $("#inE").focus(); return; }
+  if ((t.id === "inE" || t.id === "inN") && !R.locked){ e.preventDefault(); check(); }
+});
+document.addEventListener("mousedown", e => { if (e.target.closest(".key")) e.preventDefault(); });
+document.addEventListener("change", e => {
+  const c = e.target.closest("[data-hw]"); if (!c) return;
+  setHwDone(c.dataset.hw, c.checked);
+  c.closest(".hw-item").classList.toggle("done", c.checked);
+  if (c.checked){ Sound.win(); FX.burstEl(c, 30); }
+});
+function route(){
+  const [a, b] = location.hash.replace(/^#\/?/, "").split("/"), z = parseInt(b, 10) - 1;
+  if (a === "zone" && ZONES[z]) openZone(z);
+  else if (a === "practice" && ZONES[z]) startPractice(z);
+  else if (a === "final") renderFinalIntro();
+  else if (a === "report" && S.last){ renderReport(S.last); show("report"); }
+  else goHome(a === "hw");
+}
+addEventListener("hashchange", route);
+
+/* ---------- PRINT SHEET (A4; only visible when printing) ---------- */
+/* fixed questions, so the printed answer key always matches. X() sets an equation in algebra type. */
+const X = s => '<span class="nw">' + AX(s) + '</span>';
+const PS_QS = [
+  {q:"Equation or expression?", blanks:["a) " + X("5x − 2"), "b) " + X("5x − 2 = 13"), "c) " + X("18 = 3y")], wide:true, key:"a) expression b) equation c) equation"},
+  {q:"True or false? Show both sides.", blanks:["a) " + X("6 × 4 = 30 − 6"), "b) " + X("45 ÷ 5 = 8")], wide:true, key:"a) true: 24 = 24 b) false: 9 is not 8"},
+  {q:"Is " + X("x") + " = 4 a solution of " + X("3x + 5 = 17") + "? Show the substitution.", line:true, key:"Yes: 3 × 4 + 5 = 12 + 5 = 17"},
+  {q:"Which value of " + X("n") + " from the set {3, 5, 7, 9} is a solution of " + X("4n − 6 = 22") + "?", line:true, key:X("n") + " = 7: 4 × 7 − 6 = 22"},
+  {q:"What number makes it true? 8 + 7 = ___ + 10", line:true, key:"5 (both sides are 15)"},
+  {q:"Solve with mental math.", blanks:["a) " + X("x + 12 = 30"), "b) " + X("7n = 56"), "c) " + X("{y/4} = 9"), "d) " + X("25 − m = 17")], key:"a) 18 b) 8 c) 36 d) 8"},
+  {q:"Solve.", blanks:["a) " + X("x + 1.5 = 4.25"), "b) " + X("x + 1/4 = 3/4")], wide:true, key:"a) 2.75 b) " + M("1/2")},
+  {q:"Lina had " + X("s") + " stickers, gave away 8, and has 15 left. a) Write an equation. b) Solve it.", line:true, line2:true, key:"a) " + X("s − 8 = 15") + " b) " + X("s") + " = 23"},
+  {q:"Which equation has " + X("x") + " = 6 as a solution? a) " + X("2x + 3 = 16") + " b) " + X("5x − 4 = 26") + " c) " + X("{x/2} = 4"), line:true, key:"b): 5 × 6 − 4 = 26"},
+  {q:"Omar says " + X("n") + " = 9 is the solution of " + X("6n = 48") + ". Is he right? Explain.", line:true, line2:true, key:"No: 6 × 9 = 54. The solution is " + X("n") + " = 8 (6 × 8 = 48)."}
+];
+function renderPrintSheet(){
+  const el = $("#printSheet"); if (!el) return;
+  const head = (title, sub) => '<header class="ps-head"><div><h1>' + title + '</h1><p class="ps-sub">' + sub + '</p></div><p class="ps-meta">Grade 6 · Lesson 4-1</p></header>';
+  const check = body => '<div class="ps-check"><span class="box"></span><div>' + body + '</div></div>';
+  const box = (title, body) => '<div class="ps-box"><h3>' + title + '</h3>' + body + '</div>';
+  const rules = [
+    ["Equation", X("3x + 4 = 19") + " has an equals sign; " + X("3x + 4") + " is an expression"],
+    ["True or false", X("6 × 7 = 40 + 2") + " is true (42 = 42); " + X("18 ÷ 3 = 5") + " is false"],
+    ["The equals sign", "both sides balance: 7 + 5 = 8 + 4, so the missing number is 8, not 12"],
+    ["Solution", "a value that makes the equation true: " + X("x") + " = 5 for " + X("3x + 2 = 17")],
+    ["Check", "substitute: 3 × 5 + 2 = 17, true"],
+    ["Mental math", X("x + 9 = 23") + ": what plus 9 is 23? 14"],
+    ["Stories", "the letter is the unknown: had " + X("s") + ", gave away 8, 15 left: " + X("s − 8 = 15")]
+  ];
+  el.innerHTML = keep(head("Equations and Solutions: Study Sheet", "enVision Mathematics, Volume 1 · Lesson 4-1: Understand Equations and Solutions")
+    + '<div class="ps-row"><figure class="ps-fig">' + vizBalance() + '<figcaption>An equation balances: ' + X("3x + 2 = 17") + ' when ' + X("x") + ' = 5.</figcaption></figure>'
+    + box("Words to know", '<ul><li><b>Equation:</b> a sentence that says two expressions are equal; it has =.</li>'
+      + '<li><b>Variable:</b> a letter that stands for a number, like ' + X("x") + '.</li>'
+      + '<li><b>Solution:</b> a value of the variable that makes the equation true.</li>'
+      + '<li><b>Substitute:</b> put a number in place of the variable.</li></ul>') + '</div>'
+    + '<h2>Key rules</h2><table class="ps-table"><tr><th>Rule</th><th>Example</th></tr>' + rules.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join("") + '</table>'
+    + '<h2>One worked example per zone</h2><div class="ps-two">'
+    + box("1 · Equal Signs", '<p>' + X("25 − 9 = 4 × 4") + ': 16 = 16, so it is <b>true</b>.</p>')
+    + box("2 · Solution Checker", '<p>{5, 6, 7, 8} for ' + X("4n − 3 = 25") + ': 4 × 7 − 3 = 25, so <b>' + X("n") + ' = 7</b>.</p>')
+    + box("3 · Mental Math Solver", '<p>' + X("4n = 36") + ': 4 times what is 36? <b>' + X("n") + ' = 9</b>. Check: 4 × 9 = 36.</p>')
+    + box("4 · Story Equations", '<p>Pens in packs of 6, 48 pens: ' + X("6p = 48") + ', so <b>' + X("p") + ' = 8</b> packs.</p>')
+    + '</div>'
+    + '<h2>Homework · due Saturday 5/12/2026</h2>'
+    + check('<b>H.W. 13.2 · Math notebook</b>: page 189 (Questions 17, 18, 19) and page 190 (Questions 21, 25, 26). Show the substitution and the check.')
+    + '<section class="ps-page2">' + head("Equations and Solutions: Practice", "Show your work. The answer key is at the bottom: cover it while you practice.")
+    + '<ol class="ps-qs">' + PS_QS.map(q => '<li>' + q.q
+      + (q.blanks ? '<span class="ps-fills">' + q.blanks.map(b => '<span class="ps-fill">' + b + '<span class="ps-blank' + (q.wide ? " w" : "") + '"></span></span>').join(" ") + '</span>' : "")
+      + (q.line ? '<span class="ps-line"></span>' : "") + (q.line2 ? '<span class="ps-line"></span>' : "") + '</li>').join("") + '</ol>'
+    + '<div class="ps-key"><h3>Answer key</h3><ol>' + PS_QS.map(q => '<li>' + q.key + '</li>').join("") + '</ol></div></section>');
+}
+
+/* ---------- START ---------- */
+$("#xpVal").textContent = S.xp;
+renderSoundBtn();
+route();
+renderPrintSheet();
+</script>
+</body></html>
