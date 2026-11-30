@@ -57,8 +57,8 @@ sup.qm{display:inline-block;font-size:.8em;min-width:1.2em;padding:0 .12em;borde
 .keys span{font-size:12px;font-weight:700;color:var(--ink-2);margin-right:4px}
 .key{min-width:44px;height:40px;padding:0 10px;border:2px solid var(--ink);border-radius:9px;background:var(--page);font-weight:800;font-size:18px;box-shadow:2px 2px 0 var(--ink)}
 .key:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
-:root{--c6:#0E8C9E;--c6t:#D3F2F6}
-.land-c6{--col:var(--c6);--tint:var(--c6t)}
+:root{--c6:#0E8C9E;--c6t:#D3F2F6;--c7:#5E8E1C;--c7t:#E5F3CF}
+.land-c6{--col:var(--c6);--tint:var(--c6t)} .land-c7{--col:var(--c7);--tint:var(--c7t)}
 .slot{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin:0 .15em;border:2px dashed var(--ink-2);border-radius:50%;vertical-align:middle;font-size:.9em;font-weight:800;color:var(--ink-2);line-height:1}
 
 /* top bar */
@@ -389,7 +389,7 @@ sup.qm{display:inline-block;font-size:.8em;min-width:1.2em;padding:0 .12em;borde
   <div class="topbar-in">
     <button class="logo" data-act="home" aria-label="Back to the lab map">
       <span class="logo-mark">EQUATION LAB</span>
-      <span class="unit-chip">enVision · 4-1 to 4-3</span>
+      <span class="unit-chip">enVision · 4-1 to 4-4</span>
     </button>
     <span class="spacer"></span>
     <span class="xp" id="xpBox" title="Your XP points"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#FFD23F" stroke="#14163A" stroke-width="2" stroke-linejoin="round"/></svg><b id="xpVal">0</b> XP</span>
@@ -413,7 +413,7 @@ sup.qm{display:inline-block;font-size:.8em;min-width:1.2em;padding:0 .12em;borde
 <script>
 "use strict";
 /* Equation Lab (math/equations): enVision Mathematics, Volume 1, Topic 4: Lessons 4-1 (Understand Equations and Solutions),
-   4-2 (Apply Properties of Equality) and 4-3 (Write and Solve Addition and Subtraction Equations), built on Factor Lab's engine. Progress is saved in eqlab-envision-topic-4-v1 (synced by assets/sync.js; its xp counts towards the rewards,
+   4-2 (Apply Properties of Equality), 4-3 and 4-4 (Write and Solve Addition and Subtraction / Multiplication and Division Equations), built on Factor Lab's engine. Progress is saved in eqlab-envision-topic-4-v1 (synced by assets/sync.js; its xp counts towards the rewards,
    once per question). A zone at 3 stars and the Final Challenge at 80% are arcade parts (assets/arcade.js, prefix "eq").
    The homework check is H.W. 13.2; its tick is the dashboard's (monmon-done-v1, keyed by the EduPage item id). */
 
@@ -943,6 +943,81 @@ const G = {
        {h:"Nothing: " + EQ(v + " = " + said) + " is right", tip:"Check it: " + said + " + " + a + " = " + (said + a) + ", not " + b + "."},
        {h:"Add " + a + " to both sides", tip:W("That is what {who} did: adding doesn't undo + ", who) + a + ". Subtracting does."},
        {h:"Multiply both sides by " + a, tip:AX(v + " + " + a) + " is an addition: undo it by subtracting " + a + "."}]);
+  },
+  /* ===== Zone 7 · Divide & Conquer (Lesson 4-4) ===== */
+  firstStepMDMC(){
+    const v = pick(VARS), a = rnd(2, 12), x = rnd(3, 15);
+    const T = Math.random() < .55
+      ? (() => { const b = a * x, e = cv(a, v); return {eq:e + " = " + b, ok:e + " ÷ " + a + " = " + b + " ÷ " + a, bad:[[e + " × " + a + " = " + b + " × " + a, "Multiplying by " + a + " again doesn't undo × " + a + ": divide."], [e + " ÷ " + a + " = " + b, "Divide both sides by " + a + ", or the equation is no longer true."], [e + " − " + a + " = " + b + " − " + a, AX(e) + " means " + a + " × " + AX(v) + ": undo a multiplication by dividing, not subtracting."]], op:"divide both sides by " + a, x}; })()
+      : (() => { const b = x, e = "{" + v + "/" + a + "}"; return {eq:e + " = " + b, ok:e + " × " + a + " = " + b + " × " + a, bad:[[e + " ÷ " + a + " = " + b + " ÷ " + a, "Dividing by " + a + " again doesn't undo ÷ " + a + ": multiply."], [e + " × " + a + " = " + b, "Multiply both sides by " + a + ", or the equation is no longer true."], [e + " + " + a + " = " + b + " + " + a, AX(e) + " means " + AX(v) + " ÷ " + a + ": undo a division by multiplying, not adding."]], op:"multiply both sides by " + a, x:a * x}; })();
+    return mcQ({skill:"undomd", text:"Which first step gets " + AX(v) + " by itself? <span class=\"qx\">" + EQ(T.eq) + "</span>",
+        hint:"Multiplication and division undo each other. Do the opposite operation, and do it to both sides.",
+        why:"To undo it, " + T.op + ": <b>" + EQ(T.ok) + "</b>. That leaves " + EQ(v + " = " + T.x) + ".", ansText:strip(AX(T.ok))},
+      [{h:EQ(T.ok)}].concat(T.bad.map(b => ({h:EQ(b[0]), tip:b[1]}))));
+  },
+  solveMulNum(){
+    const v = pick(VARS), a = rnd(3, 15), x = rnd(4, 25), b = a * x, flip = Math.random() < .3, e = cv(a, v);
+    return {skill:"mdsolve", kind:"num", num:x, text:"Solve. <span class=\"qx\">" + EQ(flip ? b + " = " + e : e + " = " + b) + "</span>",
+      hint:AX(e) + " means " + a + " × " + AX(v) + ". Divide both sides by " + a + ".",
+      why:"Divide both sides by " + a + ": " + EQ(flip ? b + " ÷ " + a + " = " + e + " ÷ " + a : e + " ÷ " + a + " = " + b + " ÷ " + a) + ", so " + AX(v) + " = <b>" + x + "</b>. Check: " + a + " × " + x + " = " + b + ".",
+      diag:g => (g === a * b ? "You multiplied by " + a + ". To undo × " + a + ", divide both sides by " + a + "." : g === b - a ? AX(e) + " means " + a + " × " + AX(v) + ": divide by " + a + ", don't subtract it." : ""), ansText:String(x)};
+  },
+  solveDivNum(){
+    const v = pick(VARS), a = rnd(2, 9), b = rnd(3, 15), x = a * b, e = "{" + v + "/" + a + "}";
+    return {skill:"mdsolve", kind:"num", num:x, text:"Solve. <span class=\"qx\">" + EQ(e + " = " + b) + "</span>",
+      hint:AX(e) + " means " + AX(v) + " ÷ " + a + ". Multiply both sides by " + a + ".",
+      why:"Multiply both sides by " + a + ": " + EQ(e + " × " + a + " = " + b + " × " + a) + ", so " + AX(v) + " = <b>" + x + "</b>. Check: " + x + " ÷ " + a + " = " + b + ".",
+      diag:g => (near(g, b / a) ? "You divided by " + a + ". To undo ÷ " + a + ", multiply both sides by " + a + "." : g === b + a ? AX(e) + " means " + AX(v) + " ÷ " + a + ": multiply by " + a + ", don't add it." : ""), ansText:String(x)};
+  },
+  sameSolMC(){
+    const v = pick(VARS), a = rnd(3, 12); let x; do { x = rnd(3, 12); } while (x === a);
+    const b = a * x;
+    if (Math.random() < .55){
+      const e = cv(a, v) + " = " + b;
+      return mcQ({skill:"undomd", text:"Which equation has the same solution as <b>" + EQ(e) + "</b>?",
+          hint:AX(cv(a, v)) + " means " + a + " × " + AX(v) + ". What undoes multiplying by " + a + "?",
+          why:"Divide both sides by " + a + ": <b>" + EQ(v + " = " + b + " ÷ " + a) + "</b>, so " + AX(v) + " = " + x + " in both.", ansText:strip(AX(v + " = " + b + " ÷ " + a))},
+        [{h:EQ(v + " = " + b + " ÷ " + a)},
+         {h:EQ(v + " = " + b + " × " + a), tip:"Multiplying by " + a + " doesn't undo × " + a + ": that gives " + b * a + ", not " + x + "."},
+         {h:EQ(v + " = " + b + " − " + a), tip:AX(cv(a, v)) + " is a multiplication, so undo it by dividing, not subtracting."},
+         {h:EQ(v + " = " + a + " ÷ " + b), tip:"The order matters: divide " + b + " by " + a + ", not " + a + " by " + b + "."}]);
+    }
+    const e = "{" + v + "/" + a + "} = " + x;
+    return mcQ({skill:"undomd", text:"Which equation has the same solution as <b>" + EQ(e) + "</b>?",
+        hint:AX("{" + v + "/" + a + "}") + " means " + AX(v) + " ÷ " + a + ". What undoes dividing by " + a + "?",
+        why:"Multiply both sides by " + a + ": <b>" + EQ(v + " = " + x + " × " + a) + "</b>, so " + AX(v) + " = " + b + " in both.", ansText:strip(AX(v + " = " + x + " × " + a))},
+      [{h:EQ(v + " = " + x + " × " + a)},
+       {h:EQ(v + " = " + x + " ÷ " + a), tip:"Dividing by " + a + " again doesn't undo ÷ " + a + ": multiply instead."},
+       {h:EQ(v + " = " + x + " + " + a), tip:AX("{" + v + "/" + a + "}") + " is a division, so undo it by multiplying, not adding."},
+       {h:EQ(v + " = " + a + " − " + x), tip:"Undo ÷ " + a + " by multiplying both sides by " + a + "."}].filter((o, i) => i < 3 || a > x).concat(a > x ? [] : [{h:EQ(v + " = " + x + " − " + a), tip:"Undo ÷ " + a + " by multiplying both sides by " + a + ", not subtracting."}]));
+  },
+  storyMDNum(){
+    const who = pick(NAMES), T = pick(MD_STORIES)();
+    return {skill:"mdsolve", kind:"num", num:T.x, unit:T.unit, text:W(T.t, who) + " <b>Write an equation and solve it.</b>",
+      hint:"Let " + AX(T.v) + " be the unknown: " + EQ(T.eq) + ". Then " + T.undo + ".",
+      why:"The equation is " + EQ(T.eq) + ". " + T.undo.charAt(0).toUpperCase() + T.undo.slice(1) + ": " + AX(T.v) + " = <b>" + T.x + "</b>. Check: " + T.check + ".",
+      diag:g => (near(g, T.slip) && !near(g, T.x) ? "Check it in the story: that doesn't work. " + T.undo.charAt(0).toUpperCase() + T.undo.slice(1) + "." : ""), ansText:T.x + " " + T.unit};
+  },
+  errorMDMC(){
+    const who = pick(NAMES), v = pick(VARS), a = rnd(3, 9);
+    if (Math.random() < .5){
+      const x = rnd(3, 12), b = a * x, said = b * a, e = cv(a, v);
+      return mcQ({skill:"undomd", text:W("{who} solved this equation, but the answer is wrong. What should {who} have done?", who) + " <span class=\"qx\">" + EQ(e + " = " + b) + "<br>" + EQ(v + " = " + b + " × " + a + " = " + said) + "</span>",
+          hint:"Check " + AX(v) + " = " + said + " in the equation first. Then think: what undoes × " + a + "?",
+          why:"Check: " + a + " × " + said + " = " + a * said + ", not " + b + ". To undo × " + a + ", <b>divide both sides by " + a + "</b>: " + AX(v) + " = " + b + " ÷ " + a + " = " + x + ".", ansText:"Divide both sides by " + a + ": " + v + " = " + x},
+        [{h:"Divide both sides by " + a + ": " + EQ(v + " = " + x)},
+         {h:"Nothing: " + EQ(v + " = " + said) + " is right", tip:"Check it: " + a + " × " + said + " = " + a * said + ", not " + b + "."},
+         {h:"Multiply both sides by " + a, tip:W("That is what {who} did: multiplying doesn't undo × ", who) + a + ". Dividing does."},
+         {h:"Subtract " + a + " from both sides", tip:AX(e) + " means " + a + " × " + AX(v) + ": undo it by dividing, not subtracting."}]);
+    }
+    const q = rnd(2, 5), b = a * q, x = a * b, e = "{" + v + "/" + a + "}";
+    return mcQ({skill:"undomd", text:W("{who} solved this equation, but the answer is wrong. What should {who} have done?", who) + " <span class=\"qx\">" + EQ(e + " = " + b) + "<br>" + EQ(v + " = " + b + " ÷ " + a + " = " + q) + "</span>",
+        hint:"Check " + AX(v) + " = " + q + " in the equation first. Then think: what undoes ÷ " + a + "?",
+        why:"Check: " + q + " ÷ " + a + " is not " + b + ". To undo ÷ " + a + ", <b>multiply both sides by " + a + "</b>: " + AX(v) + " = " + b + " × " + a + " = " + x + ".", ansText:"Multiply both sides by " + a + ": " + v + " = " + x},
+      [{h:"Multiply both sides by " + a + ": " + EQ(v + " = " + x)},
+       {h:"Nothing: " + EQ(v + " = " + q) + " is right", tip:"Check it: " + q + " ÷ " + a + " is less than 1, not " + b + "."},
+       {h:"Divide both sides by " + a, tip:W("That is what {who} did: dividing doesn't undo ÷ ", who) + a + ". Multiplying does."},
+       {h:"Add " + a + " to both sides", tip:AX(e) + " means " + AX(v) + " ÷ " + a + ": undo it by multiplying, not adding."}]);
   }
 };
 /* stories for zone 4: each gives the story, the equation, wrong equations with tips, the solution and its check */
@@ -976,6 +1051,19 @@ const ADDSUB_STORIES = [
   () => { const a = dq(pick([1.25, 0.75, 2.5, 1.5])), l = dq(pick([3.5, 2.25, 4.75, 2.8])), r = qAdd(a, l); return {v:"r", x:r, unit:"m", eq:"r − " + qDec(a) + " = " + qDec(l), undo:"add " + qDec(a) + " to", sign:"− " + qDec(a), slip:qSub(l, a),
     t:"{who} cut <b>" + qDec(a) + " m</b> off a ribbon, and <b>" + qDec(l) + " m</b> was left. How long was the ribbon?", check:X => X + " − " + qDec(a) + " = " + qDec(l)}; }
 ];
+/* stories for zone 7: one multiplication or division equation each, whole numbers */
+const MD_STORIES = [
+  () => { const k = pick([4, 6, 8, 12]), p = rnd(3, 12); return {v:"p", x:p, unit:"packs", eq:k + "p = " + k * p, undo:"divide both sides by " + k, slip:k * p * k,
+    t:"Juice boxes come in packs of <b>" + k + "</b>. {who} bought <b>" + k * p + " juice boxes</b>. How many packs did {who} buy?", check:k + " × " + p + " = " + k * p}; },
+  () => { const n = rnd(3, 8), e = rnd(8, 25); return {v:"r", x:n * e, unit:"cm", eq:"{r/" + n + "} = " + e, undo:"multiply both sides by " + n, slip:e / n,
+    t:"{who} cut a ribbon into <b>" + n + " equal pieces</b>, each <b>" + e + " cm</b> long. How long was the ribbon?", check:n * e + " ÷ " + n + " = " + e}; },
+  () => { const h = rnd(2, 5), d = rnd(45, 95); return {v:"d", x:d, unit:"km", eq:h + "d = " + h * d, undo:"divide both sides by " + h, slip:h * d * h,
+    t:"A bus travels the same distance every hour. In <b>" + h + " hours</b> it travels <b>" + h * d + " km</b>. How far does it travel each hour?", check:h + " × " + d + " = " + h * d}; },
+  () => { const r = pick([12, 15, 18, 20, 25]), n = rnd(4, 12); return {v:"n", x:n, unit:"days", eq:r + "n = " + r * n, undo:"divide both sides by " + r, slip:r * n * r,
+    t:"{who} reads <b>" + r + " pages</b> a day. How many days will it take to read a book of <b>" + r * n + " pages</b>?", check:r + " × " + n + " = " + r * n}; },
+  () => { const f = rnd(3, 8), c = pick([15, 20, 25, 30, 35, 40]); return {v:"c", x:f * c, unit:"riyals", eq:"{c/" + f + "} = " + c, undo:"multiply both sides by " + f, slip:c / f,
+    t:"The cost of a trip is shared equally by <b>" + f + " friends</b>, and each pays <b>" + c + " riyals</b>. What is the total cost of the trip?", check:f * c + " ÷ " + f + " = " + c}; }
+];
 const gen = name => G[name.includes("|") ? pick(name.split("|")) : name]();
 
 /* ---------- SKILLS & ZONES ---------- */
@@ -989,6 +1077,8 @@ const SKILLS = {
   props:{name:"Properties of equality", zone:4, tip:"You can add, subtract, multiply or divide both sides by the same number (dividing by any number except 0), and the equation stays true: if x = 9, then x + 4 = 9 + 4."},
   inverse:{name:"Undo + and −", zone:5, tip:"Addition and subtraction undo each other. To solve x + 14 = 31, subtract 14 from both sides; to solve y − 15 = 37, add 15 to both sides. Check by substituting."},
   addsub:{name:"Solve + and − equations", zone:5, tip:"Do the opposite operation to both sides, then check: x − 2.5 = 6.75, add 2.5 to both sides, x = 9.25, and 9.25 − 2.5 = 6.75."},
+  undomd:{name:"Undo × and ÷", zone:6, tip:"Multiplication and division undo each other. To solve 6x = 42, divide both sides by 6; to solve x ÷ 4 = 9, multiply both sides by 4. 6x means 6 × x, so never subtract the 6."},
+  mdsolve:{name:"Solve × and ÷ equations", zone:6, tip:"Do the opposite operation to both sides, then check: m ÷ 7 = 8, multiply both sides by 7, m = 56, and 56 ÷ 7 = 8."},
   keep:{name:"Keep the balance", zone:4, tip:"Whatever you do to one side, do the same to the other: 12 + 8 = 20, so 12 + 8 − 5 = 20 − 5. To get x alone, undo what is done to it on both sides."}
 };
 const SKILL_ORDER = Object.keys(SKILLS);
@@ -1011,10 +1101,13 @@ const ZONES = [
    set:["propNameMC", "equivEqMC", "balancedMC", "keepNum", "keepNum", "whichOpMC"]},
   {key:"z6", col:"c6", name:"Undo & Solve", tag:"Addition and subtraction equations", icon:"undo", lesson:"Lesson 4-3",
    intro:"Addition and subtraction undo each other. Do the opposite operation to both sides to get the variable by itself, with whole numbers, decimals and fractions, then check by substituting. Write and solve equations for stories too.",
-   set:["firstStepMC", "solveAddNum", "solveSubNum", "solveFracNum", "storyAddSubNum", "errorMC"]}
+   set:["firstStepMC", "solveAddNum", "solveSubNum", "solveFracNum", "storyAddSubNum", "errorMC"]},
+  {key:"z7", col:"c7", name:"Divide & Conquer", tag:"Multiplication and division equations", icon:"divide", lesson:"Lesson 4-4",
+   intro:"Multiplication and division undo each other. Divide both sides to undo a multiplication, multiply both sides to undo a division, then check by substituting. Write and solve equations for stories too.",
+   set:["firstStepMDMC", "solveMulNum", "solveDivNum", "sameSolMC", "storyMDNum", "errorMDMC"]}
 ];
 const FINAL_SET = [["eqOrExprMC", "trueFalseMC|trueWhichMC", "trueFalseMC", "balanceNum"], ["checkMC", "checkMC|whichEqMC", "setMC", "setNum"],
-  ["solveNum", "solveNum", "thinkMC|guessMC", "solveDecNum"], ["storyEqMC", "storyEqMC", "storySolveNum", "storyCheckMC"], ["propNameMC", "equivEqMC|balancedMC", "keepNum", "whichOpMC"], ["firstStepMC|errorMC", "solveAddNum|solveSubNum", "solveFracNum", "storyAddSubNum"]];
+  ["solveNum", "solveNum", "thinkMC|guessMC", "solveDecNum"], ["storyEqMC", "storyEqMC", "storySolveNum", "storyCheckMC"], ["propNameMC", "equivEqMC|balancedMC", "keepNum", "whichOpMC"], ["firstStepMC|errorMC", "solveAddNum|solveSubNum", "solveFracNum", "storyAddSubNum"], ["firstStepMDMC|errorMDMC", "solveMulNum|solveDivNum", "sameSolMC", "storyMDNum"]];
 
 /* ---------- PICTURES (SVG) ---------- */
 const svgBox = (w, h, body, label) => '<div class="viz"><svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '">' + body + '</svg></div>';
@@ -1047,6 +1140,13 @@ function vizBar(){
   s += tx(128, 115, it("x"), "vb", "middle") + tx(308, 115, "14", "vb", "middle");
   s += tx(210, 162, it("x") + " + 14 = 31, so " + it("x") + " = 31 − 14 = 17", "vt", "middle");
   return svgBox(420, 176, s, "A bar diagram: the whole bar is 31. Below it, one part is x and the other part is 14. So x plus 14 equals 31, and x is 31 minus 14, which is 17.");
+}
+function vizParts(){
+  let s = tx(210, 22, "the whole", "vcap", "middle");
+  s += '<rect class="sun" x="30" y="32" width="360" height="44" rx="6"/>' + tx(210, 61, "36", "vb", "middle");
+  for (let i = 0; i < 4; i++) s += '<rect class="tile" x="' + (30 + i * 90) + '" y="86" width="90" height="44" rx="6"/>' + tx(75 + i * 90, 115, it("x"), "vb", "middle");
+  s += tx(210, 162, "4" + it("x") + " = 36, so " + it("x") + " = 36 ÷ 4 = 9", "vt", "middle");
+  return svgBox(420, 176, s, "A bar diagram: the whole bar is 36. Below it are 4 equal parts, each x. So 4 times x equals 36, and x is 36 divided by 4, which is 9.");
 }
 const LESSONS = [
   [
@@ -1095,6 +1195,14 @@ const LESSONS = [
     {t:"Show each step", ex:{h:"Example", q:"Solve " + EQ("x − 2.5 = 6.75"), steps:["Add 2.5 to both sides: " + EQ("x − 2.5 + 2.5 = 6.75 + 2.5"), "So " + AX("x") + " = 9.25.", "Check: 9.25 − 2.5 = 6.75. True."]},
      note:"Fractions work the same way: " + EQ("x + 1/4 = 2 1/2") + ", subtract " + M("1/4") + " from both sides, so " + AX("x") + " = " + M("2 1/4") + "."},
     {t:"Write and solve for a story", ex:{h:"Example", q:"A plant grew 6.5 cm and is now 31 cm tall. How tall was it before?", steps:["Let " + AX("h") + " be the height before: " + EQ("h + 6.5 = 31") + ".", "Subtract 6.5 from both sides: " + AX("h") + " = 24.5.", "Check: 24.5 + 6.5 = 31. The plant was 24.5 cm tall."]}}
+  ],
+  [
+    {t:"Undo multiplication and division", b:"Multiplication and division are <b>inverse operations</b>: one undoes the other. Divide both sides to undo a multiplication; multiply both sides to undo a division.",
+     table:[["Equation", "Both sides", "Solution"], [EQ("6x = 42"), "divide by 6", AX("x") + " = 7"], [EQ("{y/4} = 9"), "multiply by 4", AX("y") + " = 36"], [EQ("5n = 65"), "divide by 5", AX("n") + " = 13"]],
+     note:"Check each one by substituting: 6 × 7 = 42, 36 ÷ 4 = 9 and 5 × 13 = 65.", viz:vizParts},
+    {t:"Show each step", ex:{h:"Example", q:"Solve " + EQ("{m/7} = 8"), steps:["Multiply both sides by 7: " + EQ("{m/7} × 7 = 8 × 7"), "So " + AX("m") + " = 56.", "Check: 56 ÷ 7 = 8. True."]},
+     note:EQ("6x") + " means 6 × " + AX("x") + ", so undo it by dividing by 6, not by subtracting 6."},
+    {t:"Write and solve for a story", ex:{h:"Example", q:"Pencils come in boxes of 12. How many boxes hold 96 pencils?", steps:["Let " + AX("b") + " be the number of boxes: " + EQ("12b = 96") + ".", "Divide both sides by 12: " + AX("b") + " = 8.", "Check: 12 × 8 = 96. 8 boxes."]}}
   ]
 ];
 
@@ -1106,6 +1214,7 @@ const ICONS = {
   steps:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28v-6h6v-6h6v-6h6V4h6v24z" fill="#fff" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 4h6v6h-6z" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/></svg>',
   blocks:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="17" width="11" height="11" rx="1.5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><rect x="17" y="17" width="11" height="11" rx="1.5" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.5"/><rect x="10.5" y="4" width="11" height="11" rx="1.5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><path d="M13 9.5h6M16 6.5v6" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/></svg>',
   undo:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 12h12a7.5 7.5 0 0 1 0 15h-8" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/><path d="M12.5 4.5L4.5 12l8 7.5z" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.3" stroke-linejoin="round"/></svg>',
+  divide:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><path d="M9.5 16h13" stroke="' + INK + '" stroke-width="2.8" stroke-linecap="round"/><circle cx="16" cy="10.5" r="2.4" fill="#FFD23F" stroke="' + INK + '" stroke-width="1.8"/><circle cx="16" cy="21.5" r="2.4" fill="#FFD23F" stroke="' + INK + '" stroke-width="1.8"/></svg>',
   trophy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#FFD23F" stroke="#fff" stroke-width="1.8"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 14v4M8 20h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
 };
 const STAR = on => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="' + (on ? "#FFD23F" : "#fff") + '" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -1230,7 +1339,7 @@ function renderHome(){
   const stars = ZONES.reduce((m, z) => m + ((S.zones[z.key] || {}).stars || 0), 0);
   const fs = finals(), best = fs.reduce((m, a) => Math.max(m, a.pct), 0);
   let h = '<div class="panel hero"><div><h1>Equation <span>Lab</span></h1>'
-    + '<p>Lessons 4-1 to 4-3 of enVision Mathematics (Volume 1): Understand Equations and Solutions, Apply Properties of Equality, and Write and Solve Addition and Subtraction Equations. Tell equations from expressions, check a solution by substituting, solve with mental math, write equations for stories, keep an equation balanced, and undo + and − to solve. Learn each zone, win its 6-question practice, then take the Final Challenge.</p></div>'
+    + '<p>Lessons 4-1 to 4-4 of enVision Mathematics (Volume 1): Understand Equations and Solutions, Apply Properties of Equality, and Write and Solve Addition, Subtraction, Multiplication and Division Equations. Tell equations from expressions, check a solution by substituting, solve with mental math, write equations for stories, keep an equation balanced, and undo +, −, × and ÷ to solve. Learn each zone, win its 6-question practice, then take the Final Challenge.</p></div>'
     + '<div class="stats"><div class="stat"><b>' + stars + '/' + ZONES.length * 3 + '</b><span>Stars</span></div><div class="stat"><b>' + S.xp + '</b><span>XP</span></div><div class="stat"><b>' + (fs.length ? best + "%" : "–") + '</b><span>Best final</span></div></div></div>';
   const n = Object.keys(HW_EP).filter(hwDone).length;
   h += '<div class="panel banner' + (S.last && S.last.pct < 70 ? " alert" : "") + '"><p><b>Homework due Saturday 5/12:</b> H.W. 13.2 in the math notebook, page 189 (Questions 17, 18, 19) and page 190 (Questions 21, 25, 26). '
@@ -1552,11 +1661,13 @@ const PS_QS = [
   {q:"Name the property of equality.", blanks:["a) If " + X("x = 7") + ", then " + X("x + 3 = 7 + 3"), "b) If " + X("y = 12") + ", then " + X("{y/4} = {12/4}")], wide:true, key:"a) Addition Property of Equality b) Division Property of Equality"},
   {q:"Fill in the number that keeps the equation true.", blanks:["a) 9 + 6 = 15, so 9 + 6 − 4 = 15 − ?", "b) 3 × 5 = 15, so 3 × 5 × 2 = 15 × ?", "c) " + X("x + 8 = 20") + ": subtract what from both sides?"], key:"a) 4 b) 2 c) 8, so " + X("x") + " = 12"},
   {q:"Solve. Show the step on both sides and check.", blanks:["a) " + X("x + 27 = 64"), "b) " + X("y − 3.5 = 8.25"), "c) " + X("m + 3/4 = 2 1/2")], wide:true, key:"a) " + X("x") + " = 37 b) " + X("y") + " = 11.75 c) " + X("m") + " = 1 " + M("3/4")},
-  {q:"A plant grew 4.5 cm and is now 22 cm tall. a) Write an equation. b) How tall was it before?", line:true, line2:true, key:"a) " + X("h + 4.5 = 22") + " b) 17.5 cm"}
+  {q:"A plant grew 4.5 cm and is now 22 cm tall. a) Write an equation. b) How tall was it before?", line:true, line2:true, key:"a) " + X("h + 4.5 = 22") + " b) 17.5 cm"},
+  {q:"Solve. Show the step on both sides and check.", blanks:["a) " + X("7x = 63"), "b) " + X("{y/5} = 12"), "c) " + X("9n = 108")], wide:true, key:"a) " + X("x") + " = 7 b) " + X("y") + " = 60 c) " + X("n") + " = 12"},
+  {q:"Pencils come in boxes of 12. a) Write an equation for the number of boxes that hold 96 pencils. b) Solve it.", line:true, key:"a) " + X("12b = 96") + " b) 8 boxes"}
 ];
 function renderPrintSheet(){
   const el = $("#printSheet"); if (!el) return;
-  const head = (title, sub) => '<header class="ps-head"><div><h1>' + title + '</h1><p class="ps-sub">' + sub + '</p></div><p class="ps-meta">Grade 6 · Lessons 4-1 to 4-3</p></header>';
+  const head = (title, sub) => '<header class="ps-head"><div><h1>' + title + '</h1><p class="ps-sub">' + sub + '</p></div><p class="ps-meta">Grade 6 · Lessons 4-1 to 4-4</p></header>';
   const check = body => '<div class="ps-check"><span class="box"></span><div>' + body + '</div></div>';
   const box = (title, body) => '<div class="ps-box"><h3>' + title + '</h3>' + body + '</div>';
   const rules = [
@@ -1569,16 +1680,17 @@ function renderPrintSheet(){
     ["Stories", "the letter is the unknown: had " + X("s") + ", gave away 8, 15 left: " + X("s − 8 = 15")],
     ["Properties of equality", "do the same to both sides and it stays true: if " + X("x = 9") + ", then " + X("x + 4 = 9 + 4") + " and " + X("4x = 4 × 9")],
     ["Variable alone", "undo it on both sides: " + X("x + 7 = 15") + ", subtract 7 from both sides, " + X("x") + " = 8"],
-    ["Inverse operations", "addition and subtraction undo each other: " + X("y − 15 = 37") + ", add 15 to both sides, " + X("y") + " = 52"]
+    ["Inverse operations", "addition and subtraction undo each other: " + X("y − 15 = 37") + ", add 15 to both sides, " + X("y") + " = 52"],
+    ["× and ÷", "multiplication and division undo each other: " + X("6x = 42") + ", divide both sides by 6, " + X("x") + " = 7; " + X("{m/7} = 8") + ", multiply by 7, " + X("m") + " = 56"]
   ];
-  el.innerHTML = keep(head("Equations: Study Sheet", "enVision Mathematics, Volume 1 · Lessons 4-1 to 4-3: Equations and Solutions, Properties of Equality, Addition and Subtraction Equations")
+  el.innerHTML = keep(head("Equations: Study Sheet", "enVision Mathematics, Volume 1 · Lessons 4-1 to 4-4: Equations and Solutions, Properties of Equality, Solving +, −, × and ÷ Equations")
     + '<div class="ps-row"><figure class="ps-fig">' + vizBalance() + '<figcaption>An equation balances: ' + X("3x + 2 = 17") + ' when ' + X("x") + ' = 5.</figcaption></figure>'
     + box("Words to know", '<ul><li><b>Equation:</b> a sentence that says two expressions are equal; it has =.</li>'
       + '<li><b>Variable:</b> a letter that stands for a number, like ' + X("x") + '.</li>'
       + '<li><b>Solution:</b> a value of the variable that makes the equation true.</li>'
       + '<li><b>Substitute:</b> put a number in place of the variable.</li>'
       + '<li><b>Properties of equality:</b> adding, subtracting, multiplying or dividing both sides by the same number keeps an equation true.</li>'
-      + '<li><b>Inverse operations:</b> operations that undo each other, like addition and subtraction.</li></ul>') + '</div>'
+      + '<li><b>Inverse operations:</b> operations that undo each other: addition and subtraction, multiplication and division.</li></ul>') + '</div>'
     + '<h2>Key rules</h2><table class="ps-table"><tr><th>Rule</th><th>Example</th></tr>' + rules.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join("") + '</table>'
     + '<h2>One worked example per zone</h2><div class="ps-two">'
     + box("1 · Equal Signs", '<p>' + X("25 − 9 = 4 × 4") + ': 16 = 16, so it is <b>true</b>.</p>')
@@ -1587,6 +1699,7 @@ function renderPrintSheet(){
     + box("4 · Story Equations", '<p>Pens in packs of 6, 48 pens: ' + X("6p = 48") + ', so <b>' + X("p") + ' = 8</b> packs.</p>')
     + box("5 · Balance Rules", '<p>12 + 8 = 20, so 12 + 8 − 5 = 20 − <b>5</b>: both sides are 15. ' + X("{x/5} = 6") + ': multiply both sides by 5, so <b>' + X("x") + ' = 30</b>.</p>')
     + box("6 · Undo &amp; Solve", '<p>' + X("x − 2.5 = 6.75") + ': add 2.5 to both sides, so <b>' + X("x") + ' = 9.25</b>. Check: 9.25 − 2.5 = 6.75.</p>')
+    + box("7 · Divide &amp; Conquer", '<p>' + X("6x = 42") + ': divide both sides by 6, so <b>' + X("x") + ' = 7</b>. Check: 6 × 7 = 42.</p>')
     + '</div>'
     + '<h2>Homework · due Saturday 5/12/2026</h2>'
     + check('<b>H.W. 13.2 · Math notebook</b>: page 189 (Questions 17, 18, 19) and page 190 (Questions 21, 25, 26). Show the substitution and the check.')
