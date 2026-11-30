@@ -28,11 +28,11 @@
 
   /* ---------- where the parts come from: a saved key, and the parts its value has mastered ---------- */
   function keys(o) { return o && typeof o === "object" ? Object.keys(o).filter(function (k) { return o[k]; }) : []; }
-  function lab(pre, title, zones) {
+  function lab(pre, title, zones, fin) {
     return function (v) {
       var out = [];
       Object.keys(zones).forEach(function (z) { var Z = v && v.zones && v.zones[z]; if (Z && Z.stars >= 3) out.push([pre + "-" + z, title + ": " + zones[z]]); });
-      if (v && Array.isArray(v.attempts) && v.attempts.some(function (a) { return a && a.kind === "final" && a.pct >= 80; })) out.push([pre + "-final", title + ": التحدي النهائي"]);
+      if (v && Array.isArray(v.attempts) && v.attempts.some(function (a) { return a && a.kind === "final" && a.pct >= 80; })) out.push([pre + "-final", title + ": " + (fin || "التحدي النهائي")]);
       return out;
     };
   }
@@ -114,6 +114,8 @@
      zones: {z1: "Integer Island", z2: "Rational Road", z3: "Absolute Value Bridge"}, pre: "nll"},
     {key: "eqlab-envision-topic-4-v1", page: "math/equations/index.html", title: "رياضيات: المعادلات", rule: "3 نجوم في المنطقة، أو 80% في التحدي النهائي",
      zones: {z1: "Equal Signs", z2: "Solution Checker", z3: "Mental Math Solver", z4: "Story Equations", z5: "Balance Rules", z6: "Undo & Solve", z7: "Divide & Conquer"}, pre: "eq"},
+    {key: "bebras-camp-g6-v1", page: "ict/bebras/index.html", title: "بيبراس: التفكير الحاسوبي", rule: "3 نجوم في المعسكر، أو 108 من 135 (80%) في الاختبار التجريبي",
+     zones: {alg: "Robot Routes", pat: "Pattern Pond", log: "Logic Lodge", code: "Code Cabin", net: "River Network", sort: "Sorting Dam"}, pre: "bb", fin: "الاختبار التجريبي"},
     {key: "exprlab-envision-3-4-3-6-v1", page: "math/algebraic-expressions/index.html", title: "رياضيات: التعابير الجبرية", rule: "3 نجوم في المنطقة، أو 80% في التحدي النهائي",
      zones: {z1: "Word Workshop", z2: "Story Studio", z3: "Plug-In Station", z4: "Decimal Dock", z5: "Equivalence Engine", z6: "Like Terms Lab"}, pre: "xl"},
     {key: "factorlab-envision-3-2-3-3-v1", page: "math/factors-expressions/index.html", title: "رياضيات: العوامل والمضاعفات", rule: "3 نجوم في المنطقة، أو 80% في التحدي النهائي",
@@ -128,8 +130,8 @@
   ];
   SOURCES.forEach(function (s) {
     if (!s.zones) return;
-    s.parts = lab(s.pre, s.title, s.zones);
-    s.all = Object.keys(s.zones).map(function (z) { return [s.pre + "-" + z, s.title + ": " + s.zones[z]]; }).concat([[s.pre + "-final", s.title + ": التحدي النهائي"]]);
+    s.parts = lab(s.pre, s.title, s.zones, s.fin);
+    s.all = Object.keys(s.zones).map(function (z) { return [s.pre + "-" + z, s.title + ": " + s.zones[z]]; }).concat([[s.pre + "-final", s.title + ": " + (s.fin || "التحدي النهائي")]]);
   });
   var BY_KEY = {};
   SOURCES.forEach(function (s) { BY_KEY[s.key] = s; });
