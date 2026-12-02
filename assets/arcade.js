@@ -115,7 +115,7 @@
     {key: "eqlab-envision-topic-4-v1", page: "math/equations/index.html", title: "رياضيات: المعادلات", rule: "3 نجوم في المنطقة، أو 80% في التحدي النهائي",
      zones: {z1: "Equal Signs", z2: "Solution Checker", z3: "Mental Math Solver", z4: "Story Equations", z5: "Balance Rules", z6: "Undo & Solve", z7: "Divide & Conquer"}, pre: "eq"},
     {key: "bebras-camp-g6-v1", page: "ict/bebras/index.html", title: "بيبراس: التفكير الحاسوبي", rule: "3 نجوم في المعسكر، أو 108 من 135 (80%) في الاختبار التجريبي",
-     zones: {alg: "Robot Routes", pat: "Pattern Pond", log: "Logic Lodge", code: "Code Cabin", net: "River Network", sort: "Sorting Dam"}, pre: "bb", fin: "الاختبار التجريبي"},
+     zones: {alg: "Robot Routes", pat: "Pattern Pond", log: "Logic Lodge", code: "Code Cabin", net: "River Network", sort: "Sorting Dam", plan: "Planning Port"}, pre: "bb", fin: "الاختبار التجريبي"},
     {key: "exprlab-envision-3-4-3-6-v1", page: "math/algebraic-expressions/index.html", title: "رياضيات: التعابير الجبرية", rule: "3 نجوم في المنطقة، أو 80% في التحدي النهائي",
      zones: {z1: "Word Workshop", z2: "Story Studio", z3: "Plug-In Station", z4: "Decimal Dock", z5: "Equivalence Engine", z6: "Like Terms Lab"}, pre: "xl"},
     {key: "factorlab-envision-3-2-3-3-v1", page: "math/factors-expressions/index.html", title: "رياضيات: العوامل والمضاعفات", rule: "3 نجوم في المنطقة، أو 80% في التحدي النهائي",
