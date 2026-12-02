@@ -520,6 +520,109 @@ g.gnode[data-act]:focus-visible circle:not(.hit){stroke:var(--c1);stroke-width:5
 .st-ctrl .btn{padding:6px 12px;font-size:15px;min-height:40px}
 @media (max-width:440px){.st-ctrl{gap:6px}.st-ctrl .btn{padding:5px 10px;font-size:14px}}
 
+/* ---- new task kinds ---- */
+.cell{position:relative}
+.dirb{position:absolute;top:2px;right:2px;min-width:17px;padding:1px 3px;border:1.6px solid var(--ink);border-radius:6px;background:var(--sun);font-size:12px;font-weight:900;line-height:1.1;color:var(--ink)}
+.rulebox.rule-l{display:block;text-align:left;margin:10px 0;font-weight:600}
+.rulebox.rule-l ol{margin:4px 0 0;padding-left:22px}
+.viz .gt{font-family:var(--body);font-weight:800;font-size:15px;fill:var(--ink)}
+.viz .gt.gs{font-size:10.5px}
+.viz .ftxt{font-family:var(--body);font-weight:800;font-size:12px;fill:var(--ink)}
+.viz.sm-viz,.viz.gate-viz,.viz.tree-viz,.viz.jobs-viz{max-width:460px;margin:12px auto}
+.sm-viz text{font-family:var(--body);font-weight:800;font-size:14px;fill:var(--ink)}
+.sm-edge{fill:none;stroke:var(--ink-2);stroke-width:2.6}
+.sm-edge.hot{stroke:var(--col);stroke-width:5.5}
+.sm-head{fill:var(--ink-2)}
+.ln{fill:none;stroke:var(--ink-2);stroke-width:2.6}
+.sm-lab rect{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.sm-st circle{stroke:var(--ink);stroke-width:3}
+.sm-st.cur circle{stroke-width:6}
+.wire{fill:none;stroke:var(--ink-2);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wire.on{stroke:#F5B700;stroke-width:6.5}
+.wire.off{stroke:#BFC3DA}
+.gate{fill:#fff;stroke:var(--ink);stroke-width:3}
+.gate.not{fill:#F2F4FB;stroke-width:2.4}
+.lamp{fill:#fff;stroke:var(--ink);stroke-width:3}
+.lamp.on{fill:#FFD23F}
+.lamp.off{fill:#4A4D78}
+.swc{fill:#fff;stroke:var(--ink);stroke-width:2.6}
+.swc.on{fill:#FFD23F}
+.swc.off{fill:#E3E5F0}
+.sw-set{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle;direction:ltr}
+.sw{display:inline-block;padding:1px 9px;border:2px solid var(--ink);border-radius:999px;font-weight:800;font-size:15px;line-height:1.5;white-space:nowrap}
+.sw.on{background:#FFD23F}.sw.off{background:#E3E5F0}
+.tt{margin:8px auto}.tt td,.tt th{text-align:center;min-width:44px}
+.tt tr.lit td{background:#FFF3C4;font-weight:800}
+.tt tr.dim td{color:var(--ink-3)}
+.tedge{stroke:var(--ink-3);stroke-width:3;stroke-linecap:round}
+.tedge.hot{stroke:var(--col);stroke-width:6}
+.tq rect{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.tq.hot rect{fill:var(--tint);stroke:var(--col);stroke-width:3.5}
+.tbox rect{fill:#FFF3C4;stroke:var(--ink);stroke-width:2.5}
+.tbox.hot rect{fill:var(--good-bg);stroke:var(--good);stroke-width:4}
+.toybig{display:inline-block;vertical-align:middle;margin:0 6px;padding:4px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;line-height:0}
+.toyline{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;margin:6px 0}
+.toy{display:inline-block}
+.job rect{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.job.done rect{fill:#F2F4FB}
+.job.hot rect{fill:var(--tint);stroke:var(--col);stroke-width:4}
+.jarrow{fill:none;stroke:var(--ink-3);stroke-width:2.6}
+.jarrow.hot{stroke:var(--col);stroke-width:4.5}
+.ftag{fill:#FFD23F;stroke:var(--ink);stroke-width:1.6}
+.items{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.item{display:grid;justify-items:center;gap:1px;min-width:86px;padding:6px 10px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;line-height:1.25}
+.item .ic{line-height:0}.item .ic svg{width:34px;height:34px}
+.item small{font-weight:700;color:var(--ink-2);font-size:13px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.item.in{background:var(--good-bg);border-color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good)}
+.loadbar{position:relative;height:30px;max-width:360px;margin:6px auto 2px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.loadbar span{position:absolute;left:0;top:0;bottom:0;background:var(--tint);border-right:2.5px solid var(--col)}
+.loadbar b{position:relative;display:block;text-align:center;line-height:25px;font-size:15px}
+.st-viz .px-off2{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.st-viz .px-on{stroke:var(--ink);stroke-width:1.6}
+.st-viz .pline{stroke:var(--col);stroke-width:3.2}
+.st-viz .pfound{stroke:var(--bad);stroke-width:3.2}
+.st-viz .pring{fill:none;stroke:var(--bad);stroke-width:4}
+.st-viz .ptag{font-family:var(--body);font-weight:800;font-size:15px;fill:var(--ink-2)}
+.st-viz .ptag.odd{fill:var(--bad);font-size:17px}
+.flipgrid{display:grid;gap:5px;margin:12px auto;width:max-content;max-width:100%;direction:ltr}
+.fcard{width:var(--ps);height:var(--ps);padding:0;border:2.5px solid var(--ink);border-radius:8px;background:#fff;display:block}
+.fcard.blk{background:var(--ink)}
+button.fcard:hover{box-shadow:0 0 0 3px var(--tint)}
+.fcard.pick{box-shadow:0 0 0 4px var(--col);transform:scale(1.07)}
+.fcard.right{box-shadow:0 0 0 4px var(--good)}
+.fcard.wrong{box-shadow:0 0 0 4px var(--bad)}
+/* ---- training: clock, pace, smart rounds, plan ---- */
+.qclock{font-family:var(--display);font-size:18px;letter-spacing:.03em;padding:0 8px;border:2.5px solid var(--ink);border-radius:9px;background:#fff;min-width:56px;text-align:center}
+.qclock.slow{background:#FFF3C4;color:#9A5B00}
+.pace{font-weight:700;margin:8px 0 2px}
+.pace.good{color:var(--good)}.pace.mid{color:#9A5B00}.pace.low{color:var(--bad)}
+.mini-camps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.mini-camps .mc{padding:3px 10px;border:2px solid var(--col);border-radius:999px;background:var(--tint);font-weight:700;font-size:14px}
+.mini-camps .mc.no{border-style:dashed;background:#fff}
+.mini-camps .mc small{font-weight:800;color:var(--ink-2)}
+.trainp{margin-top:16px;border-color:var(--ink);background:linear-gradient(135deg,#FFF8DC,#fff 60%)}
+.trainp h3{margin:2px 0 6px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.kinds span{padding:3px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:600}
+.plan-days ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.plan-days li{display:grid;grid-template-columns:116px minmax(0,1fr) 30px;gap:10px;align-items:center;padding:8px 10px;border:2px solid #D5D8EA;border-radius:10px;background:#fff}
+.plan-days li.today{border-color:var(--ink);background:var(--sun-2);box-shadow:2px 2px 0 var(--ink)}
+.plan-days li.done{border-color:var(--good);background:var(--good-bg)}
+.pday{font-weight:800;line-height:1.25}
+.pday small,.ptxt small{display:block;font-weight:600;font-size:14px;color:var(--ink-2)}
+.ptxt{line-height:1.35}
+.pmark{font-size:20px;font-weight:900;text-align:center;color:var(--good)}
+.plan-days li.today .pmark{color:var(--ink)}
+@media (max-width:520px){.plan-days li{grid-template-columns:78px minmax(0,1fr) 22px;gap:8px;padding:7px 8px}.item{min-width:74px;padding:5px 7px}}
+.viz .sm-edge.hot,.viz .tedge.hot,.viz .jarrow.hot{fill:none}
+.viz g.tq.hot,.viz g.tbox.hot,.viz g.job.hot{fill:none;stroke:none}
+.plan-more{margin-top:8px}
+.plan-more summary{cursor:pointer;font-weight:800;color:var(--ink-2);padding:4px 2px}
+.plan-more ol{margin-top:6px}
+.trainp{padding:16px 18px}
+.plan-days{padding:12px}
+@media (max-width:520px){.trainp{padding:14px}.plan-days{padding:8px}}
+
 /* ---------- PRINT: an A4 study sheet replaces the interactive page ---------- */
 .print-sheet{display:none}
 @page{size:A4;margin:12mm}
@@ -761,8 +864,10 @@ function boardHTML(n, icons, opt){
       if (opt.reveal && sameCell(opt.reveal, [r, c])) cls += " right";
       if (opt.reveal && opt.pick && sameCell(opt.pick, [r, c]) && !sameCell(opt.pick, opt.reveal)) cls += " wrong";
       const label = "Square " + nm + (ic ? ", " + ic : "");
-      h += opt.live ? '<button class="' + cls + '" data-act="cell" data-r="' + r + '" data-c="' + c + '" aria-label="' + label + '" aria-pressed="' + (opt.pick && sameCell(opt.pick, [r, c]) ? "true" : "false") + '">' + (PIC[ic] || "") + '</button>'
-        : '<span class="' + cls + '" role="img" aria-label="' + label + '">' + (PIC[ic] || "") + '</span>';
+      const badge = ic === "beaver" && opt.dir != null ? '<span class="dirb d' + opt.dir + '" aria-hidden="true">' + ["↑", "→", "↓", "←"][opt.dir] + '</span>' : "";
+      const lab2 = label + (badge ? ", facing " + ["up", "right", "down", "left"][opt.dir] : "");
+      h += opt.live ? '<button class="' + cls + '" data-act="cell" data-r="' + r + '" data-c="' + c + '" aria-label="' + lab2 + '" aria-pressed="' + (opt.pick && sameCell(opt.pick, [r, c]) ? "true" : "false") + '">' + (PIC[ic] || "") + badge + '</button>'
+        : '<span class="' + cls + '" role="img" aria-label="' + lab2 + '">' + (PIC[ic] || "") + badge + '</span>';
     }
   }
   return h + '</div>';
@@ -1476,9 +1581,12 @@ const TITLES = {robotEnd:["Robot Beaver", "الروبوت القندس"], robotP
   ifThen:["If… Then…", "إذا… فإن…"], whoWhere:["Lodge Detective", "محقق الأكواخ"], scale:["Balance Scales", "الموازين"],
   cards:["Binary Cards", "البطاقات الثنائية"], lamps:["Lamp Signals", "إشارات المصابيح"], cipher:["Secret Shift", "الإزاحة السرية"], pixel:["Pixel Picture", "صورة البكسلات"],
   fewest:["Fewest Bridges", "أقل عدد من الجسور"], shortest:["Shortest Route", "أقصر طريق"], colour:["Pond Colours", "ألوان البرك"], connect:["Bridge Builder", "بنّاء الجسور"],
-  stack:["Log Pile", "كومة الجذوع"], swaps:["Swap Sort", "الترتيب بالتبديل"], order:["Weigh and Order", "زِن ورتّب"], guess:["Guess the Number", "خمّن العدد"]};
+  stack:["Log Pile", "كومة الجذوع"], swaps:["Swap Sort", "الترتيب بالتبديل"], order:["Weigh and Order", "زِن ورتّب"], guess:["Guess the Number", "خمّن العدد"],
+  condRobot:["Rule Robot", "روبوت القواعد"], stateMachine:["Colour Machine", "آلة الألوان"], gates:["Logic Gates", "البوابات المنطقية"], decisionTree:["Question Tree", "شجرة الأسئلة"],
+  parity:["Flipped Card", "البطاقة المقلوبة"], euler:["Every Bridge Once", "كل جسر مرة"], schedule:["Busy Beavers", "القنادس المشغولة"], knapsack:["Boat Load", "حمولة القارب"]};
 const CAMP_OF = {robotEnd:"alg", robotProgram:"alg", robotLoop:"alg", nextShape:"pat", machine:"pat", grow:"pat", ifThen:"log", whoWhere:"log", scale:"log",
-  cards:"code", lamps:"code", cipher:"code", pixel:"code", fewest:"net", shortest:"net", colour:"net", connect:"net", stack:"sort", swaps:"sort", order:"sort", guess:"sort"};
+  cards:"code", lamps:"code", cipher:"code", pixel:"code", fewest:"net", shortest:"net", colour:"net", connect:"net", stack:"sort", swaps:"sort", order:"sort", guess:"sort",
+  condRobot:"alg", stateMachine:"pat", gates:"log", decisionTree:"log", parity:"code", euler:"net", schedule:"plan", knapsack:"plan"};
 function gen(spec){
   const [g, L] = spec.split(":"), q = G[g](L);
   q.lvl = L; q.gen = g; q.skill = CAMP_OF[g];
@@ -1492,32 +1600,37 @@ const ZONES = [
    tag:"Follow, check and loop programs", tagAr:"تتبّع البرامج وتصحيحها والتكرار",
    intro:"An algorithm is a list of exact steps. Bebras often shows a robot and a program: follow it one step at a time, choose the program that works, and handle loops and turns.",
    introAr:"الخوارزمية قائمة خطوات دقيقة. كثيرًا ما تعرض بيبراس روبوتًا وبرنامجًا: تتبّعه خطوة خطوة، واختر البرنامج الصحيح، وتعامل مع التكرار والدوران.",
-   set:["robotEnd:A", "robotEnd:B", "robotProgram:B", "robotEnd:B", "robotProgram:B", "robotLoop:C"]},
+   pool:["robotEnd:A", "robotEnd:B", "robotProgram:B", "condRobot:B", "condRobot:C", "robotLoop:C"]},
   {key:"pat", col:"c2", icon:"beads", name:"Pattern Pond", ar:"بركة الأنماط", lesson:"Patterns", lessonAr:"الأنماط",
    tag:"Repeating, growing and rule patterns", tagAr:"الأنماط المتكررة والمتنامية والقواعد",
    intro:"Spotting a pattern lets you jump far ahead without counting one by one. Find the repeating group, the rule of a number machine, or how much a shape grows each stage.",
    introAr:"اكتشاف النمط يجعلك تقفز إلى الأمام دون العدّ واحدًا واحدًا: ابحث عن المجموعة المتكررة، أو قاعدة آلة الأعداد، أو مقدار نمو الشكل في كل مرحلة.",
-   set:["nextShape:A", "nextShape:B", "machine:B", "grow:B", "nextShape:B", "grow:C"]},
+   pool:["nextShape:A", "nextShape:B", "machine:B", "grow:B", "stateMachine:B", "grow:C", "stateMachine:C"]},
   {key:"log", col:"c3", icon:"bulb", name:"Logic Lodge", ar:"كوخ المنطق", lesson:"Logic", lessonAr:"المنطق",
    tag:"If–then rules, clues and balances", tagAr:"قواعد إذا–فإن، والمعلومات، والموازين",
    intro:"Logic tasks give you rules and clues. Read every word, decide what must be true, rule out what can't be true, and swap equal things on a balance.",
    introAr:"مهام المنطق تعطيك قواعد ومعلومات. اقرأ كل كلمة، وقرّر ما يجب أن يكون صحيحًا، واستبعد المستحيل، واستبدل الأشياء المتساوية على الميزان.",
-   set:["ifThen:A", "ifThen:B", "scale:A", "whoWhere:B", "scale:B", "whoWhere:C"]},
+   pool:["ifThen:A", "scale:A", "decisionTree:A", "ifThen:B", "whoWhere:B", "scale:B", "gates:B", "decisionTree:C", "whoWhere:C", "gates:C"]},
   {key:"code", col:"c4", icon:"binary", name:"Code Cabin", ar:"كوخ الرموز", lesson:"Data and codes", lessonAr:"البيانات والترميز",
    tag:"Binary numbers, secret codes and pixels", tagAr:"الأعداد الثنائية والرموز السرية والبكسلات",
    intro:"Computers store everything as codes. Learn binary with cards and lamps, hide words with a shift code, and turn a row of numbers back into a picture.",
    introAr:"الحاسوب يخزّن كل شيء على شكل رموز. تعلّم النظام الثنائي بالبطاقات والمصابيح، وأخفِ الكلمات برمز الإزاحة، وحوّل صفوف الأعداد إلى صورة.",
-   set:["cards:A", "lamps:A", "cards:B", "cipher:B", "pixel:B", "pixel:C"]},
+   pool:["cards:A", "lamps:A", "cards:B", "cipher:B", "pixel:B", "parity:B", "pixel:C", "cipher:C", "parity:C"]},
   {key:"net", col:"c5", icon:"graph", name:"River Network", ar:"شبكة النهر", lesson:"Networks", lessonAr:"الشبكات",
    tag:"Fewest steps, shortest routes, colours", tagAr:"أقل خطوات، أقصر طريق، والتلوين",
    intro:"A network is dots (lodges) joined by lines (bridges). Bebras asks for the fewest steps, the shortest route, the fewest colours, or the cheapest way to connect everything.",
    introAr:"الشبكة نقاط (أكواخ) تصل بينها خطوط (جسور). تسأل بيبراس عن أقل عدد من الخطوات، أو أقصر طريق، أو أقل عدد من الألوان، أو أرخص طريقة لربط كل شيء.",
-   set:["fewest:A", "shortest:B", "fewest:A", "shortest:B", "colour:C", "connect:C"]},
+   pool:["fewest:A", "shortest:B", "euler:B", "colour:C", "connect:C", "shortest:C", "euler:C"]},
   {key:"sort", col:"c6", icon:"stack", name:"Sorting Dam", ar:"سدّ الترتيب", lesson:"Sorting and searching", lessonAr:"الترتيب والبحث",
    tag:"Stacks, queues, sorting and searching", tagAr:"الكومة والطابور والترتيب والبحث",
    intro:"How things are stored decides what comes out first. Learn piles (stacks) and lines (queues), count the swaps needed to sort, and find a number fast by halving.",
    introAr:"طريقة تخزين الأشياء تحدّد ما يخرج أولًا. تعلّم الكومة والطابور، وعُدّ التبديلات اللازمة للترتيب، وابحث عن العدد بسرعة بالتنصيف.",
-   set:["stack:A", "stack:B", "order:B", "swaps:B", "swaps:C", "guess:C"]}
+   pool:["stack:A", "stack:B", "order:B", "swaps:B", "swaps:C", "guess:C", "order:C"]},
+  {key:"plan", col:"c7", icon:"clock", name:"Planning Port", ar:"ميناء التخطيط", lesson:"Planning and best choices", lessonAr:"التخطيط وأفضل الخيارات",
+   tag:"Jobs at the same time, best loads", tagAr:"مهام في الوقت نفسه، وأفضل حمولة",
+   intro:"Computers plan: which jobs can run at the same time, which chain of jobs decides the finishing time, and which choice gives the most. The first idea that comes to mind (do everything one by one, take the most valuable first) is often not the best.",
+   introAr:"الحاسوب يخطط: أي المهام تجري في الوقت نفسه، وأي سلسلة مهام تحدد وقت الانتهاء، وأي اختيار يعطي أكثر. الفكرة الأولى التي تخطر (افعل كل شيء واحدًا واحدًا، أو خذ الأغلى أولًا) كثيرًا ما لا تكون الأفضل.",
+   pool:["schedule:A", "knapsack:A", "schedule:B", "knapsack:B", "schedule:C", "knapsack:C"]}
 ];
 const SKILLS = {
   alg:{name:"Algorithms", nameAr:"الخوارزميات", zone:0, tip:"Follow a program one step at a time and write down where you are after each step. A loop repeats its whole box.", tipAr:"تتبّع البرنامج خطوة خطوة واكتب مكانك بعد كل خطوة. التكرار يعيد الصندوق كله."},
@@ -1525,17 +1638,28 @@ const SKILLS = {
   log:{name:"Logic", nameAr:"المنطق", zone:2, tip:"“If A then B” does not mean “if B then A”, but “not B” means “not A”. For clues, make a table and cross out what is impossible.", tipAr:"«إذا A فإن B» لا تعني «إذا B فإن A»، لكن «ليس B» تعني «ليس A». ومع المعلومات ارسم جدولًا واشطب المستحيل."},
   code:{name:"Data and codes", nameAr:"البيانات والترميز", zone:3, tip:"Binary values double from the right: 1, 2, 4, 8, 16. Build a number with the biggest card that fits first.", tipAr:"قيم النظام الثنائي تتضاعف من اليمين: 1، 2، 4، 8، 16. كوّن العدد بأكبر بطاقة تناسب أولًا."},
   net:{name:"Networks", nameAr:"الشبكات", zone:4, tip:"For fewest steps, go out layer by layer. For the shortest route, add the numbers: the route with fewer lines is not always shorter.", tipAr:"لأقل عدد من الخطوات انطلق طبقة طبقة، ولأقصر طريق اجمع الأعداد: الطريق الأقل خطوطًا ليس دائمًا الأقصر."},
+  plan:{name:"Planning", nameAr:"التخطيط", zone:6, tip:"Jobs with no arrow between them run at the same time: the finishing time is the longest chain. For the best load, compare several combinations; taking the most valuable first can miss the best.", tipAr:"المهام التي لا سهم بينها تجري معًا، ووقت الانتهاء هو أطول سلسلة. ولأفضل حمولة قارن عدة مجموعات، فأخذ الأغلى أولًا قد يفوّت الأفضل."},
   sort:{name:"Sorting and searching", nameAr:"الترتيب والبحث", zone:5, tip:"A pile is last in, first out; a line is first in, first out. Swaps needed = pairs in the wrong order. Halving finds a number fast.", tipAr:"الكومة: آخر من يدخل أول من يخرج، والطابور: أول من يدخل أول من يخرج. عدد التبديلات = عدد الأزواج المقلوبة، والتنصيف يجد العدد بسرعة."}
 };
-const SKILL_ORDER = ["alg", "pat", "log", "code", "net", "sort"];
+const SKILL_ORDER = ["alg", "pat", "log", "code", "net", "sort", "plan"];
 /* the mock challenge picks 5 easy, 5 medium and 5 hard tasks, from as many camps as it can */
 const MOCK_POOL = {
-  A:["robotEnd:A", "nextShape:A", "ifThen:A", "scale:A", "cards:A", "lamps:A", "fewest:A", "stack:A"],
-  B:["robotEnd:B", "robotProgram:B", "nextShape:B", "machine:B", "grow:B", "ifThen:B", "whoWhere:B", "scale:B", "lamps:B", "cards:B", "cipher:B", "pixel:B", "shortest:B", "stack:B", "order:B", "swaps:B"],
-  C:["robotLoop:C", "grow:C", "whoWhere:C", "cipher:C", "pixel:C", "shortest:C", "colour:C", "connect:C", "swaps:C", "order:C", "guess:C"]
+  A:["robotEnd:A", "nextShape:A", "ifThen:A", "scale:A", "cards:A", "lamps:A", "fewest:A", "stack:A", "decisionTree:A", "schedule:A", "knapsack:A"],
+  B:["robotEnd:B", "robotProgram:B", "nextShape:B", "machine:B", "grow:B", "ifThen:B", "whoWhere:B", "scale:B", "lamps:B", "cards:B", "cipher:B", "pixel:B", "shortest:B", "stack:B", "order:B", "swaps:B", "condRobot:B", "stateMachine:B", "gates:B", "parity:B", "euler:B", "schedule:B", "knapsack:B"],
+  C:["robotLoop:C", "grow:C", "whoWhere:C", "cipher:C", "pixel:C", "shortest:C", "colour:C", "connect:C", "swaps:C", "order:C", "guess:C", "condRobot:C", "stateMachine:C", "gates:C", "decisionTree:C", "parity:C", "euler:C", "schedule:C", "knapsack:C"]
 };
+/* a camp's practice: 6 tasks from its pool, from easy to hard, as many different kinds as possible */
+function campSet(i){
+  const pool = ZONES[i].pool, lv = s => s.split(":")[1], want = ["A", "B", "B", "B", "C", "C"], out = [], used = new Set();
+  want.forEach(L => {
+    const cand = shuffle(pool.filter(s => lv(s) === L)).concat(shuffle(pool.filter(s => lv(s) !== L)));
+    const s = cand.find(x => !used.has(x.split(":")[0]) && !out.includes(x)) || cand.find(x => !out.includes(x)) || cand[0];
+    out.push(s); used.add(s.split(":")[0]);
+  });
+  return out.sort((a, b) => lv(a).localeCompare(lv(b)));
+}
 function pickMock(){
-  for (let k = 0; k < 60; k++){ const m = pickMock1(); if (new Set(m.map(x => CAMP_OF[x.split(":")[0]])).size === 6) return m; }
+  for (let k = 0; k < 80; k++){ const m = pickMock1(); if (new Set(m.map(x => CAMP_OF[x.split(":")[0]])).size === ZONES.length) return m; }
   return pickMock1();
 }
 function pickMock1(){
@@ -1551,6 +1675,383 @@ function pickMock1(){
     shuffle(MOCK_POOL[L].slice()).forEach(spec => { if (out.filter(x => x.endsWith(":" + L)).length < 5 && !out.includes(spec)) out.push(spec); });
   });
   return out;
+}
+
+/* ---------- MORE TASK TYPES (added 2/12): the kinds that come up most in Bebras for this age ----------
+   rule robots (if–else), state machines, logic gates, question trees, parity (a flipped card), walking every bridge once,
+   jobs done at the same time, and the best load for a boat. Each one has a picture story of its solution (steps2.js). */
+const DV4 = [[-1, 0], [0, 1], [1, 0], [0, -1]], DIR_EN = ["up", "right", "down", "left"], DIR_AR = ["الأعلى", "اليمين", "الأسفل", "اليسار"];
+const SM_ST = [{en:"Red", ar:"الأحمر", c:"#FF8FA3"}, {en:"Blue", ar:"الأزرق", c:"#7FC4FF"}, {en:"Green", ar:"الأخضر", c:"#8FE3B0"}, {en:"Yellow", ar:"الأصفر", c:"#FFE066"}];
+const GATE = {AND:{en:"AND", ar:"و", f:(a, b) => a && b}, OR:{en:"OR", ar:"أو", f:(a, b) => a || b}};
+const onoff = v => v ? "on" : "off", onoffAr = v => v ? "مُشغَّل" : "مُطفأ";
+const TOYS = [];
+["circle", "sq", "tri"].forEach(sh => ["red", "blue"].forEach(col => ["big", "small"].forEach(sz => TOYS.push({sh, col, sz}))));
+const toyName = t => t.sz + " " + t.col + " " + {circle:"ball", sq:"cube", tri:"cone"}[t.sh];
+const toyNameAr = t => ({circle:"كرة", sq:"مكعب", tri:"مخروط"}[t.sh]) + " " + ({red:t.sh === "circle" ? "حمراء" : "أحمر", blue:t.sh === "circle" ? "زرقاء" : "أزرق"}[t.col]) + " " + ({big:t.sh === "circle" ? "كبيرة" : "كبير", small:t.sh === "circle" ? "صغيرة" : "صغير"}[t.sz]);
+const TQ = {red:{en:"Is it red?", ar:"هل هو أحمر؟", f:t => t.col === "red", s:"red?"}, round:{en:"Is it round?", ar:"هل هو كروي؟", f:t => t.sh === "circle", s:"round?"}, big:{en:"Is it big?", ar:"هل هو كبير؟", f:t => t.sz === "big", s:"big?"}};
+function toySVG(t, size){
+  const z = size || 40, k = t.sz === "big" ? 1 : .68, c = t.col === "red" ? "#E23F66" : "#2F7DE1", r = z / 2 * k * .9, m = z / 2;
+  const sh = t.sh === "circle" ? '<circle cx="' + m + '" cy="' + m + '" r="' + r + '"' : t.sh === "sq" ? '<rect x="' + (m - r) + '" y="' + (m - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" rx="3"' : '<path d="M' + m + ' ' + (m - r) + 'L' + (m + r) + ' ' + (m + r) + 'H' + (m - r) + 'Z"';
+  return '<svg class="toy" viewBox="0 0 ' + z + ' ' + z + '" width="' + z + '" height="' + z + '" aria-hidden="true">' + sh + ' fill="' + c + '" stroke="#14163A" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+}
+const ITEMS = [{k:"log", en:"log"}, {k:"fish", en:"fish"}, {k:"stone", en:"stone"}, {k:"leaf", en:"leaves"}, {k:"berry", en:"berries"}];
+const ITEMS_AR = {log:"الجذع", fish:"السمك", stone:"الحجر", leaf:"الأوراق", berry:"التوت"};
+PIC.berry = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6c2-3 6-3 8-1" fill="none" stroke="#2E7D32" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="20" r="6" fill="#C2185B" stroke="#14163A" stroke-width="2"/><circle cx="21" cy="20" r="6" fill="#C2185B" stroke="#14163A" stroke-width="2"/><circle cx="16" cy="12" r="6" fill="#E91E63" stroke="#14163A" stroke-width="2"/></svg>';
+PICN.berry = ["berries", "berries", "توت", "توت"];
+
+Object.assign(G, {
+  /* a robot that follows rules (if … otherwise …) */
+  condRobot(L){
+    const n = L === "B" ? 5 : 6;
+    for (let tries = 0; tries < 800; tries++){
+      const rocks = new Set(); const nr = L === "B" ? rnd(3, 6) : rnd(5, 8);
+      while (rocks.size < nr) rocks.add(rnd(0, n - 1) + "," + rnd(0, n - 1));
+      const s = [rnd(0, n - 1), rnd(0, n - 1)]; if (rocks.has(s.join(","))) continue;
+      const free = p => p[0] >= 0 && p[1] >= 0 && p[0] < n && p[1] < n && !rocks.has(p.join(","));
+      const K = L === "B" ? rnd(5, 7) : rnd(6, 8);
+      let pos = s.slice(), d = rnd(0, 3), moves = 0, stuck = 0, ok = true;
+      const d0 = d, log = [];
+      while (moves < K){
+        const ahead = [pos[0] + DV4[d][0], pos[1] + DV4[d][1]];
+        if (L === "B"){
+          if (free(ahead)){ pos = ahead; moves++; stuck = 0; log.push({a:"move", pos:pos.slice(), d}); }
+          else { d = (d + 1) % 4; stuck++; log.push({a:"turnR", pos:pos.slice(), d}); }
+        } else {
+          const rd = (d + 1) % 4, right = [pos[0] + DV4[rd][0], pos[1] + DV4[rd][1]];
+          if (free(right)){ d = rd; pos = right; moves++; stuck = 0; log.push({a:"right", pos:pos.slice(), d}); }
+          else if (free(ahead)){ pos = ahead; moves++; stuck = 0; log.push({a:"move", pos:pos.slice(), d}); }
+          else { d = (d + 3) % 4; stuck++; log.push({a:"turnL", pos:pos.slice(), d}); }
+        }
+        if (stuck > 3 || log.length > 13){ ok = false; break; }
+      }
+      if (!ok || sameCell(pos, s)) continue;
+      const turns = log.filter(x => x.a !== "move").length;
+      if (L === "B" ? turns < 2 : (log.filter(x => x.a === "right").length < 1 || log.filter(x => x.a === "move").length < 2 || turns < 2)) continue;
+      const icons = {}; rocks.forEach(k => { icons[k] = "rock"; }); icons[s.join(",")] = "beaver";
+      const E = cellName(pos[0], pos[1]), S0 = cellName(s[0], s[1]);
+      const say = x => x.a === "move" ? "move to " + cellName(x.pos[0], x.pos[1]) : x.a === "right" ? "turn right and move to " + cellName(x.pos[0], x.pos[1]) : x.a === "turnR" ? "turn right (now facing " + DIR_EN[x.d] + ")" : "turn left (now facing " + DIR_EN[x.d] + ")";
+      const sayAr = x => x.a === "move" ? "تقدّم إلى " + LTR(cellName(x.pos[0], x.pos[1])) : x.a === "right" ? "استدر يمينًا وتقدّم إلى " + LTR(cellName(x.pos[0], x.pos[1])) : x.a === "turnR" ? "استدر يمينًا (الاتجاه الآن " + DIR_AR[x.d] + ")" : "استدر يسارًا (الاتجاه الآن " + DIR_AR[x.d] + ")";
+      const ruleEn = L === "B" ? '<div class="rulebox rule-l">If the square <b>in front</b> is free, move forward one square.<br>Otherwise, <b>turn right</b> (without moving).</div>'
+        : '<div class="rulebox rule-l">1. If the square on your <b>right</b> is free, turn right and move into it.<br>2. Otherwise, if the square <b>in front</b> is free, move forward.<br>3. Otherwise, <b>turn left</b> (without moving).</div>';
+      const ruleAr = L === "B" ? "إذا كان المربع الذي أمامه فارغًا تقدّم مربعًا، وإلا استدار يمينًا دون أن يتحرك."
+        : "1) إذا كان المربع على يمينه فارغًا استدار يمينًا ودخله. 2) وإلا، إذا كان المربع أمامه فارغًا تقدّم. 3) وإلا استدار يسارًا دون أن يتحرك.";
+      return {kind:"ui", ui:{type:"grid", n, icons, dir:d0}, sol:pos, ansText:E, vis:{n, icons, s, d0, log},
+        text:'The robot beaver is on <b>' + S0 + '</b>, facing <b>' + DIR_EN[d0] + '</b>. It uses this rule again and again:' + ruleEn
+          + 'Rocks and the edge of the board are not free. <b>Tap the square where the robot is after ' + K + ' moves</b> (a move is a step to a new square; turning on the spot is not a move).',
+        ar:'الروبوت القندس على ' + LTR(S0) + ' متّجهًا إلى ' + DIR_AR[d0] + '. يكرّر هذه القاعدة: ' + ruleAr + ' الصخور وحافة اللوحة ليست فارغة. <b>اضغط على المربع الذي يكون فيه الروبوت بعد ' + LTR(K) + ' حركات</b> (الحركة انتقال إلى مربع جديد، والدوران في المكان ليس حركة).',
+        hint:"Keep track of which way the robot faces. Check the rule from the top each time, and count only the moves.",
+        hintAr:"تابع اتجاه الروبوت دائمًا، وطبّق القاعدة من أولها في كل مرة، وعُدّ الحركات فقط.",
+        why:'Apply the rule step by step: ' + log.map(say).join("; ") + '. After ' + K + ' moves it is on <b>' + E + '</b>.',
+        whyAr:'طبّق القاعدة خطوة خطوة: ' + log.map(sayAr).join("، ") + '. بعد ' + LTR(K) + ' حركات يكون على ' + LTR(E) + '.'};
+    }
+  },
+  /* a state machine: arrows labelled a and b */
+  stateMachine(L){
+    const N = L === "B" ? 3 : 4, ST = SM_ST.slice(0, N);
+    const run = (dl, w) => { const path = [0]; let s = 0; for (const ch of w){ s = dl[s][ch]; path.push(s); } return path; };
+    const randWord = len => Array.from({length:len}, () => pick("ab")).join("");
+    for (let tries = 0; tries < 800; tries++){
+      const dl = ST.map(() => ({a:rnd(0, N - 1), b:rnd(0, N - 1)}));
+      const self = dl.reduce((m, x, i) => m + (x.a === i) + (x.b === i), 0);
+      const reach = new Set([0]); for (let k = 0; k < N; k++) [...reach].forEach(s => { reach.add(dl[s].a); reach.add(dl[s].b); });
+      if (reach.size < N || self > 2 || dl.some((x, i) => x.a === i && x.b === i)) continue;
+      if (L === "B"){
+        const w = randWord(rnd(5, 6)), path = run(dl, w), end = path[path.length - 1];
+        if (new Set(path).size < 3) continue;
+        const opts = [end].concat(ST.map((x, i) => i).filter(i => i !== end));
+        return mcQ2({kind:"mc", vis:{N, dl, words:[w], right:w},
+            text:'A colour machine starts on <b>' + ST[0].en + '</b>. It reads a word one letter at a time, and each letter moves it along the arrow with that letter.' + smSVG(N, dl, -1)
+              + '<b>It reads <span class="code-in">' + w + '</span>. Which colour does it end on?</b>',
+            ar:'آلة ألوان تبدأ على ' + ST[0].ar + '. تقرأ كلمة حرفًا حرفًا، وكل حرف ينقلها على السهم الذي يحمل ذلك الحرف. <b>تقرأ ' + LTR(w) + '. على أي لون تتوقف؟</b>',
+            hint:"Put your finger on " + ST[0].en + ". For each letter, follow the arrow with that letter.", hintAr:"ضع إصبعك على " + ST[0].ar + "، ومع كل حرف اتبع السهم الذي يحمله.",
+            why:'Follow the arrows: ' + smTrace(path, w, "en") + '. It ends on <b>' + ST[end].en + '</b>.', whyAr:'اتبع الأسهم: ' + smTrace(path, w, "ar") + '. تتوقف على ' + ST[end].ar + '.', ansText:ST[end].en},
+          opts.map((i, k) => ({h:ST[i].en, tip:k ? "Check each letter: the trace " + smTrace(path, w, "en") + " does not end on " + ST[i].en + "." : "", tipAr:k ? "تحقق من كل حرف: المسار لا ينتهي على " + ST[i].ar + "." : ""})));
+      }
+      const T = rnd(1, N - 1), words = new Set(), good = [], bad = [];
+      for (let k = 0; k < 300 && (good.length < 1 || bad.length < 3); k++){
+        const w = randWord(rnd(5, 6)); if (words.has(w)) continue; words.add(w);
+        const e = run(dl, w).pop();
+        if (e === T && !good.length) good.push(w); else if (e !== T && bad.length < 3) bad.push(w);
+      }
+      if (!good.length || bad.length < 3) continue;
+      const path = run(dl, good[0]);
+      return mcQ2({kind:"mc", vis:{N, dl, words:[good[0]].concat(bad), right:good[0]},
+          text:'A colour machine starts on <b>' + ST[0].en + '</b>. Each letter it reads moves it along the arrow with that letter.' + smSVG(N, dl, -1) + '<b>Which word makes it end on ' + ST[T].en + '?</b>',
+          ar:'آلة ألوان تبدأ على ' + ST[0].ar + '، وكل حرف تقرؤه ينقلها على السهم الذي يحمل ذلك الحرف. <b>أي كلمة تجعلها تتوقف على ' + ST[T].ar + '؟</b>',
+          hint:"Try each word from " + ST[0].en + ". Stop as soon as a word is clearly going somewhere else.", hintAr:"جرّب كل كلمة بدءًا من " + ST[0].ar + "، وتوقّف حين يتضح أن الكلمة تذهب لمكان آخر.",
+          why:'<span class="code-in">' + good[0] + '</span>: ' + smTrace(path, good[0], "en") + '. It ends on <b>' + ST[T].en + '</b>.', whyAr:LTR(good[0]) + ': ' + smTrace(path, good[0], "ar") + '. تتوقف على ' + ST[T].ar + '.', ansText:good[0]},
+        [{h:'<span class="code-in" dir="ltr">' + good[0] + '</span>'}].concat(bad.map(w => { const e = run(dl, w).pop(); return {h:'<span class="code-in" dir="ltr">' + w + '</span>', tip:w + " ends on " + ST[e].en + ".", tipAr:LTR(w) + " تنتهي على " + ST[e].ar + "."}; })));
+    }
+  },
+  /* logic gates: switches, AND / OR / NOT, and a lamp */
+  gates(L){
+    for (let tries = 0; tries < 400; tries++){
+      const g1 = pick(["AND", "OR"]), g2 = pick(["AND", "OR"]), notZ = L === "C" && Math.random() < .6, notG = L === "C" && !notZ;
+      const f = (x, y, z) => { const a = GATE[g1].f(x, y), b = notG ? !a : a, zz = notZ ? !z : z; return GATE[g2].f(b, zz); };
+      const all = []; for (let m = 0; m < 8; m++) all.push([!!(m & 4), !!(m & 2), !!(m & 1)]);
+      const on = all.filter(v => f(...v)), off = all.filter(v => !f(...v));
+      const C = {g1, g2, notZ, notG};
+      if (L === "B"){
+        if (!on.length || off.length < 3) continue;
+        const right = pick(on), wrong = shuffle(off.slice()).slice(0, 3);
+        const lab = v => "X " + onoff(v[0]) + ", Y " + onoff(v[1]) + ", Z " + onoff(v[2]);
+        const chip = v => '<span class="sw-set">' + ["X", "Y", "Z"].map((nm, i) => '<span class="sw ' + (v[i] ? "on" : "off") + '">' + nm + ' ' + onoff(v[i]) + '</span>').join(", ") + '</span>';
+        return mcQ2({vis:{C, v:right, wrong}, text:'Power flows from the switches through the gates to the lamp.' + gateRules(C) + gateSVG(C, null) + '<b>Which setting of the switches turns the lamp on?</b>',
+            ar:'تمرّ الكهرباء من المفاتيح عبر البوابات إلى المصباح. بوابة «و» ' + LTR("AND") + ' تعطي كهرباء فقط إذا وصلتها كهرباء من الجهتين، وبوابة «أو» ' + LTR("OR") + ' تعطي كهرباء إذا وصلتها من جهة واحدة على الأقل. <b>أي وضع للمفاتيح يضيء المصباح؟</b>',
+            hint:"Test each setting: work out the first gate, then the second.", hintAr:"جرّب كل وضع: احسب البوابة الأولى ثم الثانية.",
+            why:gateWhy(C, right, "en"), whyAr:gateWhy(C, right, "ar"), ansText:lab(right)},
+          [{h:chip(right)}].concat(wrong.map(v => ({h:chip(v), tip:"With this setting the lamp stays off: " + strip(gateWhy(C, v, "en")), tipAr:"بهذا الوضع يبقى المصباح مطفأ."}))));
+      }
+      if (on.length < 2 || on.length > 6) continue;
+      return {kind:"num", num:on.length, ansText:String(on.length), vis:{C, count:true},
+        text:'Power flows from the switches through the gates to the lamp.' + gateRules(C) + gateSVG(C, null) + '<b>Each switch can be on or off: that makes 8 settings. In how many of them is the lamp on?</b>',
+        ar:'تمرّ الكهرباء من المفاتيح عبر البوابات إلى المصباح. ' + LTR("AND") + ' تحتاج الجهتين، و' + LTR("OR") + ' تحتاج جهة واحدة على الأقل، و' + LTR("NOT") + ' تعكس الحالة. <b>لكل مفتاح وضعان، فهناك 8 أوضاع. في كم وضعًا يضيء المصباح؟</b>',
+        hint:"Make a table of all 8 settings (like counting in binary: off off off, off off on, …) and work out the lamp for each.",
+        hintAr:"اكتب جدولًا بالأوضاع الثمانية (مثل العدّ بالثنائي) واحسب المصباح لكل وضع.",
+        why:'Checking all 8 settings, the lamp is on for ' + on.map(v => v.map(b => b ? 1 : 0).join("")).join(", ") + ' (X Y Z, 1 = on): <b>' + on.length + '</b> settings.',
+        whyAr:'بفحص الأوضاع الثمانية يضيء المصباح في: ' + LTR(on.map(v => v.map(b => b ? 1 : 0).join("")).join(", ")) + ' (1 = مُشغَّل): ' + LTR(on.length) + ' أوضاع.',
+        diag:g => (g === 8 - on.length ? "That is how many settings leave the lamp off." : g === 4 ? "Don't guess half: check every setting." : "")};
+    }
+  },
+  /* a question tree that sorts toys into boxes */
+  decisionTree(L){
+    for (let tries = 0; tries < 300; tries++){
+      const qs = shuffle(["red", "round", "big"]);
+      const tree = L === "A" ? {q:qs[0], yes:{q:qs[1], yes:{box:1}, no:{box:2}}, no:{q:qs[2], yes:{box:3}, no:{box:4}}}
+        : {q:qs[0], yes:{q:qs[1], yes:{q:qs[2], yes:{box:1}, no:{box:2}}, no:{box:3}}, no:{q:qs[2], yes:{box:4}, no:{q:qs[1], yes:{box:5}, no:{box:6}}}};
+      const boxOf = t => { let n0 = tree; const path = []; while (!n0.box){ const yes = TQ[n0.q].f(t); path.push([n0.q, yes]); n0 = yes ? n0.yes : n0.no; } return {box:n0.box, path}; };
+      const sayPath = (p, lang) => p.map(([q, y]) => lang === "en" ? TQ[q].s + " " + (y ? "yes" : "no") : TQ[q].ar + " " + (y ? "نعم" : "لا")).join(lang === "en" ? " → " : " ← ");
+      if (L === "A"){
+        const t = pick(TOYS), r = boxOf(t), boxes = [1, 2, 3, 4];
+        return mcQ2({vis:{tree, toy:t}, text:'Toys are sorted with this question tree. Start at the top and follow the answers.' + treeSVG(tree, null) + 'Where does this toy go? <span class="toybig">' + toySVG(t, 56) + '</span><span class="sr-only">' + toyName(t) + '</span>',
+            ar:'تُفرز الألعاب بشجرة الأسئلة هذه: ابدأ من الأعلى واتبع الإجابات (' + LTR("red?") + ' = هل هو أحمر؟، ' + LTR("round?") + ' = هل هو كروي؟، ' + LTR("big?") + ' = هل هو كبير؟). <b>إلى أي صندوق تذهب هذه اللعبة (' + toyNameAr(t) + ')؟</b>',
+            hint:"Answer the top question about the toy, go down that branch, and keep going until you reach a box.", hintAr:"أجب عن السؤال الأعلى، وانزل في الفرع المناسب، واستمر حتى تصل إلى صندوق.",
+            why:'The toy is a ' + toyName(t) + ': ' + sayPath(r.path, "en") + ' → <b>Box ' + r.box + '</b>.', whyAr:'اللعبة ' + toyNameAr(t) + ': ' + sayPath(r.path, "ar") + ' ← الصندوق ' + LTR(r.box) + '.', ansText:"Box " + r.box},
+          [{h:"Box " + r.box}].concat(boxes.filter(b => b !== r.box).map(b => ({h:"Box " + b, tip:"Check the answers again: " + sayPath(r.path, "en") + ".", tipAr:"تحقق من الإجابات مرة أخرى."}))), "four");
+      }
+      const k = rnd(1, 6), into = TOYS.filter(t => boxOf(t).box === k), other = TOYS.filter(t => boxOf(t).box !== k);
+      if (!into.length || other.length < 3) continue;
+      const t = pick(into), wrong = shuffle(other.slice()).slice(0, 3), r = boxOf(t);
+      return mcQ2({vis:{tree, toy:t}, text:'Toys are sorted with this question tree. Start at the top and follow the answers.' + treeSVG(tree, null) + '<b>Which toy ends up in Box ' + k + '?</b>',
+          ar:'تُفرز الألعاب بشجرة الأسئلة هذه (' + LTR("red?") + ' أحمر؟، ' + LTR("round?") + ' كروي؟، ' + LTR("big?") + ' كبير؟). <b>أي لعبة تصل إلى الصندوق ' + LTR(k) + '؟</b>',
+          hint:"Start from Box " + k + " and climb up: which answers lead there? Or test each toy from the top.", hintAr:"ابدأ من الصندوق " + LTR(k) + " واصعد للأعلى: ما الإجابات التي تؤدي إليه؟ أو جرّب كل لعبة من الأعلى.",
+          why:'The ' + toyName(t) + ': ' + sayPath(r.path, "en") + ' → <b>Box ' + k + '</b>.', whyAr:toyNameAr(t) + ': ' + sayPath(r.path, "ar") + ' ← الصندوق ' + LTR(k) + '.', ansText:toyName(t)},
+        [{h:toySVG(t, 48) + '<span class="sr-only">' + toyName(t) + '</span>'}].concat(wrong.map(w => ({h:toySVG(w, 48) + '<span class="sr-only">' + toyName(w) + '</span>', tip:"The " + toyName(w) + " goes to Box " + boxOf(w).box + ".", tipAr:toyNameAr(w) + " تذهب إلى الصندوق " + LTR(boxOf(w).box) + "."}))), "four");
+    }
+  },
+  /* parity: every row and column had an even number of black cards; one card was flipped */
+  parity(L){
+    const d = L === "B" ? 4 : 5, m = d + 1;
+    const g = [...Array(m)].map(() => Array(m).fill(0));
+    for (let r = 0; r < d; r++) for (let c = 0; c < d; c++) g[r][c] = Math.random() < .45 ? 1 : 0;
+    for (let r = 0; r < d; r++) g[r][d] = g[r].slice(0, d).reduce((a, b) => a ^ b, 0);
+    for (let c = 0; c <= d; c++) g[d][c] = g.slice(0, d).reduce((a, row) => a ^ row[c], 0);
+    const fr = L === "B" ? rnd(0, d - 1) : rnd(0, d), fc = L === "B" ? rnd(0, d - 1) : rnd(0, d);
+    g[fr][fc] ^= 1;
+    const rows = g.map(r => r.reduce((a, b) => a + b, 0)), cols = g[0].map((x, c) => g.reduce((a, r) => a + r[c], 0));
+    return {kind:"ui", ui:{type:"flip", g}, sol:[fr, fc], ansText:"row " + (fr + 1) + ", column " + (fc + 1), vis:{g, fr, fc},
+      text:'A beaver laid out ' + m * m + ' cards so that <b>every row and every column had an even number of black cards</b> (0, 2, 4 …). Then one card was flipped over. <b>Tap the card that was flipped.</b>',
+      ar:'رتّب قندس ' + LTR(m * m) + ' بطاقة بحيث يكون في <b>كل صف وكل عمود عدد زوجي من البطاقات السوداء</b> (0، 2، 4…). ثم قُلبت بطاقة واحدة. <b>اضغط على البطاقة التي قُلبت.</b>',
+      hint:"Count the black cards in each row: one row has an odd number. Do the same for the columns.", hintAr:"عُدّ البطاقات السوداء في كل صف: صف واحد عدده فردي. افعل الشيء نفسه مع الأعمدة.",
+      why:'Row ' + (fr + 1) + ' has ' + rows[fr] + ' black cards and column ' + (fc + 1) + ' has ' + cols[fc] + ': both odd, every other row and column is even. The flipped card is where they cross: <b>row ' + (fr + 1) + ', column ' + (fc + 1) + '</b>.',
+      whyAr:'الصف ' + LTR(fr + 1) + ' فيه ' + LTR(rows[fr]) + ' بطاقات سوداء والعمود ' + LTR(fc + 1) + ' فيه ' + LTR(cols[fc]) + '، وكلاهما فردي وكل الباقي زوجي. البطاقة المقلوبة عند تقاطعهما: الصف ' + LTR(fr + 1) + ' والعمود ' + LTR(fc + 1) + '.'};
+  },
+  /* walk over every bridge exactly once */
+  euler(L){
+    const GLy = L === "B" ? GL6 : GL7, n = GLy.p.length;
+    const want = pick(["two", "two", "zero", "many", "many"]);
+    for (let tries = 0; tries < 800; tries++){
+      const E = GLy.e.filter(() => Math.random() < .8);
+      if (E.length < n || bfs(n, E, 0).some(x => x < 0)) continue;
+      const deg = [...Array(n)].map((x, i) => E.filter(e => e[0] === i || e[1] === i).length), odd = [...Array(n).keys()].filter(i => deg[i] % 2);
+      const kind = odd.length === 0 ? "zero" : odd.length === 2 ? "two" : "many";
+      if (kind !== want && tries < 500) continue;
+      const nm = a => a.map(i => LET[i]).join(" or "), nmAr = a => a.map(i => LET[i]).join(" أو ");
+      const others = [...Array(n).keys()].filter(i => !odd.includes(i)), pair = shuffle(others.slice()).slice(0, 2).sort((a, b) => a - b);
+      let right, wrong;
+      if (kind === "two"){ right = {h:"Yes, but only if it starts at " + nm(odd)}; wrong = [{h:"Yes, from any lodge", tip:"Lodges " + nm(odd) + " have an odd number of bridges: the walk must start or end there.", tipAr:"الكوخان " + LTR(nmAr(odd)) + " عدد جسورهما فردي، فلا بد أن يبدأ المشي أو ينتهي عندهما."},
+        {h:"No, it is impossible", tip:"Only two lodges have an odd number of bridges, so it is possible: start at one of them.", tipAr:"كوخان فقط عدد جسورهما فردي، فالمشي ممكن إذا بدأ من أحدهما."},
+        {h:"Yes, but only if it starts at " + nm(pair), tip:"Count the bridges at " + nm(pair) + ": an even number. The start must be a lodge with an odd number.", tipAr:"عدد جسور " + LTR(nmAr(pair)) + " زوجي، والبداية يجب أن تكون من كوخ عدد جسوره فردي."}]; }
+      else if (kind === "zero"){ right = {h:"Yes, from any lodge (and it ends where it started)"}; wrong = [{h:"Yes, but only if it starts at " + nm(pair), tip:"Every lodge has an even number of bridges, so any lodge works.", tipAr:"كل كوخ عدد جسوره زوجي، فأي كوخ يصلح للبداية."},
+        {h:"No, it is impossible", tip:"No lodge has an odd number of bridges, so the walk is possible.", tipAr:"لا يوجد كوخ عدد جسوره فردي، فالمشي ممكن."},
+        {h:"Yes, but only if it starts at " + LET[0], tip:"Any lodge works when every lodge has an even number of bridges.", tipAr:"أي كوخ يصلح عندما يكون عدد جسور كل كوخ زوجيًا."}]; }
+      else { const two = odd.slice(0, 2); right = {h:"No, it is impossible"}; wrong = [{h:"Yes, from any lodge", tip:odd.length + " lodges have an odd number of bridges; a walk can only start at one and end at one.", tipAr:"عدد الأكواخ التي جسورها فردية " + LTR(odd.length) + "، والمشي يبدأ من واحد وينتهي في واحد فقط."},
+        {h:"Yes, but only if it starts at " + nm(two), tip:"There are " + odd.length + " odd lodges, not 2: the other odd lodges would be stuck.", tipAr:"الأكواخ الفردية " + LTR(odd.length) + " وليست 2، فالباقية ستبقى عالقة."},
+        {h:"Yes, but only if it starts at " + nm(pair), tip:"Count the bridges at each lodge: " + odd.length + " lodges are odd.", tipAr:"عُدّ جسور كل كوخ: " + LTR(odd.length) + " أكواخ عددها فردي."}]; }
+      const label = "Lodges " + LET.slice(0, n).split("").join(", ") + " joined by " + E.length + " bridges.";
+      return mcQ2({vis:{GL:GLy, E, deg, odd, kind}, text:'A beaver wants to walk along <b>every bridge exactly once</b>. It may pass through a lodge more than once.' + graphSVG(GLy, E, null, {label}) + '<b>Is it possible? If yes, where can it start?</b>',
+          ar:'يريد قندس أن يمشي على <b>كل جسر مرة واحدة بالضبط</b>، ويمكنه المرور بالكوخ أكثر من مرة. <b>هل هذا ممكن؟ وإن كان ممكنًا فمن أين يبدأ؟</b>',
+          hint:"Count the bridges at each lodge. A lodge with an odd number must be where the walk starts or ends.", hintAr:"عُدّ جسور كل كوخ. الكوخ الذي عدد جسوره فردي يجب أن يكون بداية المشي أو نهايته.",
+          why:'Bridges at each lodge: ' + deg.map((x, i) => LET[i] + " " + x).join(", ") + '. ' + (kind === "two" ? "Exactly two are odd (" + nm(odd) + "): start at one and finish at the other." : kind === "zero" ? "All are even: start anywhere and come back there." : odd.length + " are odd, but a walk has only one start and one end: <b>impossible</b>."),
+          whyAr:'عدد الجسور عند كل كوخ: ' + LTR(deg.map((x, i) => LET[i] + " " + x).join(", ")) + '. ' + (kind === "two" ? "كوخان فقط فرديان (" + LTR(nmAr(odd)) + "): ابدأ من أحدهما وانتهِ عند الآخر." : kind === "zero" ? "كلها زوجية: ابدأ من أي كوخ وستعود إليه." : LTR(odd.length) + " أكواخ فردية، والمشي له بداية واحدة ونهاية واحدة: <b>مستحيل</b>."),
+          ansText:right.h},
+        [right].concat(wrong));
+    }
+  },
+  /* jobs that can run at the same time: the longest chain decides */
+  schedule(L){
+    const n = L === "A" ? 4 : L === "B" ? 5 : 6;
+    for (let tries = 0; tries < 400; tries++){
+      const dur = Array.from({length:n}, () => rnd(1, 9)), deps = [...Array(n)].map(() => []);
+      for (let j = 1; j < n; j++){ const k = Math.random() < .25 ? 0 : rnd(1, Math.min(2, j)); deps[j] = shuffle([...Array(j).keys()]).slice(0, k).sort(); }
+      const ef = [], from = [];
+      for (let j = 0; j < n; j++){ let st = 0, f = -1; deps[j].forEach(i => { if (ef[i] > st){ st = ef[i]; f = i; } }); ef[j] = st + dur[j]; from[j] = f; }
+      const ans = Math.max(...ef), last = ef.indexOf(ans), chain = []; for (let j = last; j >= 0; j = from[j]) chain.unshift(j);
+      const sum = dur.reduce((a, b) => a + b, 0), mx = Math.max(...dur), withDeps = deps.filter(x => x.length).length;
+      if (chain.length < (L === "A" ? 2 : 3) || ans >= sum - (L === "A" ? 1 : 2) || ans <= mx + (L === "A" ? 0 : 2) || withDeps < (L === "A" ? 1 : L === "B" ? 2 : 3)) continue;
+      const J = LET.slice(0, n).split("");
+      const list = J.map((x, j) => '<li><b>' + x + '</b>: ' + dur[j] + ' min' + (deps[j].length ? ', after ' + deps[j].map(i => J[i]).join(" and ") : '') + '</li>').join("");
+      const listAr = J.map((x, j) => '<li>' + LTR(x) + ': ' + LTR(dur[j]) + ' دقائق' + (deps[j].length ? '، بعد ' + LTR(deps[j].map(i => J[i]).join(" و ")) : '') + '</li>').join("");
+      return {kind:"num", num:ans, ansText:String(ans), unit:"min", vis:{dur, deps, ef, from, chain},
+        text:'Beavers are building a dam. Each job takes the time shown, and some jobs can only start after others are finished (the arrows). Many beavers can work at the same time, one on each job.' + jobsSVG(dur, deps, null) + '<ul class="clues">' + list + '</ul><b>What is the shortest time to finish all the jobs?</b>',
+        ar:'القنادس تبني سدًّا. كل مهمة تستغرق الوقت المكتوب، وبعض المهام لا تبدأ إلا بعد انتهاء مهام أخرى (الأسهم). يمكن لقنادس كثيرة أن تعمل في الوقت نفسه، كل قندس في مهمة.<ul>' + listAr + '</ul><b>ما أقصر وقت لإنهاء كل المهام؟</b>',
+        hint:"Work out when each job can finish: its own time plus the latest finish of the jobs it waits for.", hintAr:"احسب متى تنتهي كل مهمة: وقتها هي + آخر وقت انتهاء للمهام التي تنتظرها.",
+        why:'Finish times: ' + J.map((x, j) => x + " " + ef[j]).join(", ") + '. The longest chain is ' + chain.map(j => J[j]).join(" → ") + ' (' + chain.map(j => dur[j]).join(" + ") + '), so everything is done after <b>' + ans + '</b> minutes.',
+        whyAr:'أوقات الانتهاء: ' + LTR(J.map((x, j) => x + " " + ef[j]).join(", ")) + '. أطول سلسلة ' + LTR(chain.map(j => J[j]).join(" → ") + " (" + chain.map(j => dur[j]).join(" + ") + ")") + '، فينتهي كل شيء بعد ' + LTR(ans) + ' دقيقة.',
+        diag:g => (g === sum ? "Jobs with no arrow between them can be done at the same time, so don't add everything." : g === mx ? "A job has to wait for the jobs before it: follow the arrows." : "")};
+    }
+  },
+  /* the best load for a boat */
+  knapsack(L){
+    const n = L === "A" ? 3 : L === "B" ? 4 : 5;
+    for (let tries = 0; tries < 600; tries++){
+      const its = shuffle(ITEMS.slice()).slice(0, n).map(x => ({k:x.k, en:x.en, w:rnd(1, 7), v:rnd(2, 12)}));
+      const W = L === "A" ? rnd(5, 8) : L === "B" ? rnd(7, 10) : rnd(10, 13), total = its.reduce((a, x) => a + x.w, 0);
+      if (total <= W + 2) continue;
+      let best = -1, bestSet = 0, ties = 0;
+      for (let m = 1; m < (1 << n); m++){ let w = 0, v = 0; its.forEach((x, i) => { if (m & (1 << i)){ w += x.w; v += x.v; } }); if (w > W) continue; if (v > best){ best = v; bestSet = m; ties = 0; } else if (v === best) ties++; }
+      if (ties || best <= 0 || bestSet === (bestSet & -bestSet) && L !== "A") continue;
+      let gw = 0, gv = 0; const greedy = [];
+      its.map((x, i) => i).sort((a, b) => its[b].v - its[a].v).forEach(i => { if (gw + its[i].w <= W){ gw += its[i].w; gv += its[i].v; greedy.push(i); } });
+      if (gv === best && L !== "A" && (L === "C" || Math.random() < .6)) continue;
+      const pickd = its.map((x, i) => i).filter(i => bestSet & (1 << i)), bw = pickd.reduce((a, i) => a + its[i].w, 0);
+      const cards = '<div class="items">' + its.map(x => '<span class="item"><span class="ic">' + PIC[x.k] + '</span><b>' + x.en + '</b><small>' + x.w + ' kg · ★ ' + x.v + '</small></span>').join("") + '</div>';
+      return {kind:"num", num:best, ansText:String(best), vis:{its, W, pickd, greedy, best, gv},
+        text:'A beaver\'s boat can carry at most <b>' + W + ' kg</b>. Each thing has a weight and is worth some stars.' + cards + '<b>What is the most stars the beaver can carry in one trip?</b>',
+        ar:'قارب القندس يحمل ' + LTR(W + " kg") + ' على الأكثر. لكل شيء وزن (' + LTR("kg") + ') وقيمة بالنجوم (' + LTR("★") + '). <b>ما أكبر عدد من النجوم يمكن أن يحمله في رحلة واحدة؟</b>',
+        hint:"Taking the most valuable thing first does not always work. Try a few combinations that fit and compare their stars.", hintAr:"أخذ الأغلى أولًا لا ينجح دائمًا. جرّب عدة مجموعات يناسب وزنها وقارن نجومها.",
+        why:'The best load is ' + pickd.map(i => its[i].en).join(" + ") + ': ' + bw + ' kg and ' + pickd.map(i => its[i].v).join(" + ") + ' = <b>' + best + '</b> stars.' + (gv < best ? ' Taking the most valuable first (' + greedy.map(i => its[i].en).join(", ") + ') gives only ' + gv + '.' : ''),
+        whyAr:'أفضل حمولة: ' + pickd.map(i => ITEMS_AR[its[i].k]).join(" + ") + '، وزنها ' + LTR(bw + " kg") + ' ونجومها ' + LTR(pickd.map(i => its[i].v).join(" + ") + " = " + best) + '.' + (gv < best ? ' أما أخذ الأغلى أولًا فيعطي ' + LTR(gv) + ' فقط.' : ''),
+        diag:g => (g === gv && gv < best ? "That is what you get by taking the most valuable first. Try other combinations." : g > best ? "Check the weight: that load is more than " + W + " kg." : "")};
+    }
+  }
+});
+
+/* ---- pictures used in the task texts ---- */
+const smTrace = (path, w, lang) => SM_ST[path[0]][lang] + w.split("").map((ch, i) => " –" + ch + "→ " + SM_ST[path[i + 1]][lang]).join("");
+function smSVG(N, dl, cur, used){
+  const P = N === 3 ? [[70, 222], [290, 222], [180, 100]] : [[76, 64], [284, 64], [284, 204], [76, 204]], cx = 180, cy = N === 3 ? 181 : 134, R = 27;
+  /* which way each colour's own loop points, so that it stays inside the picture and off the start arrow */
+  const LOOP = N === 3 ? [[-.6, 1], [.6, 1], [0, -1]] : [[-1, 1], null, null, null];
+  let s = "", labs = "";
+  const head = (x, y, ang) => '<path class="sm-head" d="M0 0L-11 -6L-11 6Z" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + (ang * 180 / Math.PI).toFixed(1) + ')"/>';
+  /* labels are placed where they do not cover another label or a colour */
+  const placed = [[P[0][0] - 46, P[0][1] - 12]];
+  const free = (x, y) => placed.every(([a, b]) => Math.abs(a - x) > 31 || Math.abs(b - y) > 23) && P.every(([a, b]) => Math.hypot(a - x, b - y) > R + 13) && x > 14 && x < 346;
+  const lab = (x, y, t) => { placed.push([x, y]); labs += '<g class="sm-lab"><rect x="' + (x - 14).toFixed(1) + '" y="' + (y - 11).toFixed(1) + '" width="28" height="20" rx="6"/>' + tx(x.toFixed(1), (y + 4).toFixed(1), t, "", "middle") + '</g>'; };
+  const edges = [];
+  for (let a = 0; a < N; a++){
+    const groups = {};
+    ["a", "b"].forEach(ch => { const b = dl[a][ch]; (groups[b] = groups[b] || []).push(ch); });
+    Object.keys(groups).forEach(bs => edges.push({a, b:+bs, t:groups[bs].join(", "), hot:!!(used && used.some(u => u[0] === a && u[1] === +bs))}));
+  }
+  edges.filter(e => e.a === e.b).forEach(e => {
+    const a = e.a;
+    let vx = P[a][0] - cx, vy = P[a][1] - cy;
+    if (LOOP[a]){ vx = LOOP[a][0]; vy = LOOP[a][1]; }
+    const L0 = Math.hypot(vx, vy), ux = vx / L0, uy = vy / L0, px = -uy, py = ux;
+    const x0 = P[a][0] + ux * R, y0 = P[a][1] + uy * R, c1x = x0 + ux * 46 + px * 30, c1y = y0 + uy * 46 + py * 30, c2x = x0 + ux * 46 - px * 30, c2y = y0 + uy * 46 - py * 30;
+    const sx = P[a][0] + (ux * .8 + px * .6) * R, sy = P[a][1] + (uy * .8 + py * .6) * R, ex = P[a][0] + (ux * .8 - px * .6) * R, ey = P[a][1] + (uy * .8 - py * .6) * R;
+    s += '<path class="sm-edge' + (e.hot ? " hot" : "") + '" d="M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '"/>';
+    s += head(ex, ey, Math.atan2(ey - c2y, ex - c2x));
+    lab(x0 + ux * 40, y0 + uy * 40, e.t);
+  });
+  /* straight-ish arrows: side ones first, then the diagonals, which have more room to move their label */
+  const diag = e => N === 4 && (e.a + 2) % 4 === e.b;
+  edges.filter(e => e.a !== e.b).sort((x, y) => diag(x) - diag(y)).forEach(e => {
+    const a = e.a, b = e.b;
+    const dx = P[b][0] - P[a][0], dy = P[b][1] - P[a][1], L0 = Math.hypot(dx, dy), ux = dx / L0, uy = dy / L0, px = -uy, py = ux, off = 22;
+    const x0 = P[a][0] + ux * R + px * 8, y0 = P[a][1] + uy * R + py * 8, x1 = P[b][0] - ux * R + px * 8, y1 = P[b][1] - uy * R + py * 8;
+    const qx = (x0 + x1) / 2 + px * off, qy = (y0 + y1) / 2 + py * off;
+    s += '<path class="sm-edge' + (e.hot ? " hot" : "") + '" d="M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' Q' + qx.toFixed(1) + ' ' + qy.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + '"/>';
+    s += head(x1, y1, Math.atan2(y1 - qy, x1 - qx));
+    const at = t => { const u = 1 - t; return [u * u * x0 + 2 * u * t * qx + t * t * x1 + px * 10, u * u * y0 + 2 * u * t * qy + t * t * y1 + py * 10]; };
+    const cands = [.5, .38, .62, .3, .7, .22, .78].map(at), pick = cands.find(([x, y]) => free(x, y)) || cands[0];
+    lab(pick[0], pick[1], e.t);
+  });
+  P.forEach(([x, y], i) => { s += '<g class="sm-st' + (i === cur ? " cur new" : "") + '"><circle cx="' + x + '" cy="' + y + '" r="' + R + '" style="fill:' + SM_ST[i].c + '"/>' + tx(x, y + 5, SM_ST[i].en, "", "middle") + '</g>'; });
+  s += '<path class="ln" d="M' + (P[0][0] - 60) + ' ' + P[0][1] + ' H' + (P[0][0] - R - 4) + '"/>' + '<path class="sm-head" d="M0 0L-11 -6L-11 6Z" transform="translate(' + (P[0][0] - R - 2) + ' ' + P[0][1] + ')"/>' + tx(P[0][0] - 62, P[0][1] - 8, "start", "vs", "start");
+  return '<div class="viz sm-viz"><svg viewBox="0 0 360 ' + (N === 3 ? 300 : 272) + '" role="img" aria-label="A machine with ' + N + ' colours and arrows labelled a and b.">' + s + labs + '</svg></div>';
+}
+function gateRules(C){
+  return '<div class="rulebox rule-l"><b>AND</b> gives power only if <b>both</b> wires coming in have power. <b>OR</b> gives power if <b>at least one</b> has power.' + (C.notZ || C.notG ? ' <b>NOT</b> flips it: power in → no power out, and no power in → power out.' : '') + '</div>';
+}
+/* the circuit; v = switch values to show the power flowing (or null) */
+function gateSVG(C, v, stage){
+  const val = v ? (() => { const a = GATE[C.g1].f(v[0], v[1]), b = C.notG ? !a : a, z = C.notZ ? !v[2] : v[2]; return {a, b, z, out:GATE[C.g2].f(b, z)}; })() : null;
+  const w = (d, on) => '<path class="wire' + (v ? (on ? " on" : " off") : "") + '" d="' + d + '"/>';
+  let s = "";
+  const st = stage == null ? 9 : stage;
+  s += w("M48 50 H96 V76 H118", v && v[0]) + w("M48 120 H96 V96 H118", v && v[1]);
+  s += C.notZ ? w("M48 196 H186", v && v[2]) + w("M216 196 H226 V150 H244", val && st >= 1 && val.z) : w("M48 196 H226 V150 H244", v && v[2]);
+  s += C.notG ? w("M180 86 H210 V94", val && st >= 1 && val.a) + w("M210 114 V126 H244", val && st >= 1 && val.b) : w("M180 86 H210 V126 H244", val && st >= 1 && val.a);
+  if (C.notG) s += '<rect class="gate not" x="196" y="94" width="30" height="20" rx="5"/>' + tx(211, 108, "NOT", "gt gs", "middle");
+  if (C.notZ) s += '<rect class="gate not" x="186" y="186" width="30" height="20" rx="5"/>' + tx(201, 200, "NOT", "gt gs", "middle");
+  s += '<rect class="gate" x="118" y="62" width="62" height="48" rx="10"/>' + tx(149, 92, C.g1, "gt", "middle");
+  s += '<rect class="gate" x="244" y="114" width="62" height="48" rx="10"/>' + tx(275, 144, C.g2, "gt", "middle");
+  s += w("M306 138 H330", val && st >= 2 && val.out) + '<circle class="lamp' + (val && st >= 2 ? (val.out ? " on new" : " off") : "") + '" cx="346" cy="138" r="15"/>' + tx(346, 172, "lamp", "vs", "middle");
+  [["X", 50], ["Y", 120], ["Z", 196]].forEach(([nm, y], i) => { s += '<circle class="swc' + (v ? (v[i] ? " on" : " off") : "") + '" cx="32" cy="' + y + '" r="15"/>' + tx(32, y + 5, nm, "gt", "middle") + (v ? tx(32, y - 20, onoff(v[i]), "vs", "middle") : ""); });
+  return '<div class="viz gate-viz"><svg viewBox="0 0 372 226" role="img" aria-label="Switches X and Y go into an ' + C.g1 + ' gate; its output' + (C.notG ? ' goes through NOT and' : '') + ' and switch Z' + (C.notZ ? ' (through NOT)' : '') + ' go into an ' + C.g2 + ' gate, which lights the lamp.">' + s + '</svg></div>';
+}
+function gateWhy(C, v, lang){
+  const a = GATE[C.g1].f(v[0], v[1]), b = C.notG ? !a : a, z = C.notZ ? !v[2] : v[2], out = GATE[C.g2].f(b, z);
+  if (lang === "en") return "X " + onoff(v[0]) + " and Y " + onoff(v[1]) + " into " + C.g1 + " → " + onoff(a) + (C.notG ? ", NOT → " + onoff(b) : "") + "; Z " + onoff(v[2]) + (C.notZ ? ", NOT → " + onoff(z) : "") + "; " + C.g2 + " → the lamp is <b>" + onoff(out) + "</b>.";
+  return LTR("X") + " " + onoffAr(v[0]) + " و" + LTR("Y") + " " + onoffAr(v[1]) + " في " + LTR(C.g1) + " ← " + onoffAr(a) + (C.notG ? "، ثم " + LTR("NOT") + " ← " + onoffAr(b) : "") + "؛ " + LTR("Z") + " " + onoffAr(v[2]) + (C.notZ ? "، ثم " + LTR("NOT") + " ← " + onoffAr(z) : "") + "؛ و" + LTR(C.g2) + " ← المصباح " + (out ? "مضاء" : "مطفأ") + ".";
+}
+/* the question tree; path = the answers taken so far (or null) */
+function treeSVG(tree, path){
+  const W = 400, nodes = [], edges = [];
+  const depth = t => t.box ? 0 : 1 + Math.max(depth(t.yes), depth(t.no)), D = depth(tree), H = 70 + D * 78;
+  const place = (t, x0, x1, lvl, hot) => {
+    const x = (x0 + x1) / 2, y = 30 + lvl * 78, id = nodes.length;
+    nodes.push({t, x, y, hot, lvl});
+    if (!t.box) ["yes", "no"].forEach((br, i) => {
+      const onPath = !!(hot && path && path[lvl] && (path[lvl][1] === (br === "yes")));
+      const cid = place(t[br], i ? x : x0, i ? x1 : x, lvl + 1, onPath);
+      edges.push({a:id, b:cid, br, hot:onPath});
+    });
+    return id;
+  };
+  const depthOf = nd => nd.lvl;
+  place(tree, 0, W, 0, !!path);
+  let s = "";
+  edges.forEach(e => { const A = nodes[e.a], B = nodes[e.b]; s += '<path class="tedge' + (e.hot ? " hot" : "") + '" d="M' + A.x + ' ' + (A.y + 16) + ' L' + B.x + ' ' + (B.y - 16) + '"/>' + tx((A.x + B.x) / 2 + (e.br === "yes" ? -14 : 14), (A.y + B.y) / 2 + 2, e.br, "vs", "middle"); });
+  nodes.forEach(nd => {
+    if (nd.t.box) s += '<g class="tbox' + (nd.hot && path && path.length === depthOf(nd) ? " hot new" : "") + '"><rect x="' + (nd.x - 23) + '" y="' + (nd.y - 16) + '" width="46" height="32" rx="6"/>' + tx(nd.x, nd.y + 5, "Box " + nd.t.box, "gt", "middle") + '</g>';
+    else s += '<g class="tq' + (nd.hot && path ? " hot" : "") + '"><rect x="' + (nd.x - 34) + '" y="' + (nd.y - 16) + '" width="68" height="32" rx="16"/>' + tx(nd.x, nd.y + 5, TQ[nd.t.q].s, "gt", "middle") + '</g>';
+  });
+  return '<div class="viz tree-viz"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="A tree of yes or no questions ending in numbered boxes.">' + s + '</svg></div>';
+}
+/* jobs and their arrows; ef = finish times to show (or null) */
+function jobsSVG(dur, deps, ef, hotChain){
+  const n = dur.length, lvl = [];
+  for (let j = 0; j < n; j++) lvl[j] = deps[j].length ? 1 + Math.max(...deps[j].map(i => lvl[i])) : 0;
+  const L0 = Math.max(...lvl) + 1, colW = 96, rows = {}, pos = [];
+  for (let j = 0; j < n; j++) rows[lvl[j]] = (rows[lvl[j]] || 0) + 1;
+  const maxCnt = Math.max(...Object.values(rows)), H = 30 + maxCnt * 58, seen = {};
+  for (let j = 0; j < n; j++){ const k = seen[lvl[j]] = (seen[lvl[j]] || 0) + 1, cnt = rows[lvl[j]]; pos[j] = [12 + lvl[j] * colW, 20 + (k - 1) * 58 + (maxCnt - cnt) * 29]; }
+  let s = "";
+  for (let j = 0; j < n; j++) deps[j].forEach(i => {
+    const hot = hotChain && hotChain.includes(i) && hotChain.includes(j) && hotChain.indexOf(j) === hotChain.indexOf(i) + 1;
+    const x0 = pos[i][0] + 74, y0 = pos[i][1] + 22, x1 = pos[j][0], y1 = pos[j][1] + 22;
+    s += '<path class="jarrow' + (hot ? " hot" : "") + '" d="M' + x0 + ' ' + y0 + ' C' + (x0 + 18) + ' ' + y0 + ' ' + (x1 - 18) + ' ' + y1 + ' ' + (x1 - 4) + ' ' + y1 + '"/><path class="sm-head" d="M0 0L-9 -5L-9 5Z" transform="translate(' + x1 + ' ' + y1 + ')"/>';
+  });
+  for (let j = 0; j < n; j++){
+    const [x, y] = pos[j], hot = hotChain && hotChain.includes(j);
+    s += '<g class="job' + (hot ? " hot" : "") + (ef && ef[j] != null ? " done" : "") + '"><rect x="' + x + '" y="' + y + '" width="74" height="44" rx="9"/>' + tx(x + 37, y + 19, LET[j], "gt", "middle") + tx(x + 37, y + 36, dur[j] + " min", "vs", "middle")
+      + (ef && ef[j] != null ? '<g class="new"><rect class="ftag" x="' + (x + 44) + '" y="' + (y - 13) + '" width="38" height="20" rx="8"/>' + tx(x + 63, y + 2, "@" + ef[j], "ftxt", "middle") + '</g>' : "") + '</g>';
+  }
+  return '<div class="viz jobs-viz"><svg viewBox="0 0 ' + (12 + L0 * colW) + ' ' + H + '" role="img" aria-label="Jobs ' + LET.slice(0, n).split("").join(", ") + ' with arrows showing which job must finish first.">' + s + '</svg></div>';
 }
 
 /* ---------- VISUAL STEPS ----------
@@ -1617,6 +2118,7 @@ function boardSVG(n, icons, opt){
   }
   if (tr.length) s += '<circle class="tdot" cx="' + cen(tr[0])[0] + '" cy="' + cen(tr[0])[1] + '" r="5"/>';
   if (opt.cur) s += '<g class="' + (opt.anim ? "new" : "") + '">' + icon("beaver", o + opt.cur[1] * z + 3, o + opt.cur[0] * z + 3, z - 9) + '</g>';
+  if (opt.cur && opt.dir != null){ const [x, y] = cen(opt.cur), a = [0, 90, 180, 270][opt.dir]; s += '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ')"><path class="robo" d="M0 -27L7 -16L-7 -16Z"/></g>'; }
   if (opt.cross){ const [x, y] = cen(opt.cross); s += '<path class="xmark new" d="M' + (x - 11) + ' ' + (y - 11) + 'l22 22M' + (x + 11) + ' ' + (y - 11) + 'l-22 22"/>'; }
   return svgS(W, W, s, opt.label || "A board of squares with the robot's path.");
 }
@@ -2020,6 +2522,132 @@ function rowCodes(rows, fmt){
     return fmt === "B" ? runs.map((v, i) => v ? v + (i % 2 ? "B" : "W") : "").filter(Boolean).join(" ") : runs.join(", "); });
 }
 
+/* ---------- VISUAL STEPS FOR THE NEW TASK TYPES ---------- */
+function stepsCondRobot(v){
+  const ic = Object.assign({}, v.icons); delete ic[v.s[0] + "," + v.s[1]];
+  const trail = [v.s.slice()], out = [{pic:boardSVG(v.n, ic, {trail, cur:v.s, dir:v.d0}), en:"Start on " + cellName(v.s[0], v.s[1]) + ", facing " + DIR_EN[v.d0] + ". Check the rule from the top every time.", ar:"ابدأ من " + LTR(cellName(v.s[0], v.s[1])) + " متّجهًا إلى " + DIR_AR[v.d0] + "، وطبّق القاعدة من أولها في كل مرة."}];
+  let moves = 0;
+  v.log.forEach(x => {
+    const moved = x.a === "move" || x.a === "right";
+    if (moved){ trail.push(x.pos.slice()); moves++; }
+    const nm = cellName(x.pos[0], x.pos[1]);
+    const en = x.a === "move" ? "The square in front is free: move to " + nm + " (move " + moves + ")." : x.a === "right" ? "The square on the right is free: turn right and move to " + nm + " (move " + moves + ")."
+      : x.a === "turnR" ? "Blocked in front: turn right. Now facing " + DIR_EN[x.d] + "." : "Right and front are blocked: turn left. Now facing " + DIR_EN[x.d] + ".";
+    const ar = x.a === "move" ? "الأمام فارغ: تقدّم إلى " + LTR(nm) + " (الحركة " + LTR(moves) + ")." : x.a === "right" ? "اليمين فارغ: استدر يمينًا وتقدّم إلى " + LTR(nm) + " (الحركة " + LTR(moves) + ")."
+      : x.a === "turnR" ? "الأمام مسدود: استدر يمينًا. الاتجاه الآن " + DIR_AR[x.d] + "." : "اليمين والأمام مسدودان: استدر يسارًا. الاتجاه الآن " + DIR_AR[x.d] + ".";
+    out.push({pic:boardSVG(v.n, ic, {trail:trail.slice(), cur:x.pos, dir:x.d, anim:moved ? 1 : 0}), en, ar});
+  });
+  const e = v.log[v.log.length - 1].pos;
+  out[out.length - 1].en += " That is the last move: <b>" + cellName(e[0], e[1]) + "</b>.";
+  return out;
+}
+function stepsMachineSM(v){
+  const w = v.right, path = [0]; let s = 0;
+  for (const ch of w){ s = v.dl[s][ch]; path.push(s); }
+  const line = i => '<div class="codeline" dir="ltr">' + w.split("").map((ch, k) => '<span class="' + (k === i ? "hl" : k < i ? "done" : "") + '">' + ch + '</span>').join("") + '</div>';
+  const out = [{pic:smSVG(v.N, v.dl, 0, []) + line(-1), en:"Start on " + SM_ST[0].en + ".", ar:"ابدأ من " + SM_ST[0].ar + "."}];
+  const used = [];
+  w.split("").forEach((ch, i) => { used.push([path[i], path[i + 1]]); out.push({pic:smSVG(v.N, v.dl, path[i + 1], used.slice(-1)) + line(i), en:"Read “" + ch + "”: " + SM_ST[path[i]].en + " → " + SM_ST[path[i + 1]].en + ".", ar:"اقرأ «" + LTR(ch) + "»: " + SM_ST[path[i]].ar + " ← " + SM_ST[path[i + 1]].ar + "."}); });
+  out[out.length - 1].en += " The machine ends on <b>" + SM_ST[path[path.length - 1]].en + "</b>.";
+  return out;
+}
+function stepsGates(v){
+  const C = v.C;
+  if (!v.count) return [
+    {pic:gateSVG(C, v.v, 0), en:"Set the switches: X " + onoff(v.v[0]) + ", Y " + onoff(v.v[1]) + ", Z " + onoff(v.v[2]) + ". Yellow wires have power.", ar:"اضبط المفاتيح: " + LTR("X") + " " + onoffAr(v.v[0]) + "، " + LTR("Y") + " " + onoffAr(v.v[1]) + "، " + LTR("Z") + " " + onoffAr(v.v[2]) + ". الأسلاك الصفراء فيها كهرباء."},
+    {pic:gateSVG(C, v.v, 1), en:"First gate (" + C.g1 + "): " + (GATE[C.g1].f(v.v[0], v.v[1]) ? "power out." : "no power out.") + (C.notG || C.notZ ? " NOT flips its wire." : ""), ar:"البوابة الأولى (" + LTR(C.g1) + "): " + (GATE[C.g1].f(v.v[0], v.v[1]) ? "تخرج كهرباء." : "لا تخرج كهرباء.") + (C.notG || C.notZ ? " و" + LTR("NOT") + " تعكس سلكها." : "")},
+    {pic:gateSVG(C, v.v, 2), en:"Second gate (" + C.g2 + "): the lamp is <b>on</b>.", ar:"البوابة الثانية (" + LTR(C.g2) + "): المصباح <b>مضاء</b>."},
+    {pic:gateSVG(C, v.wrong[0], 2), en:"Compare a wrong choice: X " + onoff(v.wrong[0][0]) + ", Y " + onoff(v.wrong[0][1]) + ", Z " + onoff(v.wrong[0][2]) + " leaves the lamp off.", ar:"قارن بخيار خطأ: هذا الوضع يُبقي المصباح مطفأ."}];
+  const rows = []; for (let m = 0; m < 8; m++) rows.push([!!(m & 4), !!(m & 2), !!(m & 1)]);
+  const f = r => { const a = GATE[C.g1].f(r[0], r[1]), b = C.notG ? !a : a, z = C.notZ ? !r[2] : r[2]; return GATE[C.g2].f(b, z); };
+  const tbl = upto => '<table class="qtable st-table tt"><tr><th>X</th><th>Y</th><th>Z</th><th>lamp</th></tr>' + rows.map((r, i) => '<tr class="' + (i < upto ? (f(r) ? "lit" : "") : "dim") + '"><td>' + r.map(b => b ? 1 : 0).join('</td><td>') + '</td><td>' + (i < upto ? (f(r) ? "💡" : "–") : "") + '</td></tr>').join("") + '</table>';
+  const out = [{pic:gateSVG(C, null), en:"List all 8 settings (1 = on) and work out the lamp for each.", ar:"اكتب الأوضاع الثمانية (1 = مُشغَّل) واحسب المصباح لكل وضع."}];
+  for (let k = 2; k <= 8; k += 2){
+    const lit = rows.slice(0, k).filter(f).length;
+    out.push(k < 8 ? {pic:tbl(k), en:"Settings 1–" + k + ": the lamp is on " + lit + " time" + (lit === 1 ? "" : "s") + " so far.", ar:"الأوضاع " + LTR("1–" + k) + ": أضاء المصباح " + LTR(lit) + " مرات حتى الآن."}
+      : {pic:tbl(k), en:"All 8 settings: the lamp is on in <b>" + lit + "</b> of them.", ar:"الأوضاع الثمانية كلها: يضيء المصباح في " + LTR(lit) + " منها."});
+  }
+  return out;
+}
+function stepsTree(v){
+  const path = []; let nd = v.tree;
+  const toy = '<div class="toyline">' + toySVG(v.toy, 46) + '<span>' + toyName(v.toy) + '</span></div>';
+  const out = [{pic:toy + treeSVG(v.tree, []), en:"Start at the top with the " + toyName(v.toy) + ".", ar:"ابدأ من الأعلى مع " + toyNameAr(v.toy) + "."}];
+  while (!nd.box){ const yes = TQ[nd.q].f(v.toy); path.push([nd.q, yes]); out.push({pic:toy + treeSVG(v.tree, path.slice()), en:TQ[nd.q].en + " " + (yes ? "Yes" : "No") + ": go down the “" + (yes ? "yes" : "no") + "” branch.", ar:TQ[nd.q].ar + " " + (yes ? "نعم" : "لا") + "، فانزل في فرع «" + (yes ? "نعم" : "لا") + "»."}); nd = yes ? nd.yes : nd.no; }
+  out[out.length - 1].en += " It lands in <b>Box " + nd.box + "</b>.";
+  out[out.length - 1].ar += " فيصل إلى الصندوق " + LTR(nd.box) + ".";
+  return out;
+}
+function paritySVG(g, mode, fr, fc){
+  const m = g.length, z = 34, o = 8;
+  const rows = g.map(r => r.reduce((a, b) => a + b, 0)), cols = g[0].map((x, c) => g.reduce((a, r) => a + r[c], 0));
+  let s = "";
+  g.forEach((row, r) => row.forEach((b, c) => {
+    const mark = (mode >= 1 && r === fr) || (mode >= 2 && c === fc);
+    s += '<rect class="' + (b ? "px-on" : "px-off2") + (mark ? " pline" : "") + (mode >= 3 && r === fr && c === fc ? " pfound new" : "") + '" x="' + (o + c * z) + '" y="' + (o + r * z) + '" width="' + (z - 4) + '" height="' + (z - 4) + '" rx="4"/>';
+  }));
+  if (mode >= 1) rows.forEach((k, r) => { s += tx(o + m * z + 14, o + r * z + 21, k, "ptag" + (k % 2 ? " odd" : ""), "middle"); });
+  if (mode >= 2) cols.forEach((k, c) => { s += tx(o + c * z + 15, o + m * z + 18, k, "ptag" + (k % 2 ? " odd" : ""), "middle"); });
+  if (mode >= 3) s += '<rect class="pring new" x="' + (o + fc * z - 4) + '" y="' + (o + fr * z - 4) + '" width="' + (z + 4) + '" height="' + (z + 4) + '" rx="7"/>';
+  return svgS(o + m * z + 32, o + m * z + 28, s, "The cards with the number of black cards in each row and column.");
+}
+function stepsParity(v){
+  const rows = v.g.map(r => r.reduce((a, b) => a + b, 0)), cols = v.g[0].map((x, c) => v.g.reduce((a, r) => a + r[c], 0));
+  return [
+    {pic:paritySVG(v.g, 0), en:"Every row and column started with an even number of black cards.", ar:"كل صف وعمود كان فيه عدد زوجي من البطاقات السوداء."},
+    {pic:paritySVG(v.g, 1, v.fr, v.fc), en:"Count each row: row " + (v.fr + 1) + " has " + rows[v.fr] + ", an odd number.", ar:"عُدّ كل صف: الصف " + LTR(v.fr + 1) + " فيه " + LTR(rows[v.fr]) + "، عدد فردي."},
+    {pic:paritySVG(v.g, 2, v.fr, v.fc), en:"Count each column: column " + (v.fc + 1) + " has " + cols[v.fc] + ", an odd number.", ar:"عُدّ كل عمود: العمود " + LTR(v.fc + 1) + " فيه " + LTR(cols[v.fc]) + "، عدد فردي."},
+    {pic:paritySVG(v.g, 3, v.fr, v.fc), en:"The flipped card is where the odd row and the odd column cross: <b>row " + (v.fr + 1) + ", column " + (v.fc + 1) + "</b>.", ar:"البطاقة المقلوبة عند تقاطع الصف الفردي والعمود الفردي: الصف " + LTR(v.fr + 1) + " والعمود " + LTR(v.fc + 1) + "."}];
+}
+/* an Euler walk (Hierholzer), from a given start */
+function eulerWalk(n, E, start){
+  const used = E.map(() => false), adjL = adj(n, E), stack = [start], walk = [];
+  while (stack.length){ const x = stack[stack.length - 1], nxt = adjL[x].find(([y, i]) => !used[i]); if (nxt){ used[nxt[1]] = true; stack.push(nxt[0]); } else walk.push(stack.pop()); }
+  return walk.reverse();
+}
+function stepsEuler(v){
+  const n = v.GL.p.length, tags = {}; v.deg.forEach((d, i) => { tags[i] = d; });
+  const fill = {}; v.odd.forEach(i => { fill[i] = "#FFB3C1"; });
+  const out = [
+    {pic:graphSVG(v.GL, v.E, null, {tags, small:true, label:"The number of bridges at each lodge."}), en:"Count the bridges at each lodge.", ar:"عُدّ الجسور عند كل كوخ."},
+    {pic:graphSVG(v.GL, v.E, null, {tags, fill, small:true, label:"Lodges with an odd number of bridges in pink."}), en:v.odd.length ? "Odd numbers (pink): " + v.odd.map(i => LET[i]).join(", ") + ". Each time you pass through a lodge you use 2 bridges, so an odd lodge must be a start or an end." : "Every lodge has an even number: each visit uses one bridge in and one bridge out.", ar:v.odd.length ? "الأعداد الفردية (بالوردي): " + LTR(v.odd.map(i => LET[i]).join(", ")) + ". كل مرور بكوخ يستعمل جسرين، فالكوخ الفردي لا بد أن يكون بداية أو نهاية." : "كل كوخ عدد جسوره زوجي: كل زيارة تستعمل جسر دخول وجسر خروج."}];
+  if (v.kind === "many"){ out.push({pic:graphSVG(v.GL, v.E, null, {tags, fill, small:true, label:"Too many odd lodges."}), en:v.odd.length + " odd lodges, but a walk has only one start and one end: <b>impossible</b>.", ar:LTR(v.odd.length) + " أكواخ فردية، والمشي له بداية واحدة ونهاية واحدة: <b>مستحيل</b>."}); return out; }
+  const walk = eulerWalk(n, v.E, v.kind === "two" ? v.odd[0] : 0), per = Math.ceil((walk.length - 1) / 5);
+  for (let k = per; k < walk.length - 1 + per; k += per){
+    const part = walk.slice(0, Math.min(k, walk.length - 1) + 1), hl = part.slice(1).map((y, i) => edgeIdx(v.E, part[i], y));
+    out.push({pic:graphSVG(v.GL, v.E, null, {hl, path:part, fill, small:true, label:"The walk so far."}), en:"The walk: " + part.map(i => LET[i]).join(" → ") + (part.length === walk.length ? ". Every bridge, once each." : " …"), ar:(part.length === walk.length ? "مشى على كل جسر مرة واحدة: " : "المشي حتى الآن: ") + LTR(part.map(i => LET[i]).join(" → ") + (part.length === walk.length ? "" : " …"))});
+  }
+  return out;
+}
+function stepsSchedule(v){
+  const n = v.dur.length, J = LET.slice(0, n).split(""), ef = Array(n).fill(null);
+  const out = [{pic:jobsSVG(v.dur, v.deps, ef), en:"Work out when each job finishes, from left to right.", ar:"احسب متى تنتهي كل مهمة، من اليسار إلى اليمين."}];
+  for (let j = 0; j < n; j++){
+    ef[j] = v.ef[j];
+    const start = v.ef[j] - v.dur[j];
+    out.push({pic:jobsSVG(v.dur, v.deps, ef.slice()), en:J[j] + (v.deps[j].length ? " waits for " + v.deps[j].map(i => J[i] + " (" + v.ef[i] + ")").join(" and ") + ", starts at " + start : " starts at 0") + " and finishes at " + start + " + " + v.dur[j] + " = " + v.ef[j] + ".",
+      ar:LTR(J[j]) + (v.deps[j].length ? " تنتظر " + LTR(v.deps[j].map(i => J[i] + " (" + v.ef[i] + ")").join(" و ")) + "، فتبدأ عند " + LTR(start) : " تبدأ عند 0") + " وتنتهي عند " + LTR(start + " + " + v.dur[j] + " = " + v.ef[j]) + "."});
+  }
+  const ans = Math.max(...v.ef);
+  out.push({pic:jobsSVG(v.dur, v.deps, ef, v.chain), en:"The latest finish is " + ans + ": the chain " + v.chain.map(j => J[j]).join(" → ") + " decides. Answer: <b>" + ans + "</b> minutes.", ar:"آخر انتهاء عند " + LTR(ans) + ": السلسلة " + LTR(v.chain.map(j => J[j]).join(" → ")) + " هي التي تحدد. الجواب " + LTR(ans) + " دقيقة."});
+  return out;
+}
+function loadHTML(its, chosen, W){
+  const w = chosen.reduce((a, i) => a + its[i].w, 0), v = chosen.reduce((a, i) => a + its[i].v, 0);
+  return '<div class="items">' + its.map((x, i) => '<span class="item' + (chosen.includes(i) ? " in" : "") + '"><span class="ic">' + PIC[x.k] + '</span><b>' + x.en + '</b><small>' + x.w + ' kg · ★ ' + x.v + '</small></span>').join("") + '</div>'
+    + '<div class="loadbar" dir="ltr"><span style="width:' + Math.min(100, w / W * 100) + '%"></span><b>' + w + ' / ' + W + ' kg · ★ ' + v + '</b></div>';
+}
+function stepsKnapsack(v){
+  const out = [{pic:loadHTML(v.its, [], v.W), en:"The boat carries at most " + v.W + " kg.", ar:"القارب يحمل " + LTR(v.W + " kg") + " على الأكثر."}];
+  if (v.gv < v.best) out.push({pic:loadHTML(v.its, v.greedy, v.W), en:"Trap: taking the most valuable things first gives only ★ " + v.gv + ".", ar:"فخ: أخذ الأغلى أولًا يعطي " + LTR(v.gv) + " نجمة فقط."});
+  out.push({pic:loadHTML(v.its, v.pickd, v.W), en:"Try other loads that fit. The best is " + v.pickd.map(i => v.its[i].en).join(" + ") + ": <b>★ " + v.best + "</b>.", ar:"جرّب حمولات أخرى يناسب وزنها. الأفضل: " + v.pickd.map(i => ITEMS_AR[v.its[i].k]).join(" + ") + "، ومجموع نجومها " + LTR(v.best) + "."});
+  out[out.length - 1].en = out[out.length - 1].en.replace("<b>★ " + v.best + "</b>", "<b>" + v.best + "</b> stars");
+  return out;
+}
+Object.assign(STEPB, {
+  condRobot:stepsCondRobot, stateMachine:stepsMachineSM, gates:stepsGates, decisionTree:stepsTree, parity:stepsParity, euler:stepsEuler, schedule:stepsSchedule, knapsack:stepsKnapsack
+});
+
 /* ---------- LESSON CARDS (English, then Arabic) ---------- */
 function cardsHTML(vals, bits, live){
   return '<div class="cards" role="group" aria-label="Binary cards">' + vals.map((v, i) => {
@@ -2064,6 +2692,38 @@ const LX = {
   swaps:() => stepper(stepsSwaps([3, 1, 2]), {title:WX}),
   guess:() => stepper(stepsGuess(100), {title:WX})
 };
+/* fixed examples for the new kinds */
+function ruleRun(n, rocks, s, d, K){
+  const free = p => p[0] >= 0 && p[1] >= 0 && p[0] < n && p[1] < n && !rocks.has(p.join(","));
+  let pos = s.slice(), moves = 0; const log = [];
+  while (moves < K && log.length < 14){ const a = [pos[0] + DV4[d][0], pos[1] + DV4[d][1]]; if (free(a)){ pos = a; moves++; log.push({a:"move", pos:pos.slice(), d}); } else { d = (d + 1) % 4; log.push({a:"turnR", pos:pos.slice(), d}); } }
+  return log;
+}
+function schedRun(dur, deps){
+  const ef = [], from = [];
+  dur.forEach((x, j) => { let st = 0, f = -1; deps[j].forEach(i => { if (ef[i] > st){ st = ef[i]; f = i; } }); ef[j] = st + x; from[j] = f; });
+  const last = ef.indexOf(Math.max(...ef)), chain = []; for (let j = last; j >= 0; j = from[j]) chain.unshift(j);
+  return {dur, deps, ef, from, chain};
+}
+Object.assign(LX, {
+  rules:() => { const rocks = new Set(["0,3", "3,2"]), icons = {"0,3":"rock", "3,2":"rock", "0,0":"beaver"}; return stepper(stepsCondRobot({n:4, icons, s:[0, 0], d0:1, log:ruleRun(4, rocks, [0, 0], 1, 5)}), {title:WX}); },
+  machine2:() => stepper(stepsMachineSM({N:3, dl:[{a:1, b:0}, {a:2, b:0}, {a:2, b:1}], right:"aaba"}), {title:WX}),
+  gates:() => stepper(stepsGates({C:{g1:"AND", g2:"OR", notZ:false, notG:false}, v:[true, true, false], wrong:[[true, false, false]]}), {title:WX}),
+  tree:() => stepper(stepsTree({tree:{q:"red", yes:{q:"round", yes:{box:1}, no:{box:2}}, no:{q:"big", yes:{box:3}, no:{box:4}}}, toy:{sh:"sq", col:"blue", sz:"big"}}), {title:WX}),
+  parity:() => { const g = [[1, 0, 1, 0], [0, 1, 1, 0], [1, 1, 1, 1], [0, 0, 1, 1]]; g[1][2] ^= 1; return stepper(stepsParity({g, fr:1, fc:2}), {title:WX}); },
+  euler:() => { const deg = [...Array(6)].map((x, i) => GL6.e.filter(e => e[0] === i || e[1] === i).length), odd = [...Array(6).keys()].filter(i => deg[i] % 2); return stepper(stepsEuler({GL:GL6, E:GL6.e, deg, odd, kind:odd.length === 0 ? "zero" : odd.length === 2 ? "two" : "many"}), {title:WX}); },
+  sched:() => stepper(stepsSchedule(schedRun([3, 4, 2, 5, 2], [[], [], [0], [0, 1], [2, 3]])), {title:WX}),
+  sched2:() => {
+    const v = schedRun([2, 6, 3, 1, 4, 2], [[], [], [0], [0], [2, 3], [1, 4]]), f = schedRun([2, 6, 3, 1, 3, 2], v.deps);
+    return stepper([
+      {pic:jobsSVG(v.dur, v.deps, v.ef), en:"Each job's finish time is at its top right: A 2, B 6, C 5, D 3, E 9, F 11.", ar:"وقت انتهاء كل مهمة أعلاها: " + LTR("A 2, B 6, C 5, D 3, E 9, F 11") + "."},
+      {pic:jobsSVG(v.dur, v.deps, v.ef, v.chain), en:"The chain A → C → E → F takes 2 + 3 + 4 + 2 = 11 minutes. Everything is done at <b>11</b>.", ar:"السلسلة " + LTR("A → C → E → F") + " تستغرق " + LTR("2 + 3 + 4 + 2 = 11") + " دقيقة، فينتهي كل شيء عند " + LTR(11) + "."},
+      {pic:jobsSVG(v.dur, v.deps, v.ef, v.chain), en:"Not the sum of all the jobs (18 minutes), and not the longest job alone (B, 6 minutes).", ar:"ليس مجموع كل المهام (" + LTR(18) + " دقيقة)، ولا أطول مهمة وحدها (" + LTR("B") + "، " + LTR(6) + " دقائق)."},
+      {pic:jobsSVG(f.dur, f.deps, f.ef, f.chain), en:"Make E (on the chain) 1 minute faster: everything ends at 10. Making B faster would change nothing.", ar:"سرّع " + LTR("E") + " (في السلسلة) دقيقة واحدة: ينتهي الكل عند " + LTR(10) + ". أما تسريع " + LTR("B") + " فلا يغيّر شيئًا."}
+    ], {title:WX});
+  },
+  pack:() => { const its = [{k:"log", en:"log", w:6, v:10}, {k:"fish", en:"fish", w:4, v:7}, {k:"stone", en:"stone", w:4, v:7}, {k:"berry", en:"berries", w:2, v:3}]; return stepper(stepsKnapsack({its, W:8, pickd:[1, 2], greedy:[0, 3], best:14, gv:13}), {title:WX}); }
+});
 const LESSONS = [
   [
     {t:"Algorithms: exact steps", tAr:"الخوارزمية: خطوات دقيقة",
@@ -2078,7 +2738,10 @@ const LESSONS = [
     {t:"Turns and debugging", tAr:"الدوران وتصحيح الأخطاء",
      b:"Some robots use <b>F</b> (forward), <b>R</b> (turn right) and <b>L</b> (turn left). Turning does not move the robot; it changes where “forward” points. To check a program (<b>debugging</b>), trace it and stop at the first step that goes wrong: off the board or onto a rock.",
      bAr:"بعض الروبوتات تستخدم " + LTR("F") + " (للأمام) و" + LTR("R") + " (دوران لليمين) و" + LTR("L") + " (دوران لليسار). الدوران لا يحرّك الروبوت، بل يغيّر اتجاه «الأمام». ولتصحيح البرنامج تتبّعه وتوقّف عند أول خطوة خطأ: خروج من اللوحة أو اصطدام بصخرة.",
-     ex:{h:"Example", q:"Facing up, the robot runs Repeat 4 × [F R].", steps:["Each round: one square forward, then a quarter turn right.", "After 4 rounds it has gone around a small square.", "It is back where it started, facing up again."]}, viz:LX.turtle}
+     ex:{h:"Example", q:"Facing up, the robot runs Repeat 4 × [F R].", steps:["Each round: one square forward, then a quarter turn right.", "After 4 rounds it has gone around a small square.", "It is back where it started, facing up again."]}, viz:LX.turtle},
+    {t:"Rules: if … otherwise …", tAr:"القواعد: إذا … وإلا …",
+     b:"Some robots don't get a list of moves: they get a <b>rule</b> to check again and again, like “If the square in front is free, move forward; otherwise turn right.” Always check the rule from the top, keep track of which way the robot faces, and count only real moves.",
+     bAr:"بعض الروبوتات لا تأخذ قائمة حركات بل <b>قاعدة</b> تفحصها مرة بعد مرة، مثل: «إذا كان الأمام فارغًا تقدّم، وإلا استدر يمينًا». افحص القاعدة من أولها كل مرة، وتابع اتجاه الروبوت، وعُدّ الحركات الحقيقية فقط.", viz:LX.rules}
   ],
   [
     {t:"Repeating patterns", tAr:"الأنماط المتكررة",
@@ -2093,7 +2756,10 @@ const LESSONS = [
     {t:"Growing patterns", tAr:"الأنماط المتنامية",
      b:"Count each stage and look at the <b>difference</b>. If it adds the same amount each time, stage n = first stage + (n − 1) × amount. If the amount grows (1, 2, 3, …), add them up: 1 + 2 + … + n.",
      bAr:"عُدّ كل مرحلة وانظر إلى <b>الفرق</b>. إذا كانت تزيد المقدار نفسه فالمرحلة n = المرحلة الأولى + " + LTR("(n − 1)") + " × المقدار. وإذا كان المقدار يكبر (1، 2، 3، …) فاجمعها: " + LTR("1 + 2 + … + n") + ".",
-     ex:{h:"Example", q:"Stages: 4, 7, 10, … How many in stage 10?", steps:["It adds 3 each time.", "Stage 10 = 4 + 9 × 3 = 31."]}, viz:LX.grow}
+     ex:{h:"Example", q:"Stages: 4, 7, 10, … How many in stage 10?", steps:["It adds 3 each time.", "Stage 10 = 4 + 9 × 3 = 31."]}, viz:LX.grow},
+    {t:"State machines", tAr:"آلات الحالات",
+     b:"A <b>state machine</b> is always in one state (here, a colour). Each letter it reads moves it along the arrow with that letter. To find where a word ends, put your finger on the start and follow one arrow per letter. A machine like this can check passwords or run a traffic light.",
+     bAr:"<b>آلة الحالات</b> تكون دائمًا في حالة واحدة (هنا لون). كل حرف تقرؤه ينقلها على السهم الذي يحمل ذلك الحرف. لتعرف أين تنتهي الكلمة ضع إصبعك على البداية واتبع سهمًا لكل حرف. آلات كهذه تفحص كلمات المرور وتشغّل إشارات المرور.", viz:LX.machine2}
   ],
   [
     {t:"If… then…", tAr:"إذا… فإن…",
@@ -2106,7 +2772,13 @@ const LESSONS = [
     {t:"Balances", tAr:"الموازين",
      b:"A level balance means both sides weigh the same, so you can <b>swap</b> one side for the other. If 1 log = 2 stones and 1 stone = 3 fish, then 1 log = 2 × 3 = 6 fish.",
      bAr:"الميزان المتوازن يعني أن الطرفين متساويان، فيمكنك <b>استبدال</b> أحدهما بالآخر. إذا كان الجذع = حجرين والحجر = 3 سمكات فالجذع = " + LTR("2 × 3 = 6") + " سمكات.",
-     viz:LX.scale}
+     viz:LX.scale},
+    {t:"Logic gates", tAr:"البوابات المنطقية",
+     b:"Computers are built from <b>gates</b>. <b>AND</b> gives power only if both inputs have power; <b>OR</b> if at least one has; <b>NOT</b> flips it. Work through a circuit one gate at a time, from the switches to the lamp. To count settings, list all of them: with 3 switches there are 2 × 2 × 2 = 8.",
+     bAr:"الحاسوب مبني من <b>بوابات</b>. " + LTR("AND") + " تعطي كهرباء فقط إذا وصلتها من المدخلين، و" + LTR("OR") + " إذا وصلتها من واحد على الأقل، و" + LTR("NOT") + " تعكسها. احسب الدائرة بوابة بوابة من المفاتيح إلى المصباح. ولعدّ الأوضاع اكتبها كلها: مع 3 مفاتيح يوجد " + LTR("2 × 2 × 2 = 8") + " أوضاع.", viz:LX.gates},
+    {t:"Question trees", tAr:"أشجار الأسئلة",
+     b:"A <b>question tree</b> sorts things with yes/no questions: start at the top, answer, and follow that branch until you reach a box. Going the other way, start at a box and climb up to see which answers lead there.",
+     bAr:"<b>شجرة الأسئلة</b> تفرز الأشياء بأسئلة نعم/لا: ابدأ من الأعلى، وأجب، واتبع الفرع حتى تصل إلى صندوق. وبالعكس: ابدأ من الصندوق واصعد لترى أي إجابات تؤدي إليه.", viz:LX.tree}
   ],
   [
     {t:"Binary: two states", tAr:"النظام الثنائي: حالتان",
@@ -2119,7 +2791,10 @@ const LESSONS = [
      ex:{h:"Example", q:"Shift 2: how is CODE written?", steps:["C → E, O → Q, D → F, E → G", "CODE is written EQFG."]}, viz:LX.cipher},
     {t:"Pictures as numbers", tAr:"الصور كأعداد",
      b:"A screen picture is a grid of <b>pixels</b>. Instead of listing every pixel, we can write how many of each colour come in a row: “1, 3, 1” means 1 white, 3 black, 1 white. This makes the file shorter (<b>compression</b>).",
-     bAr:"صورة الشاشة شبكة من <b>البكسلات</b>. بدل كتابة كل بكسل نكتب كم بكسل من كل لون متتالٍ: " + LTR("1, 3, 1") + " تعني أبيض واحد، ثم 3 سوداء، ثم أبيض واحد. هذا يجعل الملف أصغر (<b>الضغط</b>).", viz:LX.pixel}
+     bAr:"صورة الشاشة شبكة من <b>البكسلات</b>. بدل كتابة كل بكسل نكتب كم بكسل من كل لون متتالٍ: " + LTR("1, 3, 1") + " تعني أبيض واحد، ثم 3 سوداء، ثم أبيض واحد. هذا يجعل الملف أصغر (<b>الضغط</b>).", viz:LX.pixel},
+    {t:"Finding a mistake: parity", tAr:"اكتشاف الخطأ: التكافؤ",
+     b:"When data is sent, computers add an extra <b>check bit</b> so that every row and column has an even number of 1s (black cards). If one card flips, exactly one row and one column become odd: the flipped card is where they cross.",
+     bAr:"عند إرسال البيانات يضيف الحاسوب <b>بت فحص</b> ليكون في كل صف وعمود عدد زوجي من الواحدات (البطاقات السوداء). إذا انقلبت بطاقة صار صف واحد وعمود واحد فرديين، والبطاقة المقلوبة عند تقاطعهما.", viz:LX.parity}
   ],
   [
     {t:"Fewest steps", tAr:"أقل عدد من الخطوات",
@@ -2131,7 +2806,10 @@ const LESSONS = [
      viz:LX.dijkstra},
     {t:"Colouring and connecting", tAr:"التلوين والربط",
      b:"<b>Colouring:</b> neighbours need different colours. Dots that are all joined to each other each need their own colour. <b>Connecting:</b> to join everything as cheaply as possible, take the cheapest line, then the next cheapest, and skip any line that closes a loop.",
-     bAr:"<b>التلوين:</b> المتجاوران يحتاجان لونين مختلفين، والنقاط المتصلة كلها ببعض تحتاج كل منها لونًا خاصًا. <b>الربط:</b> لربط الكل بأقل تكلفة خذ أرخص خط ثم الذي يليه، وتجاوز أي خط يصنع دائرة.", viz:LX.kruskal}
+     bAr:"<b>التلوين:</b> المتجاوران يحتاجان لونين مختلفين، والنقاط المتصلة كلها ببعض تحتاج كل منها لونًا خاصًا. <b>الربط:</b> لربط الكل بأقل تكلفة خذ أرخص خط ثم الذي يليه، وتجاوز أي خط يصنع دائرة.", viz:LX.kruskal},
+    {t:"Every bridge once", tAr:"كل جسر مرة واحدة",
+     b:"To walk over every bridge exactly once, count the bridges at each lodge. Passing through a lodge uses 2 bridges, so an <b>odd</b> lodge must be the start or the end. 0 odd lodges: start anywhere. 2 odd lodges: start at one of them. More than 2: impossible.",
+     bAr:"للمشي على كل جسر مرة واحدة عُدّ جسور كل كوخ. المرور بكوخ يستعمل جسرين، فالكوخ <b>الفردي</b> لا بد أن يكون بداية أو نهاية. لا أكواخ فردية: ابدأ من أي مكان. كوخان فرديان: ابدأ من أحدهما. أكثر من اثنين: مستحيل.", viz:LX.euler}
   ],
   [
     {t:"Piles and lines", tAr:"الكومة والطابور",
@@ -2144,6 +2822,17 @@ const LESSONS = [
     {t:"Searching fast", tAr:"البحث السريع",
      b:"To find a number from 1 to 100 with “higher / lower” answers, always guess the <b>middle</b>. Each guess removes half: 100 → 50 → 25 → 12 → 6 → 3 → 1. That is at most <b>7</b> guesses, because 2 × 2 × 2 × 2 × 2 × 2 × 2 = 128 is more than 100.",
      bAr:"لإيجاد عدد من 1 إلى 100 بإجابات «أكبر/أصغر» خمّن دائمًا <b>المنتصف</b>. كل تخمين يستبعد النصف: " + LTR("100 → 50 → 25 → 12 → 6 → 3 → 1") + ". أي <b>7</b> تخمينات على الأكثر، لأن 2 مضروبًا في نفسه 7 مرات = 128 وهو أكبر من 100.", viz:LX.guess}
+  ],
+  [
+    {t:"Jobs at the same time", tAr:"مهام في الوقت نفسه",
+     b:"When many beavers help, jobs with <b>no arrow between them</b> can be done at the same time. A job starts when all the jobs before it are finished. Work out each job's finish time from left to right: start = the latest finish before it; finish = start + its time.",
+     bAr:"عندما يساعد قنادس كثيرون، فالمهام التي <b>لا سهم بينها</b> تُنجز في الوقت نفسه. المهمة تبدأ حين تنتهي كل المهام التي قبلها. احسب وقت انتهاء كل مهمة من اليسار: البداية = آخر انتهاء قبلها، والنهاية = البداية + وقتها.", viz:LX.sched},
+    {t:"The longest chain decides", tAr:"أطول سلسلة هي التي تحدد",
+     b:"The shortest time for everything is the time of the <b>longest chain</b> of jobs that must wait for each other, not the sum of all the jobs, and not the single longest job. Making a job on that chain faster makes everything finish sooner; speeding up any other job does not.",
+     bAr:"أقصر وقت لإنهاء كل شيء هو وقت <b>أطول سلسلة</b> مهام تنتظر بعضها، لا مجموع كل المهام ولا أطول مهمة وحدها. تسريع مهمة في تلك السلسلة يُنهي الكل أسرع، أما تسريع غيرها فلا يغيّر شيئًا.", viz:LX.sched2},
+    {t:"The best load: don't be greedy", tAr:"أفضل حمولة: لا تكن طمّاعًا",
+     b:"When a boat or bag has a weight limit, taking the most valuable thing first (being <b>greedy</b>) often wastes space. Try a few combinations that fit, and compare the total value. With few things, you can try them all.",
+     bAr:"عندما يكون للقارب حد للوزن، فإن أخذ الأغلى أولًا (<b>الطمع</b>) كثيرًا ما يضيّع المساحة. جرّب عدة مجموعات يناسب وزنها وقارن مجموع قيمتها، ومع أشياء قليلة يمكنك تجربتها كلها.", viz:LX.pack}
   ]
 ];
 /* how to approach the real challenge */
@@ -2164,6 +2853,7 @@ const ICONS = {
   binary:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="12" height="20" rx="2.5" fill="#fff" stroke="' + INK + '" stroke-width="2.4"/><rect x="17" y="6" width="12" height="20" rx="2.5" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.4"/><path d="M9 11v10M21 11.5a2.8 4.5 0 1 0 .02 0z" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/></svg>',
   graph:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8l18 3M7 8l4 17M25 11l-14 14M25 11l2 13" stroke="' + INK + '" stroke-width="2.2"/><circle cx="7" cy="8" r="3.8" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.2"/><circle cx="25" cy="11" r="3.8" fill="#fff" stroke="' + INK + '" stroke-width="2.2"/><circle cx="11" cy="25" r="3.8" fill="#fff" stroke="' + INK + '" stroke-width="2.2"/><circle cx="27" cy="24" r="3" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.2"/></svg>',
   stack:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="21" width="20" height="6" rx="3" fill="#fff" stroke="' + INK + '" stroke-width="2.3"/><rect x="6" y="14" width="20" height="6" rx="3" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.3"/><rect x="6" y="7" width="20" height="6" rx="3" fill="#fff" stroke="' + INK + '" stroke-width="2.3"/><path d="M16 5V1.5M13.5 3.5L16 1l2.5 2.5" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/></svg>',
+  clock:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><path d="M16 10v7l5 3" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3h8M16 3v2" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="17" r="2" fill="#FFD23F" stroke="' + INK + '" stroke-width="1.5"/></svg>',
   trophy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#FFD23F" stroke="#fff" stroke-width="1.8"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 14v4M8 20h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
 };
 const STAR = on => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="' + (on ? "#FFD23F" : "#fff") + '" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -2174,16 +2864,30 @@ const MASCOT = '<svg class="mascot" viewBox="0 0 120 120" aria-hidden="true"><el
 
 /* ---------- SAVED PROGRESS (this device, synced by assets/sync.js) ---------- */
 const KEY = "bebras-camp-g6-v1";
-const fresh = () => ({xp:0, zones:{}, skills:{}, attempts:[], last:null, sound:true, ar:false});
+const fresh = () => ({xp:0, zones:{}, skills:{}, attempts:[], last:null, sound:true, ar:false, gstat:{}, days:{}});
 let S = (() => { try { const raw = localStorage.getItem(KEY); if (raw) return Object.assign(fresh(), JSON.parse(raw)); } catch (e) {} return fresh(); })();
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 /* the date given in news reports for Bebras Mawhiba 2026 (not an official notice) */
 const TEST_DAY = "2026-12-13";
-function daysLeft(){
-  let today;
-  try { today = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Riyadh", year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); } catch (e) { today = new Date().toISOString().slice(0, 10); }
-  const u = d => { const p = d.split("-").map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); };
-  return Math.round((u(TEST_DAY) - u(today)) / 864e5);
+function todayR(){ try { return new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Riyadh", year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+const dayU = d => { const p = d.split("-").map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); };
+const shiftDay = (d, k) => new Date(dayU(d) + k * 864e5).toISOString().slice(0, 10);
+function daysLeft(){ return Math.round((dayU(TEST_DAY) - dayU(todayR())) / 864e5); }
+const WD_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], WD_AR = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+const dayLabel = d => { const w = new Date(dayU(d)).getUTCDay(), p = d.split("-").map(Number); return {en:WD_EN[w] + " " + p[2] + "/" + p[1], ar:WD_AR[w] + " " + p[2] + "/" + p[1]}; };
+/* how each kind of task is going: tries, right, last answer wrong, its level, average seconds; and what was done each day */
+function noteResult(q, ok, secs){
+  if (!S.gstat || typeof S.gstat !== "object") S.gstat = {};
+  const st = S.gstat[q.gen] || (S.gstat[q.gen] = {n:0, c:0});
+  st.n++; if (ok) st.c++; st.wr = ok ? 0 : 1; if (!ok) st.wl = q.lvl; st.t = Date.now();
+  if (secs) st.s = st.s ? Math.round((st.s * 2 + secs) / 3) : secs;
+  dayNote("n", 1); if (ok) dayNote("c", 1);
+}
+function dayNote(k, add){
+  if (!S.days || typeof S.days !== "object") S.days = {};
+  const d = todayR(), D = S.days[d] || (S.days[d] = {});
+  D[k] = (D[k] || 0) + add;
+  const keep = Object.keys(S.days).sort().slice(-30); Object.keys(S.days).forEach(x => { if (!keep.includes(x)) delete S.days[x]; });
 }
 
 /* ---------- SOUND (tiny synth, no files) ---------- */
@@ -2272,7 +2976,7 @@ function announce(t){ const l = $("#live"); if (l) l.textContent = t; }
 const WIDGET = {
   grid:{
     init:() => null,
-    html:(q, st, live, reveal) => boardHTML(q.ui.n, q.ui.icons, {live, pick:st, reveal:reveal ? q.sol : null}),
+    html:(q, st, live, reveal) => boardHTML(q.ui.n, q.ui.icons, {live, pick:st, reveal:reveal ? q.sol : null, dir:q.ui.dir}),
     done:st => !!st, need:["Tap a square first.", "اضغط على مربع أولًا."],
     judge:(q, st) => ({ok:sameCell(st, q.sol), given:cellName(st[0], st[1])})
   },
@@ -2310,6 +3014,20 @@ const WIDGET = {
     done:(st, q) => st.length === q.ui.items.length, need:["Place all the logs first.", "ضع كل الجذوع أولًا."],
     judge:(q, st) => ({ok:st.join("") === q.sol.join(""), given:st.join(", ")})
   },
+  flip:{
+    init:() => null,
+    html:(q, st, live, reveal) => {
+      const g = q.ui.g, m = g.length, ps = "min(46px, calc((100vw - 110px) / " + m + "))";
+      let h = '<div class="flipgrid" style="--ps:' + ps + ';grid-template-columns:repeat(' + m + ', var(--ps))">';
+      g.forEach((row, r) => row.forEach((b, c) => {
+        const cls = "fcard " + (b ? "blk" : "wht") + (st && sameCell(st, [r, c]) ? " pick" : "") + (reveal && sameCell(q.sol, [r, c]) ? " right" : "") + (reveal && st && sameCell(st, [r, c]) && !sameCell(st, q.sol) ? " wrong" : "");
+        h += live ? '<button class="' + cls + '" data-act="fcard" data-r="' + r + '" data-c="' + c + '" aria-pressed="' + !!(st && sameCell(st, [r, c])) + '" aria-label="Row ' + (r + 1) + ', column ' + (c + 1) + ', ' + (b ? "black" : "white") + '"></button>' : '<span class="' + cls + '"></span>';
+      }));
+      return h + '</div>';
+    },
+    done:st => !!st, need:["Tap a card first.", "اضغط على بطاقة أولًا."],
+    judge:(q, st) => ({ok:sameCell(st, q.sol), given:"row " + (st[0] + 1) + ", column " + (st[1] + 1)})
+  },
   path:{
     init:q => [q.ui.s],
     html:(q, st, live, reveal) => {
@@ -2327,6 +3045,7 @@ function wAct(act, b){
   const q = curQ(); if (!q || q.kind !== "ui" || (R.mode !== "mock" && R.locked)) return;
   const st = R.ws, t = q.ui.type, hadFocus = document.activeElement === b;
   if (act === "cell" && t === "grid") R.ws = [+b.dataset.r, +b.dataset.c];
+  else if (act === "fcard" && t === "flip") R.ws = [+b.dataset.r, +b.dataset.c];
   else if (act === "card" && t === "toggle"){ const i = +b.dataset.i; st[i] = st[i] ? 0 : 1; }
   else if (act === "px" && t === "paint"){ const r = +b.dataset.r, c = +b.dataset.c; st[r][c] = st[r][c] ? 0 : 1; }
   else if (act === "chip" && t === "order"){ if (!st.includes(b.dataset.x)) st.push(b.dataset.x); }
@@ -2387,6 +3106,7 @@ function renderHome(){
     + AR('<b>عن المسابقة:</b> بيبراس مسابقة دولية في المعلوماتية والتفكير الحاسوبي، ولا تحتاج معرفة بالبرمجة: كل مهمة لغز قصير بقصة. في المملكة تُقام باسم <b>بيبراس موهبة</b> عن بُعد باللغتين العربية والإنجليزية، والمهام بثلاثة مستويات: سهل ومتوسط وصعب.'
       + (dl >= 0 ? ' تذكر الأخبار أن الاختبار الرسمي يوم <b>الأحد ' + LTR("13/12/2026") + '</b>' + (dl ? '، أي بعد <b>' + LTR(dl) + ' ' + (dl === 1 ? "يوم" : dl === 2 ? "يومين" : dl <= 10 ? "أيام" : "يومًا") + '</b>' : '، أي <b>اليوم</b>') + '. تأكّد من الموعد مع المدرسة.' : ''))
     + '<div class="row"><a class="btn btn-sm" href="https://mawhiba.org/en/discover-mawhiba/competitions/bebras-mawhiba-competition" target="_blank" rel="noopener">Mawhiba\'s Bebras page ↗</a>' + (S.last ? '<button class="btn btn-sm" data-act="lastreport">Last mock report</button>' : "") + '</div></div></div>';
+  h += trainPanel() + planHTML();
   h += '<div class="sec-title"><h2>The Camp Map</h2><p>' + ZONES.length + ' camps. Read the lesson, then win the practice. · ' + '<span class="ar-in" dir="rtl" lang="ar">اقرأ الدرس ثم اربح التدريب.</span></p></div><div class="trail">';
   ZONES.forEach((z, i) => {
     const Z = S.zones[z.key] || {}, st = zoneStatus(i);
@@ -2461,23 +3181,36 @@ function sayTask(){
 /* ---------- PRACTICE ROUND ---------- */
 let R = null;
 function startPractice(i){
-  R = {mode:"practice", zi:i, qs:ZONES[i].set.map(gen), i:0, res:[]};
+  R = {mode:"practice", zi:i, qs:campSet(i).map(gen), i:0, res:[]};
   show("quiz"); renderQ(); setHash("#/practice/" + (i + 1));
 }
 function renderQ(){
-  const q = R.qs[R.i], n = R.qs.length, z = ZONES[R.zi];
-  R.locked = false; R.hinted = false;
+  const q = R.qs[R.i], n = R.qs.length, smart = R.mode === "smart", z = smart ? ZONES[SKILLS[q.skill].zone] : ZONES[R.zi];
+  const mk = $("#scr-mock"); if (mk) mk.innerHTML = "";
+  R.locked = false; R.hinted = false; R.t0 = Date.now();
   R.ws = q.kind === "ui" ? WIDGET[q.ui.type].init(q) : null;
   if (window.MonmonAnswers) MonmonAnswers.ask();
-  let h = '<div class="land-' + z.col + '"><div class="test-top"><div class="row"><span class="round-name">Camp ' + (R.zi + 1) + ' · ' + z.name + '</span><span class="counter">' + (R.i + 1) + ' / ' + n + '</span></div>'
+  const title = smart ? (R.kind === "fix" ? "Fix my mistakes" : "Smart training") + ' <small>· ' + z.name + '</small>' : 'Camp ' + (R.zi + 1) + ' · ' + z.name;
+  let h = '<div class="land-' + z.col + '"><div class="test-top"><div class="row"><span class="round-name">' + title + '</span><span class="qclock" id="qclock" title="Time on this task · الوقت" aria-hidden="true">0:00</span><span class="counter">' + (R.i + 1) + ' / ' + n + '</span></div>'
     + '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + R.i + '" aria-label="Tasks done"><i style="width:' + pctOf(R.i, n) + '%"></i></div></div>'
     + taskCard(q) + '<div class="actions"><button class="btn btn-sm" data-act="hint" id="hintBtn">Hint · تلميح</button>'
     + (q.kind !== "mc" ? '<button class="btn btn-go" data-act="check" id="checkBtn">Check</button>' : '') + '</div><div id="hintBox"></div><div id="fbBox"></div></article></div>';
   $("#scr-quiz").innerHTML = h;
   applyAr();
+  clearInterval(QCLOCK); QCLOCK = setInterval(qTick, 1000);
   const inp = $("#inN");
   if (inp && finePointer) inp.focus({preventScroll:true}); else $("#qtext").focus({preventScroll:true});
 }
+/* the clock on a task: Bebras gives about 3 minutes a task */
+let QCLOCK = 0;
+function qTick(){
+  const el = $("#qclock");
+  if (!el || !R || R.locked || current !== "quiz"){ clearInterval(QCLOCK); return; }
+  const s = Math.floor((Date.now() - R.t0) / 1000);
+  el.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  el.classList.toggle("slow", s >= 180);
+}
+const mmss = t => { const s = Math.round(t); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 function showHint(){
   const q = curQ(); if (R.locked || R.hinted) return;
   R.hinted = true;
@@ -2511,10 +3244,12 @@ function chooseMC(i){
 const YES = ["NAILED IT!", "BOOM!", "SPOT ON!", "YES!", "SHARP!"];
 function finish(ok, given, extra, extraAr){
   const q = curQ();
-  R.locked = true;
+  R.locked = true; clearInterval(QCLOCK);
+  const secs = Math.max(1, Math.round((Date.now() - (R.t0 || Date.now())) / 1000));
   if (!ok && !extra){ extra = SKILLS[q.skill].tip; extraAr = SKILLS[q.skill].tipAr; }
-  R.res.push({ok, hinted:R.hinted, given, skill:q.skill, title:q.title, lvl:q.lvl, text:strip(q.text), correct:q.ansText, why:q.why, whyAr:q.whyAr, steps:q.steps});
-  if (window.MonmonAnswers) MonmonAnswers.log({tp:q.skill, tn:"Bebras: " + SKILLS[q.skill].name, k:q.kind, q:q.title + " (" + q.lvl + "): " + q.text, a:given, r:q.ansText, ok, m:"practice",
+  R.res.push({ok, hinted:R.hinted, given, skill:q.skill, gen:q.gen, title:q.title, lvl:q.lvl, text:strip(q.text), correct:q.ansText, why:q.why, whyAr:q.whyAr, steps:q.steps, secs});
+  noteResult(q, ok, secs);
+  if (window.MonmonAnswers) MonmonAnswers.log({tp:q.skill, tn:"Bebras: " + SKILLS[q.skill].name, k:q.kind, q:q.title + " (" + q.lvl + "): " + q.text, a:given, r:q.ansText, ok, m:R.mode === "smart" ? R.kind : "practice",
     w:(R.hinted ? "Used a hint. " : "") + strip(q.why) + (!ok && extra ? " Tip: " + strip(extra) : "")});
   const sk = S.skills[q.skill] || (S.skills[q.skill] = {c:0, n:0});
   sk.n++; if (ok) sk.c++;
@@ -2538,7 +3273,7 @@ function finish(ok, given, extra, extraAr){
 function next(){
   if (!R) return;
   if (R.i < R.qs.length - 1){ R.i++; renderQ(); window.scrollTo(0, 0); return; }
-  zoneResult();
+  if (R.mode === "smart") smartResult(); else zoneResult();
 }
 function zoneResult(){
   const z = ZONES[R.zi], res = R.res, n = res.length;
@@ -2552,7 +3287,7 @@ function zoneResult(){
   const nextZ = R.zi < ZONES.length - 1 ? '<button class="btn btn-go" data-act="zone" data-z="' + (R.zi + 1) + '">Next: ' + ZONES[R.zi + 1].name + ' →</button>' : '<button class="btn btn-go" data-act="final">Mock challenge →</button>';
   let h = '<div class="land-' + z.col + '"><div class="panel splash"><div class="land-num">Camp ' + (R.zi + 1) + ' · ' + z.name + '</div><div class="big">' + big + '</div>'
     + '<div class="result-stars" role="img" aria-label="' + stars + ' of 3 stars">' + [1, 2, 3].map(k => '<span style="animation-delay:' + (k * .18) + 's">' + STAR(stars >= k) + '</span>').join("") + '</div>'
-    + '<p><b>' + right + ' of ' + n + '</b> correct' + (hinted ? " (" + hinted + " with a hint)" : "") + '. ' + (stars === 3 ? "Perfect round, no hints!" : "3 stars = all 6 right without hints.") + '</p>'
+    + '<p><b>' + right + ' of ' + n + '</b> correct' + (hinted ? " (" + hinted + " with a hint)" : "") + '. ' + (stars === 3 ? "Perfect round, no hints!" : "3 stars = all 6 right without hints.") + '</p>' + paceLine(res)
     + '<div class="row" style="justify-content:center"><button class="btn" data-act="practice" data-z="' + R.zi + '">Practice again</button>' + nextZ + '<button class="btn btn-sm" data-act="home">Map</button></div></div>';
   const miss = res.filter(r => !r.ok);
   if (miss.length) h += '<div class="sec-title"><h2>Fix these</h2><p>Read why, then try a new round: the tasks change every time.</p></div><div class="miss-list">'
@@ -2561,6 +3296,91 @@ function zoneResult(){
   $("#scr-result").innerHTML = h + '</div>';
   show("result");
   if (stars >= 2){ Sound.win(); FX.party(); }
+}
+
+/* ---------- SMART TRAINING ----------
+   A round of 8 tasks chosen for him: kinds he has not tried yet, kinds he gets wrong, and kinds he has not seen for a while
+   come up more often; the level goes up (A → B → C) as a kind is mastered. "Fix my mistakes" brings back, with new numbers,
+   every kind whose last answer was wrong. */
+const ALL_SPECS = () => [...new Set(ZONES.flatMap(z => z.pool))];
+function genLevels(){ const m = {}; ALL_SPECS().forEach(s => { const [g, L] = s.split(":"); (m[g] = m[g] || []).push(L); }); Object.keys(m).forEach(g => m[g].sort()); return m; }
+function smartSet(k){
+  const lv = genLevels(), now = Date.now(), gs = S.gstat || {};
+  const gens = Object.keys(lv).map(g => {
+    const st = gs[g], acc = st && st.n ? st.c / st.n : null, L = lv[g];
+    const w = !st || !st.n ? 2.4 : .5 + 3 * (1 - acc) + (st.wr ? 1.5 : 0) + Math.min(1.5, (now - (st.t || 0)) / 864e5 * .3);
+    const lvl = !st || st.n < 2 ? L[0] : acc >= .8 ? L[L.length - 1] : acc >= .5 ? L[Math.min(1, L.length - 1)] : L[0];
+    return {g, w, spec:g + ":" + lvl, camp:CAMP_OF[g]};
+  });
+  const out = [], perCamp = {};
+  while (out.length < k && gens.length){
+    const pool = gens.filter(x => (perCamp[x.camp] || 0) < 2); if (!pool.length) break;
+    let r = Math.random() * pool.reduce((m, x) => m + x.w, 0), pk = pool[pool.length - 1];
+    for (const x of pool){ r -= x.w; if (r <= 0){ pk = x; break; } }
+    out.push(pk.spec); perCamp[pk.camp] = (perCamp[pk.camp] || 0) + 1; gens.splice(gens.indexOf(pk), 1);
+  }
+  return out.sort((a, b) => a.split(":")[1].localeCompare(b.split(":")[1]));
+}
+const mistakeSpecs = () => { const lv = genLevels(), gs = S.gstat || {}; return Object.keys(gs).filter(g => gs[g].wr && lv[g]).map(g => g + ":" + (lv[g].includes(gs[g].wl) ? gs[g].wl : lv[g][0])).slice(0, 10); };
+function startSmart(kind){
+  const specs = kind === "fix" ? mistakeSpecs() : smartSet(8);
+  if (!specs.length){ goHome(); return; }
+  R = {mode:"smart", kind, qs:specs.map(gen), i:0, res:[]};
+  show("quiz"); renderQ(); setHash("#/" + (kind === "fix" ? "fix" : "smart"));
+}
+function paceLine(res){
+  const t = res.map(r => r.secs || 0).filter(Boolean); if (!t.length) return "";
+  const avg = t.reduce((a, b) => a + b, 0) / t.length, slow = t.filter(x => x > 180).length;
+  return '<p class="pace ' + (avg <= 150 ? "good" : avg <= 180 ? "mid" : "low") + '">⏱ Average <b>' + mmss(avg) + '</b> a task (Bebras pace: about 3:00)' + (slow ? ' · ' + slow + ' took over 3 minutes' : '') + '</p>'
+    + AR('⏱ متوسط وقتك للمهمة ' + LTR(mmss(avg)) + '، ووتيرة بيبراس حوالي ' + LTR("3:00") + ' للمهمة' + (slow ? '، وتجاوزت ' + LTR(slow) + ' منها 3 دقائق' : '') + '.');
+}
+function smartResult(){
+  const res = R.res, n = res.length, right = res.filter(r => r.ok).length;
+  S.attempts.push({kind:"smart", t:Date.now(), pct:pctOf(right, n)}); S.attempts = S.attempts.slice(-60);
+  dayNote(R.kind === "fix" ? "fx" : "sm", 1);
+  save();
+  const fixN = mistakeSpecs().length, big = right === n ? "PERFECT!" : right >= n - 2 ? "STRONG ROUND!" : "GOOD TRAINING!";
+  let h = '<div class="land-c1"><div class="panel splash"><div class="land-num">' + (R.kind === "fix" ? "Fix my mistakes" : "Smart training") + '</div><div class="big">' + big + '</div>'
+    + '<p><b>' + right + ' of ' + n + '</b> correct.</p>' + paceLine(res)
+    + '<div class="mini-camps">' + res.map(r => '<span class="mc ' + (r.ok ? "ok" : "no") + ' land-' + ZONES[SKILLS[r.skill].zone].col + '" title="' + esc(r.title) + '">' + (r.ok ? "✓" : "✗") + ' ' + r.title + ' <small>' + r.lvl + '</small></span>').join("") + '</div>'
+    + '<div class="row" style="justify-content:center"><button class="btn btn-go" data-act="smart">Another smart round</button>' + (fixN ? '<button class="btn" data-act="fix">Fix my mistakes (' + fixN + ')</button>' : "") + '<button class="btn btn-sm" data-act="home">Map</button></div></div>';
+  const miss = res.filter(r => !r.ok);
+  if (miss.length) h += '<div class="sec-title"><h2>Fix these</h2><p>Each one comes back in “Fix my mistakes” with new numbers.</p></div><div class="miss-list">'
+    + miss.map(r => '<div class="panel miss"><p class="q"><b>' + r.title + ' (' + r.lvl + ')</b> ' + esc(r.text) + '</p><p class="a">You: <b>' + esc(r.given) + '</b> · Answer: <b>' + esc(r.correct) + '</b></p><div class="w"><p>' + r.why + '</p>' + AR(r.whyAr) + '</div>' + (r.steps ? stepBtn("ressteps", res.indexOf(r)) : "") + '</div>').join("") + '</div>';
+  $("#scr-result").innerHTML = h + '</div>';
+  show("result");
+  if (right >= n - 1){ Sound.win(); FX.party(); }
+}
+/* camps from weakest to strongest (not tried yet counts as weak) */
+function campsByNeed(){
+  return ZONES.map((z, i) => { const s = S.skills[z.key]; return {i, p:s && s.n >= 3 ? s.c / s.n : -1 + i * .01}; }).sort((a, b) => a.p - b.p).map(x => x.i);
+}
+function trainPanel(){
+  const gs = S.gstat || {}, lv = genLevels(), kinds = Object.keys(lv), tried = kinds.filter(g => gs[g] && gs[g].n).length;
+  const strong = kinds.filter(g => gs[g] && gs[g].n >= 2 && gs[g].c / gs[g].n >= .8).length, fixN = mistakeSpecs().length;
+  return '<div class="panel trainp"><div><div class="land-num">Train for the test · تدرّب للاختبار</div><h3>Smart training</h3>'
+    + '<p>8 tasks chosen for you: kinds you haven\'t tried, kinds you get wrong, and harder levels once a kind is easy. Each task has a clock: aim for about 3 minutes.</p>'
+    + AR('8 مهام تُختار لك: الأنواع التي لم تجرّبها، والتي تخطئ فيها، ومستوى أصعب حين يصبح النوع سهلًا. لكل مهمة ساعة: الهدف حوالي 3 دقائق.')
+    + '<div class="kinds" role="img" aria-label="' + tried + ' of ' + kinds.length + ' task kinds tried, ' + strong + ' strong"><span><b>' + tried + '/' + kinds.length + '</b> kinds tried</span><span><b>' + strong + '</b> strong</span><span><b>' + fixN + '</b> to fix</span></div>'
+    + '<div class="row"><button class="btn btn-go" data-act="smart">Start smart training</button><button class="btn" data-act="fix"' + (fixN ? "" : " disabled") + '>Fix my mistakes (' + fixN + ')</button></div></div></div>';
+}
+/* the days until the challenge: smart training most days, a mock every third day, a light review the day before */
+function planHTML(){
+  const today = todayR(), days = [];
+  for (let d = today; d < TEST_DAY && days.length < 14; d = shiftDay(d, 1)) days.push(d);
+  if (!days.length) return "";
+  const order = campsByNeed();
+  let camp = 0;
+  const rows = days.map((d, i) => {
+    const left = days.length - i, D = (S.days || {})[d] || {}, lab = dayLabel(d);
+    let en, ar, done;
+    if (left === 1){ en = "Light review: one smart round and the winning habits."; ar = "مراجعة خفيفة: جولة ذكية واحدة وعادات الفوز."; done = (D.sm || 0) >= 1; }
+    else if (left % 3 === 1){ en = "Mock challenge (45 min), then read its report."; ar = "اختبار تجريبي (45 دقيقة) ثم اقرأ تقريره."; done = (D.mk || 0) >= 1; }
+    else { const z = ZONES[order[camp++ % order.length]]; en = "Smart training + the " + z.name + " lesson."; ar = "تدريب ذكي + درس " + z.ar + "."; done = (D.sm || 0) >= 1; }
+    return '<li class="' + (done ? "done" : "") + (d === today ? " today" : "") + '"><span class="pday">' + lab.en + '<small dir="rtl" lang="ar">' + lab.ar + '</small></span><span class="ptxt">' + en + '<small dir="rtl" lang="ar" class="ar-in">' + ar + '</small></span><span class="pmark" aria-label="' + (done ? "done" : "not done yet") + '">' + (done ? "✓" : d === today ? "▶" : "") + '</span></li>';
+  });
+  return '<div class="sec-title"><h2>Plan to the Challenge</h2><p>Until 13/12 (the date in the news; check with the school). A day is ticked when its training is done. · <span class="ar-in" dir="rtl" lang="ar">خطة حتى يوم المسابقة، ويُعلَّم اليوم عند إنجاز تدريبه.</span></p></div><div class="panel plan-days"><ol>' + rows.slice(0, 7).join("") + '</ol>'
+    + (rows.length > 7 ? '<details class="plan-more"><summary>Show all ' + rows.length + ' days · كل الأيام</summary><ol start="8">' + rows.slice(7).join("") + '</ol></details>' : '') + '</div>';
 }
 
 /* ---------- MOCK CHALLENGE ----------
@@ -2595,6 +3415,8 @@ function tick(){
 }
 function renderMock(){
   const q = R.qs[R.i], a = R.ans[R.i];
+  /* the practice screen shares element ids (#inN, #imsg, #qtext) with this one: empty it so only the mock's are on the page */
+  const qz = $("#scr-quiz"); if (qz) qz.innerHTML = "";
   R.ws = q.kind === "ui" ? (a ? clone(a.st) : WIDGET[q.ui.type].init(q)) : null;
   const col = ZONES[SKILLS[q.skill].zone].col;
   const h = '<div class="land-' + col + '"><div class="mock-top panel"><div class="row"><span class="round-name">Mock challenge · Task ' + (R.i + 1) + ' of ' + R.qs.length + '</span><span class="spacer"></span>'
@@ -2663,11 +3485,13 @@ function finishMock(auto){
   items.forEach(x => {
     if (window.MonmonAnswers) MonmonAnswers.log({tp:x.skill, tn:"Bebras: " + SKILLS[x.skill].name, k:x.q.kind, q:x.title + " (" + x.lvl + "): " + x.q.text, a:x.blank ? "(no answer)" : x.given, r:x.correct, ok:x.ok, m:"mock", w:strip(x.why)});
     if (x.blank) return;
+    noteResult(x.q, x.ok, 0);
     const sk = S.skills[x.skill] || (S.skills[x.skill] = {c:0, n:0}); sk.n++;
     if (x.ok){ sk.c++; xpOnce(taskKey(x.q), 10); }
   });
   const prev = finals().reduce((m, a) => Math.max(m, a.score == null ? -999 : a.score), -999);
   S.last = rep; S.attempts.push({kind:"final", t:rep.t, pct, score}); S.attempts = S.attempts.slice(-60);
+  dayNote("mk", 1);
   if (score > prev) addXP(20);
   save();
   R = null;
@@ -2730,13 +3554,15 @@ const ACT = {
   practice(b){ if (!leaveOk()) return; clearInterval(TIMER); startPractice(+b.dataset.z); },
   final(){ if (!leaveOk()) return; clearInterval(TIMER); renderMockIntro(); },
   startmock(){ startMock(); },
+  smart(){ if (!leaveOk()) return; clearInterval(TIMER); startSmart("smart"); },
+  fix(){ if (!leaveOk()) return; clearInterval(TIMER); startSmart("fix"); },
   mc(b){ chooseMC(+b.dataset.i); },
   check(){ check(); },
   hint(){ showHint(); },
   next(){ next(); },
   ar(){ S.ar = !S.ar; save(); applyAr(); },
   say(){ sayTask(); },
-  cell(b){ wAct("cell", b); }, card(b){ wAct("card", b); }, px(b){ wAct("px", b); }, chip(b){ wAct("chip", b); }, unchip(b){ wAct("unchip", b); }, node(b){ wAct("node", b); }, wreset(b){ wAct("wreset", b); },
+  cell(b){ wAct("cell", b); }, fcard(b){ wAct("fcard", b); }, card(b){ wAct("card", b); }, px(b){ wAct("px", b); }, chip(b){ wAct("chip", b); }, unchip(b){ wAct("unchip", b); }, node(b){ wAct("node", b); }, wreset(b){ wAct("wreset", b); },
   mgo(b){ mockGo(+b.dataset.i); },
   mprev(){ mockGo(R.i - 1); },
   mnext(){
@@ -2782,6 +3608,7 @@ function route(){
   if (a === "camp" && ZONES[z]) openZone(z);
   else if (a === "practice" && ZONES[z]) startPractice(z);
   else if (a === "mock") renderMockIntro();
+  else if (a === "smart" || a === "fix") startSmart(a);
   else if (a === "report" && S.last){ renderReport(S.last); show("report"); }
   else { renderHome(); show("home"); }
 }
@@ -2796,7 +3623,9 @@ const PS_QS = [
   {q:"With a shift of 3, how is LAKE written?", key:"ODNH"},
   {q:"A pile: put A, put B, take one, put C, put D, take one. Which log is on top?", key:"C (the pile is A, C)"},
   {q:"Heights in a row: 4, 1, 3, 2. Fewest swaps of neighbours to sort them?", key:"4 (pairs 4–1, 4–3, 4–2, 3–2)"},
-  {q:"A number from 1 to 50, with “higher / lower” answers. How many guesses at most?", key:"6: 50 → 25 → 12 → 6 → 3 → 1"}
+  {q:"A number from 1 to 50, with “higher / lower” answers. How many guesses at most?", key:"6: 50 → 25 → 12 → 6 → 3 → 1"},
+  {q:"The lamp is on when (X AND Y) OR Z. X is on, Y is off, Z is on. Is the lamp on?", key:"On: X AND Y is off, but Z is on, so the OR gives power"},
+  {q:"Jobs: A 3 min; B 4 min; C 2 min, after A; D 5 min, after A and B. Many helpers. The shortest time for everything?", key:"9 min: D waits for B (4), then 4 + 5 = 9"}
 ];
 function renderPrintSheet(){
   const el = $("#printSheet"); if (!el) return;
