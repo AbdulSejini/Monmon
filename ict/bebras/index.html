@@ -440,6 +440,85 @@ g.gnode[data-act]:focus-visible circle:not(.hit){stroke:var(--c1);stroke-width:5
 .miss .w .ar{font-size:16px}
 @media (max-width:520px){#scr-mock .timer{font-size:24px}.ar{font-size:16px}}
 @media (max-width:440px){.cards{gap:6px}.bcard{width:54px;min-height:94px;padding:5px 3px}.bcard .dots{max-width:44px;gap:2.5px}.bcard .dots i{width:6px;height:6px}.bcard b{font-size:16px}}
+/* ---------- the step player: pictures that explain a solution one step at a time ---------- */
+.stepper{margin-top:12px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);padding:12px 12px 10px;box-shadow:3px 3px 0 var(--ink);text-align:left;min-width:0}
+.st-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15px}
+.st-head .ar-in{font-size:14px;color:var(--ink-2)}
+.st-badge{width:26px;height:26px;flex:none;border-radius:50%;background:var(--col);color:#fff;display:grid;place-items:center;font-size:11px;border:2px solid var(--ink)}
+.st-n{margin-left:auto;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.st-pic{margin:10px 0 6px;min-height:70px;display:grid;justify-items:center;align-content:center;gap:8px;min-width:0}
+.st-pic > *{max-width:100%}
+.viz.st-viz{border:0;box-shadow:none;background:transparent;max-width:400px}
+.st-en{font-weight:600;font-size:16px;line-height:1.5}
+.stepper .ar{font-size:16px;margin-top:4px}
+.st-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.st-dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.st-dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:#fff;padding:0}
+.st-dots button.past{background:var(--tint)}
+.st-dots button.on{background:var(--col);transform:scale(1.2)}
+.st-open{margin-top:10px}
+.st-pic .new{animation:stNew .5s ease-out both;transform-box:fill-box;transform-origin:center}
+.st-pic .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:stDraw .75s ease-out .1s forwards}
+@keyframes stNew{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+@keyframes stDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.st-pic .new{animation:none}.st-pic .draw{animation:none;stroke-dashoffset:0}}
+.st-viz .bcell{fill:#fff;stroke:var(--ink);stroke-width:2}
+.st-viz .bcell.rock{fill:#ECEDF4}
+.st-viz .bcell.goal{fill:var(--good-bg);stroke:var(--good);stroke-width:3.5}
+.st-viz .bcell.bad{fill:var(--bad-bg);stroke:var(--bad);stroke-width:3.5}
+.st-viz .trail{fill:none;stroke:var(--col);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.st-viz .trail.bad{stroke:var(--bad)}
+.st-viz .tdot{fill:var(--col);stroke:var(--ink);stroke-width:2}
+.st-viz .xmark{stroke:var(--bad);stroke-width:5;stroke-linecap:round;fill:none}
+.st-viz .gridc{fill:#fff;stroke:#D5D8EA;stroke-width:1}
+.st-viz .robo{fill:var(--sun);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.st-viz .eq-big{fill:#EAF4FF;stroke:var(--ink);stroke-width:2.5}
+.st-viz .eq-small{fill:#FFF3C4;stroke:var(--ink);stroke-width:2.5}
+.st-viz .edot{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.st-viz .good .edot{fill:var(--good-bg);stroke:var(--good);stroke-width:4}
+.st-viz .ghost .edot{stroke-dasharray:5 4}
+.st-viz .arr > rect:first-child{fill:#fff;stroke:var(--ink);stroke-width:2}
+.st-viz .arr .slot{fill:#F2F4FB;stroke:#C9CDE3;stroke-width:1}
+.st-viz .arr.gone{opacity:.25}
+.st-viz .arr.good > rect:first-child{fill:var(--good-bg);stroke:var(--good);stroke-width:3.5}
+.st-viz .lamp-on{fill:#FFD23F;stroke:var(--ink);stroke-width:3}
+.st-viz .lamp-off{fill:#4A4D78;stroke:var(--ink);stroke-width:3}
+.st-viz .arc{fill:none;stroke:var(--col);stroke-width:3.5;stroke-linecap:round}
+.st-viz .px-on{fill:var(--ink)}
+.st-viz .px-off{fill:#fff;stroke:#C9CDE3;stroke-width:1}
+.st-viz .rowmark{fill:none;stroke:var(--col);stroke-width:3}
+.st-table .hl{background:var(--sun-2);font-weight:800}
+.st-table{margin:0 auto}
+.rulebox{display:inline-block;padding:8px 14px;border:3px solid var(--ink);border-radius:12px;background:var(--sun-2);font-weight:700;font-size:17px;box-shadow:2px 2px 0 var(--ink);text-align:center}
+.bsteps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bgrp{display:inline-flex;gap:1px;padding:3px 5px;border:2.5px dashed var(--col);border-radius:10px;background:var(--tint);align-items:center}
+.bgrp.many b{margin-left:6px;font-size:18px}
+.bhl .bead{background:var(--sun);border-radius:50%;box-shadow:0 0 0 3px var(--ink)}
+.icoeq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;justify-content:center;margin:2px 0}
+.icoeq > b{font-size:26px;padding:0 4px}
+.icorow{display:inline-flex;gap:1px;align-items:center}
+.icorow svg{width:28px;height:28px}
+.icorow.grp{padding:2px 4px;border:2px dashed var(--col);border-radius:8px;background:var(--tint)}
+.icon-num{font-weight:800;font-size:24px;margin-right:2px}
+.codeline{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:19px}
+.codeline span{min-width:28px;padding:2px 4px;border:2px solid var(--ink-3);border-radius:6px;text-align:center;background:#fff}
+.codeline span.done{border-color:var(--good);background:var(--good-bg)}
+.codeline span.hl{border-color:var(--ink);background:var(--sun)}
+.codeline.big{font-size:23px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.st-cards{margin:4px 0}
+.st-cards .bcard{box-shadow:none}
+.bcard.cur{outline:4px solid var(--col);outline-offset:3px}
+.gtag rect{fill:var(--ink)}
+.gtag text{fill:#fff;font-family:var(--body);font-weight:800;font-size:13px}
+.gedge.trap{stroke:#F39200;stroke-width:6;stroke-dasharray:4 7}
+.gedge.skip{stroke:var(--bad);stroke-width:3;stroke-dasharray:3 7}
+.lcard .stepper{margin-top:0}
+.lcard .prog{justify-content:center}
+.gedge.pick{stroke:var(--good);stroke-width:7}
+.gedge.tree{stroke:var(--c1);stroke-width:6}
+.st-ctrl .btn{padding:6px 12px;font-size:15px;min-height:40px}
+@media (max-width:440px){.st-ctrl{gap:6px}.st-ctrl .btn{padding:5px 10px;font-size:14px}}
 
 /* ---------- PRINT: an A4 study sheet replaces the interactive page ---------- */
 .print-sheet{display:none}
@@ -708,7 +787,7 @@ const G = {
       if (!tr.ok || sameCell(tr.end, s)) continue;
       const loop = p.find(t => typeof t !== "string");
       const e = tr.end, E = cellName(e[0], e[1]), S0 = cellName(s[0], s[1]);
-      return {kind:"ui", ui:{type:"grid", n, icons:{[s[0] + "," + s[1]]:"beaver"}}, sol:e, ansText:E,
+      return {kind:"ui", ui:{type:"grid", n, icons:{[s[0] + "," + s[1]]:"beaver"}}, sol:e, ansText:E, vis:{n, s, mv},
         text:'The robot beaver is on square <b>' + S0 + '</b>. It follows this program, one arrow at a time:' + progHTML(p)
           + (loop ? '<span class="qnote">“Repeat ' + loop.rep + ' ×” means: do the arrows in the box ' + loop.rep + ' times, then go on.</span>' : '')
           + '<b>Click the square where the robot stops.</b>',
@@ -756,7 +835,7 @@ const G = {
         if (!tr.ok && tr.why === "rock"){ const at = cellName(tr.at[0], tr.at[1]); tip = "This one hits the rock on " + at + "."; tipAr = "هذا البرنامج يصطدم بالصخرة في " + LTR(at) + "."; }
         else if (!tr.ok){ tip = "This one goes off the board at step " + (tr.i + 1) + "."; tipAr = "هذا البرنامج يُخرج الروبوت من اللوحة في الخطوة " + LTR(tr.i + 1) + "."; }
         else { const at = cellName(tr.end[0], tr.end[1]); tip = "This one stops on " + at + ", not on the log."; tipAr = "هذا البرنامج يتوقف على " + LTR(at) + " وليس على الجذع."; }
-        bad.push({h:'<span class="prog-in" dir="ltr">' + c.map(m => ARW[m]).join(" ") + '</span>', tip, tipAr});
+        bad.push({h:'<span class="prog-in" dir="ltr">' + c.map(m => ARW[m]).join(" ") + '</span>', tip, tipAr, mv:c});
       });
       if (bad.length < 3) continue;
       rocks.forEach(k => { icons[k] = "rock"; });
@@ -768,7 +847,7 @@ const G = {
           hint:"Test each program with your finger on the board. Throw away any that touch a rock or end in the wrong place.",
           hintAr:"جرّب كل برنامج بإصبعك على اللوحة، واستبعد أي برنامج يلمس صخرة أو ينتهي في مكان خطأ.",
           why:'Trace it: ' + pathNames(trR.path) + '. It reaches the log and never touches a rock.',
-          whyAr:'تتبّعه: ' + LTR(pathNames(trR.path)) + '. يصل إلى الجذع ولا يلمس أي صخرة.', ansText:txt},
+          whyAr:'تتبّعه: ' + LTR(pathNames(trR.path)) + '. يصل إلى الجذع ولا يلمس أي صخرة.', ansText:txt, vis:{n, s, icons, rocks:[...rocks], right, bad:bad.map(b => ({mv:b.mv, tip:b.tip, tipAr:b.tipAr}))}},
         [{h:'<span class="prog-in" dir="ltr">' + txt + '</span>'}].concat(bad));
     }
   },
@@ -790,21 +869,14 @@ const G = {
       if (ans < 5 || ans > 14) continue;
       if (rev === 0 && Math.random() < .5) continue;   /* prefer loops that come back over their own path */
       const bodyTxt = body.join(" ");
-      /* the path, drawn on squared paper */
-      const rs = path.map(p => p[0]), csx = path.map(p => p[1]), r0 = Math.min(...rs), c0 = Math.min(...csx), W = Math.max(...csx) - c0 + 1, H = Math.max(...rs) - r0 + 1, z = 30;
-      let svg = "";
-      seen.forEach(kk => { const [rr, cc] = kk.split(",").map(Number); svg += '<rect class="tile" x="' + ((cc - c0) * z + 10) + '" y="' + ((rr - r0) * z + 10) + '" width="' + z + '" height="' + z + '" rx="3"/>'; });
-      svg += '<polyline class="ln" points="' + path.map(p => ((p[1] - c0) * z + 10 + z / 2) + "," + ((p[0] - r0) * z + 10 + z / 2)).join(" ") + '"/>';
-      svg += '<circle class="hot" cx="' + ((0 - c0) * z + 10 + z / 2) + '" cy="' + ((0 - r0) * z + 10 + z / 2) + '" r="7"/>';
-      const pic = svgBox(W * z + 20, H * z + 20, svg, "The path of the robot: " + ans + " different squares, starting at the dot.", "small");
-      return {kind:"num", num:ans, ansText:String(ans),
+      return {kind:"num", num:ans, ansText:String(ans), vis:{body, k},
         text:'The robot beaver starts facing <b>up</b>. <b>F</b> moves it forward one square. <b>R</b> turns it right and <b>L</b> turns it left, without moving. It runs this program:'
           + '<div class="prog"><span class="loop"><b>Repeat ' + k + ' ×</b> ' + body.map(x => '<span class="mv">' + x + '</span>').join(" ") + '</span></div>'
           + '<b>How many different squares does it visit, counting the square it starts on?</b>',
         ar:'يبدأ الروبوت القندس متّجهًا إلى <b>الأعلى</b>. ' + LTR("F") + ' يحرّكه مربعًا واحدًا للأمام، و' + LTR("R") + ' يديره لليمين و' + LTR("L") + ' يديره لليسار دون أن يتحرك. ينفّذ: كرّر ' + LTR(k) + ' مرات ' + LTR("[" + bodyTxt + "]") + '. <b>كم مربعًا مختلفًا يزور، مع حساب مربع البداية؟</b>',
         hint:"Draw it on squared paper. Turn the paper as the robot turns. A square visited twice counts once.",
         hintAr:"ارسمه على ورق مربعات، وأدِر الورقة كلما دار الروبوت. المربع الذي يُزار مرتين يُحسب مرة واحدة.",
-        why:'There are ' + fm + ' forward moves. ' + (rev ? rev + (rev === 1 ? ' of them lands' : ' of them land') + ' on a square visited before, so it visits 1 + ' + fm + ' − ' + rev : 'None lands on a square visited before, so it visits 1 + ' + fm) + ' = <b>' + ans + '</b> squares.' + pic,
+        why:'There are ' + fm + ' forward moves. ' + (rev ? rev + (rev === 1 ? ' of them lands' : ' of them land') + ' on a square visited before, so it visits 1 + ' + fm + ' − ' + rev : 'None lands on a square visited before, so it visits 1 + ' + fm) + ' = <b>' + ans + '</b> squares.',
         whyAr:'فيه ' + LTR(fm) + ' حركات للأمام. ' + (rev ? LTR(rev) + ' منها تعود إلى مربع زاره من قبل، فعدد المربعات المختلفة ' + LTR("1 + " + fm + " − " + rev + " = " + ans) : 'ولا تعود أي حركة إلى مربع زاره، فعدد المربعات ' + LTR("1 + " + fm + " = " + ans)) + '.',
         diag:g => (g === fm + 1 && rev ? "Some moves land on a square the robot already visited: count it only once." : g === fm ? "Don't forget the square it starts on." : "")};
     }
@@ -838,7 +910,7 @@ const G = {
             : N + ' = ' + len + ' × ' + qq + ' + ' + r + ', so bead ' + N + ' is bead ' + r + ' of the group') + ': <b>' + name(ansIt) + '</b>.',
           whyAr:'المجموعة المتكررة طولها ' + LTR(len) + ' خرزات. ' + (L === "A" ? 'ظهرت ' + LTR(shown) + ' خرزة، فالتالية هي الخرزة رقم ' + LTR(r) + ' في المجموعة'
             : LTR(N + " = " + len + " × " + qq + " + " + r) + '، فالخرزة رقم ' + LTR(N) + ' هي الخرزة رقم ' + LTR(r) + ' في المجموعة') + ': ' + nameAr(ansIt) + '.',
-          ansText:name(ansIt)},
+          ansText:name(ansIt), vis:{unit, shown, N, L}},
         opts.map((o, i) => ({h:bead(o) + '<span class="sr-only">' + name(o) + '</span>', tip:i ? "Look at the group that repeats: this bead is not in position " + r + "." : "", tipAr:i ? "انظر إلى المجموعة المتكررة: هذه الخرزة ليست في الموضع " + LTR(r) + "." : ""})), "four");
     }
   },
@@ -849,7 +921,7 @@ const G = {
       const ys = xs.map(v => a * v + b), ans = a * x + b, rule = "× " + a + (b ? (b > 0 ? ", then + " + b : ", then − " + -b) : ""), sign = b ? (b > 0 ? " + " + b : " − " + -b) : "";
       const tbl = '<table class="qtable"><tr><th>In</th>' + xs.map(v => '<td>' + v + '</td>').join("") + '<td>' + x + '</td></tr><tr><th>Out</th>' + ys.map(v => '<td>' + v + '</td>').join("") + '<td class="qm">?</td></tr></table>';
       const d = xs[2] - xs[0], dy = ys[2] - ys[0];
-      return {kind:"num", num:ans, ansText:String(ans),
+      return {kind:"num", num:ans, ansText:String(ans), vis:{xs, ys, a, b, x},
         text:'A beaver machine changes every number with the <b>same rule</b>.' + tbl + '<b>What comes out when ' + x + ' goes in?</b>',
         ar:'آلة القندس تغيّر كل عدد بالقاعدة نفسها، كما في الجدول (In = الداخل، Out = الخارج). <b>ما الذي يخرج عندما يدخل ' + LTR(x) + '؟</b>',
         hint:"Compare two inputs: when the input goes up, how much does the output go up?",
@@ -867,7 +939,7 @@ const G = {
         for (let col = 0; col < k; col++) for (let row = 0; row <= col; row++) svg += '<rect class="tile" x="' + (x + col * 18) + '" y="' + (78 - row * 18) + '" width="18" height="18"/>';
         svg += tx(x + k * 9, 116, "Stage " + k, "vs", "middle"); x += k * 18 + 34;
       });
-      return {kind:"num", num:ans, ansText:String(ans),
+      return {kind:"num", num:ans, ansText:String(ans), vis:{kind:"tri", n},
         text:'A beaver builds stairs out of blocks. These are the first three stages:' + svgBox(x, 124, svg, "Stage 1 has 1 block, stage 2 has 3 blocks, stage 3 has 6 blocks, as staircases.", "small")
           + '<b>How many blocks does stage ' + n + ' need?</b>',
         ar:'يبني قندس درجًا من المكعبات. هذه أول ثلاث مراحل في الصورة. <b>كم مكعبًا تحتاج المرحلة ' + LTR(n) + '؟</b>',
@@ -884,7 +956,7 @@ const G = {
       svg += tx(10, 26 + i * 34, "Stage " + k, "vs");
       for (let j = 0; j < m; j++) svg += '<rect class="tile" x="' + (78 + j * 16) + '" y="' + (12 + i * 34) + '" width="13" height="20" rx="3"/>';
     });
-    return {kind:"num", num:ans, ansText:String(ans),
+    return {kind:"num", num:ans, ansText:String(ans), vis:{kind:"lin", a, d, n},
       text:'A beaver makes a fence out of logs. These are the first three stages:' + svgBox(78 + (a + 2 * d) * 16 + 10, 112, svg, "Stage 1 has " + a + " logs, stage 2 has " + (a + d) + ", stage 3 has " + (a + 2 * d) + ".", "small")
         + '<b>How many logs are there in stage ' + n + '?</b>',
       ar:'يصنع قندس سياجًا من الجذوع. هذه أول ثلاث مراحل في الصورة. <b>كم جذعًا في المرحلة ' + LTR(n) + '؟</b>',
@@ -928,7 +1000,7 @@ const G = {
         ar:'القاعدة: <b>' + R0.ruleA + '</b> المعلومة: <b>' + sa(T.fact) + '</b> <b>أي جملة صحيحة بالتأكيد؟</b><ul>' + [right].concat(wrong).map(o => '<li>' + o.a + '</li>').join("") + '</ul>',
         hint:cs === "P" ? "Use the rule as it is written: when the first part is true, the second part is true." : "\"If A then B\" does not mean \"if B then A\". But when B is false, A must be false.",
         hintAr:cs === "P" ? "طبّق القاعدة كما هي: إذا تحقق الجزء الأول تحقق الثاني." : "«إذا A فإن B» لا تعني «إذا B فإن A». لكن إذا لم يتحقق B فلا يمكن أن يتحقق A.",
-        why:T.why, whyAr:T.whyAr, ansText:strip(right.h)},
+        why:T.why, whyAr:T.whyAr, ansText:strip(right.h), vis:{R0, p, cs}},
       [right].concat(wrong));
   },
   whoWhere(L){
@@ -984,14 +1056,14 @@ const G = {
           hintAr:"ارسم جدولًا صغيرًا: القنادس في الصفوف والأكواخ في الأعمدة. اشطب ما تمنعه كل معلومة، وابحث عن الخيار الوحيد الباقي.",
           why:'Only one way fits every clue: ' + sol.map(x => lodge(x[0]).replace(/^the /, "") + ': ' + nmE(x[1])).join(", ") + '. So <b>' + nmE(who) + '</b> lives in ' + lodge(ask) + '.',
           whyAr:'ترتيب واحد فقط يحقق كل المعلومات: ' + sol.map(x => lodgeA(x[0]) + ': ' + nmA(x[1])).join("، ") + '. إذن ' + nmA(who) + ' ' + live(who) + ' في ' + lodgeA(ask) + '.',
-          ansText:nmE(who)},
+          ansText:nmE(who), vis:{n, four, ppl, clues, holds, clueEn, clueAr, ask, who, lodge, lodgeA}},
         [{h:nmE(who)}].concat(ppl.map((p, i) => i).filter(i => i !== who).map(i => ({h:nmE(i), tip:"Try it: if " + nmE(i) + " lived in " + lodge(ask) + ", one of the clues would be broken.", tipAr:"جرّب: لو كان " + nmA(i) + " في " + lodgeA(ask) + " لتعارض ذلك مع إحدى المعلومات."}))));
     }
   },
   scale(L){
     if (L === "A"){
       const k = rnd(2, 4), m = rnd(2, 4), ans = k * m;
-      return {kind:"num", num:ans, ansText:String(ans),
+      return {kind:"num", num:ans, ansText:String(ans), vis:{kind:"A", k, m},
         text:'This balance is level: <b>1 log</b> weighs the same as <b>' + k + ' fish</b>.' + scaleSvg([["log", 1]], [["fish", k]]) + '<b>How many fish balance ' + m + ' logs?</b>',
         ar:'هذا الميزان متوازن: <b>جذع واحد</b> وزنه مثل وزن ' + nounAr("fish", k) + '. <b>كم سمكة توازن ' + nounAr("log", m) + '؟</b>',
         hint:"Each log can be swapped for " + k + " fish.", hintAr:"كل جذع يمكن استبداله بـ " + nounAr("fish", k) + ".",
@@ -1002,7 +1074,7 @@ const G = {
       const a = rnd(2, 4), b = rnd(2, 5), x = rnd(1, 3), y = rnd(1, 2);
       if (a === b) return G.scale(L);
       const ans = a * x + b * y;
-      return {kind:"num", num:ans, ansText:String(ans),
+      return {kind:"num", num:ans, ansText:String(ans), vis:{kind:"sum", a, b, x, y},
         text:'Both balances are level.' + scaleSvg([["log", 1]], [["fish", a]]) + scaleSvg([["stone", 1]], [["fish", b]]) + '<b>How many fish balance ' + nounEn("log", x) + ' and ' + nounEn("stone", y) + ' together?</b>',
         ar:'الميزانان متوازنان: جذع واحد = ' + nounAr("fish", a) + '، وحجر واحد = ' + nounAr("fish", b) + '. <b>كم سمكة توازن ' + nounAr("log", x) + ' و' + nounAr("stone", y) + ' معًا؟</b>',
         hint:"Swap every log and every stone for fish, then add.", hintAr:"استبدل كل جذع وكل حجر بسمكات، ثم اجمع.",
@@ -1011,7 +1083,7 @@ const G = {
         diag:g => (g === a + b ? "Count every log and every stone, not just one of each." : g === x + y ? "Swap each log and stone for fish first." : "")};
     }
     const a = rnd(2, 3), b = rnd(2, 4), x = rnd(1, 3), ans = a * b * x;
-    return {kind:"num", num:ans, ansText:String(ans),
+    return {kind:"num", num:ans, ansText:String(ans), vis:{kind:"chain", a, b, x},
       text:'Both balances are level.' + scaleSvg([["log", 1]], [["stone", a]]) + scaleSvg([["stone", 1]], [["fish", b]]) + '<b>How many fish balance ' + nounEn("log", x) + '?</b>',
       ar:'الميزانان متوازنان: جذع واحد = ' + nounAr("stone", a) + '، وحجر واحد = ' + nounAr("fish", b) + '. <b>كم سمكة توازن ' + nounAr("log", x) + '؟</b>',
       hint:"First find how many fish one log is worth.", hintAr:"أوجد أولًا كم سمكة يساوي الجذع الواحد.",
@@ -1029,7 +1101,7 @@ const G = {
     const steps = vals.map(v => { if (v <= left){ left -= v; return v + " fits (" + left + " left)"; } return v + " is too big"; });
     let leftA = t;
     const stepsAr = vals.map(v => { if (v <= leftA){ leftA -= v; return LTR(v) + " تناسب (يبقى " + LTR(leftA) + ")"; } return LTR(v) + " أكبر من المطلوب"; });
-    return {kind:"ui", ui:{type:"toggle", vals, target:t}, sol:bits, ansText:parts.join(" + "),
+    return {kind:"ui", ui:{type:"toggle", vals, target:t}, sol:bits, ansText:parts.join(" + "), vis:{vals, t},
       text:'Each card has dots on one side: ' + vals.join(", ") + '. All cards start face down. <b>Tap cards to turn them face up so that exactly ' + t + ' dots show.</b>',
       ar:'على كل بطاقة نقاط في وجه واحد: ' + LTR(vals.join(", ")) + '. كل البطاقات مقلوبة في البداية. <b>اضغط على البطاقات لتقلبها بحيث يظهر ' + LTR(t) + ' نقطة بالضبط.</b>',
       hint:"Start with the biggest card. Turn it up only if it is not more than what you still need.",
@@ -1048,7 +1120,7 @@ const G = {
         + (bits[i] ? '<path d="M' + (x - 30) + ' 62h-8M' + (x + 30) + ' 62h8M' + x + ' 30v-0" stroke="#F39200" stroke-width="3" stroke-linecap="round"/>' : "") + tx(x, 104, bits[i] ? "on" : "off", "vs", "middle");
     });
     const on = vals.filter((v, i) => bits[i]);
-    return {kind:"num", num:val, ansText:String(val),
+    return {kind:"num", num:val, ansText:String(val), vis:{vals, bits},
       text:(L === "A" ? 'Beavers send numbers with lamps. Each lamp that is <b>on</b> adds the number written above it.'
           : 'Beavers send numbers with 5 lamps. They work like binary cards: from left to right the lamps are worth <b>16, 8, 4, 2 and 1</b>. Each lamp that is on adds its value.')
         + svgBox(vals.length * 70 + 10, 114, svg, "Lamps from left to right: " + bits.map(b => b ? "on" : "off").join(", ") + ".", "small") + '<b>Which number do the lamps show?</b>',
@@ -1079,7 +1151,7 @@ const G = {
           hintAr:(L === "C" ? "أوجد أولًا كم مكانًا تحرّك " + LTR(e[0]) + " ليصبح " + LTR(enc(e[0], k)) + ". " : "") + "ثم حرّك كل حرف من " + LTR(w) + " بالطريقة نفسها مستعينًا بشريط الحروف.",
           why:(L === "C" ? e[0] + ' → ' + enc(e[0], k) + ' is ' + k + ' place' + (k > 1 ? "s" : "") + ' forward, so every letter moves ' + k + '. ' : '') + 'Move each letter of ' + w + ' ' + k + ' forward: ' + map3 + ', … so ' + w + ' becomes <b>' + right + '</b>.' + (wraps ? ' (After Z, count on from A.)' : ''),
           whyAr:(L === "C" ? LTR(e[0] + " → " + enc(e[0], k)) + ' يعني ' + LTR(k) + ' أماكن للأمام. ' : '') + 'حرّك كل حرف ' + LTR(k) + ' أماكن: ' + LTR(map3) + '… فتصبح ' + LTR(w) + ' هكذا: ' + LTR(right) + '.' + (wraps ? ' (بعد Z نكمل العدّ من A.)' : ''),
-          ansText:right},
+          ansText:right, vis:{w, k, e:L === "C" ? e : null}},
         [{h:'<span class="code-in" dir="ltr">' + right + '</span>'}].concat(wrong.map(x => ({h:'<span class="code-in" dir="ltr">' + x[0] + '</span>', tip:x[1], tipAr:x[2]}))));
     }
   },
@@ -1089,13 +1161,9 @@ const G = {
     const codeB = row => runs(row).map((v, i) => v ? v + (i % 2 ? "B" : "W") : "").filter(Boolean).join(" ");
     const codeC = row => runs(row).join(", ");
     const codes = P.rows.map(L === "B" ? codeB : codeC), sol = P.rows.map(r => r.split("").map(Number));
-    const z = 16;
-    let svg = "";
-    sol.forEach((row, r) => row.forEach((v, c) => { svg += '<rect x="' + (c * z + 4) + '" y="' + (r * z + 4) + '" width="' + z + '" height="' + z + '" fill="' + (v ? "#14163A" : "#fff") + '" stroke="#8A8DB0" stroke-width="1"/>'; }));
-    const pic = svgBox(n * z + 8, n * z + 8, svg, "The finished picture: " + P.en + ".", "tiny");
     const dec = (row, i) => L === "B" ? codes[i] + " → " + runs(row).map((v, k) => v ? v + (k % 2 ? " black" : " white") : "").filter(Boolean).join(", ")
       : codes[i] + " → " + runs(row).map((v, k) => v + (k % 2 ? " black" : " white")).join(", ");
-    return {kind:"ui", ui:{type:"paint", n, codes, fmt:L}, sol, ansText:"a picture of " + P.en,
+    return {kind:"ui", ui:{type:"paint", n, codes, fmt:L}, sol, ansText:"a picture of " + P.en, vis:{rows:P.rows, codes, fmt:L},
       text:(L === "B" ? 'Each row of a picture is written as a code, read from left to right: <b>W</b> means white squares and <b>B</b> means black squares. For example, <b>1W 3B 1W</b> means 1 white, 3 black, 1 white.'
           : 'Each row of a picture is written as numbers. They count squares of the same colour from left to right, starting with <b>white</b> and then switching colour each time. A row that starts with black begins with 0.')
         + ' <b>Tap the squares to paint the picture.</b>',
@@ -1103,7 +1171,7 @@ const G = {
           : 'كل صف في الصورة مكتوب كأعداد تعدّ المربعات من اللون نفسه من اليسار إلى اليمين، تبدأ بالأبيض ثم يتبدل اللون كل مرة. الصف الذي يبدأ بالأسود يبدأ بالعدد 0.') + ' <b>اضغط على المربعات لتلوين الصورة.</b>',
       hint:"Do one row at a time, counting from the left. " + (L === "C" ? "The first number is always white, even if it is 0." : ""),
       hintAr:"لوّن صفًا واحدًا كل مرة، وعُدّ من اليسار. " + (L === "C" ? "العدد الأول دائمًا للأبيض حتى لو كان 0." : ""),
-      why:'Row by row: ' + P.rows.slice(0, 2).map(dec).join("; ") + '; … The picture shows <b>' + P.en + '</b>.' + pic,
+      why:'Row by row: ' + P.rows.slice(0, 2).map(dec).join("; ") + '; … The picture shows <b>' + P.en + '</b>.',
       whyAr:'صفًا صفًا: ' + LTR(codes[0]) + ' ثم ' + LTR(codes[1]) + ' … والصورة: ' + P.ar + '.'};
   },
 
@@ -1118,7 +1186,7 @@ const G = {
       const t = pick(far), D = d[t];
       const layers = []; for (let k = 1; k <= D; k++) layers.push([...Array(7).keys()].filter(i => d[i] === k).map(i => LET[i]));
       const route = bfsRoute(7, E, s, t).map(i => LET[i]).join(" → ");
-      return {kind:"num", num:D, ansText:String(D),
+      return {kind:"num", num:D, ansText:String(D), vis:{E, s, t},
         text:'Beaver lodges are joined by bridges (the lines). <b>What is the smallest number of bridges a beaver must cross to get from ' + LET[s] + ' to ' + LET[t] + '?</b>'
           + graphSVG(GL7, E, null, {start:s, end:t, label:"Lodges A to G joined by bridges."}),
         ar:'أكواخ القنادس متصلة بجسور (الخطوط). <b>ما أقل عدد من الجسور يعبره القندس للانتقال من ' + LTR(LET[s]) + ' إلى ' + LTR(LET[t]) + '؟</b>',
@@ -1137,7 +1205,7 @@ const G = {
       const few = bfsRoute(n, GL.e, s, t), wf = routeLen(GL.e, W, few);
       if (wf <= best || (L === "B" && Math.random() < .3)) { if (wf <= best) continue; }
       const nm = path.map(i => LET[i]).join(" → "), nf = few.map(i => LET[i]).join(" → ");
-      return {kind:"ui", ui:{type:"path", lay:L === "B" ? 6 : 7, W, s, t}, sol:path, ansText:nm + " (" + best + ")",
+      return {kind:"ui", ui:{type:"path", lay:L === "B" ? 6 : 7, W, s, t}, sol:path, ansText:nm + " (" + best + ")", vis:{GL, W, s, t},
         text:'The numbers show how long each path between two lodges is. <b>Tap the lodges in order to make the shortest route from ' + LET[s] + ' to ' + LET[t] + '.</b> Tap a lodge on your route again to go back to it.',
         ar:'الأعداد تبيّن طول كل طريق بين كوخين. <b>اضغط على الأكواخ بالترتيب لتصنع أقصر طريق من ' + LTR(LET[s]) + ' إلى ' + LTR(LET[t]) + '.</b> اضغط على كوخ في طريقك مرة أخرى لتعود إليه.',
         hint:"The route with the fewest paths is not always the shortest. Add up the numbers for a few routes and compare.",
@@ -1155,15 +1223,14 @@ const G = {
       if (k === 2 && Math.random() < .6) continue;
       const COLS4 = [["#FF8FA3", "pink", "وردي"], ["#7FC4FF", "blue", "أزرق"], ["#FFE066", "yellow", "أصفر"], ["#8FE3B0", "green", "أخضر"]];
       const fill = {}; col.forEach((c, i) => { fill[i] = COLS4[c][0]; });
-      const shown = graphSVG(GL6, E, null, {fill, label:"The ponds coloured with " + k + " colours.", small:true});
       const list = col.map((c, i) => LET[i] + " " + COLS4[c][1]).join(", "), listAr = col.map((c, i) => LET[i] + " " + COLS4[c][2]).join("، ");
       const cls = cl.map(i => LET[i]).join(", ");
-      return {kind:"num", num:k, ansText:String(k),
+      return {kind:"num", num:k, ansText:String(k), vis:{E, col, cl, k},
         text:'Six ponds are joined by streams (the lines). Two ponds joined by a stream must be painted <b>different colours</b>. <b>What is the smallest number of colours needed?</b>' + graphSVG(GL6, E, null, {label:"Six ponds A to F joined by streams.", pond:true}),
         ar:'ست برك متصلة بجداول (الخطوط). أي بركتين يصل بينهما جدول يجب أن تُلوَّنا <b>بلونين مختلفين</b>. <b>ما أقل عدد من الألوان نحتاجه؟</b>',
         hint:"Look for ponds that are all joined to each other: each one needs its own colour. Then try to colour the rest with no new colour.",
         hintAr:"ابحث عن برك متصلة كلها ببعض: كل واحدة منها تحتاج لونًا خاصًا. ثم حاول تلوين الباقي دون لون جديد.",
-        why:(k === 2 ? 'Two ponds are joined, so 1 colour is not enough, and 2 colours work: ' : 'Ponds ' + cls + ' are all joined to each other, so they need ' + k + ' different colours, and ' + k + ' colours are enough for all the ponds: ') + list + '. So the answer is <b>' + k + '</b>.' + shown,
+        why:(k === 2 ? 'Two ponds are joined, so 1 colour is not enough, and 2 colours work: ' : 'Ponds ' + cls + ' are all joined to each other, so they need ' + k + ' different colours, and ' + k + ' colours are enough for all the ponds: ') + list + '. So the answer is <b>' + k + '</b>.',
         whyAr:(k === 2 ? 'توجد بركتان متصلتان فلا يكفي لون واحد، ولونان يكفيان: ' : 'البرك ' + LTR(cls) + ' متصلة كلها ببعض، فتحتاج ' + LTR(k) + ' ألوان مختلفة، و' + LTR(k) + ' ألوان تكفي كل البرك: ') + LTR(listAr) + '.',
         diag:g => (g === 6 ? "You don't need a new colour for every pond: ponds that are not joined can share a colour." : "")};
     }
@@ -1175,13 +1242,12 @@ const G = {
       const {pick: chosen, total} = kruskal(6, GL6.e, W);
       const all = W.reduce((m, w) => m + w, 0);
       const list = chosen.map(i => LET[GL6.e[i][0]] + "–" + LET[GL6.e[i][1]] + " (" + W[i] + ")");
-      const shown = graphSVG(GL6, GL6.e, W, {hl:chosen, label:"The cheapest bridges that connect every lodge.", small:true});
-      return {kind:"num", num:total, ansText:String(total),
+      return {kind:"num", num:total, ansText:String(total), vis:{W},
         text:'Beavers want to build bridges so that every lodge can reach every other lodge (maybe through other lodges). The numbers show what each bridge would cost. <b>What is the smallest total cost?</b>' + graphSVG(GL6, GL6.e, W, {label:"Six lodges with possible bridges and their costs."}),
         ar:'يريد القنادس بناء جسور بحيث يستطيع كل كوخ الوصول إلى كل كوخ آخر (ولو مرورًا بأكواخ أخرى). الأعداد تبيّن تكلفة كل جسر. <b>ما أقل تكلفة كلية؟</b>',
         hint:"Pick the cheapest bridge, then the next cheapest, and so on. Skip a bridge if its two lodges are already connected.",
         hintAr:"اختر أرخص جسر، ثم الذي يليه، وهكذا. وتجاوز أي جسر يكون طرفاه متصلين أصلًا.",
-        why:'Take the cheapest bridges first and skip any that would close a loop: ' + list.join(", ") + '. These ' + chosen.length + ' bridges connect all 6 lodges. Total: <b>' + total + '</b>.' + shown,
+        why:'Take the cheapest bridges first and skip any that would close a loop: ' + list.join(", ") + '. These ' + chosen.length + ' bridges connect all 6 lodges. Total: <b>' + total + '</b>.',
         whyAr:'اختر الأرخص أولًا وتجاوز أي جسر يصنع دائرة: ' + LTR(list.join(", ")) + '. هذه ' + LTR(chosen.length) + ' جسور تربط الأكواخ الستة، والمجموع ' + LTR(total) + '.',
         diag:g => (g === all ? "You don't need every bridge: 5 bridges are enough to connect 6 lodges." : "")};
     }
@@ -1208,7 +1274,7 @@ const G = {
             ar:'يبني قندس كومة من الجذوع: يضع الجذع في <b>الأعلى</b> فقط، ويأخذ الجذع الذي في الأعلى فقط.<ol>' + steps.map(x => '<li>' + (x ? 'ضع الجذع ' + LTR(x) + ' فوق الكومة.' : 'خذ الجذع الذي في الأعلى.') + '</li>').join("") + '</ol><b>أي جذع في الأعلى في النهاية؟</b>',
             hint:"Write the pile after every step, bottom to top.", hintAr:"اكتب الكومة بعد كل خطوة، من الأسفل إلى الأعلى.",
             why:'The pile after each step (bottom → top): ' + states.map(st => '[' + st.join(" ") + ']').join(" → ") + '. The top log is <b>' + top + '</b>.',
-            whyAr:'الكومة بعد كل خطوة (من الأسفل إلى الأعلى): ' + LTR(states.map(st => '[' + st.join(" ") + ']').join(" → ")) + '. الجذع الذي في الأعلى هو ' + LTR(top) + '.', ansText:top},
+            whyAr:'الكومة بعد كل خطوة (من الأسفل إلى الأعلى): ' + LTR(states.map(st => '[' + st.join(" ") + ']').join(" → ")) + '. الجذع الذي في الأعلى هو ' + LTR(top) + '.', ansText:top, vis:{type:"stack", ops:steps}},
           [{h:top}].concat(others.map(x => ({h:x, tip:pile.includes(x) ? "Log " + x + " is in the pile, but under other logs." : "Log " + x + " was taken off.", tipAr:pile.includes(x) ? "الجذع " + LTR(x) + " في الكومة لكن تحته." : "الجذع " + LTR(x) + " أُخذ من الكومة."}))), "four");
       }
     }
@@ -1230,7 +1296,7 @@ const G = {
           ar:'تنتظر القنادس القارب في طابور. من يصل يقف في <b>آخر</b> الطابور، وعندما يأتي القارب يركبه من في <b>أول</b> الطابور.<ol>' + steps.map(x => '<li>' + (x !== null ? ppl[x].ar + ' ' + gv(ppl[x], "يقف", "تقف") + ' في الطابور.' : 'القارب يأخذ قندسًا واحدًا.') + '</li>').join("") + '</ol><b>من القندس ' + ordA + ' الذي يركب القارب؟</b>',
           hint:"A line is first in, first out. Write the line after each step, front first.", hintAr:"في الطابور: من يدخل أولًا يخرج أولًا. اكتب الطابور بعد كل خطوة بدءًا من الأول.",
           why:'The beavers get on in this order: ' + board.map(i => ppl[i].en).join(", ") + '. The ' + ord + ' is <b>' + ppl[who].en + '</b>.',
-          whyAr:'ترتيب الركوب: ' + board.map(i => ppl[i].ar).join("، ") + '. القندس ' + ordA + ' هو ' + ppl[who].ar + '.', ansText:ppl[who].en},
+          whyAr:'ترتيب الركوب: ' + board.map(i => ppl[i].ar).join("، ") + '. القندس ' + ordA + ' هو ' + ppl[who].ar + '.', ansText:ppl[who].en, vis:{type:"queue", ppl, ops:steps, who, ord}},
         [{h:ppl[who].en}].concat(others.map(i => ({h:ppl[i].en, tip:board.includes(i) ? ppl[i].en + " gets on " + ["first", "second", "third", "fourth", "fifth"][board.indexOf(i)] + "." : ppl[i].en + " is still waiting at the end.", tipAr:board.includes(i) ? ppl[i].ar + " " + gv(ppl[i], "يركب", "تركب") + " في الترتيب " + LTR(board.indexOf(i) + 1) + "." : ppl[i].ar + " ما زال في الطابور."}))), "four");
     }
   },
@@ -1243,7 +1309,7 @@ const G = {
       const sorted = h.slice().sort((a, b) => a - b), outOfPlace = h.filter((v, i) => v !== sorted[i]).length;
       let svg = "";
       h.forEach((v, i) => { const x = 20 + i * 64, ht = v * 13; svg += '<rect class="tile" x="' + x + '" y="' + (130 - ht) + '" width="44" height="' + ht + '" rx="6"/>' + tx(x + 22, 124, v, "vb", "middle"); });
-      return {kind:"num", num:inv.length, ansText:String(inv.length),
+      return {kind:"num", num:inv.length, ansText:String(inv.length), vis:{h},
         text:'Beavers stand in a row. The numbers are their heights. They want to stand from <b>shortest to tallest</b>, left to right. In one step, two beavers standing <b>next to each other</b> can swap places.'
           + svgBox(n * 64 + 20, 140, svg, "Heights from left to right: " + h.join(", ") + ".", "small") + '<b>What is the smallest number of steps needed?</b>',
         ar:'تقف القنادس في صف، والأعداد أطوالها: ' + LTR(h.join(", ")) + '. تريد أن تقف من <b>الأقصر إلى الأطول</b> من اليسار إلى اليمين. في كل خطوة يتبادل قندسان <b>متجاوران</b> مكانيهما. <b>ما أقل عدد من الخطوات؟</b>',
@@ -1260,7 +1326,7 @@ const G = {
     if (L === "C"){ const i = rnd(0, n - 3); clues.push([sorted[i], sorted[i + 2]]); }
     shuffle(clues);
     const say = clues.map(([a, b]) => Math.random() < .5 ? [b + " is heavier than " + a + ".", LTR(b) + " أثقل من " + LTR(a) + "."] : [a + " is lighter than " + b + ".", LTR(a) + " أخف من " + LTR(b) + "."]);
-    return {kind:"ui", ui:{type:"order", items:shuffle(letters.slice())}, sol:sorted, ansText:sorted.join(", "),
+    return {kind:"ui", ui:{type:"order", items:shuffle(letters.slice())}, sol:sorted, ansText:sorted.join(", "), vis:{sorted},
       text:'A beaver weighs logs on a balance, two at a time, and writes down what it sees:<ul class="clues">' + say.map(x => '<li>' + x[0] + '</li>').join("") + '</ul><b>Tap the logs in order from the lightest to the heaviest.</b>',
       ar:'يزن قندس الجذوع بالميزان، كل جذعين معًا، ويكتب ما يراه:<ul>' + say.map(x => '<li>' + x[1] + '</li>').join("") + '</ul><b>اضغط على الجذوع بالترتيب من الأخف إلى الأثقل.</b>',
       hint:"Find a log that is never heavier than another one: it is the lightest. Then join the clues into one chain.",
@@ -1272,7 +1338,7 @@ const G = {
     const N = pick([10, 20, 30, 50, 60, 100, 200, 500, 1000]), arr = [];
     for (let m = N; m > 0; m = Math.floor(m / 2)) arr.push(m);
     const ans = arr.length;
-    return {kind:"num", num:ans, ansText:String(ans),
+    return {kind:"num", num:ans, ansText:String(ans), vis:{N},
       text:'A beaver thinks of a whole number from 1 to ' + N + '. You guess, and after each guess the beaver says “higher”, “lower” or “correct”. <b>With the best strategy, how many guesses do you need to be sure of finding the number, even if you are unlucky?</b>',
       ar:'يفكر قندس في عدد صحيح من ' + LTR(1) + ' إلى ' + LTR(N) + '. أنت تخمّن، وبعد كل تخمين يقول: «أكبر» أو «أصغر» أو «صحيح». <b>بأفضل طريقة، كم تخمينًا تحتاج لتضمن إيجاد العدد حتى لو لم يحالفك الحظ؟</b>',
       hint:"Always guess the middle number: each answer throws away about half of the numbers.", hintAr:"خمّن دائمًا العدد الذي في المنتصف: كل إجابة تستبعد نصف الأعداد تقريبًا.",
@@ -1386,7 +1452,7 @@ function graphSVG(GLy, E, W, opt){
   const rev = new Set(); if (opt.reveal) for (let i = 1; i < opt.reveal.length; i++) rev.add(edgeIdx(E, opt.reveal[i - 1], opt.reveal[i]));
   let s = "";
   E.forEach(([x, y], i) => {
-    const cls = "gedge" + (onEdge.has(i) || (opt.hl && opt.hl.includes(i)) ? " on" : "") + (rev.has(i) ? " best" : "");
+    const cls = "gedge" + (onEdge.has(i) || (opt.hl && opt.hl.includes(i)) ? " on" : "") + (rev.has(i) ? " best" : "") + (opt.edgeCls && opt.edgeCls[i] ? " " + opt.edgeCls[i] : "");
     s += '<line class="' + cls + '" x1="' + P[x][0] + '" y1="' + P[x][1] + '" x2="' + P[y][0] + '" y2="' + P[y][1] + '"/>';
   });
   if (W) E.forEach(([x, y], i) => {
@@ -1397,6 +1463,7 @@ function graphSVG(GLy, E, W, opt){
     const on = path.includes(i), end = i === opt.start || i === opt.end;
     const fill = opt.fill && opt.fill[i] ? ' style="fill:' + opt.fill[i] + '"' : "";
     const body = '<circle class="hit" cx="' + x + '" cy="' + y + '" r="27"/><circle cx="' + x + '" cy="' + y + '" r="' + (opt.pond ? 21 : 19) + '"' + fill + '/>' + tx(x, y + 6, LET[i], "", "middle");
+    if (opt.tags && opt.tags[i] != null){ const ty = y < 70 ? y + 28 : y - 46; s += '<g class="gtag"><rect x="' + (x - 15) + '" y="' + ty + '" width="30" height="20" rx="8"/>' + tx(x, ty + 15, opt.tags[i], "", "middle") + '</g>'; }
     s += opt.live ? '<g class="gnode' + (on ? " on" : "") + (end ? " end" : "") + '" data-act="node" data-n="' + i + '" role="button" tabindex="0" aria-label="Lodge ' + LET[i] + (on ? ", on your route" : "") + '">' + body + '</g>'
       : '<g class="gnode' + (on ? " on" : "") + (end ? " end" : "") + (opt.pond ? " pond" : "") + '">' + body + '</g>';
   });
@@ -1416,6 +1483,8 @@ function gen(spec){
   const [g, L] = spec.split(":"), q = G[g](L);
   q.lvl = L; q.gen = g; q.skill = CAMP_OF[g];
   q.title = q.title || TITLES[g][0]; q.titleAr = q.titleAr || TITLES[g][1];
+  q.steps = q.vis && STEPB[g] ? STEPB[g](q.vis) : null;
+  delete q.vis;
   return q;
 }
 const ZONES = [
@@ -1484,6 +1553,473 @@ function pickMock1(){
   return out;
 }
 
+/* ---------- VISUAL STEPS ----------
+   Every task carries a short picture story of its solution: q.steps = [{pic, en, ar}]. The step player (stepper) shows one
+   step at a time with Back / Play / Next; the new part of each picture is drawn in (class "draw") or pops in (class "new").
+   The same builders draw the worked examples on the lesson cards. */
+const STEPS = {}; let SID = 0;
+const svgS = (w, h, body, label) => '<div class="viz st-viz"><svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '">' + body + '</svg></div>';
+const pt = (x, y) => x + "," + y;
+function stepper(steps, opt){
+  if (!steps || !steps.length) return "";
+  opt = opt || {};
+  const id = "st" + (++SID);
+  STEPS[id] = {steps, i:0, title:opt.title || ["Watch the solution", "شاهد الحل خطوة خطوة"]};
+  return '<div class="stepper" id="' + id + '">' + stepView(id) + '</div>';
+}
+function stepView(id){
+  const S0 = STEPS[id], n = S0.steps.length, st = S0.steps[S0.i];
+  return '<div class="st-head"><span class="st-badge" aria-hidden="true">▶</span><b>' + S0.title[0] + '</b><span class="ar-in" dir="rtl" lang="ar">' + S0.title[1] + '</span><span class="st-n">' + (S0.i + 1) + ' / ' + n + '</span></div>'
+    + '<div class="st-pic" aria-live="polite">' + st.pic + '</div><p class="st-en">' + st.en + '</p>' + (st.ar ? AR(st.ar) : "")
+    + '<div class="st-ctrl"><button class="btn btn-sm" data-act="stp" data-d="-1"' + (S0.i ? "" : " disabled") + '>◀ Back</button>'
+    + '<button class="btn btn-sm" data-act="stplay">' + (S0.timer ? "❚❚ Pause" : S0.i === n - 1 ? "↺ Replay" : "▶ Play") + '</button>'
+    + '<button class="btn btn-sm btn-go" data-act="stp" data-d="1"' + (S0.i < n - 1 ? "" : " disabled") + '>Next ▶</button></div>'
+    + '<div class="st-dots" role="group" aria-label="Steps">' + S0.steps.map((x, k) => '<button class="' + (k === S0.i ? "on" : k < S0.i ? "past" : "") + '" data-act="stgo" data-i="' + k + '" aria-label="Step ' + (k + 1) + '"' + (k === S0.i ? ' aria-current="step"' : "") + '></button>').join("") + '</div>';
+}
+function stepTo(el, i){
+  const S0 = STEPS[el.id]; if (!S0) return;
+  S0.i = Math.max(0, Math.min(S0.steps.length - 1, i));
+  el.innerHTML = stepView(el.id);
+}
+function stepStop(el){ const S0 = STEPS[el.id]; if (S0 && S0.timer){ clearInterval(S0.timer); S0.timer = 0; } }
+function stepPlay(el){
+  const S0 = STEPS[el.id]; if (!S0) return;
+  if (S0.timer){ stepStop(el); el.innerHTML = stepView(el.id); return; }
+  if (S0.i === S0.steps.length - 1) S0.i = 0;
+  S0.timer = setInterval(() => {
+    if (!document.getElementById(el.id)){ clearInterval(S0.timer); return; }
+    if (S0.i >= S0.steps.length - 1){ stepStop(el); el.innerHTML = stepView(el.id); return; }
+    S0.i++; el.innerHTML = stepView(el.id);
+  }, 1700);
+  el.innerHTML = stepView(el.id);
+}
+/* forget players that are no longer on the page */
+function stepsGC(){ Object.keys(STEPS).forEach(id => { if (!document.getElementById(id)){ if (STEPS[id].timer) clearInterval(STEPS[id].timer); delete STEPS[id]; } }); }
+
+/* ---- robots ---- */
+const icon = (k, x, y, size) => '<g transform="translate(' + x + ' ' + y + ') scale(' + (size / 32) + ')">' + PIC[k].replace(/<\/?svg[^>]*>/g, "") + '</g>';
+function boardSVG(n, icons, opt){
+  opt = opt || {};
+  const z = 40, o = 24, W = o + n * z + 6, cen = p => [o + p[1] * z + z / 2 - 1, o + p[0] * z + z / 2 - 1];
+  let s = "";
+  for (let c = 0; c < n; c++) s += tx(o + c * z + z / 2, 16, COLS[c], "vs", "middle");
+  for (let r = 0; r < n; r++) s += tx(11, o + r * z + z / 2 + 4, r + 1, "vs", "middle");
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++){
+    const k = r + "," + c, m = opt.marks && opt.marks[k];
+    s += '<rect class="bcell' + (icons[k] === "rock" ? " rock" : "") + (m ? " " + m : "") + '" x="' + (o + c * z) + '" y="' + (o + r * z) + '" width="' + (z - 3) + '" height="' + (z - 3) + '" rx="6"/>';
+  }
+  Object.keys(icons).forEach(k => { const [r, c] = k.split(",").map(Number); s += icon(icons[k], o + c * z + 4, o + r * z + 4, z - 11); });
+  const tr = opt.trail || [];
+  if (tr.length > 1){
+    const a = opt.anim || 0, keepN = tr.length - a, old = tr.slice(0, keepN), fresh = tr.slice(Math.max(0, keepN - 1));
+    if (old.length > 1) s += '<polyline class="trail' + (opt.bad ? " bad" : "") + '" points="' + old.map(p => pt(...cen(p))).join(" ") + '"/>';
+    if (a) s += '<polyline class="trail draw' + (opt.bad ? " bad" : "") + '" pathLength="1" points="' + fresh.map(p => pt(...cen(p))).join(" ") + '"/>';
+  }
+  if (tr.length) s += '<circle class="tdot" cx="' + cen(tr[0])[0] + '" cy="' + cen(tr[0])[1] + '" r="5"/>';
+  if (opt.cur) s += '<g class="' + (opt.anim ? "new" : "") + '">' + icon("beaver", o + opt.cur[1] * z + 3, o + opt.cur[0] * z + 3, z - 9) + '</g>';
+  if (opt.cross){ const [x, y] = cen(opt.cross); s += '<path class="xmark new" d="M' + (x - 11) + ' ' + (y - 11) + 'l22 22M' + (x + 11) + ' ' + (y - 11) + 'l-22 22"/>'; }
+  return svgS(W, W, s, opt.label || "A board of squares with the robot's path.");
+}
+function stepsRobot(n, icons, s, mv, rocks){
+  const ic = Object.assign({}, icons); delete ic[s[0] + "," + s[1]];
+  const out = [{pic:boardSVG(n, ic, {trail:[s], cur:s}), en:"The robot starts on " + cellName(s[0], s[1]) + ". Move it one arrow at a time.", ar:"يبدأ الروبوت من " + LTR(cellName(s[0], s[1])) + ". حرّكه سهمًا بعد سهم."}];
+  const per = mv.length > 9 ? 2 : 1, pos = [s.slice()];
+  let r = s[0], c = s[1];
+  for (let i = 0; i < mv.length; i += per){
+    const chunk = mv.slice(i, i + per);
+    chunk.forEach(m => { r += MOV[m][0]; c += MOV[m][1]; pos.push([r, c]); });
+    const last = i + per >= mv.length, nm = cellName(r, c), lab = per > 1 ? (i + 1) + "–" + Math.min(i + per, mv.length) : String(i + 1);
+    out.push({pic:boardSVG(n, ic, {trail:pos.slice(), cur:[r, c], anim:chunk.length, marks:last ? {[r + "," + c]:"goal"} : null}),
+      en:(per > 1 ? "Steps " : "Step ") + lab + ": " + chunk.map(m => ARW[m]).join(" ") + " (now on " + nm + ")." + (last ? " No arrows left: the robot stops on <b>" + nm + "</b>." : ""),
+      ar:(per > 1 ? "الخطوات " : "الخطوة ") + LTR(lab) + ": " + LTR(chunk.map(m => ARW[m]).join(" ")) + " (الآن على " + LTR(nm) + ")." + (last ? " انتهت الأسهم: يتوقف الروبوت على " + LTR(nm) + "." : "")});
+  }
+  return out;
+}
+/* the robot with turns: one picture per round of the loop */
+function stepsTurtle(body, k){
+  const DV = [[-1, 0], [0, 1], [1, 0], [0, -1]], path = [[0, 0]], rounds = [];
+  let r = 0, c = 0, d = 0;
+  for (let i = 0; i < k; i++){ body.forEach(x => { if (x === "R") d = (d + 1) % 4; else if (x === "L") d = (d + 3) % 4; else { r += DV[d][0]; c += DV[d][1]; path.push([r, c]); } }); rounds.push({len:path.length, d, at:[r, c]}); }
+  const rs = path.map(p => p[0]), cs = path.map(p => p[1]), r0 = Math.min(...rs) - 1, c0 = Math.min(...cs) - 1, H = Math.max(...rs) - r0 + 2, W = Math.max(...cs) - c0 + 2, z = 34;
+  const cen = p => [(p[1] - c0) * z + z / 2 + 4, (p[0] - r0) * z + z / 2 + 4];
+  const arrow = (p, dir) => { const [x, y] = cen(p), a = [0, 90, 180, 270][dir]; return '<g class="new"><path class="robo" transform="translate(' + x + ' ' + y + ') rotate(' + a + ')" d="M0 -12L10 9L0 4L-10 9Z"/></g>'; };
+  const pic = (upto, at, dir, anim, shade) => {
+    let s = "";
+    for (let i = 0; i < H; i++) for (let j = 0; j < W; j++) s += '<rect class="gridc" x="' + (j * z + 4) + '" y="' + (i * z + 4) + '" width="' + z + '" height="' + z + '"/>';
+    if (shade){ const seen = new Set(); path.forEach(p => { const kk = p.join(","); if (seen.has(kk)) return; seen.add(kk); s += '<rect class="tile" x="' + ((p[1] - c0) * z + 7) + '" y="' + ((p[0] - r0) * z + 7) + '" width="' + (z - 6) + '" height="' + (z - 6) + '" rx="4"/>'; }); }
+    const pts = path.slice(0, upto);
+    if (pts.length > 1){ const keep = pts.length - anim; if (keep > 1) s += '<polyline class="trail" points="' + pts.slice(0, keep).map(p => pt(...cen(p))).join(" ") + '"/>'; if (anim) s += '<polyline class="trail draw" pathLength="1" points="' + pts.slice(Math.max(0, keep - 1)).map(p => pt(...cen(p))).join(" ") + '"/>'; }
+    s += '<circle class="tdot" cx="' + cen([0, 0])[0] + '" cy="' + cen([0, 0])[1] + '" r="5"/>' + arrow(at, dir);
+    return svgS(W * z + 8, H * z + 8, s, "The robot's path on squared paper.");
+  };
+  const ids = body.join(" ");
+  const out = [{pic:pic(1, [0, 0], 0, 0), en:"Start facing up (the dot marks the start). One round is " + ids + ".", ar:"ابدأ متجهًا للأعلى (النقطة تحدد البداية). الجولة الواحدة: " + LTR(ids) + "."}];
+  let prev = 1;
+  rounds.forEach((rd, i) => { out.push({pic:pic(rd.len, rd.at, rd.d, rd.len - prev), en:"After round " + (i + 1) + " of " + k + ".", ar:"بعد الجولة " + LTR(i + 1) + " من " + LTR(k) + "."}); prev = rd.len; });
+  const distinct = new Set(path.map(p => p.join(","))).size;
+  out.push({pic:pic(path.length, rounds[rounds.length - 1].at, rounds[rounds.length - 1].d, 0, true), en:"Count the shaded squares, each one once: <b>" + distinct + "</b>.", ar:"عُدّ المربعات المظللة، كل مربع مرة واحدة: " + LTR(distinct) + "."});
+  return out;
+}
+
+/* ---- patterns ---- */
+const bname = it => it.c.en + " " + it.s.en, bnameAr = it => it.s.ar + " " + it.c[it.s.f ? "f" : "m"];
+function stepsBeads(unit, shown, N, L){
+  const len = unit.length, item = i => unit[i % len], r = (N - 1) % len + 1, q = Math.floor((N - 1) / len);
+  const grp = (from, cnt, hl) => '<span class="bgrp">' + Array.from({length:cnt}, (x, j) => '<span class="' + (from + j === hl ? "bhl new" : "") + '">' + bead(item(from + j)) + '</span>').join("") + '</span>';
+  const rows = (count, hl) => { let h = '<div class="bsteps" dir="ltr">'; for (let g = 0; g * len < count; g++) h += grp(g * len, Math.min(len, count - g * len), hl); return h + '</div>'; };
+  const out = [{pic:rows(shown, -1), en:"Box the beads in groups of " + len + ": every box is the same group.", ar:"ضع الخرز في صناديق من " + LTR(len) + ": كل صندوق هو المجموعة نفسها."}];
+  if (L === "A"){
+    out.push({pic:rows(N, N - 1), en:"The next bead is bead " + r + " of a group: <b>" + bname(item(N - 1)) + "</b>.", ar:"الخرزة التالية هي رقم " + LTR(r) + " في مجموعتها: " + bnameAr(item(N - 1)) + "."});
+  } else {
+    out.push({pic:'<div class="bsteps" dir="ltr"><span class="bgrp many">' + unit.map(x => bead(x)).join("") + '<b>× ' + q + '</b></span>' + grp(0, r, r - 1) + '</div>',
+      en:N + " = " + len + " × " + q + " + " + r + ": " + q + " full groups, then " + r + " more bead" + (r > 1 ? "s" : "") + ".", ar:LTR(N + " = " + len + " × " + q + " + " + r) + ": " + LTR(q) + " مجموعات كاملة، ثم " + LTR(r) + " خرزة."});
+    out.push({pic:'<div class="bsteps" dir="ltr">' + grp(0, len, r - 1) + '</div>', en:"So bead " + N + " is bead " + r + " of the group: <b>" + bname(item(N - 1)) + "</b>.", ar:"إذن الخرزة " + LTR(N) + " هي رقم " + LTR(r) + " في المجموعة: " + bnameAr(item(N - 1)) + "."});
+  }
+  return out;
+}
+function stepsMachine(xs, ys, a, b, x){
+  const sign = b ? (b > 0 ? " + " + b : " − " + -b) : "", ans = a * x + b;
+  const tbl = (hl, done) => '<table class="qtable st-table"><tr><th>In</th>' + xs.map((v, i) => '<td' + (hl.includes(i) ? ' class="hl"' : "") + '>' + v + '</td>').join("") + '<td' + (done ? ' class="hl"' : "") + '>' + x + '</td></tr><tr><th>Out</th>'
+    + ys.map((v, i) => '<td' + (hl.includes(i) ? ' class="hl"' : "") + '>' + v + '</td>').join("") + '<td' + (done ? ' class="hl new"' : "") + '>' + (done ? ans : "?") + '</td></tr></table>';
+  const box = '<div class="rulebox new" dir="ltr">In → × ' + a + (b ? (b > 0 ? " → + " + b : " → − " + -b) : "") + ' → Out</div>';
+  return [
+    {pic:tbl([0, xs.length - 1]), en:"Compare two columns: the input goes up by " + (xs[xs.length - 1] - xs[0]) + " and the output by " + (ys[ys.length - 1] - ys[0]) + ". So each 1 more in gives " + a + " more out: × " + a + ".", ar:"قارن عمودين: الداخل يزيد " + LTR(xs[xs.length - 1] - xs[0]) + " والخارج يزيد " + LTR(ys[ys.length - 1] - ys[0]) + "، فكل 1 يضيف " + LTR(a) + ": " + LTR("× " + a) + "."},
+    {pic:tbl([0]) + box, en:"Check the first column: " + xs[0] + " × " + a + " = " + a * xs[0] + (b ? ", and we need " + ys[0] + ", so" + sign : ", exactly " + ys[0]) + ".", ar:"تحقق من العمود الأول: " + LTR(xs[0] + " × " + a + " = " + a * xs[0]) + (b ? "، ونحتاج " + LTR(ys[0]) + "، إذن " + LTR(sign.trim()) : "") + "."},
+    {pic:tbl([], true) + box, en:"Use the rule: " + x + " × " + a + sign + " = <b>" + ans + "</b>.", ar:"طبّق القاعدة: " + LTR(x + " × " + a + sign + " = " + ans) + "."}
+  ];
+}
+function stepsGrow(kind, a, d, n){
+  if (kind === "tri"){
+    const stair = (k, newCol) => { let s = ""; for (let col = 0; col < k; col++) for (let row = 0; row <= col; row++) s += '<rect class="' + (col === k - 1 && newCol ? "sun new" : "tile") + '" x="' + (8 + col * 20) + '" y="' + (8 + (k - 1 - row) * 20) + '" width="20" height="20"/>'; return s; };
+    const pic = k => svgS(k * 20 + 16, k * 20 + 16, stair(k, k > 1), "Stage " + k + ": a staircase of " + k * (k + 1) / 2 + " blocks.");
+    return [1, 2, 3, 4].map(k => ({pic:pic(k), en:"Stage " + k + (k > 1 ? ": add a column of " + k + " (yellow)" : ": 1 block") + " → " + k * (k + 1) / 2 + " blocks.", ar:"المرحلة " + LTR(k) + (k > 1 ? ": نضيف عمودًا من " + LTR(k) + " (بالأصفر)" : ": مكعب واحد") + " ← " + LTR(k * (k + 1) / 2) + " مكعبات."}))
+      .concat([{pic:'<div class="rulebox" dir="ltr">Stage ' + n + ' = 1 + 2 + … + ' + n + ' = ' + n + ' × ' + (n + 1) + ' ÷ 2 = <b>' + n * (n + 1) / 2 + '</b></div>', en:"Stage " + n + " adds up 1 + 2 + … + " + n + " = <b>" + n * (n + 1) / 2 + "</b>.", ar:"المرحلة " + LTR(n) + ": " + LTR("1 + 2 + … + " + n + " = " + n * (n + 1) / 2) + "."}]);
+  }
+  const row = k => { const m = a + d * (k - 1); let s = ""; for (let j = 0; j < m; j++) s += '<rect class="' + (j >= m - d && k > 1 ? "sun new" : "tile") + '" x="' + (8 + j * 16) + '" y="8" width="13" height="22" rx="3"/>'; return svgS(m * 16 + 12, 38, s, "Stage " + k + ": " + m + " logs."); };
+  const tbl = '<table class="qtable st-table"><tr><th>Stage</th><td>1</td><td>2</td><td>3</td><td>…</td><td class="hl">' + n + '</td></tr><tr><th>Logs</th><td>' + a + '</td><td>' + (a + d) + '</td><td>' + (a + 2 * d) + '</td><td>…</td><td class="hl new">' + (a + d * (n - 1)) + '</td></tr></table>';
+  return [1, 2, 3].map(k => ({pic:row(k), en:"Stage " + k + ": " + (a + d * (k - 1)) + " logs" + (k > 1 ? " (" + d + " new ones in yellow)." : "."), ar:"المرحلة " + LTR(k) + ": " + LTR(a + d * (k - 1)) + " جذوع" + (k > 1 ? " (" + LTR(d) + " جديدة بالأصفر)." : ".")}))
+    .concat([{pic:tbl, en:"Stage " + n + " is " + (n - 1) + " steps after stage 1: " + a + " + " + d + " × " + (n - 1) + " = <b>" + (a + d * (n - 1)) + "</b>.", ar:"المرحلة " + LTR(n) + " بعد المرحلة الأولى بـ " + LTR(n - 1) + " خطوات: " + LTR(a + " + " + d + " × " + (n - 1) + " = " + (a + d * (n - 1))) + "."}]);
+}
+
+/* ---- logic ---- */
+/* the rule "if P then Q" as circles: the P circle sits inside the Q circle */
+function eulerSVG(pLab, qLab, dots){
+  let s = '<ellipse class="eq-big" cx="200" cy="120" rx="178" ry="104"/><circle class="eq-small" cx="140" cy="134" r="62"/>';
+  s += tx(232, 54, qLab, "vs", "middle") + tx(140, 112, pLab, "vs", "middle");
+  (dots || []).forEach(d => { s += '<g class="' + (d.cls || "") + '"><circle class="edot" cx="' + d.x + '" cy="' + d.y + '" r="15"/>' + tx(d.x, d.y + 5, d.t, "vt", "middle") + '</g>'; });
+  return svgS(400, 240, s, "Two circles: everyone in the small circle (" + pLab + ") is inside the big circle (" + qLab + ").");
+}
+const SPOT = {inP:{x:140, y:152}, inQ:{x:300, y:134}, out:{x:376, y:222}};
+function stepsIfThen(R0, p, cs){
+  const X = p.en[0], short = t => t.length > 26 ? t.slice(0, 25) + "…" : t;
+  const pl = short(R0.p), ql = short(R0.q);
+  const dot = (where, cls) => Object.assign({t:where === "?" ? "?" : X, cls}, SPOT[where === "?" ? "inQ" : where]);
+  const s1 = {pic:eulerSVG(pl, ql), en:"Draw the rule as circles: the small circle (beavers that " + R0.pBase + ") sits inside the big circle (beavers that " + R0.qPl + ").", ar:"ارسم القاعدة دوائر: الدائرة الصغيرة (" + R0.pA[0] + ") داخل الدائرة الكبيرة (" + R0.qA[0] + ")."};
+  const A_ = k => gv(p, R0[k + "A"][0], R0[k + "A"][1]);
+  if (cs === "P") return [s1,
+    {pic:eulerSVG(pl, ql, [Object.assign({t:X, cls:"new"}, SPOT.inP)]), en:p.en + " " + R0.p + ": put " + p.en + " in the small circle.", ar:"المعلومة تضع " + p.ar + " داخل الدائرة الصغيرة."},
+    {pic:eulerSVG(pl, ql, [Object.assign({t:X, cls:"good"}, SPOT.inP)]), en:"The small circle is inside the big one, so " + p.en + " <b>" + R0.q + "</b>.", ar:"الدائرة الصغيرة داخل الكبيرة، إذن " + p.ar + " " + A_("q") + "."}];
+  if (cs === "notQ") return [s1,
+    {pic:eulerSVG(pl, ql, [Object.assign({t:X, cls:"new"}, SPOT.out)]), en:p.en + " " + R0.nq + ": " + p.en + " is outside the big circle.", ar:p.ar + " خارج الدائرة الكبيرة."},
+    {pic:eulerSVG(pl, ql, [Object.assign({t:X, cls:"good"}, SPOT.out)]), en:"Outside the big circle is outside the small one too, so " + p.en + " <b>" + R0.np + "</b>.", ar:"من هو خارج الكبيرة فهو خارج الصغيرة أيضًا، إذن " + p.ar + " " + A_("np") + "."}];
+  if (cs === "Q") return [s1,
+    {pic:eulerSVG(pl, ql, [Object.assign({t:"?", cls:"ghost new"}, SPOT.inP), Object.assign({t:"?", cls:"ghost new"}, SPOT.inQ)]), en:p.en + " " + R0.q + ": somewhere inside the big circle. But where?", ar:p.ar + " داخل الدائرة الكبيرة، لكن أين بالضبط؟"},
+    {pic:eulerSVG(pl, ql, [Object.assign({t:"?", cls:"ghost"}, SPOT.inP), Object.assign({t:"?", cls:"ghost"}, SPOT.inQ)]), en:"Both places are possible, so we <b>can't be sure</b> whether " + p.en + " " + R0.p + ".", ar:"المكانان ممكنان، لذا <b>لا نستطيع أن نتأكد</b>."}];
+  return [s1,
+    {pic:eulerSVG(pl, ql, [Object.assign({t:"?", cls:"ghost new"}, SPOT.inQ), Object.assign({t:"?", cls:"ghost new"}, SPOT.out)]), en:p.en + " " + R0.np + ": somewhere outside the small circle. Inside the big one, or outside it?", ar:p.ar + " خارج الدائرة الصغيرة، لكن هل هو داخل الكبيرة أم خارجها؟"},
+    {pic:eulerSVG(pl, ql, [Object.assign({t:"?", cls:"ghost"}, SPOT.inQ), Object.assign({t:"?", cls:"ghost"}, SPOT.out)]), en:"Both places are possible, so we <b>can't be sure</b> whether " + p.en + " " + R0.q + ".", ar:"المكانان ممكنان، لذا <b>لا نستطيع أن نتأكد</b>."}];
+}
+/* who lives where: draw every possible arrangement and cross out the ones each clue breaks */
+function stepsArrange(v){
+  const n = v.n, perms = PERMS[n], dead = perms.map(() => -1), cols = n === 4 ? 4 : 3, cw = n * 20 + 14, ch = 34;
+  const pic = (upto, final) => {
+    let s = "";
+    perms.forEach((P, i) => {
+      const x = 6 + (i % cols) * (cw + 8), y = 6 + Math.floor(i / cols) * (ch + 8), d = dead[i], cls = final && d < 0 ? "arr good" : d >= 0 && d < upto ? "arr gone" : "arr";
+      s += '<g class="' + cls + (d === upto - 1 && !final ? " new" : "") + '"><rect x="' + x + '" y="' + y + '" width="' + cw + '" height="' + ch + '" rx="7"/>';
+      const order = []; P.forEach((lodge, who) => { order[lodge] = who; });
+      order.forEach((who, k) => { s += '<rect class="slot" x="' + (x + 7 + k * 20) + '" y="' + (y + 7) + '" width="17" height="20" rx="4"' + (v.four ? "" : ' style="fill:' + LODGE_COL[k].c + '33"') + '/>' + tx(x + 15.5 + k * 20, y + 22, v.ppl[who].en[0], "vs", "middle"); });
+      if (d >= 0 && d < upto) s += '<path class="xmark" d="M' + (x + 6) + ' ' + (y + 6) + 'L' + (x + cw - 6) + ' ' + (y + ch - 6) + '"/>';
+      s += '</g>';
+    });
+    const rows = Math.ceil(perms.length / cols);
+    return svgS(cols * (cw + 8) + 4, rows * (ch + 8) + 4, s, "All the ways to place the beavers; the crossed-out ones break a clue.");
+  };
+  const key = v.ppl.map(p => p.en[0] + " = " + p.en).join(", ");
+  const out = [{pic:pic(0), en:"All " + perms.length + " ways to place them (" + (v.four ? "lodges 1 to " + n + " from left to right" : "red, blue, green") + "; " + key + ").", ar:"كل الطرق الممكنة لتوزيعهم: " + LTR(perms.length) + " طرق. كل معلومة تشطب بعضها."}];
+  v.clues.forEach((cl, ci) => {
+    let k = 0; perms.forEach((P, i) => { if (dead[i] < 0 && !v.holds(cl, P)){ dead[i] = ci; k++; } });
+    const left = dead.filter(x => x < 0).length;
+    out.push({pic:pic(ci + 1), en:"Clue " + (ci + 1) + ": " + v.clueEn(cl) + " This crosses out " + k + ". " + left + " left.", ar:"المعلومة " + LTR(ci + 1) + ": " + v.clueAr(cl) + " تشطب " + LTR(k) + "، ويبقى " + LTR(left) + "."});
+  });
+  out.push({pic:pic(v.clues.length, true), en:"Only one way is left, and in it <b>" + v.ppl[v.who].en + "</b> lives in " + v.lodge(v.ask) + ".", ar:"بقيت طريقة واحدة، وفيها " + v.ppl[v.who].ar + " في " + v.lodgeA(v.ask) + "."});
+  return out;
+}
+const icoRow = (k, n, cls) => '<span class="icorow' + (cls ? " " + cls : "") + '">' + Array(n).fill('<svg viewBox="0 0 32 32" aria-hidden="true">' + PIC[k].replace(/<\/?svg[^>]*>/g, "") + '</svg>').join("") + '</span>';
+const eqLine = (l, r, cls) => '<div class="icoeq' + (cls ? " " + cls : "") + '" dir="ltr">' + l + '<b>=</b>' + r + '</div>';
+function stepsScale(v){
+  if (v.kind === "A"){ const {k, m} = v; return [
+    {pic:eqLine(icoRow("log", 1), icoRow("fish", k)), en:"1 log weighs the same as " + k + " fish.", ar:"الجذع الواحد يزن مثل " + nounAr("fish", k) + "."},
+    {pic:eqLine(icoRow("log", m), Array(m).fill(icoRow("fish", k, "grp new")).join("")), en:"Swap each of the " + m + " logs for " + k + " fish.", ar:"استبدل كل جذع من الـ " + LTR(m) + " بـ " + nounAr("fish", k) + "."},
+    {pic:eqLine(icoRow("log", m), '<span class="icon-num new">' + m * k + '</span>' + icoRow("fish", 1)), en:m + " × " + k + " = <b>" + m * k + "</b> fish.", ar:LTR(m + " × " + k + " = " + m * k) + " سمكة."}]; }
+  if (v.kind === "sum"){ const {a, b, x, y} = v; return [
+    {pic:eqLine(icoRow("log", 1), icoRow("fish", a)) + eqLine(icoRow("stone", 1), icoRow("fish", b)), en:"1 log = " + a + " fish, and 1 stone = " + b + " fish.", ar:"الجذع = " + nounAr("fish", a) + "، والحجر = " + nounAr("fish", b) + "."},
+    {pic:eqLine(icoRow("log", x), Array(x).fill(icoRow("fish", a, "grp new")).join("")), en:"The logs: " + x + " × " + a + " = " + a * x + " fish.", ar:"الجذوع: " + LTR(x + " × " + a + " = " + a * x) + "."},
+    {pic:eqLine(icoRow("stone", y), Array(y).fill(icoRow("fish", b, "grp new")).join("")), en:"The stones: " + y + " × " + b + " = " + b * y + " fish.", ar:"الأحجار: " + LTR(y + " × " + b + " = " + b * y) + "."},
+    {pic:'<div class="rulebox" dir="ltr">' + a * x + ' + ' + b * y + ' = <b>' + (a * x + b * y) + '</b> fish</div>', en:"Together: " + a * x + " + " + b * y + " = <b>" + (a * x + b * y) + "</b> fish.", ar:"المجموع: " + LTR(a * x + " + " + b * y + " = " + (a * x + b * y)) + " سمكة."}]; }
+  const {a, b, x} = v; return [
+    {pic:eqLine(icoRow("log", 1), icoRow("stone", a)) + eqLine(icoRow("stone", 1), icoRow("fish", b)), en:"1 log = " + a + " stones, and 1 stone = " + b + " fish.", ar:"الجذع = " + nounAr("stone", a) + "، والحجر = " + nounAr("fish", b) + "."},
+    {pic:eqLine(icoRow("log", 1), Array(a).fill(icoRow("fish", b, "grp new")).join("")), en:"Swap each stone for " + b + " fish: 1 log = " + a + " × " + b + " = " + a * b + " fish.", ar:"استبدل كل حجر بـ " + nounAr("fish", b) + ": الجذع = " + LTR(a + " × " + b + " = " + a * b) + "."},
+    {pic:'<div class="rulebox" dir="ltr">' + x + ' × ' + a * b + ' = <b>' + x * a * b + '</b> fish</div>', en:x + " log" + (x > 1 ? "s" : "") + ": " + x + " × " + a * b + " = <b>" + x * a * b + "</b> fish.", ar:LTR(x + " × " + a * b + " = " + x * a * b) + " سمكة."}];
+}
+
+/* ---- codes ---- */
+function cardsStep(vals, bits, cur){
+  return '<div class="cards st-cards" dir="ltr">' + vals.map((v, i) => { const on = !!bits[i];
+    return '<span class="bcard ' + (on ? "on" : "off") + (i === cur ? " cur" : "") + '"><b>' + v + '</b>' + (on ? '<span class="dots">' + Array(v).fill('<i></i>').join("") + '</span>' : '<span class="back"></span>') + '<small>' + (on ? 1 : 0) + '</small></span>'; }).join("") + '</div>';
+}
+function stepsCards(vals, t){
+  const bits = vals.map(() => 0), out = [{pic:cardsStep(vals, bits, -1), en:"Make " + t + ". Start with the biggest card.", ar:"كوّن " + LTR(t) + ". ابدأ بأكبر بطاقة."}];
+  let left = t;
+  vals.forEach((v, i) => {
+    const fits = v <= left;
+    if (fits){ left -= v; bits[i] = 1; }
+    out.push({pic:cardsStep(vals, bits.slice(), i), en:v + (fits ? " fits: turn it up. " + left + " still needed." : " is more than " + left + ": leave it down."), ar:LTR(v) + (fits ? " تناسب: اقلبها. يبقى " + LTR(left) + "." : " أكبر من " + LTR(left) + ": اتركها مقلوبة.")});
+  });
+  out.push({pic:cardsStep(vals, bits, -1) + '<div class="rulebox" dir="ltr">' + t + ' = ' + vals.filter((v, i) => bits[i]).join(" + ") + ' → <b>' + bits.join("") + '</b></div>', en:"Up = 1, down = 0: " + t + " in binary is <b>" + bits.join("") + "</b>.", ar:"الظاهرة = 1 والمقلوبة = 0: العدد " + LTR(t) + " بالثنائي هو " + LTR(bits.join("")) + "."});
+  return out;
+}
+function lampSVG(vals, bits, upto){
+  let s = "", sum = 0;
+  vals.forEach((v, i) => {
+    const x = 40 + i * 70, on = bits[i], counted = on && i < upto;
+    if (counted) sum += v;
+    s += tx(x, 24, v, "vb", "middle") + '<circle class="' + (on ? "lamp-on" : "lamp-off") + (counted && i === upto - 1 ? " new" : "") + '" cx="' + x + '" cy="60" r="21"/>' + (counted ? tx(x, 108, "+" + v, "vt", "middle") : "");
+  });
+  return {svg:svgS(vals.length * 70 + 10, 118, s, "Lamps with their values."), sum};
+}
+function stepsLamps(vals, bits){
+  const out = [{pic:lampSVG(vals, bits, 0).svg, en:"Write each lamp's value above it: " + vals.join(", ") + ".", ar:"اكتب قيمة كل مصباح فوقه: " + LTR(vals.join(", ")) + "."}];
+  let total = 0;
+  vals.forEach((v, i) => { if (!bits[i]) return; total += v; out.push({pic:lampSVG(vals, bits, i + 1).svg, en:"Lamp " + v + " is on: running total " + total + ".", ar:"المصباح " + LTR(v) + " مضاء: المجموع حتى الآن " + LTR(total) + "."}); });
+  out[out.length - 1].en += " That is the answer: <b>" + total + "</b>.";
+  return out;
+}
+function shiftSVG(ch, k){
+  const i0 = ch.charCodeAt(0) - 65, L = k + 3, z = 34;
+  let s = "";
+  for (let j = 0; j < L; j++){
+    const letter = String.fromCharCode((i0 - 1 + j + 26) % 26 + 65), x = 6 + j * z;
+    s += '<rect class="' + (j === 1 ? "tile" : j === k + 1 ? "sun new" : "wht") + '" x="' + x + '" y="44" width="' + (z - 4) + '" height="34" rx="6"/>' + tx(x + z / 2 - 2, 67, letter, "vb", "middle", ' style="font-size:18px"');
+  }
+  const x1 = 6 + z + z / 2 - 2, x2 = 6 + (k + 1) * z + z / 2 - 2;
+  s += '<path class="arc draw" pathLength="1" d="M' + x1 + ' 42 Q' + ((x1 + x2) / 2) + ' ' + (6 - 4 * k) + ' ' + x2 + ' 42"/>' + tx((x1 + x2) / 2, 13, "+" + k, "vt", "middle");
+  return svgS(L * z + 10, 86, s, ch + " moves " + k + " places forward.");
+}
+function stepsCipher(w, k, e){
+  const enc = s => s.split("").map(c => String.fromCharCode((c.charCodeAt(0) - 65 + k) % 26 + 65)).join("");
+  const out = [];
+  if (e) out.push({pic:shiftSVG(e[0], k), en:"First find the shift: " + e[0] + " became " + enc(e[0]) + ", that is " + k + " place" + (k > 1 ? "s" : "") + " forward.", ar:"أوجد الإزاحة أولًا: " + LTR(e[0] + " → " + enc(e[0])) + "، أي " + LTR(k) + " أماكن للأمام."});
+  w.split("").forEach((c, i) => { out.push({pic:shiftSVG(c, k) + '<div class="codeline" dir="ltr">' + w.split("").map((x, j) => '<span class="' + (j === i ? "hl" : j < i ? "done" : "") + '">' + (j <= i ? enc(x) : "·") + '</span>').join("") + '</div>',
+    en:c + " → " + enc(c) + (enc(c) < c ? " (after Z, start again at A)" : "") + ".", ar:LTR(c + " → " + enc(c)) + (enc(c) < c ? " (بعد Z نعود إلى A)" : "") + "."}); });
+  out.push({pic:'<div class="codeline big" dir="ltr">' + w.split("").map(x => '<span>' + x + '</span>').join("") + '</div><div class="codeline big" dir="ltr">' + enc(w).split("").map(x => '<span class="done">' + x + '</span>').join("") + '</div>', en:w + " is written <b>" + enc(w) + "</b>.", ar:LTR(w) + " تُكتب " + LTR(enc(w)) + "."});
+  return out;
+}
+function stepsPixel(rows, codes, fmt){
+  const n = rows.length, z = 26, cw = fmt === "B" ? 92 : 78;
+  const pic = upto => {
+    let s = "";
+    rows.forEach((row, r) => {
+      s += tx(cw - 8, 8 + r * z + z / 2 + 5, codes[r], "vs", "end");
+      row.split("").forEach((ch, c) => { const show = r < upto; s += '<rect class="' + (show && ch === "1" ? "px-on" : "px-off") + (r === upto - 1 ? " new" : "") + '" x="' + (cw + c * z) + '" y="' + (8 + r * z) + '" width="' + (z - 3) + '" height="' + (z - 3) + '" rx="3"/>'; });
+      if (r === upto - 1) s += '<rect class="rowmark" x="' + (cw - 3) + '" y="' + (5 + r * z) + '" width="' + (n * z + 3) + '" height="' + (z + 3) + '" rx="5"/>';
+    });
+    return svgS(cw + n * z + 6, n * z + 16, s, "The picture painted row by row from its codes.");
+  };
+  const words = (code, row) => { const runs = []; let cur = "0", cnt = 0; for (const ch of row){ if (ch === cur) cnt++; else { runs.push(cnt); cur = ch; cnt = 1; } } runs.push(cnt); return runs.map((v, i) => v ? v + (i % 2 ? " black" : " white") : "").filter(Boolean).join(", "); };
+  const wordsAr = row => { const runs = []; let cur = "0", cnt = 0; for (const ch of row){ if (ch === cur) cnt++; else { runs.push(cnt); cur = ch; cnt = 1; } } runs.push(cnt); return runs.map((v, i) => v ? LTR(v) + (i % 2 ? " أسود" : " أبيض") : "").filter(Boolean).join("، "); };
+  return rows.map((row, r) => ({pic:pic(r + 1), en:"Row " + (r + 1) + ": " + codes[r] + " → " + words(codes[r], row) + ".", ar:"الصف " + LTR(r + 1) + ": " + LTR(codes[r]) + " ← " + wordsAr(row) + "."}));
+}
+
+/* ---- networks ---- */
+function stepsBFS(GLy, E, s, t){
+  const n = GLy.p.length, d = bfs(n, E, s), D = d[t], out = [];
+  for (let k = 0; k <= D; k++){
+    const fill = {}, tags = {};
+    for (let i = 0; i < n; i++) if (d[i] >= 0 && d[i] <= k){ fill[i] = d[i] === k ? "#FFE066" : "#DCEBFF"; tags[i] = d[i]; }
+    const names = [...Array(n).keys()].filter(i => d[i] === k).map(i => LET[i]).join(", ");
+    out.push({pic:graphSVG(GLy, E, null, {fill, tags, start:s, end:t, label:"Lodges reached with " + k + " bridges.", small:true}),
+      en:k ? k + " bridge" + (k > 1 ? "s" : "") + " reach" + (k > 1 ? "" : "es") + ": " + names + (k === D ? ". " + LET[t] + " is reached!" : ".") : "Start at " + LET[s] + ": 0 bridges.",
+      ar:k ? "بـ " + LTR(k) + " " + (k > 1 ? "جسور" : "جسر") + " نصل إلى: " + LTR(names) + (k === D ? ". وصلنا إلى " + LTR(LET[t]) + "!" : ".") : "ابدأ من " + LTR(LET[s]) + ": صفر جسور."});
+  }
+  const route = bfsRoute(n, E, s, t);
+  out.push({pic:graphSVG(GLy, E, null, {reveal:route, path:route, start:s, end:t, label:"The route " + route.map(i => LET[i]).join(" to ") + ".", small:true}), en:"For example " + route.map(i => LET[i]).join(" → ") + ": <b>" + D + "</b> bridges.", ar:"مثلًا " + LTR(route.map(i => LET[i]).join(" → ")) + ": " + LTR(D) + " جسور."});
+  return out;
+}
+function stepsDijkstra(GLy, W, s, t){
+  const n = GLy.p.length, E = GLy.e, {dist, prev} = dijkstra(n, E, W, s), order = [...Array(n).keys()].sort((a, b) => dist[a] - dist[b]), out = [];
+  const tags = {}, fill = {}, hl = [];
+  order.slice(0, order.indexOf(t) + 1).forEach((v, k) => {
+    tags[v] = dist[v]; fill[v] = "#FFE066";
+    Object.keys(fill).forEach(j => { if (+j !== v) fill[j] = "#DCEBFF"; });
+    if (prev[v] >= 0) hl.push(edgeIdx(E, prev[v], v));
+    const tree = {}; hl.forEach(i => { tree[i] = "tree"; });
+    out.push({pic:graphSVG(GLy, E, W, {fill:Object.assign({}, fill), tags:Object.assign({}, tags), edgeCls:tree, start:s, end:t, label:"The shortest distance to each lodge found so far.", small:true}),
+      en:k ? "The closest lodge not yet done is " + LET[v] + ": " + LET[prev[v]] + " (" + dist[prev[v]] + ") + " + W[edgeIdx(E, prev[v], v)] + " = " + dist[v] + "." : "Start at " + LET[s] + " with 0. Each step, write the shortest distance to the next closest lodge.",
+      ar:k ? "أقرب كوخ لم يُحسب بعد هو " + LTR(LET[v]) + ": " + LTR(LET[prev[v]] + " (" + dist[prev[v]] + ") + " + W[edgeIdx(E, prev[v], v)] + " = " + dist[v]) + "." : "ابدأ من " + LTR(LET[s]) + " بصفر، وفي كل خطوة اكتب أقصر مسافة لأقرب كوخ تالٍ."});
+  });
+  const path = walkBack(prev, t), few = bfsRoute(n, E, s, t), wf = routeLen(E, W, few), ec = {};
+  few.slice(1).forEach((y, i) => { ec[edgeIdx(E, few[i], y)] = "trap"; });
+  out.push({pic:graphSVG(GLy, E, W, {reveal:path, edgeCls:ec, tags, start:s, end:t, label:"The shortest route, and the route with the fewest paths.", small:true}),
+    en:"Shortest route (green): " + path.map(i => LET[i]).join(" → ") + " = <b>" + dist[t] + "</b>. The route with the fewest paths (orange) is " + wf + ".", ar:"أقصر طريق (بالأخضر): " + LTR(path.map(i => LET[i]).join(" → ") + " = " + dist[t]) + ". والطريق الأقل مسارات (بالبرتقالي) طوله " + LTR(wf) + "."});
+  return out;
+}
+const COL4 = [["#FF8FA3", "pink", "وردي"], ["#7FC4FF", "blue", "أزرق"], ["#FFE066", "yellow", "أصفر"], ["#8FE3B0", "green", "أخضر"]];
+function stepsColour(GLy, E, col, cl, k){
+  const out = [], fill = {};
+  if (k === 2) out.push({pic:graphSVG(GLy, E, null, {pond:true, label:"The ponds.", small:true}), en:"Two ponds are joined, so 1 colour is not enough. Try 2: take turns along each stream.", ar:"توجد بركتان متصلتان، فلون واحد لا يكفي. جرّب لونين بالتناوب على كل جدول."});
+  else { cl.forEach(i => { fill[i] = COL4[col[i]][0]; }); out.push({pic:graphSVG(GLy, E, null, {pond:true, fill:Object.assign({}, fill), label:"Ponds that are all joined to each other.", small:true}), en:"Ponds " + cl.map(i => LET[i]).join(", ") + " are all joined to each other: they need " + k + " different colours.", ar:"البرك " + LTR(cl.map(i => LET[i]).join(", ")) + " متصلة كلها ببعض، فتحتاج " + LTR(k) + " ألوان مختلفة."}); }
+  [...Array(GLy.p.length).keys()].filter(i => !(i in fill)).forEach(i => {
+    fill[i] = COL4[col[i]][0];
+    out.push({pic:graphSVG(GLy, E, null, {pond:true, fill:Object.assign({}, fill), label:"Colouring the ponds one by one.", small:true}), en:LET[i] + ": " + COL4[col[i]][1] + ", because no pond joined to it is " + COL4[col[i]][1] + ".", ar:LTR(LET[i]) + ": " + COL4[col[i]][2] + "، لأن لا بركة متصلة بها لونها " + COL4[col[i]][2] + "."});
+  });
+  out[out.length - 1].en += " All done with <b>" + k + "</b> colours.";
+  return out;
+}
+function stepsKruskal(GLy, W){
+  const n = GLy.p.length, E = GLy.e, par = [...Array(n).keys()], find = x => par[x] === x ? x : (par[x] = find(par[x]));
+  const order = E.map((e, i) => i).sort((p, q) => W[p] - W[q]), ec = {}, out = [];
+  let total = 0, taken = 0;
+  out.push({pic:graphSVG(GLy, E, W, {label:"Lodges with possible bridges.", small:true}), en:"Take the cheapest bridges first. Skip a bridge whose two lodges are already connected.", ar:"خذ الأرخص أولًا، وتجاوز أي جسر طرفاه متصلان أصلًا."});
+  for (const i of order){
+    if (taken === n - 1) break;
+    const [x, y] = E[i], rx = find(x), ry = find(y), nm = LET[x] + "–" + LET[y];
+    if (rx !== ry){ par[rx] = ry; ec[i] = "pick"; total += W[i]; taken++; out.push({pic:graphSVG(GLy, E, W, {edgeCls:Object.assign({}, ec), label:"Bridges chosen so far.", small:true}), en:"Build " + nm + " (" + W[i] + "). Total " + total + ".", ar:"ابنِ " + LTR(nm + " (" + W[i] + ")") + ". المجموع " + LTR(total) + "."}); }
+    else { ec[i] = "skip"; out.push({pic:graphSVG(GLy, E, W, {edgeCls:Object.assign({}, ec), label:"A skipped bridge.", small:true}), en:"Skip " + nm + " (" + W[i] + "): " + LET[x] + " and " + LET[y] + " are already connected.", ar:"تجاوز " + LTR(nm + " (" + W[i] + ")") + ": الكوخان متصلان أصلًا."}); }
+  }
+  out[out.length - 1].en += " All " + n + " lodges are connected: <b>" + total + "</b>.";
+  return out;
+}
+
+/* ---- sorting ---- */
+function pileSVG(st, note, maxD){
+  const base = 30 + Math.max(maxD || st.length, 1) * 26;
+  let s = '<path class="ln" d="M40 ' + (base + 26) + ' H180"/>';
+  st.forEach((L, i) => { s += '<g class="' + (i === st.length - 1 && note === "in" ? "new" : "") + '"><rect class="' + (i === st.length - 1 ? "sun" : "tile") + '" x="50" y="' + (base - i * 26) + '" width="120" height="22" rx="11"/>' + tx(110, base + 16 - i * 26, L, "vt", "middle") + '</g>'; });
+  if (note === "out") s += '<path class="ln draw" pathLength="1" d="M200 ' + (base - st.length * 26 + 18) + ' v-30 M192 ' + (base - st.length * 26 - 4) + ' l8-8 8 8"/>';
+  s += tx(110, base + 44, "bottom", "vs", "middle") + (st.length ? tx(208, base + 16 - (st.length - 1) * 26, "top", "vs", "start") : "");
+  return svgS(240, base + 52, s, "The pile, bottom to top: " + (st.join(", ") || "empty") + ".");
+}
+function stepsStack(ops){
+  const st = [], out = [];
+  let d = 0, maxD = 0; ops.forEach(x => { d += x ? 1 : -1; maxD = Math.max(maxD, d); });
+  ops.forEach((x, i) => {
+    if (x){ st.push(x); out.push({pic:pileSVG(st.slice(), "in", maxD), en:"Step " + (i + 1) + ": put " + x + " on top.", ar:"الخطوة " + LTR(i + 1) + ": ضع " + LTR(x) + " في الأعلى."}); }
+    else { const y = st.pop(); out.push({pic:pileSVG(st.slice(), "out", maxD), en:"Step " + (i + 1) + ": take the top log, " + y + ", off.", ar:"الخطوة " + LTR(i + 1) + ": خذ الجذع العلوي " + LTR(y) + "."}); }
+  });
+  out[out.length - 1].en += " Now the top log is <b>" + st[st.length - 1] + "</b>.";
+  return out;
+}
+function lineSVG(names, boarded, note){
+  let s = '<path class="sun" d="M6 50 H76 L64 72 H18 Z"/>' + tx(41, 42, "BOAT", "vcap", "middle");
+  boarded.forEach((nm, i) => { s += '<g class="' + (i === boarded.length - 1 && note === "out" ? "new" : "") + '">' + tx(41, 92 + i * 17, (i + 1) + ". " + nm, "vs", "middle") + '</g>'; });
+  s += '<path class="ln" d="M96 84 H404"/>';
+  if (names.length) s += tx(124, 20, "front", "vcap", "middle");
+  names.forEach((nm, i) => { const x = 124 + i * 54; s += '<g class="' + (i === names.length - 1 && note === "in" ? "new" : "") + '"><circle class="' + (i === 0 ? "sun" : "tile") + '" cx="' + x + '" cy="56" r="20"/>' + tx(x, 62, nm[0], "vt", "middle") + tx(x, 102, nm, "vs", "middle") + '</g>'; });
+  if (note === "out") s += '<path class="ln draw" pathLength="1" d="M104 40 Q90 22 72 40"/>';
+  return svgS(410, Math.max(112, 98 + boarded.length * 17), s, "The line, front first: " + (names.join(", ") || "empty") + ". On the boat: " + (boarded.join(", ") || "nobody") + ".");
+}
+function stepsQueue(ppl, ops, who, ord){
+  const line = [], boarded = [], out = [];
+  ops.forEach((x, i) => {
+    if (x !== null){ line.push(ppl[x].en); out.push({pic:lineSVG(line.slice(), boarded.slice(), "in"), en:"Step " + (i + 1) + ": " + ppl[x].en + " joins the back.", ar:"الخطوة " + LTR(i + 1) + ": " + ppl[x].ar + " " + gv(ppl[x], "يقف", "تقف") + " في الآخر."}); }
+    else { const y = line.shift(); boarded.push(y); out.push({pic:lineSVG(line.slice(), boarded.slice(), "out"), en:"Step " + (i + 1) + ": the front beaver, " + y + ", gets on the boat (number " + boarded.length + ").", ar:"الخطوة " + LTR(i + 1) + ": الأول في الطابور يركب القارب (رقم " + LTR(boarded.length) + ")."}); }
+  });
+  out[out.length - 1].en += " The " + ord + " to board is <b>" + ppl[who].en + "</b>.";
+  return out;
+}
+function barsSVG(h, hl, count){
+  let s = "";
+  h.forEach((v, i) => { const x = 16 + i * 60, ht = v * 12; s += '<rect class="' + (hl && hl.includes(i) ? "sun new" : "tile") + '" x="' + x + '" y="' + (124 - ht) + '" width="44" height="' + ht + '" rx="6"/>' + tx(x + 22, 118, v, "vb", "middle"); });
+  if (count != null) s += tx(h.length * 60 + 20, 30, "swaps: " + count, "vt", "end");
+  return svgS(h.length * 60 + 24, 134, s, "Heights: " + h.join(", ") + ".");
+}
+function stepsSwaps(h0){
+  const h = h0.slice(), out = [{pic:barsSVG(h, null, 0), en:"Swap two neighbours whenever the taller one is on the left.", ar:"بدّل جارين كلما كان الأطول على اليسار."}];
+  let count = 0, moved = true;
+  while (moved){ moved = false; for (let i = 0; i < h.length - 1; i++) if (h[i] > h[i + 1]){ [h[i], h[i + 1]] = [h[i + 1], h[i]]; count++; moved = true;
+    out.push({pic:barsSVG(h.slice(), [i, i + 1], count), en:"Swap " + h[i + 1] + " and " + h[i] + " (swap " + count + ").", ar:"بدّل " + LTR(h[i + 1] + " و " + h[i]) + " (التبديل " + LTR(count) + ")."}); } }
+  out[out.length - 1].en += " Sorted after <b>" + count + "</b> swaps: one for each pair that was in the wrong order.";
+  return out;
+}
+const chainHTML = (items, hl) => '<div class="chain" dir="ltr">' + items.map((x, i) => '<span class="chipb log' + (i === hl ? " new" : "") + '">' + x + '</span>').join('<span class="lt-sign">&lt;</span>') + '</div>';
+function stepsOrder(sorted, say){
+  const out = [{pic:chainHTML([sorted[0]], 0), en:"The lightest log, " + sorted[0] + ", is never heavier than another log.", ar:"الجذع الأخف " + LTR(sorted[0]) + " ليس أثقل من أي جذع آخر."}];
+  for (let i = 1; i < sorted.length; i++) out.push({pic:chainHTML(sorted.slice(0, i + 1), i), en:"A clue tells us " + sorted[i - 1] + " is lighter than " + sorted[i] + ".", ar:"معلومة تخبرنا أن " + LTR(sorted[i - 1]) + " أخف من " + LTR(sorted[i]) + "."});
+  out[out.length - 1].en += " Lightest to heaviest: <b>" + sorted.join(", ") + "</b>.";
+  return out;
+}
+function rangeSVG(N, lo, hi, guess, side){
+  const W = 360, x = v => 20 + (v - 1) / Math.max(1, N - 1) * (W - 40);
+  let s = '<rect class="wht" x="16" y="40" width="' + (W - 32) + '" height="26" rx="6"/>';
+  s += '<rect class="tile new" x="' + x(lo) + '" y="40" width="' + Math.max(6, x(hi) - x(lo)) + '" height="26" rx="6"/>';
+  if (guess) s += '<path class="ln" d="M' + x(guess) + ' 30 V76"/>' + tx(x(guess), 24, "guess " + guess, "vs", "middle");
+  s += tx(20, 92, "1", "vs", "middle") + tx(W - 20, 92, N, "vs", "middle") + tx(W / 2, 112, lo === hi ? "only " + lo + " is left" : lo + " to " + hi + ": " + (hi - lo + 1) + " numbers left", "vt", "middle");
+  return svgS(W, 122, s, "Numbers still possible: " + lo + " to " + hi + ".");
+}
+function stepsGuess(N){
+  const out = []; let lo = 1, hi = N, g = 0;
+  out.push({pic:rangeSVG(N, 1, N, 0), en:"Any number from 1 to " + N + " is possible.", ar:"أي عدد من " + LTR(1) + " إلى " + LTR(N) + " ممكن."});
+  while (lo <= hi){
+    const mid = Math.floor((lo + hi) / 2); g++;
+    if (lo === hi){ out.push({pic:rangeSVG(N, lo, hi, mid), en:"Guess " + g + ": " + mid + ". It must be right!", ar:"التخمين " + LTR(g) + ": " + LTR(mid) + "، ولا بد أن يكون صحيحًا!"}); break; }
+    const goUp = hi - mid > mid - lo, nlo = goUp ? mid + 1 : lo, nhi = goUp ? hi : mid - 1;
+    out.push({pic:rangeSVG(N, nlo, nhi, mid), en:"Guess " + g + ": " + mid + ". Worst case, it says “" + (goUp ? "higher" : "lower") + "”: " + (nhi - nlo + 1) + " numbers left.", ar:"التخمين " + LTR(g) + ": " + LTR(mid) + ". في أسوأ حالة يقول «" + (goUp ? "أكبر" : "أصغر") + "»: يبقى " + LTR(nhi - nlo + 1) + "."});
+    lo = nlo; hi = nhi;
+  }
+  out[out.length - 1].en += " That is <b>" + g + "</b> guesses.";
+  return out;
+}
+
+/* which picture story each task tells */
+const STEPB = {
+  robotEnd:v => stepsRobot(v.n, {}, v.s, v.mv),
+  robotProgram:v => {
+    const ic = Object.assign({}, v.icons); delete ic[v.s[0] + "," + v.s[1]];
+    const rocks = new Set(v.rocks);
+    return stepsRobot(v.n, v.icons, v.s, v.right).concat(v.bad.map(b => {
+      const tr = trace(v.s, b.mv, v.n, rocks), endAt = tr.path[tr.path.length - 1], marks = {};
+      if (tr.why === "rock") marks[tr.at[0] + "," + tr.at[1]] = "bad"; else if (tr.ok) marks[endAt[0] + "," + endAt[1]] = "bad";
+      return {pic:boardSVG(v.n, ic, {trail:tr.path, cur:endAt, bad:true, marks, cross:tr.why === "rock" ? tr.at : null}),
+        en:"Why not " + b.mv.map(m => ARW[m]).join(" ") + "? " + b.tip, ar:"لماذا ليس " + LTR(b.mv.map(m => ARW[m]).join(" ")) + "؟ " + b.tipAr};
+    }));
+  },
+  robotLoop:v => stepsTurtle(v.body, v.k),
+  nextShape:v => stepsBeads(v.unit, v.shown, v.N, v.L),
+  machine:v => stepsMachine(v.xs, v.ys, v.a, v.b, v.x),
+  grow:v => stepsGrow(v.kind, v.a, v.d, v.n),
+  ifThen:v => stepsIfThen(v.R0, v.p, v.cs),
+  whoWhere:v => stepsArrange(v),
+  scale:v => stepsScale(v),
+  cards:v => stepsCards(v.vals, v.t),
+  lamps:v => stepsLamps(v.vals, v.bits),
+  cipher:v => stepsCipher(v.w, v.k, v.e),
+  pixel:v => stepsPixel(v.rows, v.codes, v.fmt),
+  fewest:v => stepsBFS(GL7, v.E, v.s, v.t),
+  shortest:v => stepsDijkstra(v.GL, v.W, v.s, v.t),
+  colour:v => stepsColour(GL6, v.E, v.col, v.cl, v.k),
+  connect:v => stepsKruskal(GL6, v.W),
+  stack:v => v.type === "stack" ? stepsStack(v.ops) : stepsQueue(v.ppl, v.ops, v.who, v.ord),
+  swaps:v => stepsSwaps(v.h),
+  order:v => stepsOrder(v.sorted),
+  guess:v => stepsGuess(v.N)
+};
+/* row codes for a picture: "1W 3B 1W" (B) or "1, 3, 1" starting with white (C) */
+function rowCodes(rows, fmt){
+  return rows.map(row => { const runs = []; let cur = "0", cnt = 0; for (const ch of row){ if (ch === cur) cnt++; else { runs.push(cnt); cur = ch; cnt = 1; } } runs.push(cnt);
+    return fmt === "B" ? runs.map((v, i) => v ? v + (i % 2 ? "B" : "W") : "").filter(Boolean).join(" ") : runs.join(", "); });
+}
+
 /* ---------- LESSON CARDS (English, then Arabic) ---------- */
 function cardsHTML(vals, bits, live){
   return '<div class="cards" role="group" aria-label="Binary cards">' + vals.map((v, i) => {
@@ -1501,86 +2037,113 @@ function vizStackQueue(){
   s += '<path class="ln" d="M236 160 h-30 M212 154 l-6 6 6 6 M392 160 h-30 M386 154 l6 6-6 6"/>' + tx(222, 184, "out (front)", "vs", "middle") + tx(376, 184, "in (back)", "vs", "middle");
   return svgBox(420, 196, s, "A pile: logs go in and out at the top. A line: beavers join at the back and leave from the front.");
 }
+const WX = ["Worked example", "مثال مصوّر خطوة خطوة"];
+/* the worked examples on the lesson cards, drawn step by step */
+const LX = {
+  robot:() => stepper(stepsRobot(4, {"2,2":"log"}, [1, 1], ["R", "R", "D", "L"]), {title:WX}),
+  loop:() => progHTML([{rep:3, body:["R", "U"]}, "L"]) + stepper(stepsRobot(5, {}, [4, 1], flatProg([{rep:3, body:["R", "U"]}, "L"])), {title:WX}),
+  turtle:() => stepper(stepsTurtle(["F", "R"], 4), {title:WX}),
+  beads:() => stepper(stepsBeads([{s:SHAPES[1], c:BCOL[0]}, {s:SHAPES[0], c:BCOL[1]}, {s:SHAPES[2], c:BCOL[2]}], 6, 20, "B"), {title:WX}),
+  machine:() => stepper(stepsMachine([1, 2, 3], [5, 8, 11], 3, 2, 10), {title:WX}),
+  grow:() => stepper(stepsGrow("lin", 4, 3, 10), {title:WX}),
+  ifthen:() => { const R0 = RULES[0], p = NM[0], a = stepsIfThen(R0, p, "P"), b = stepsIfThen(R0, p, "notQ"), c = stepsIfThen(R0, p, "Q"); return stepper(a.concat(b.slice(1), c.slice(1)), {title:WX}); },
+  clues:() => {
+    const ppl = [NM[0], NM[1], NM[2]], COL = LODGE_COL, lodge = k => "the " + COL[k].en + " lodge", lodgeA = k => "الكوخ " + COL[k].ar;
+    const clues = [{i:0, k:0}, {i:1, k:0}, {i:1, k:1}];
+    return stepper(stepsArrange({n:3, four:false, ppl, clues, ask:1, who:0, lodge, lodgeA, holds:(c, P) => P[c.i] !== c.k,
+      clueEn:c => ppl[c.i].en + " does not live in " + lodge(c.k) + ".", clueAr:c => ppl[c.i].ar + " لا " + gv(ppl[c.i], "يسكن", "تسكن") + " في " + lodgeA(c.k) + "."}), {title:WX});
+  },
+  scale:() => stepper(stepsScale({kind:"chain", a:2, b:3, x:1}), {title:WX}),
+  cards:() => stepper(stepsCards([16, 8, 4, 2, 1], 13), {title:WX}),
+  cipher:() => stepper(stepsCipher("CODE", 2, null), {title:WX}),
+  pixel:() => { const rows = PIX5[0].rows; return stepper(stepsPixel(rows, rowCodes(rows, "B"), "B"), {title:WX}); },
+  bfs:() => stepper(stepsBFS(GL7, GL7.e, 0, 6), {title:WX}),
+  dijkstra:() => stepper(stepsDijkstra({w:330, h:196, p:[[30, 98], [165, 32], [165, 164], [300, 98]], e:[[0, 1], [0, 2], [1, 3], [2, 3], [1, 2]]}, [9, 2, 1, 7, 3], 0, 3), {title:WX}),
+  kruskal:() => stepper(stepsKruskal(GL6, [4, 2, 3, 6, 5, 1, 7, 8, 2]), {title:WX}),
+  stack:() => vizStackQueue() + stepper(stepsStack(["A", "B", null, "C", "D", null]), {title:WX}),
+  swaps:() => stepper(stepsSwaps([3, 1, 2]), {title:WX}),
+  guess:() => stepper(stepsGuess(100), {title:WX})
+};
 const LESSONS = [
   [
     {t:"Algorithms: exact steps", tAr:"الخوارزمية: خطوات دقيقة",
      b:"An <b>algorithm</b> is a list of exact steps. A robot does exactly what the program says, even when it is a mistake. To find where it ends, move it <b>one step at a time</b> and write down each square.",
      bAr:"الخوارزمية قائمة خطوات دقيقة. الروبوت ينفّذ ما في البرنامج حرفيًا حتى لو كان خطأ. لتعرف أين يتوقف، حرّكه <b>خطوة واحدة كل مرة</b> واكتب كل مربع يصل إليه.",
      ex:{h:"Example", q:"From B2, the program is " + LTR("→ → ↓ ←") + ".", steps:["→ C2, → D2", "↓ D3, ← C3", "It stops on C3."]},
-     viz:() => boardHTML(4, {"1,1":"beaver", "2,2":"log"}, {})},
+     viz:LX.robot},
     {t:"Loops: repeat", tAr:"التكرار",
      b:"<b>Repeat 3 × [→ ↑]</b> means do the whole box 3 times: → ↑ → ↑ → ↑. Write the loop out in full if it helps, or work out what one round does and multiply.",
      bAr:"«كرّر 3 مرات " + LTR("[→ ↑]") + "» تعني نفّذ الصندوق كله 3 مرات: " + LTR("→ ↑ → ↑ → ↑") + ". اكتبه كاملًا إن ساعدك، أو احسب ماذا تفعل جولة واحدة ثم اضرب.",
-     viz:() => progHTML([{rep:3, body:["R", "U"]}, "L"])},
+     viz:LX.loop},
     {t:"Turns and debugging", tAr:"الدوران وتصحيح الأخطاء",
      b:"Some robots use <b>F</b> (forward), <b>R</b> (turn right) and <b>L</b> (turn left). Turning does not move the robot; it changes where “forward” points. To check a program (<b>debugging</b>), trace it and stop at the first step that goes wrong: off the board or onto a rock.",
      bAr:"بعض الروبوتات تستخدم " + LTR("F") + " (للأمام) و" + LTR("R") + " (دوران لليمين) و" + LTR("L") + " (دوران لليسار). الدوران لا يحرّك الروبوت، بل يغيّر اتجاه «الأمام». ولتصحيح البرنامج تتبّعه وتوقّف عند أول خطوة خطأ: خروج من اللوحة أو اصطدام بصخرة.",
-     ex:{h:"Example", q:"Facing up, the robot runs Repeat 4 × [F R].", steps:["Each round: one square forward, then a quarter turn right.", "After 4 rounds it has gone around a small square.", "It is back where it started, facing up again."]}}
+     ex:{h:"Example", q:"Facing up, the robot runs Repeat 4 × [F R].", steps:["Each round: one square forward, then a quarter turn right.", "After 4 rounds it has gone around a small square.", "It is back where it started, facing up again."]}, viz:LX.turtle}
   ],
   [
     {t:"Repeating patterns", tAr:"الأنماط المتكررة",
      b:"Find the <b>group that repeats</b>. To find item number n, divide n by the length of the group: the <b>remainder</b> tells you which item of the group it is (remainder 0 means the last item).",
      bAr:"ابحث عن <b>المجموعة التي تتكرر</b>. لإيجاد العنصر رقم n اقسم n على طول المجموعة، و<b>الباقي</b> يخبرك أي عنصر هو (الباقي 0 يعني العنصر الأخير).",
      ex:{h:"Example", q:"Pattern ▲ ● ■ ▲ ● ■ … What is item 20?", steps:["The group ▲ ● ■ has 3 items.", "20 = 3 × 6 + 2, remainder 2.", "Item 20 is the 2nd of the group: ●."]},
-     viz:() => '<div class="viz pad"><span class="beads" dir="ltr">' + [0, 1, 2, 0, 1, 2, 0].map(i => bead({s:SHAPES[[1, 0, 2][i]], c:BCOL[i]})).join("") + '<span class="bead q">?</span></span></div>'},
+     viz:LX.beads},
     {t:"Rule machines", tAr:"آلات القواعد",
      b:"A number machine uses the same rule every time. Compare two inputs: if the input goes up by 1 and the output goes up by 3, the rule starts with <b>× 3</b>. Then check what to add or take away.",
      bAr:"آلة الأعداد تستخدم القاعدة نفسها كل مرة. قارن مدخلين: إذا زاد الداخل 1 وزاد الخارج 3 فالقاعدة تبدأ بـ " + LTR("× 3") + "، ثم تحقق ماذا تضيف أو تطرح.",
-     ex:{h:"Example", q:"In 1 → out 5, in 2 → out 8, in 3 → out 11.", steps:["Each 1 more in gives 3 more out: × 3.", "1 × 3 = 3, and 5 − 3 = 2, so the rule is × 3 + 2.", "In 10 → 10 × 3 + 2 = 32."]}},
+     ex:{h:"Example", q:"In 1 → out 5, in 2 → out 8, in 3 → out 11.", steps:["Each 1 more in gives 3 more out: × 3.", "1 × 3 = 3, and 5 − 3 = 2, so the rule is × 3 + 2.", "In 10 → 10 × 3 + 2 = 32."]}, viz:LX.machine},
     {t:"Growing patterns", tAr:"الأنماط المتنامية",
      b:"Count each stage and look at the <b>difference</b>. If it adds the same amount each time, stage n = first stage + (n − 1) × amount. If the amount grows (1, 2, 3, …), add them up: 1 + 2 + … + n.",
      bAr:"عُدّ كل مرحلة وانظر إلى <b>الفرق</b>. إذا كانت تزيد المقدار نفسه فالمرحلة n = المرحلة الأولى + " + LTR("(n − 1)") + " × المقدار. وإذا كان المقدار يكبر (1، 2، 3، …) فاجمعها: " + LTR("1 + 2 + … + n") + ".",
-     ex:{h:"Example", q:"Stages: 4, 7, 10, … How many in stage 10?", steps:["It adds 3 each time.", "Stage 10 = 4 + 9 × 3 = 31."]}}
+     ex:{h:"Example", q:"Stages: 4, 7, 10, … How many in stage 10?", steps:["It adds 3 each time.", "Stage 10 = 4 + 9 × 3 = 31."]}, viz:LX.grow}
   ],
   [
     {t:"If… then…", tAr:"إذا… فإن…",
-     b:"“If it rains, the beaver takes an umbrella.” If it rains → umbrella, for sure. No umbrella → it is not raining. But an umbrella does <b>not</b> prove rain, and no rain tells you <b>nothing</b> about the umbrella.",
-     bAr:"«إذا أمطرت أخذ القندس مظلة». إذا أمطرت ← يأخذ المظلة بالتأكيد. وإذا لم يأخذها ← فهي لا تمطر. لكن أخذ المظلة <b>لا</b> يثبت المطر، وعدم المطر <b>لا يخبرنا شيئًا</b> عن المظلة."},
+     b:"“If a beaver wears a red hat, it is on the building team.” Draw it as circles: the red-hat circle sits <b>inside</b> the team circle. Red hat → on the team, for sure. Not on the team → no red hat. But being on the team does <b>not</b> prove a red hat, and no red hat tells you <b>nothing</b> about the team.",
+     bAr:"«إذا لبس القندس قبعة حمراء فهو في فريق البناء». ارسمها دوائر: دائرة القبعة الحمراء <b>داخل</b> دائرة الفريق. قبعة حمراء ← في الفريق بالتأكيد. ليس في الفريق ← لا يلبس قبعة حمراء. لكن وجوده في الفريق <b>لا</b> يثبت القبعة، وعدم لبسها <b>لا يخبرنا شيئًا</b> عن الفريق.", viz:LX.ifthen},
     {t:"Clues and tables", tAr:"المعلومات والجداول",
      b:"For “who lives where” puzzles, draw a table with the beavers down the side and the places across the top. Put ✗ where a clue says no. When a row or column has only one place left, that is the answer, and it removes that place for everyone else.",
      bAr:"في ألغاز «من يسكن أين» ارسم جدولًا: القنادس في الصفوف والأماكن في الأعمدة. ضع ✗ حيث تقول المعلومة لا. وعندما يبقى مكان واحد في صف أو عمود فهو الجواب، ويُشطب ذلك المكان من الباقين.",
-     ex:{h:"Example", q:"Sami is not in red. Lina is not in red or blue.", steps:["Lina must be in green.", "Red is left for Omar (Sami can't be there).", "So Sami is in blue."]}},
+     ex:{h:"Example", q:"Sami is not in red. Lina is not in red or blue.", steps:["Lina must be in green.", "Red is left for Omar (Sami can't be there).", "So Sami is in blue."]}, viz:LX.clues},
     {t:"Balances", tAr:"الموازين",
      b:"A level balance means both sides weigh the same, so you can <b>swap</b> one side for the other. If 1 log = 2 stones and 1 stone = 3 fish, then 1 log = 2 × 3 = 6 fish.",
      bAr:"الميزان المتوازن يعني أن الطرفين متساويان، فيمكنك <b>استبدال</b> أحدهما بالآخر. إذا كان الجذع = حجرين والحجر = 3 سمكات فالجذع = " + LTR("2 × 3 = 6") + " سمكات.",
-     viz:() => scaleSvg([["log", 1]], [["stone", 2]])}
+     viz:LX.scale}
   ],
   [
     {t:"Binary: two states", tAr:"النظام الثنائي: حالتان",
      b:"Computers use only <b>0 and 1</b> (off and on). Binary cards are worth 16, 8, 4, 2, 1, each double the one on its right. A number is the sum of the cards that are face up: 13 = 8 + 4 + 1 = <b>01101</b>.",
      bAr:"الحاسوب يستخدم <b>0 و1</b> فقط (مطفأ ومضاء). قيم البطاقات الثنائية 16، 8، 4، 2، 1، وكل بطاقة ضعف التي على يمينها. العدد هو مجموع البطاقات الظاهرة: " + LTR("13 = 8 + 4 + 1 = 01101") + ".",
-     viz:() => cardsHTML([16, 8, 4, 2, 1], [0, 1, 1, 0, 1], false)},
+     viz:LX.cards},
     {t:"Secret codes", tAr:"الرموز السرية",
      b:"A <b>shift code</b> moves every letter the same number of places along the alphabet. With a shift of 3, A → D and Y → B (after Z, start again at A). To read the message, shift <b>back</b> by the same number.",
      bAr:"<b>رمز الإزاحة</b> يحرّك كل حرف عدد الأماكن نفسه في الأبجدية. بإزاحة 3: " + LTR("A → D") + " و" + LTR("Y → B") + " (بعد Z نعود إلى A). ولقراءة الرسالة نحرّك الحروف <b>للخلف</b> بالعدد نفسه.",
-     ex:{h:"Example", q:"Shift 2: how is CODE written?", steps:["C → E, O → Q, D → F, E → G", "CODE is written EQFG."]}},
+     ex:{h:"Example", q:"Shift 2: how is CODE written?", steps:["C → E, O → Q, D → F, E → G", "CODE is written EQFG."]}, viz:LX.cipher},
     {t:"Pictures as numbers", tAr:"الصور كأعداد",
      b:"A screen picture is a grid of <b>pixels</b>. Instead of listing every pixel, we can write how many of each colour come in a row: “1, 3, 1” means 1 white, 3 black, 1 white. This makes the file shorter (<b>compression</b>).",
-     bAr:"صورة الشاشة شبكة من <b>البكسلات</b>. بدل كتابة كل بكسل نكتب كم بكسل من كل لون متتالٍ: " + LTR("1, 3, 1") + " تعني أبيض واحد، ثم 3 سوداء، ثم أبيض واحد. هذا يجعل الملف أصغر (<b>الضغط</b>)."}
+     bAr:"صورة الشاشة شبكة من <b>البكسلات</b>. بدل كتابة كل بكسل نكتب كم بكسل من كل لون متتالٍ: " + LTR("1, 3, 1") + " تعني أبيض واحد، ثم 3 سوداء، ثم أبيض واحد. هذا يجعل الملف أصغر (<b>الضغط</b>).", viz:LX.pixel}
   ],
   [
     {t:"Fewest steps", tAr:"أقل عدد من الخطوات",
      b:"A <b>graph</b> is dots (nodes) joined by lines (edges). To find the fewest lines between two dots, go out <b>layer by layer</b>: everything 1 step away, then 2 steps, … The first layer that contains the target gives the answer.",
-     bAr:"<b>المخطط</b> نقاط تصل بينها خطوط. لإيجاد أقل عدد من الخطوط بين نقطتين انطلق <b>طبقة طبقة</b>: كل ما يبعد خطوة، ثم خطوتين، … وأول طبقة تحتوي الهدف تعطيك الجواب."},
+     bAr:"<b>المخطط</b> نقاط تصل بينها خطوط. لإيجاد أقل عدد من الخطوط بين نقطتين انطلق <b>طبقة طبقة</b>: كل ما يبعد خطوة، ثم خطوتين، … وأول طبقة تحتوي الهدف تعطيك الجواب.", viz:LX.bfs},
     {t:"Shortest route", tAr:"أقصر طريق",
      b:"When the lines have lengths, the route with the fewest lines is not always the shortest. Add up each possible route, or better: write the shortest distance found so far next to each dot, and improve it when a better route appears.",
      bAr:"عندما يكون للخطوط أطوال، فالطريق الأقل خطوطًا ليس دائمًا الأقصر. اجمع أطوال كل طريق ممكن، أو اكتب بجانب كل نقطة أقصر مسافة وجدتها حتى الآن وحسّنها كلما وجدت طريقًا أفضل.",
-     viz:() => graphSVG({w:330, h:150, p:[[30, 75], [165, 25], [165, 125], [300, 75]]}, [[0, 1], [0, 2], [1, 3], [2, 3], [1, 2]], [9, 2, 1, 7, 3], {reveal:[0, 2, 1, 3], label:"From A to D: A to C to B to D is 2 + 3 + 1 = 6, shorter than A to B to D, 9 + 1 = 10.", small:true})},
+     viz:LX.dijkstra},
     {t:"Colouring and connecting", tAr:"التلوين والربط",
      b:"<b>Colouring:</b> neighbours need different colours. Dots that are all joined to each other each need their own colour. <b>Connecting:</b> to join everything as cheaply as possible, take the cheapest line, then the next cheapest, and skip any line that closes a loop.",
-     bAr:"<b>التلوين:</b> المتجاوران يحتاجان لونين مختلفين، والنقاط المتصلة كلها ببعض تحتاج كل منها لونًا خاصًا. <b>الربط:</b> لربط الكل بأقل تكلفة خذ أرخص خط ثم الذي يليه، وتجاوز أي خط يصنع دائرة."}
+     bAr:"<b>التلوين:</b> المتجاوران يحتاجان لونين مختلفين، والنقاط المتصلة كلها ببعض تحتاج كل منها لونًا خاصًا. <b>الربط:</b> لربط الكل بأقل تكلفة خذ أرخص خط ثم الذي يليه، وتجاوز أي خط يصنع دائرة.", viz:LX.kruskal}
   ],
   [
     {t:"Piles and lines", tAr:"الكومة والطابور",
      b:"A <b>stack</b> (pile) is last in, first out: you can only take the top. A <b>queue</b> (line) is first in, first out: you join at the back and leave from the front. Write the pile or the line after every step.",
      bAr:"<b>الكومة</b>: آخر من يدخل أول من يخرج، فلا تأخذ إلا ما في الأعلى. <b>الطابور</b>: أول من يدخل أول من يخرج، تنضم من الخلف وتخرج من الأمام. اكتب الكومة أو الطابور بعد كل خطوة.",
-     viz:vizStackQueue},
+     viz:LX.stack},
     {t:"Sorting with swaps", tAr:"الترتيب بالتبديل",
      b:"If only neighbours can swap, every swap fixes exactly one <b>pair in the wrong order</b>. So the fewest swaps = the number of such pairs. For 3, 1, 2: the pairs 3–1 and 3–2 are wrong, so 2 swaps.",
-     bAr:"إذا كان التبديل بين المتجاورين فقط، فكل تبديل يصلح <b>زوجًا مقلوبًا</b> واحدًا بالضبط. إذن أقل عدد من التبديلات = عدد الأزواج المقلوبة. في " + LTR("3, 1, 2") + " الزوجان " + LTR("3–1") + " و" + LTR("3–2") + " مقلوبان، فنحتاج تبديلين."},
+     bAr:"إذا كان التبديل بين المتجاورين فقط، فكل تبديل يصلح <b>زوجًا مقلوبًا</b> واحدًا بالضبط. إذن أقل عدد من التبديلات = عدد الأزواج المقلوبة. في " + LTR("3, 1, 2") + " الزوجان " + LTR("3–1") + " و" + LTR("3–2") + " مقلوبان، فنحتاج تبديلين.", viz:LX.swaps},
     {t:"Searching fast", tAr:"البحث السريع",
      b:"To find a number from 1 to 100 with “higher / lower” answers, always guess the <b>middle</b>. Each guess removes half: 100 → 50 → 25 → 12 → 6 → 3 → 1. That is at most <b>7</b> guesses, because 2 × 2 × 2 × 2 × 2 × 2 × 2 = 128 is more than 100.",
-     bAr:"لإيجاد عدد من 1 إلى 100 بإجابات «أكبر/أصغر» خمّن دائمًا <b>المنتصف</b>. كل تخمين يستبعد النصف: " + LTR("100 → 50 → 25 → 12 → 6 → 3 → 1") + ". أي <b>7</b> تخمينات على الأكثر، لأن 2 مضروبًا في نفسه 7 مرات = 128 وهو أكبر من 100."}
+     bAr:"لإيجاد عدد من 1 إلى 100 بإجابات «أكبر/أصغر» خمّن دائمًا <b>المنتصف</b>. كل تخمين يستبعد النصف: " + LTR("100 → 50 → 25 → 12 → 6 → 3 → 1") + ". أي <b>7</b> تخمينات على الأكثر، لأن 2 مضروبًا في نفسه 7 مرات = 128 وهو أكبر من 100.", viz:LX.guess}
   ]
 ];
 /* how to approach the real challenge */
@@ -1607,7 +2170,7 @@ const STAR = on => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5
 const ICON_SOUND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#FFD23F" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/><path d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/></svg>';
 const ICON_MUTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/></svg>';
 /* the camp's beaver, for the home page */
-const MASCOT = '<svg class="mascot" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="36" ry="6" fill="rgba(20,22,58,.12)"/><path d="M84 86q26-4 26 14-16 8-30-2z" fill="#6B4425" stroke="#14163A" stroke-width="3" stroke-linejoin="round"/><ellipse cx="58" cy="82" rx="30" ry="26" fill="#A86B3C" stroke="#14163A" stroke-width="3"/><ellipse cx="58" cy="88" rx="17" ry="15" fill="#E8C9A6"/><circle cx="32" cy="24" r="10" fill="#A86B3C" stroke="#14163A" stroke-width="3"/><circle cx="84" cy="24" r="10" fill="#A86B3C" stroke="#14163A" stroke-width="3"/><circle cx="58" cy="46" r="30" fill="#A86B3C" stroke="#14163A" stroke-width="3"/><ellipse cx="58" cy="58" rx="17" ry="13" fill="#E8C9A6"/><circle cx="46" cy="40" r="5" fill="#fff" stroke="#14163A" stroke-width="2.5"/><circle cx="70" cy="40" r="5" fill="#fff" stroke="#14163A" stroke-width="2.5"/><circle cx="47" cy="41" r="2.4" fill="#14163A"/><circle cx="71" cy="41" r="2.4" fill="#14163A"/><ellipse cx="58" cy="52" rx="6" ry="4" fill="#14163A"/><rect x="52" y="58" width="5.5" height="9" rx="1" fill="#fff" stroke="#14163A" stroke-width="2"/><rect x="58.5" y="58" width="5.5" height="9" rx="1" fill="#fff" stroke="#14163A" stroke-width="2"/><path d="M28 12h60l-6-8H34z" fill="#2F7DE1" stroke="#14163A" stroke-width="3" stroke-linejoin="round"/><path d="M88 12l10 3" stroke="#14163A" stroke-width="3" stroke-linecap="round"/></svg>';
+const MASCOT = '<svg class="mascot" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="36" ry="6" fill="rgba(20,22,58,.12)"/><path d="M84 86q26-4 26 14-16 8-30-2z" fill="#6B4425" stroke="#14163A" stroke-width="3" stroke-linejoin="round"/><ellipse cx="58" cy="82" rx="30" ry="26" fill="#A86B3C" stroke="#14163A" stroke-width="3"/><ellipse cx="58" cy="88" rx="17" ry="15" fill="#E8C9A6"/><circle cx="32" cy="24" r="10" fill="#A86B3C" stroke="#14163A" stroke-width="3"/><circle cx="84" cy="24" r="10" fill="#A86B3C" stroke="#14163A" stroke-width="3"/><circle cx="58" cy="46" r="30" fill="#A86B3C" stroke="#14163A" stroke-width="3"/><ellipse cx="58" cy="58" rx="17" ry="13" fill="#E8C9A6"/><circle cx="46" cy="40" r="5" fill="#fff" stroke="#14163A" stroke-width="2.5"/><circle cx="70" cy="40" r="5" fill="#fff" stroke="#14163A" stroke-width="2.5"/><circle cx="47" cy="41" r="2.4" fill="#14163A"/><circle cx="71" cy="41" r="2.4" fill="#14163A"/><ellipse cx="58" cy="52" rx="6" ry="4" fill="#14163A"/><rect x="52" y="58" width="5.5" height="9" rx="1" fill="#fff" stroke="#14163A" stroke-width="2"/><rect x="58.5" y="58" width="5.5" height="9" rx="1" fill="#fff" stroke="#14163A" stroke-width="2"/><g transform="translate(92 10)"><path d="M11 -6v5M-3 5l4 2M25 5l-4 2" stroke="#F39200" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="12" r="10" fill="#FFD23F" stroke="#14163A" stroke-width="3"/><rect x="6" y="21" width="10" height="7" rx="2" fill="#fff" stroke="#14163A" stroke-width="2.5"/></g></svg>';
 
 /* ---------- SAVED PROGRESS (this device, synced by assets/sync.js) ---------- */
 const KEY = "bebras-camp-g6-v1";
@@ -1787,6 +2350,8 @@ function wAct(act, b){
   }
 }
 const curQ = () => R && R.qs ? R.qs[R.i] : null;
+/* a button that opens the step-by-step pictures in place */
+const stepBtn = (act, i) => '<div class="st-open"><button class="btn btn-sm st-btn" data-act="' + act + '"' + (i !== "" ? ' data-i="' + i + '"' : "") + '>▶ Watch it step by step · <span class="ar-in" dir="rtl" lang="ar">شاهد الحل خطوة خطوة</span></button></div>';
 /* a task's identity for "points once per task": its whole picture and data, not just its words (two maps can share the same words) */
 const taskKey = q => xqKey("q", q.skill, q.lvl, q.text, q.viz || "", q.ui ? JSON.stringify(q.ui) : "", q.ansText);
 
@@ -1799,6 +2364,7 @@ function show(name){
   SCREENS.forEach(s => { $("#scr-" + s).hidden = s !== name; });
   const el = $("#scr-" + name); el.classList.remove("screen"); void el.offsetWidth; el.classList.add("screen");
   current = name; window.scrollTo(0, 0);
+  stepsGC();
 }
 function setHash(h){ try { if ((location.hash || "") !== h) history.replaceState(null, "", h || location.pathname + location.search); } catch (e) {} }
 function renderSoundBtn(){ const b = $("#soundBtn"); b.innerHTML = S.sound ? ICON_SOUND : ICON_MUTE; b.setAttribute("aria-label", S.sound ? "Turn sound off" : "Turn sound on"); }
@@ -1947,7 +2513,7 @@ function finish(ok, given, extra, extraAr){
   const q = curQ();
   R.locked = true;
   if (!ok && !extra){ extra = SKILLS[q.skill].tip; extraAr = SKILLS[q.skill].tipAr; }
-  R.res.push({ok, hinted:R.hinted, given, skill:q.skill, title:q.title, lvl:q.lvl, text:strip(q.text), correct:q.ansText, why:q.why, whyAr:q.whyAr});
+  R.res.push({ok, hinted:R.hinted, given, skill:q.skill, title:q.title, lvl:q.lvl, text:strip(q.text), correct:q.ansText, why:q.why, whyAr:q.whyAr, steps:q.steps});
   if (window.MonmonAnswers) MonmonAnswers.log({tp:q.skill, tn:"Bebras: " + SKILLS[q.skill].name, k:q.kind, q:q.title + " (" + q.lvl + "): " + q.text, a:given, r:q.ansText, ok, m:"practice",
     w:(R.hinted ? "Used a hint. " : "") + strip(q.why) + (!ok && extra ? " Tip: " + strip(extra) : "")});
   const sk = S.skills[q.skill] || (S.skills[q.skill] = {c:0, n:0});
@@ -1958,7 +2524,8 @@ function finish(ok, given, extra, extraAr){
   $("#imsg").textContent = "";
   const burst = ok ? (R.hinted ? "GOT IT!" : pick(YES)) : "NOT QUITE";
   const body = (ok ? "" : '<p class="your">Your answer: <b>' + esc(given) + '</b> · Correct: <b>' + esc(q.ansText) + '</b></p>')
-    + '<p>' + q.why + '</p>' + AR(q.whyAr) + (extra ? '<div class="tip"><b class="tag">Tip</b>' + extra + (extraAr ? AR(extraAr) : "") + '</div>' : "");
+    + '<p>' + q.why + '</p>' + AR(q.whyAr) + (extra ? '<div class="tip"><b class="tag">Tip</b>' + extra + (extraAr ? AR(extraAr) : "") + '</div>' : "")
+    + (q.steps ? (ok ? stepBtn("showsteps", "") : stepper(q.steps)) : "");
   const last = R.i === R.qs.length - 1;
   $("#fbBox").innerHTML = '<div class="fb ' + (ok ? "ok" : "no") + '"><span class="burst">' + burst + '</span><div class="fb-body">' + body + '</div>'
     + '<div class="row"><button class="btn btn-ink" data-act="next" id="nextBtn">' + (last ? "See results →" : "Next →") + '</button></div></div>';
@@ -1989,7 +2556,7 @@ function zoneResult(){
     + '<div class="row" style="justify-content:center"><button class="btn" data-act="practice" data-z="' + R.zi + '">Practice again</button>' + nextZ + '<button class="btn btn-sm" data-act="home">Map</button></div></div>';
   const miss = res.filter(r => !r.ok);
   if (miss.length) h += '<div class="sec-title"><h2>Fix these</h2><p>Read why, then try a new round: the tasks change every time.</p></div><div class="miss-list">'
-    + miss.map(r => '<div class="panel miss"><p class="q"><b>' + r.title + ' (' + r.lvl + ')</b> ' + esc(r.text) + '</p><p class="a">You: <b>' + esc(r.given) + '</b> · Answer: <b>' + esc(r.correct) + '</b></p><div class="w"><p>' + r.why + '</p>' + AR(r.whyAr) + '</div></div>').join("") + '</div>';
+    + miss.map(r => '<div class="panel miss"><p class="q"><b>' + r.title + ' (' + r.lvl + ')</b> ' + esc(r.text) + '</p><p class="a">You: <b>' + esc(r.given) + '</b> · Answer: <b>' + esc(r.correct) + '</b></p><div class="w"><p>' + r.why + '</p>' + AR(r.whyAr) + '</div>' + (r.steps ? stepBtn("ressteps", res.indexOf(r)) : "") + '</div>').join("") + '</div>';
   else h += '<p class="foot-note">No mistakes this round. Want new tasks? Practice again.</p>';
   $("#scr-result").innerHTML = h + '</div>';
   show("result");
@@ -2092,6 +2659,7 @@ function finishMock(auto){
   const skills = {}; items.forEach(x => { const s = skills[x.skill] || (skills[x.skill] = [0, 0]); s[1]++; if (x.ok) s[0]++; });
   const rep = {t:Date.now(), kind:"mock", score, pct, byLevel, skills, secs:Math.round(Math.min(R.dur, Date.now() - R.t0) / 1000), auto:!!auto,
     items:items.map(x => ({lvl:x.lvl, title:x.title, skill:x.skill, ok:x.ok, blank:x.blank, given:x.given, pts:x.pts, correct:x.correct, text:x.text, why:x.why, whyAr:x.whyAr}))};
+  REPORT_STEPS = {t:rep.t, steps:items.map(x => x.q.steps)};
   items.forEach(x => {
     if (window.MonmonAnswers) MonmonAnswers.log({tp:x.skill, tn:"Bebras: " + SKILLS[x.skill].name, k:x.q.kind, q:x.title + " (" + x.lvl + "): " + x.q.text, a:x.blank ? "(no answer)" : x.given, r:x.correct, ok:x.ok, m:"mock", w:strip(x.why)});
     if (x.blank) return;
@@ -2106,6 +2674,8 @@ function finishMock(auto){
   renderReport(rep); show("report"); setHash("#/report");
   if (pct >= 60){ Sound.win(); FX.party(); }
 }
+/* the pictures of the last mock's tasks stay in memory only (they are not saved with the report) */
+let REPORT_STEPS = {t:0, steps:[]};
 const rankOf = sc => sc >= 108 ? ["Gold Beaver", "القندس الذهبي"] : sc >= 81 ? ["Silver Beaver", "القندس الفضي"] : sc >= 54 ? ["Bronze Beaver", "القندس البرونزي"] : ["Beaver Explorer", "القندس المستكشف"];
 function renderReport(rep){
   const C = 2 * Math.PI * 64, rk = rankOf(rep.score), pct = rep.pct, L3 = ["A", "B", "C"];
@@ -2144,7 +2714,7 @@ function renderReport(rep){
   if (fs.length > 1) h += '<div class="sec-title"><h2>Progress</h2><p>Your last ' + fs.length + ' mock challenges (points out of 135).</p></div><div class="panel history">'
     + fs.map(a => '<div class="hcol"><b>' + a.score + '</b><div class="hbar" style="height:' + Math.max(6, Math.max(0, a.score) * .8) + 'px"></div><span>' + fmtDate(a.t).split(",")[0] + '</span></div>').join("") + '</div>';
   h += '<div class="sec-title"><h2>Every Task</h2></div><div class="panel answers"><details><summary>Show all ' + rep.items.length + ' tasks with explanations</summary>'
-    + rep.items.map((r, i) => '<div class="ans"><span class="mark ' + (r.ok ? "ok" : r.blank ? "bl" : "no") + '" aria-label="' + (r.ok ? "right" : r.blank ? "blank" : "wrong") + '">' + (r.ok ? "✓" : r.blank ? "–" : "✗") + '</span><div><b>' + (i + 1) + '. ' + r.title + ' <span class="lvl ' + r.lvl + '">' + r.lvl + '</span> ' + (r.pts > 0 ? "+" : "") + r.pts + '</b><br><small>' + esc(r.text) + '</small><br><small>You: ' + esc(r.blank ? "(no answer)" : r.given) + ' · Answer: ' + esc(r.correct) + '</small><p>' + r.why + '</p>' + AR(r.whyAr) + '</div></div>').join("")
+    + rep.items.map((r, i) => '<div class="ans"><span class="mark ' + (r.ok ? "ok" : r.blank ? "bl" : "no") + '" aria-label="' + (r.ok ? "right" : r.blank ? "blank" : "wrong") + '">' + (r.ok ? "✓" : r.blank ? "–" : "✗") + '</span><div><b>' + (i + 1) + '. ' + r.title + ' <span class="lvl ' + r.lvl + '">' + r.lvl + '</span> ' + (r.pts > 0 ? "+" : "") + r.pts + '</b><br><small>' + esc(r.text) + '</small><br><small>You: ' + esc(r.blank ? "(no answer)" : r.given) + ' · Answer: ' + esc(r.correct) + '</small><p>' + r.why + '</p>' + AR(r.whyAr) + (REPORT_STEPS.t === rep.t && REPORT_STEPS.steps[i] ? stepBtn("repsteps", i) : "") + '</div></div>').join("")
     + '</details></div></div>';
   $("#scr-report").innerHTML = h;
   requestAnimationFrame(() => requestAnimationFrame(() => $$("#scr-report .bar i").forEach(i => { i.style.width = i.dataset.w + "%"; })));
@@ -2180,6 +2750,12 @@ const ACT = {
   mclear(){ R.ans[R.i] = null; renderMock(); },
   mflag(){ if (!mockCommit()) return; R.flag[R.i] = !R.flag[R.i]; renderMock(); },
   mfinish(){ finishMock(false); },
+  stp(b){ const el = b.closest(".stepper"); stepStop(el); stepTo(el, STEPS[el.id].i + +b.dataset.d); },
+  stgo(b){ const el = b.closest(".stepper"); stepStop(el); stepTo(el, +b.dataset.i); },
+  stplay(b){ stepPlay(b.closest(".stepper")); },
+  showsteps(b){ const q = curQ(); if (q && q.steps) b.closest(".st-open").outerHTML = stepper(q.steps); },
+  ressteps(b){ const r = R && R.res && R.res[+b.dataset.i]; if (r && r.steps) b.closest(".st-open").outerHTML = stepper(r.steps); },
+  repsteps(b){ const st = REPORT_STEPS.steps[+b.dataset.i]; if (st) b.closest(".st-open").outerHTML = stepper(st); },
   sound(){ S.sound = !S.sound; save(); renderSoundBtn(); if (S.sound) Sound.tap(); },
   lastreport(){ if (!leaveOk()) return; if (S.last){ renderReport(S.last); show("report"); setHash("#/report"); } },
   print(){ window.print(); },
