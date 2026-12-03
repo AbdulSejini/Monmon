@@ -1363,7 +1363,7 @@ const PRACTICE_PAGES = [
   {group:"now", kind:"مسابقة", href:"science/whizz/index.html", title:"Science Whizz: 145 مصطلح علمي", text:"مسابقة تعريف المصطلحات تبدأ الأحد 6/12: خطة يومية حتى 3/12، وبطاقات، وأسئلة، وجولة Whizz مثل المسابقة.", cls:"s-sci"},
   {group:"now", kind:"إنجازات", href:"achievements/index.html", title:"تفوّق واجتهاد", text:"درجات الفصل الأول مادة مادة، والاختبارات الكبيرة، وكلام المعلمين عنه، ونقاط صغيرة يركّز عليها.", cls:"s-honor"},
   {group:"now", kind:"مكافأة", href:"arcade/index.html", title:"صالة الألعاب", text:"كل جزء يتقنه في صفحات المذاكرة يفتح 5 دقائق لعب، ومع كل جزء تنفتح لعبة جديدة. حد اليوم 20 دقيقة.", cls:"s-arcade"},
-  {group:"now", kind:"خطة IXL", href:"ixl/index.html", title:"خطة IXL لاختبار MAP", text:"المواد الأربع في 16 أسبوع: مهارات كل يوم بروابطها، وهدف كل مهارة.", cls:"s-ixl"},
+  {group:"now", kind:"خطة IXL", href:"ixl/index.html", title:"خطة IXL لاختبار MAP", text:"المواد الأربع، 7 مهارات في الأسبوع تقريبًا لين اختبار MAP: مهارات كل يوم بروابطها، وهدف كل مهارة.", cls:"s-ixl"},
   {group:"now", kind:"عيادة", href:"ixl/coach/index.html", title:"عيادة IXL", text:"إذا علِقت مهارة في IXL: شكل السؤال، والفخاخ الشائعة، وتدريب بنفس شكل IXL، ثم اختبار جاهزية قبل ما يرجع. فيها B54 و42P وCQJ وPQQ وPF8.", cls:"s-ixl"},
   {group:"now", kind:"تدريب", href:"ixl/practice/index.html", title:"ورقة التدريب", text:"الأزمنة، صفات الشخصيات، المستوى الإحداثي، الكسور، الأسس، المفردات والعلوم، مع التصحيح.", cls:"s-ixl"},
   {group:"math", kind:"درس تفاعلي", href:"math/equations/index.html", title:"المعادلات وحلولها", text:"الدروس \u20664-1\u2069 إلى \u20664-4\u2069: المعادلة أو التعبير، التحقق من الحل بالتعويض، الحل بالحساب الذهني، معادلات للقصص، خصائص المساواة، وحل معادلات الجمع والطرح والضرب والقسمة بالعملية العكسية، مع واجب H.W. 13.2.", cls:"s-math"},
@@ -1403,31 +1403,45 @@ const ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5
 
 /* IXL MAP plan (ixl/index.html): one homework item per plan week, shown from the week's first day. The plan page keeps
    the finished skills in monmon-ixl-plan-v1 and ticks a week here (in monmon-done-v1) when all its skills are done.
+   Since 6/12/2026 the pace is about 7 skills a week (4 in a light week) for the 17 weeks before the spring MAP test:
+   the 27 skills done by then are one "done so far" entry (base), the final exams and the long breaks are weeks with
+   no new skills (pause), and the 67 skills left for after the MAP test are only on the plan page.
    Keep the weeks in step with WEEKS on that page. */
-const IXL_PLAN = {page:"ixl/index.html", key:"monmon-ixl-plan-v1", weeks:[
-  {id:"ixl-w0", n:0, from:"2026-10-28", due:"2026-10-31", codes:["WXW","TY5","XDA","HC5"], topic:"واجب Understanding cells وأول 3 مهارات أسس"},
-  {id:"ixl-w1", n:1, from:"2026-11-01", due:"2026-11-07", codes:["Q65","7T9","D5D","D69","PQQ","GEQ","7PE","GFW","MD8","CXN","8VK","MS6","NY2","CGS"], topic:"الكسور والأعداد، والقصص، والجبر"},
-  {id:"ixl-w2", n:2, from:"2026-11-08", due:"2026-11-14", codes:["KYA","YQD","VG6","LXP","ZQK","MLU","6DY","FGC","ZJ2","N7R","HYM","JL8","WPQ","7DA"], topic:"الكسور والأعداد، والقصص، والجبر"},
-  {id:"ixl-w3", n:3, from:"2026-11-15", due:"2026-11-21", codes:["WMX","QMK","YEE","RB2","LW5","WNE","YM2","QTL","GKZ","7BL","42U","KCE","MJ2"], topic:"الكسور والأعداد، والقصص، والجبر"},
-  {id:"ixl-w4", n:4, from:"2026-11-22", due:"2026-11-28", codes:["2PH","JC7","V46","38T","YGF","XCQ","63U","2ZK","ZPD","6H5","78D","9BK"], topic:"الكسور والأعداد، والقصص، والجبر"},
-  {id:"ixl-w5", n:5, from:"2026-11-29", due:"2026-12-05", codes:["NHQ","LT5","DXR","RD9","WDU","2ER","8KK","DC8","6GA","VJM","6DS","82A","5TX","VBG","C5Z"], topic:"النصوص المعلوماتية، والمفردات، والكتابة"},
-  {id:"ixl-w6", n:6, from:"2026-12-06", due:"2026-12-12", codes:["BG9","VSQ","68D","ZZE","F6D","QWR","G5Y","VDR","F79","WSP","J58","27D","NBX","YZB"], topic:"النصوص المعلوماتية، والمفردات، والكتابة"},
-  {id:"ixl-w7", n:7, from:"2026-12-13", due:"2026-12-19", codes:["DNH","XFL","YMU","GC2","F7T","6RR","BWA","VZH","96L","A5Q","8GB","HW7","FZ7","G7R"], topic:"النصوص المعلوماتية، والمفردات، والكتابة"},
-  {id:"ixl-w8", n:8, from:"2026-12-20", due:"2026-12-26", codes:["ZXC","XNX","VVG","UNG","49S","8MJ","PN7","FCL","7XV","T8Y","BJ9","TMH","UYA","TS8"], topic:"النصوص المعلوماتية، والمفردات، والكتابة"},
-  {id:"ixl-w9", n:9, from:"2026-12-27", due:"2027-01-02", codes:["K7L","GFQ","S7U","KXN","TGD","WCJ","N5T","PSC","QQC","B54","K7J","S7F","78V","42P","WDH"], topic:"المفردات، والقواعد، والعلوم الفيزيائية"},
-  {id:"ixl-w10", n:10, from:"2027-01-03", due:"2027-01-09", codes:["ZEA","RY6","MC7","UZ9","AAT","ZCE","7XU","AV6","B6G","YLV","RQT","AJQ","2NZ","U6W"], topic:"المفردات، والقواعد، والعلوم الفيزيائية"},
-  {id:"ixl-w11", n:11, from:"2027-01-10", due:"2027-01-16", codes:["QLF","UZH","85B","TJ6","K9N","APR","BTA","RMV","8YE","FGB","F7J","GQ6","7QW"], topic:"المفردات، والقواعد، والعلوم الفيزيائية"},
-  {id:"ixl-w12", n:12, from:"2027-01-17", due:"2027-01-23", codes:["PV6","DHV","G9Y","JMD","LJN","PFB","UJF","A72","U9M","KNW","RQP","UBL"], topic:"المفردات، والقواعد، والعلوم الفيزيائية"},
-  {id:"ixl-w13", n:13, from:"2027-01-24", due:"2027-01-30", codes:["F5B","5L5","FFK","6LQ","PJ5","XY2","Q8Z","U65","49T","KUB","UXZ","9AR"], topic:"الجبر، والترقيم والإملاء، والكتابة"},
-  {id:"ixl-w14", n:14, from:"2027-01-31", due:"2027-02-06", codes:["7XA","RAL","HXU","9KE","VQC","QXS","H9K","TXX","HHA","JMH","5SL"], topic:"الجبر، والترقيم والإملاء، والكتابة"},
-  {id:"ixl-w15", n:15, from:"2027-02-07", due:"2027-02-13", codes:["2HH","7TE","6BY","PGZ","QSP","JSA","R8H","GMJ","7XM","GWU","FWH"], topic:"الجبر، والترقيم والإملاء، والكتابة"},
-  {id:"ixl-w16", n:16, from:"2027-02-14", due:"2027-02-20", codes:["KFG","MRT","TWK","HTG","RCL","W5U","9X4","9CZ","2BR"], topic:"الجبر، والترقيم والإملاء، والكتابة"}
+const IXL_PLAN = {page:"ixl/index.html", key:"monmon-ixl-plan-v1", weeks:17, map:"2027-05-30", plan:[
+  {id:"ixl-base", n:0, base:true, from:"2026-10-28", due:"2026-12-05", codes:["TY5","XDA","HC5","Q65","GEQ","GFW","CXN","YQD","VG6","MLU","7DA","QMK","LW5","6DS","VSQ","F6D","GFQ","TGD","PSC","S7F","42P","RY6","AAT","85B","G9Y","LJN","7TE"]},
+  {id:"ixl-r1", n:1, from:"2026-12-06", due:"2026-12-12", codes:["WXW","7T9","D5D","D69","PQQ","7PE","MD8","8VK"], topic:"الكسور والأعداد، والجبر، والقصص", note:"ومعها واجب المعلم Understanding cells من 28/10 (هدفه 100)"},
+  {id:"ixl-r2", n:2, from:"2026-12-13", due:"2026-12-19", codes:["MS6","NY2","CGS","KYA","LXP","ZQK","6DY"], topic:"الكسور والأعداد، والقصص"},
+  {id:"ixl-r3", n:3, from:"2026-12-20", due:"2026-12-26", codes:["FGC","ZJ2","N7R","HYM","JL8","WPQ","WMX"], topic:"الكسور والأعداد، والقصص"},
+  {id:"ixl-p-2026-12-27", n:0, pause:"اختبارات نهاية الفصل الأول", from:"2026-12-27", due:"2027-01-02", codes:[]},
+  {id:"ixl-p-2027-01-03", n:0, pause:"اختبارات نهاية الفصل الأول", from:"2027-01-03", due:"2027-01-09", codes:[]},
+  {id:"ixl-p-2027-01-10", n:0, pause:"إجازة منتصف العام", from:"2027-01-10", due:"2027-01-16", codes:[]},
+  {id:"ixl-r4", n:4, from:"2027-01-17", due:"2027-01-23", codes:["YEE","RB2","WNE","YM2","QTL","GKZ","7BL"], topic:"الكسور والأعداد، والجبر، والقصص"},
+  {id:"ixl-r5", n:5, from:"2027-01-24", due:"2027-01-30", codes:["42U","KCE","MJ2","2PH","JC7","V46","38T"], topic:"الكسور والأعداد، والجبر، والقصص"},
+  {id:"ixl-r6", n:6, from:"2027-01-31", due:"2027-02-06", codes:["YGF","XCQ","63U","2ZK","ZPD","6H5","78D"], topic:"الكسور والأعداد، والجبر، والقصص"},
+  {id:"ixl-r7", n:7, from:"2027-02-07", due:"2027-02-13", codes:["9BK","NHQ","LT5","DXR","RD9","WDU","2ER"], topic:"الكسور والأعداد، والنصوص المعلوماتية، والمفردات، والكتابة"},
+  {id:"ixl-r8", n:8, from:"2027-02-14", due:"2027-02-20", codes:["8KK","DC8","6GA","VJM","82A","5TX","VBG"], topic:"النصوص المعلوماتية، والمفردات، والكتابة"},
+  {id:"ixl-r9", n:9, from:"2027-02-21", due:"2027-02-27", codes:["C5Z","BG9","68D","VDR"], topic:"النصوص المعلوماتية، والمفردات، والكتابة", light:"إجازة يوم التأسيس"},
+  {id:"ixl-p-2027-02-28", n:0, pause:"إجازة عيد الفطر", from:"2027-02-28", due:"2027-03-06", codes:[]},
+  {id:"ixl-p-2027-03-07", n:0, pause:"إجازة عيد الفطر", from:"2027-03-07", due:"2027-03-13", codes:[]},
+  {id:"ixl-r10", n:10, from:"2027-03-14", due:"2027-03-20", codes:["S7U","B54","F5B","5L5","ZZE","QWR","J58"], topic:"الجبر، والنصوص المعلوماتية، والمفردات، والكتابة، والقواعد، والترقيم والإملاء، والعلوم الفيزيائية"},
+  {id:"ixl-r11", n:11, from:"2027-03-21", due:"2027-03-27", codes:["WCJ","WDH","6LQ","PJ5","G5Y","F79","YZB"], topic:"الجبر، والنصوص المعلوماتية، والمفردات، والكتابة، والقواعد، والترقيم والإملاء، والعلوم الفيزيائية"},
+  {id:"ixl-r12", n:12, from:"2027-03-28", due:"2027-04-03", codes:["MC7","AV6","Q8Z","U65","WSP","27D","XFL"], topic:"الجبر، والنصوص المعلوماتية، والمفردات، والكتابة، والقواعد، والترقيم والإملاء، والعلوم الفيزيائية"},
+  {id:"ixl-r13", n:13, from:"2027-04-04", due:"2027-04-10", codes:["ZCE","YLV","49T","KUB","NBX","YMU","F7T"], topic:"الجبر، والنصوص المعلوماتية، والمفردات، والكتابة، والقواعد، والترقيم والإملاء، والعلوم الفيزيائية"},
+  {id:"ixl-r14", n:14, from:"2027-04-11", due:"2027-04-17", codes:["APR","AJQ","7XA","UXZ","DNH","6RR","VZH"], topic:"الجبر، والنصوص المعلوماتية، والمفردات، والكتابة، والقواعد، والترقيم والإملاء، والعلوم الفيزيائية"},
+  {id:"ixl-r15", n:15, from:"2027-04-18", due:"2027-04-24", codes:["2NZ","9KE","9AR","GC2","96L","8GB","U6W"], topic:"الجبر، والنصوص المعلوماتية، والمفردات، والكتابة، والقواعد، والترقيم والإملاء"},
+  {id:"ixl-r16", n:16, from:"2027-04-25", due:"2027-05-01", codes:["QXS","RAL","BWA","HW7","G7R","UZH","TXX"], topic:"الجبر، والنصوص المعلوماتية، والمفردات، والكتابة، والقواعد، والترقيم والإملاء"},
+  {id:"ixl-p-2027-05-02", n:0, pause:"إجازة عيد الأضحى", from:"2027-05-02", due:"2027-05-08", codes:[]},
+  {id:"ixl-p-2027-05-09", n:0, pause:"إجازة عيد الأضحى", from:"2027-05-09", due:"2027-05-15", codes:[]},
+  {id:"ixl-p-2027-05-16", n:0, pause:"إجازة عيد الأضحى", from:"2027-05-16", due:"2027-05-22", codes:[]},
+  {id:"ixl-r17", n:17, from:"2027-05-23", due:"2027-05-29", codes:["VQC","A5Q","VVG","XNX","K9N","2HH","H9K"], topic:"الجبر، والنصوص المعلوماتية، والمفردات، والكتابة، والقواعد، والترقيم والإملاء"}
 ]};
 function ixlDone(){ try { const v = JSON.parse(localStorage.getItem(IXL_PLAN.key) || "null"); return (v && v.done) || {}; } catch (e) { return {}; } }
+/* one homework item for each plan week with skills (not "done so far", not the weeks with no new skills) */
 function ixlItems(today){
-  return IXL_PLAN.weeks.filter(w => w.from <= today).map(w => ({id:w.id, date:w.from, due:w.due, kind:"hw", type:"IXL", subject:"IXL", ixl:w,
-    text:"تمارين IXL من خطة MAP، " + (w.n ? "الأسبوع " + w.n + " من 16" : "البداية") + ": " + count(w.codes.length, "مهارة واحدة", "مهارتان", "مهارات", "مهارة") +
-      " (" + w.topic + "). المهارة تخلص لما توصل هدفها: 80، أو 90 للقراءة والكسور، و100 لواجب المعلم."}));
+  return IXL_PLAN.plan.filter(w => w.n && w.from <= today).map(w => ({id:w.id, date:w.from, due:w.due, kind:"hw", type:"IXL", subject:"IXL", ixl:w,
+    text:"تمارين IXL من خطة MAP، الأسبوع " + w.n + " من " + IXL_PLAN.weeks + (w.light ? " (أسبوع خفيف: " + w.light + ")" : "") + ": " +
+      count(w.codes.filter(c => IXL_CORE.has(c)).length, "مهارة واحدة", "مهارتان", "مهارات", "مهارة") + " (" + w.topic + ")" + (w.note ? "، " + w.note : "") +
+      ". المهارة تخلص لما توصل هدفها: 80، أو 90 للقراءة والكسور، و100 لواجب المعلم."}));
 }
 function ixlProgress(w){ const d = ixlDone(); return "خلص منها " + w.codes.filter(c => d[c]).length + " من " + w.codes.length; }
 /* The plan's 210 skills by subject, from SKILLS in ixl/index.html (keep in step with it). Mr. Jamal's WXW in the
@@ -1538,18 +1552,22 @@ function renderHello(){
 }
 
 /* ---------- IXL plan progress ---------- */
-/* The line on the bar is where the plan expects him by the end of this plan week (Saturday): every skill of the weeks so far. */
+/* The line on the bar is where the plan expects him by the end of this plan week (Saturday): the skills done so far plus
+   every skill of the plan weeks up to this one. A week with no new skills (exams, breaks) keeps the line where it was. */
 function renderIxl(){
-  const d = ixlDone(), weeks = IXL_PLAN.weeks, last = weeks[weeks.length - 1], total = IXL_CORE.size;
+  const d = ixlDone(), plan = IXL_PLAN.plan, weeks = plan.filter(w => w.n), first = weeks[0], last = weeks[weeks.length - 1], total = IXL_CORE.size;
   const done = [...IXL_CORE].filter(c => d[c]).length;
-  const wk = weeks.find(w => w.from <= TODAY && TODAY <= w.due);
-  const goal = TODAY > last.due ? total : weeks.filter(w => w.from <= TODAY).flatMap(w => w.codes).filter(c => IXL_CORE.has(c)).length;
+  const wk = plan.find(w => w.from <= TODAY && TODAY <= w.due);
+  const goal = plan.filter(w => w.from <= TODAY).flatMap(w => w.codes).filter(c => IXL_CORE.has(c)).length;
   const skills = n => count(n, "مهارة واحدة", "مهارتان", "مهارات", "مهارة");
   const pct = n => (n / total * 100).toFixed(1) + "%";
+  const next = wk && weeks.find(w => w.from > wk.due);
   let week, status;
-  if (wk) week = "مهارات " + (wk.n ? "الأسبوع " + wk.n + " (من 16)" : "البداية") + ": خلص " + wk.codes.filter(c => d[c]).length + " من " + wk.codes.length;
-  else week = TODAY < weeks[0].from ? "الخطة تبدأ " + shortDate(weeks[0].from) : "مدة الخطة خلصت " + shortDate(last.due);
-  const by = wk ? WD[parts(wk.due).wd] : "نهاية الخطة", swatch = '<span class="ixl-swatch" aria-hidden="true"></span>';
+  if (wk && wk.n) week = "مهارات الأسبوع " + wk.n + " (من " + IXL_PLAN.weeks + (wk.light ? "، أسبوع خفيف" : "") + "): خلص " + wk.codes.filter(c => d[c]).length + " من " + wk.codes.length;
+  else if (wk && wk.base) week = "من " + shortDate(first.from) + ": " + skills(7) + " في الأسبوع تقريبًا، " + count(IXL_PLAN.weeks, "أسبوع واحد", "أسبوعين", "أسابيع", "أسبوعًا") + " لين اختبار MAP";
+  else if (wk) week = "هذا الأسبوع بدون مهارات جديدة (" + wk.pause + ")" + (next ? "، وترجع " + shortDate(next.from) : "");
+  else week = TODAY < plan[0].from ? "الخطة تبدأ " + shortDate(first.from) : "خطة ما قبل اختبار MAP خلصت " + shortDate(last.due) + "، والباقي بعد الاختبار في صفحة الخطة";
+  const by = wk ? WD[parts(wk.due).wd] : shortDate(last.due), swatch = '<span class="ixl-swatch" aria-hidden="true"></span>';
   if (done >= total) status = '<span class="ok">خلّص كل مهارات الخطة 🎉</span>';
   else if (!goal) status = "";
   else if (done >= goal) status = '<span class="ok">' + swatch + 'وصل المطلوب لين ' + by + ' (' + goal + ') ✓</span>';
