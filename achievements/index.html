@@ -136,7 +136,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   <section class="hero panel" aria-labelledby="pageTitle">
     <div class="ring" id="ring" role="img"></div>
     <div class="hero-t">
-      <span class="kick">الفصل الدراسي الأول · حتى الأربعاء <span class="num">18/11/2026</span></span>
+      <span class="kick">الفصل الدراسي الأول · حتى الأربعاء <span class="num">2/12/2026</span></span>
       <h1 id="pageTitle">محمد: تفوّق واجتهاد</h1>
       <p class="lead" id="lead"></p>
       <p class="pts" id="pts"></p>
@@ -172,25 +172,25 @@ ul,ol{margin:0;padding:0;list-style:none}
   </section>
 
   <footer class="foot">
-    <p>المصدر: EduPage، درجات وملاحظات الفصل الدراسي الأول حتى الأربعاء <span class="num">18/11/2026</span>. اختبار الاجتماعيات القصير 2 (<span class="num">17/11</span>) واختبار لغتي القصير 2 (<span class="num">19/11</span>) لم تُرصد درجاتهما بعد.</p>
+    <p>المصدر: EduPage، درجات وملاحظات الفصل الدراسي الأول حتى الأربعاء <span class="num">2/12/2026</span>. الاختبار الدوري الثاني للقرآن الكريم (<span class="num">30/11</span>) لم تُرصد درجته بعد.</p>
     <p>نُشرت هذه الصفحة باختيار ولي الأمر: بالاسم الأول فقط، وبدون أسماء المعلمين، وكل ملاحظة منسوبة لمادتها.</p>
   </footer>
 </main>
 <script>
 "use strict";
-/* ---------- the data: EduPage, Term 1, up to Wednesday 18/11/2026 ---------- */
+/* ---------- the data: EduPage, Term 1, up to Wednesday 2/12/2026 (one Science cell reads "Nov 19 / 5", an entry slip, and is left out) ---------- */
 const YEAR = 2026;
 const SUBJECTS = [   /* name, colour, points, possible, number of grades */
-  {name:"لغتي", en:"Arabic", c:"#E23D45", got:205, of:205, n:39},
+  {name:"لغتي", en:"Arabic", c:"#E23D45", got:365, of:365, n:69},
   {name:"الدراسات الإسلامية", en:"Islamic Studies", c:"#0E8A6B", got:170, of:170, n:30},
-  {name:"القرآن الكريم", en:"Qur'an", c:"#12A15E", got:220, of:220, n:41},
-  {name:"الاجتماعيات", en:"Social Studies", c:"#B8741A", got:55, of:55, n:8},
+  {name:"القرآن الكريم", en:"Qur'an", c:"#12A15E", got:230, of:230, n:43},
+  {name:"الاجتماعيات", en:"Social Studies", c:"#B8741A", got:95, of:95, n:13},
   {name:"التربية الفنية", en:"Art", c:"#E23F66", got:55, of:55, n:11},
   {name:"Be Well", en:"Be Well", c:"#F39200", got:70, of:70, n:11},
-  {name:"العلوم", en:"Science", c:"#2F7DE1", got:313.75, of:315, n:59},
-  {name:"الرياضيات", en:"Math", c:"#5B2BB5", got:345, of:350, n:66},
-  {name:"الحاسب", en:"ICT/MECHA", c:"#5B6270", got:59, of:60, n:9},
-  {name:"الإنجليزي", en:"English", c:"#9A4FE0", got:292, of:305, n:57}];
+  {name:"العلوم", en:"Science", c:"#2F7DE1", got:348.75, of:350, n:66},
+  {name:"الرياضيات", en:"Math", c:"#5B2BB5", got:390, of:395, n:75},
+  {name:"الحاسب", en:"ICT/MECHA", c:"#5B6270", got:74, of:75, n:12},
+  {name:"الإنجليزي", en:"English", c:"#9A4FE0", got:349, of:365, n:69}];
 const NO_GRADES = [{name:"التربية البدنية", en:"PE"}];
 const TESTS = [   /* the big assessments, with the date each grade was posted */
   {d:"6/10", s:"الرياضيات", t:"اختبار الرياضيات", got:15, of:15},
@@ -206,8 +206,9 @@ const TESTS = [   /* the big assessments, with the date each grade was posted */
   {d:"17/11", s:"العلوم", t:"الاختبار القصير 2", got:14.75, of:15},
   {d:"17/11", s:"الحاسب", t:"الاختبار العملي", got:20, of:20},
   {d:"18/11", s:"الإنجليزي", t:"الاختبار القصير 2", got:12.5, of:15},
-  {d:"17/11", s:"الاجتماعيات", t:"الاختبار القصير 2", wait:true},
-  {d:"19/11", s:"لغتي", t:"الاختبار القصير 2", wait:true}];
+  {d:"2/12", s:"لغتي", t:"الاختبار القصير 2", got:15, of:15},
+  {d:"2/12", s:"الاجتماعيات", t:"الاختبار القصير 2", got:20, of:20},
+  {d:"30/11", s:"القرآن الكريم", t:"الاختبار الدوري الثاني", wait:true}];
 const PRAISE = [   /* the teachers' words, quoted; each one credited to its subject */
   {s:"لغتي", q:"ممتاز ورائع وبطل", times:8, when:"من 30/8 إلى 29/10", wide:true},
   {s:"لغتي", q:"الطالب ممتاز ورائع وبطل ما شاء الله تبارك الله", when:"29/10"},
@@ -219,11 +220,12 @@ const PRAISE = [   /* the teachers' words, quoted; each one credited to its subj
   {s:"الاجتماعيات", q:"المشاركة والتفوق", when:"1/9", extra:"ونقاط إيجابية في 1/9، ومرتين في 12/10."},
   {s:"Be Well", q:"الالتزام بالمواعيد", times:5, when:"27/9", extra:"Punctuality"},
   {s:"الحاسب", q:"Well done Mohammed, great job, everything is done correctly… Bravo for taking from your personal time to train on ICT.", when:"29/10", en:true, wide:true},
-  {s:"التربية الفنية", q:"سلوك إيجابي", when:"10/11", plain:true}];
+  {s:"التربية الفنية", q:"سلوك إيجابي", when:"10/11", plain:true},
+  {s:"العلوم", q:"سلوك إيجابي", when:"1/12", plain:true}];
 const MEDAL = {t:"مسابقة الأذان «أحفاد بلال»", text:"اجتاز المرحلة الأولى، وترشّح للمرحلة الثانية", when:"6/10"};
 const FOCUS = [   /* every remark that asks for more, summarised gently */
   {ic:"🎒", t:"إحضار الكتب والدفاتر", p:"الإنجليزي: كتاب المفردات (21/9)، والكتاب والدفتر (16/11). لغتي: كتاب الخط (8/10).", tip:"تجهيز الحقيبة من الليلة على جدول الغد يحلّها كلها."},
-  {ic:"🎯", t:"التركيز واتباع التعليمات في الحصة", p:"الإنجليزي: يلتزم بالنشاط المطلوب على الجهاز، كان على موقع آخر بدل IXL (21/10)، ويبقى في الحصة حتى نهايتها (27/10)، ويقلّل الكلام الجانبي (16/11). الرياضيات: المزاح في الحصة مكانه بعدها (8/11).", tip:"نشاطه حلو، وإذا وجّهه للدرس يزيد تفوّقه في الإنجليزي."},
+  {ic:"🎯", t:"التركيز واتباع التعليمات في الحصة", p:"الإنجليزي: يلتزم بالنشاط المطلوب على الجهاز، كان على مواقع أخرى بدل IXL (21/10 و2/12)، ويبقى في الحصة حتى نهايتها (27/10)، ويقلّل الكلام الجانبي (16/11). الرياضيات: المزاح في الحصة مكانه بعدها (8/11).", tip:"نشاطه حلو، وإذا وجّهه للدرس يزيد تفوّقه في الإنجليزي."},
   {ic:"✍️", t:"إكمال المهام ومراجعة الكتابة قبل التسليم", p:"الحاسب (22/10).", tip:"دقيقة مراجعة قبل الضغط على «تسليم» تكفي."}];
 
 /* ---------- helpers ---------- */

@@ -1231,6 +1231,7 @@ const PRACTICE_BY_ID = {
 
 /* What to study or bring, from the Weekly Study Plan, Weekly Events and EduPage messages (EduPage's list only gives the title). */
 const NOTES = {
+  "2026-12-07-CB328A9C1D34FCEC": "مسابقة الخط الإنجليزي (Penmanship) في الأسبوع 14: يُقيَّم الإبداع والترتيب والدقة وجمال الخط، ويُكرَّم فائز واحد من كل فصل في الطابور الصباحي (خطاب قسم الإنجليزي 2/12 في EduPage).",
   "2026-10-19-57A7A5E7CEEDD3AB": "التلاوة: سورة الكهف 1-18 · الحفظ: سورة القلم 1-30",
   "2026-10-22-FCDC333DBF0EE2FA": "إملاء ص 65: من (تحرص حكومة خادم الحرمين الشريفين) حتى (واحترام التنوع الثقافي). يحضر دفتر الإملاء.",
   "2026-10-21-7AC940BD462598F6F251": "تقويم المدرسة يذكر إجازة نهاية أسبوع طويلة يوم الأحد 25/10، فتأكدوا من يوم التسليم مع المعلم.",
@@ -1303,8 +1304,8 @@ const EXTRA = [
    text:"الاختبار القصير 2: همزتا الوصل والقطع (ابن – ابنة) ص 65–68، الهمزة المتوسطة ص 73–76، الهمزة المتطرفة ص 78–83، الأفعال الناسخة (كان وأخواتها) ص 85–90. وقطعة الإملاء: «كل شيء في قرب الأم جميل، فهي شاطئ الأمان، الذي ننشأ في أحضانه.»"},
   {id:"quiz2-quran", date:"2026-11-29", kind:"test", type:"Oral exam", subject:"Qur'an", due:"2026-11-29", fromOutline:true,
    text:"في الأسبوع 13، أول أسبوع بعد إجازة الخريف (الأحد 29 نوفمبر – الخميس 3 ديسمبر)، والمعلم يحدد اليوم: تلاوة سورة الكهف الآيات 21–34، وحفظ سورة القلم الآيات 31–47."},
-  {id:"quiz2-ict", date:"2026-12-06", kind:"test", type:"Small exam", subject:"ICT/MECHA", due:"2026-12-06", fromOutline:true,
-   text:"في الأسبوع 14 (الأحد 6 – الخميس 10 ديسمبر)، ونطاقه في الخطة الأسبوعية لذاك الأسبوع."}
+  {id:"quiz2-ict", date:"2026-12-10", kind:"test", type:"Small exam", subject:"ICT/MECHA", due:"2026-12-10", fromOutline:true,
+   text:"الاختبار القصير 2 (عملي) يوم الخميس 10/12 في الحصتين الرابعة والخامسة: كتاب TechnoFuture الصفحات 31 و33–43 و45–54 (من EduPage)."}
 ];
 
 /* The school calendar 2026/2027 (date to end; off: the school days off; back: the first school day after a break),
@@ -1331,6 +1332,7 @@ const SCHOOL_DATES = [
   {date:"2027-07-01", title:"آخر يوم في السنة الدراسية", en:"End of Academic Year", kind:"end"}
 ];
 const NOTICES = [
+  {date:"2026-11-30", subject:"المدرسة", text:"مساء الاثنين 30/11 أرسلت الإدارة نشرة التعليم عن بُعد للصف 6.3 من جديد: الحصص على Microsoft Teams من 8:00 إلى 12:50 بنفس الجدول وطريقة الدخول. رابط الحصة ورقم الاجتماع في رسالة الإدارة على EduPage، وما نحطها هنا لأن الموقع عام."},
   {date:"2026-11-27", subject:"Math", text:"قسم الرياضيات أرسل مهارات IXL لدروس الفصل الثالث من \u20663-2\u2069 إلى \u20663-6\u2069 (أُخذت في الأسبوعين الماضيين)، ويطلب التدرّب عليها في البيت:\nالدرس \u20663-2\u2069 (القاسم المشترك الأكبر والمضاعف المشترك الأصغر): https://www.ixl.com/math/grade-6/least-common-multiple https://www.ixl.com/math/grade-6/factor-numerical-expressions-using-the-distributive-property\nالدرس \u20663-3\u2069 (كتابة التعابير العددية وحساب قيمتها): https://www.ixl.com/math/grade-6/evaluate-numerical-expressions-with-parentheses-in-different-places https://www.ixl.com/math/grade-6/evaluate-whole-number-numerical-expressions-one-step-at-a-time\nالدرس \u20663-4\u2069 (كتابة التعابير الجبرية): https://www.ixl.com/math/grade-6/write-variable-expressions-without-exponents https://www.ixl.com/math/grade-6/write-variable-expressions-word-problems\nالدرس \u20663-5\u2069 (حساب قيمة التعابير الجبرية): https://www.ixl.com/math/grade-6/evaluate-expressions-with-variables https://www.ixl.com/math/grade-6/evaluate-variable-expressions-with-decimals-fractions-and-mixed-numbers\nالدرس \u20663-6\u2069 (التعابير المتكافئة): https://www.ixl.com/math/grade-6/multiply-using-the-distributive-property https://www.ixl.com/math/grade-6/factor-variable-expressions-using-the-distributive-property"},
   {date:"2026-11-18", subject:"Science", text:"رئيس قسم العلوم أرسل خطاب مسابقة Science Whizz: تبدأ الأحد 6/12 في حصص العلوم، ويُطلب فيها تعريف المصطلحات العلمية. الجولة 1 داخل الفصل، والجولة 2 بين فصول الصف، والنهائي لأفضل 4 في كل صف. قائمة الصف السادس 145 مصطلحًا، وكلها في صفحة Science Whizz على الموقع مع خطة يومية حتى 3/12. القائمة الرسمية (لكل صف من الثالث إلى السادس): https://drive.google.com/drive/folders/1nCDd5DYu-vgw2dYOUb6WjuO6NDbW5ASm"},
   {date:"2026-11-16", subject:"Math", text:"معلم الرياضيات أرسل موقع تدريب على دروس الفصل الثالث (\u20663-1\u2069 الأسس، \u20663-2\u2069 القاسم المشترك الأكبر والمضاعف المشترك الأصغر، \u20663-3\u2069 التعابير العددية، \u20663-4\u2069 التعابير الجبرية): https://andalus-math-quiz.vercel.app/ . رمز الدخول (PIN) لكل درس في رسالة المعلم على EduPage يوم 16/11، وما نحطه هنا لأن الموقع عام."},
