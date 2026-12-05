@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرجات الإضافية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%23FFD23F%22 stroke=%22%2314163A%22 stroke-width=%225%22/%3E%3Cpath d=%22M32 13l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L32 41.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z%22 fill=%22%2314163A%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --ink:#14163A; --ink-2:#4A4D78; --ink-3:#8A8DB0;
+  --paper:#FFFFFF; --page:#E4F2FF; --dot:rgba(20,22,58,.07);
+  --sun:#FFD23F; --sun-2:#FFF3C4;
+  --good:#12A15E; --good-bg:#DCF7E9;
+  --bad:#E23D45; --bad-bg:#FFE1E2;
+  --col:#5B6270; --tint:#E7E9EE;
+  --shadow:4px 4px 0 var(--ink); --shadow-sm:3px 3px 0 var(--ink);
+  --r:14px; --r-sm:10px;
+  --font:"Tajawal","Segoe UI","Geeza Pro",Tahoma,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--page);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.7px);background-size:18px 18px;color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:800;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid #2F7DE1;outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[dir="ltr"]{text-align:left}
+/* subject colours, as on the dashboard */
+.s-math{--col:#2F7DE1;--tint:#DCEBFF} .s-ar{--col:#F39200;--tint:#FFE8C2}
+.s-sci{--col:#119C77;--tint:#D2F4E8} .s-eng{--col:#E23F66;--tint:#FFDDE6}
+
+.topbar{background:var(--paper);border-bottom:3px solid var(--ink)}
+.topbar-in{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-size:26px;font-weight:800;color:var(--sun);-webkit-text-stroke:1.2px var(--ink);text-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg);white-space:nowrap;line-height:1.2}
+.chip{font-size:13px;font-weight:800;background:var(--ink);color:#fff;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.spacer{flex:1}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px;background:var(--sun-2);box-shadow:2px 2px 0 var(--ink);text-decoration:none;padding:0;flex:none}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* top */
+.hero{margin-top:20px;padding:18px;display:grid;gap:12px}
+.hero h1{font-size:clamp(28px,6vw,40px)}
+.hero .sub{color:var(--ink-2);font-weight:700}
+.next{display:grid;gap:4px;border:3px solid var(--ink);border-radius:var(--r-sm);background:var(--sun);padding:10px 14px;box-shadow:var(--shadow-sm)}
+.next .lbl{justify-self:start;font-size:14px;font-weight:800;padding:1px 9px;border-radius:999px;background:var(--ink);color:#fff}
+.next .what{font-size:19px;font-weight:800}
+.next .more{font-size:15px;font-weight:700}
+.next a{font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border:3px solid var(--ink);border-radius:var(--r-sm);background:var(--page);padding:8px 6px;text-align:center}
+.stat b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;font-weight:700;color:var(--ink-2)}
+.bar{height:16px;border:3px solid var(--ink);border-radius:999px;background:var(--page);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);transition:width .4s}
+
+/* office hours */
+.sec-title{margin-top:24px;display:grid;gap:2px}
+.sec-title h2{font-size:24px}
+.sec-title p{color:var(--ink-2);font-size:15px;font-weight:600}
+.hours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.day{border:3px solid var(--ink);border-radius:var(--r-sm);background:var(--paper);padding:8px;display:grid;gap:4px;align-content:start}
+.day.today{background:var(--sun);box-shadow:var(--shadow-sm)}
+.day h3{font-size:17px;display:flex;justify-content:space-between;gap:4px}
+.day h3 small{font-size:12px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:0 7px;align-self:center}
+.day .s{font-size:14px;font-weight:800;border-inline-start:5px solid var(--col);padding-inline-start:6px}
+.day .tm{font-size:13px;font-weight:700;color:var(--ink-2)}
+@media (max-width:560px){.hours{grid-template-columns:repeat(2,1fr)}}
+
+/* rules and notes */
+.notes-box{margin-top:12px;padding:12px 14px;display:grid;gap:6px;font-size:15px}
+.notes-box li{padding-inline-start:16px;position:relative}
+.notes-box li::before{content:"•";position:absolute;inset-inline-start:2px;font-weight:800}
+.notes-box b{font-weight:800}
+
+/* jump */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.jump a{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid var(--ink);border-radius:999px;background:var(--tint);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+
+/* one subject */
+.subjects{display:grid;gap:18px;margin-top:18px}
+.subj{padding:14px 16px 16px;border-inline-start:12px solid var(--col);display:grid;gap:12px;scroll-margin-top:60px}
+.subj-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.subj-head h2{font-size:25px}
+.subj-head .when{font-weight:700;color:var(--ink-2);font-size:15px}
+.prog{margin-inline-start:auto;font-size:14px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{font-size:13px;font-weight:800;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--sun-2);white-space:nowrap}
+.badge.done{background:var(--good);color:#fff}
+
+/* one activity */
+.act{border:3px solid var(--ink);border-radius:var(--r-sm);background:var(--paper);padding:12px;display:grid;gap:10px;scroll-margin-top:60px}
+.act.is-shown{background:var(--good-bg)}
+.act-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.act-head h3{font-size:20px}
+.act-head .en{font-size:14px;font-weight:700;color:var(--ink-2)}
+.marks{font-size:13px;font-weight:800;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--col);color:#fff;white-space:nowrap}
+.act .what{display:grid;gap:4px;font-size:16px}
+.act .what b{font-weight:800}
+.act .lst-title{font-size:15px;font-weight:800;color:var(--col);margin-top:2px}
+.act .tip{font-size:14px;color:var(--ink-2);font-weight:600}
+.act .warn{font-size:14px;font-weight:700;padding:6px 10px;border:2px dashed var(--ink);border-radius:8px;background:var(--sun-2)}
+.outline{display:grid;gap:2px;font-size:15px;padding-inline-start:4px}
+.outline li::before{content:"◂ ";color:var(--col);font-weight:800}
+
+/* tickable chips (words, cards) and rows (skills, stories) */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px 4px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);font-weight:700;font-size:17px;box-shadow:2px 2px 0 var(--ink)}
+.tchip .bx{width:20px;height:20px;border:2px solid var(--ink);border-radius:5px;display:grid;place-items:center;flex:none;background:#fff}
+.tchip .bx svg{width:15px;height:15px;opacity:0}
+.tchip[aria-checked="true"]{background:var(--good-bg)}
+.tchip[aria-checked="true"] .bx{background:var(--good)}
+.tchip[aria-checked="true"] .bx svg{opacity:1}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px;padding:6px 8px;border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--paper)}
+.row.is-done{background:var(--good-bg)}
+.row .t{font-weight:700;overflow-wrap:anywhere;min-width:0}
+.row .t small{display:block;font-weight:600;font-size:14px;color:var(--ink-2)}
+.row .t>span[dir="ltr"]{text-align:right}
+.row .def{display:block;font-weight:500;font-size:15px;color:var(--ink)}
+.row .go{font-size:14px;font-weight:800;color:#1F5FB8;white-space:nowrap}
+.check{width:40px;height:40px;border:3px solid var(--ink);border-radius:10px;background:var(--paper);display:grid;place-items:center;padding:0;box-shadow:2px 2px 0 var(--ink);flex:none}
+.check svg{width:24px;height:24px;opacity:0;transform:scale(.4);transition:transform .2s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+.check[aria-checked="true"]{background:var(--good)}
+.check[aria-checked="true"] svg{opacity:1;transform:none}
+@media (max-width:520px){.row{grid-template-columns:auto 1fr}.row .go{grid-column:2}}
+
+/* links and the "presented" toggle */
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:6px 14px;border:3px solid var(--ink);border-radius:var(--r-sm);background:var(--paper);box-shadow:var(--shadow-sm);font-weight:800;font-size:15px;text-decoration:none;text-align:center}
+.btn.go{background:var(--sun)}
+.btn.col{background:var(--col);color:#fff}
+.btn.sm{min-height:38px;padding:4px 11px;font-size:14px}
+.shown{display:flex;align-items:center;gap:10px;padding:8px 10px;border:3px dashed var(--ink);border-radius:var(--r-sm);background:var(--tint);font-weight:800;text-align:start;width:100%}
+.shown .check{width:36px;height:36px}
+.shown[aria-checked="true"]{border-style:solid;background:var(--good-bg)}
+.shown[aria-checked="true"] .check{background:var(--good)}
+.shown[aria-checked="true"] .check svg{opacity:1;transform:none}
+.shown small{display:block;font-weight:600;font-size:13px;color:var(--ink-2)}
+
+/* the word map template */
+.wmap{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:14px;font-weight:800;text-align:center}
+.wmap span{border:2px solid var(--ink);border-radius:8px;padding:4px 2px;background:var(--tint)}
+@media (max-width:520px){.wmap{grid-template-columns:repeat(3,1fr)}}
+
+/* dictation */
+.dict{display:grid;gap:10px;border:3px solid var(--ink);border-radius:var(--r-sm);padding:10px;background:var(--tint)}
+.dict .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.subj>*,.act>*,.dict>*,.hero>*{min-width:0}
+.dict select{min-height:42px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:4px 10px;font-weight:700;width:100%;max-width:100%;text-overflow:ellipsis}
+.dict textarea{width:100%;min-height:130px;border:3px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:21px;line-height:1.9;background:#fff;resize:vertical}
+.flashbox{border:3px dashed var(--ink);border-radius:var(--r-sm);padding:10px 14px;font-size:21px;font-weight:700;line-height:1.9;text-align:center;background:var(--sun-2);min-height:60px;display:grid;place-items:center}
+.fb{border:3px solid var(--ink);border-radius:var(--r-sm);padding:10px 14px;display:grid;gap:6px}
+.fb.ok{background:var(--good-bg)}
+.fb.no{background:var(--bad-bg)}
+.fb .burst{font-size:20px;font-weight:800}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.wd{border:2px solid var(--ink);border-radius:8px;padding:2px 10px;font-size:19px;font-weight:700;background:var(--good-bg)}
+.wd.bad{background:var(--bad-bg)}
+.wd.bad s{color:var(--bad);font-size:15px;margin-inline-start:6px}
+.foot{margin-top:28px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+@media (max-width:520px){.subj-head h2{font-size:22px}.chip{display:none}.act-head h3{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* print: a checklist of every activity on A4 */
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important}
+  body{background-image:none!important;color:#000;font-size:9.5pt;line-height:1.35}
+  .topbar,.jump,.links,.dict,.next .more,.site-nav,.no-print{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .panel{box-shadow:none;border-width:1.2pt;border-radius:6pt}
+  .hero{margin:0 0 6pt;padding:6pt 8pt;gap:4pt}
+  .hero h1{font-size:15pt}
+  .next,.stat,.day,.act,.row,.tchip,.shown,.btn{box-shadow:none!important}
+  .next{border-width:1.2pt;padding:3pt 8pt;background:#fff!important}
+  .stats{gap:4pt}.stat{border-width:1pt;padding:2pt}.stat b{font-size:12pt}
+  .bar{height:7pt;border-width:1pt}
+  .sec-title{margin-top:6pt}.sec-title h2{font-size:12pt}
+  .hours{gap:4pt;margin-top:3pt}.day{border-width:1pt;padding:3pt 5pt;background:#fff!important}
+  .notes-box{font-size:8.5pt;padding:4pt 8pt;margin-top:4pt}
+  .subjects{gap:6pt;margin-top:6pt}
+  .subj{break-inside:auto;padding:5pt 7pt;gap:4pt;border-inline-start-width:5pt}
+  .subj-head h2{font-size:13pt}
+  .act{break-inside:auto;border-width:1pt;padding:4pt 6pt;gap:3pt;background:#fff!important}
+  .act-head h3{font-size:11pt}
+  .act .what{font-size:9pt}
+  .tchip{min-height:0;padding:0 5pt;border-width:1pt;font-size:9pt}
+  .tchip .bx{width:9pt;height:9pt;border-width:1pt}
+  .row{padding:1pt 4pt;border-width:1pt;gap:1pt 5pt}
+  .row .go{display:none}
+  .subj,.act{display:block}
+  .subj>*+*{margin-top:5pt}
+  .act>*+*{margin-top:3pt}
+  .rows{display:block;column-count:2;column-gap:6pt}
+  .row{grid-template-columns:auto 1fr;break-inside:avoid;margin-bottom:2pt}
+  .row .t small{font-size:7.5pt}
+  .row .def{font-size:8pt;line-height:1.25}
+  .outline{font-size:8.5pt}
+  .subj-head,.act-head,.lst-title,.what{break-after:avoid}
+  .shown,.chips,.wmap,.what,.outline{break-inside:avoid}
+  .act .tip{font-size:8pt}
+  .check{width:11pt;height:11pt;border-width:1pt;border-radius:2pt;box-shadow:none}
+  .check svg{width:9pt;height:9pt}
+  .check[aria-checked="true"],.tchip[aria-checked="true"] .bx{background:#000}
+  .shown{padding:2pt 5pt;border-width:1pt}
+  .wmap{font-size:8pt}
+  .foot{display:none}
+}
+</style>
+</head>
+<body>
+<script src="../assets/sync.js"></script>
+<script src="../assets/site-nav.js" data-root="../"></script>
+<script src="../assets/rewards.js" data-root="../"></script>
+<script src="../assets/voice.js"></script>
+<script src="../science/whizz/terms.js"></script>
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="logo">بونص</span>
+    <span class="chip">الدرجات الإضافية · الصف السادس</span>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="printBtn" type="button" aria-label="اطبع قائمة الأنشطة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></button>
+    <a class="icon-btn" href="../index.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero panel" aria-labelledby="title">
+    <h1 id="title">أنشطة الدرجات الإضافية</h1>
+    <p class="sub">13 نشاطًا في 4 مواد، مجموعها 17 درجة: لغتي 4، الرياضيات 4، الإنجليزي 5، العلوم 4.</p>
+    <div class="next" id="next"></div>
+    <div class="stats">
+      <div class="stat"><b id="statShown">0/13</b><span>نشاط قدّمه</span></div>
+      <div class="stat"><b id="statMarks">0/17</b><span>درجة قدّم أنشطتها</span></div>
+      <div class="stat"><b id="statPrep">0</b><span>خطوة تجهيز</span></div>
+    </div>
+    <div class="bar" role="img" id="allBar" aria-label=""><i></i></div>
+  </section>
+
+  <div class="sec-title"><h2>الساعات المكتبية</h2><p>كل نشاط يُقدَّم أو يُشرح للمعلم، وأغلبها في الساعات المكتبية بعد الدوام.</p></div>
+  <div class="hours" id="hours"></div>
+
+  <section class="notes-box panel" aria-labelledby="rulesT">
+    <h2 id="rulesT" class="sr-only">ملاحظات مهمة</h2>
+    <ul>
+      <li><b>التعليمات:</b> المدرسة تقول إن الطالب لازم يلتزم بتعليمات كل نشاط عند تقديمه وشرحه، وإذا ما التزم بها ما يستحق الدرجة الإضافية كاملة. لذلك كل نشاط هنا مكتوب فيه المطلوب بالضبط وكيف يتحقق المعلم.</li>
+      <li><b>الموعد:</b> الملفات ما فيها آخر موعد. اختبارات نهاية الفصل الأول تبدأ الأحد 27/12، فالأفضل يخلّص كل الأنشطة قبلها، يعني قبل الخميس 24/12.</li>
+      <li><b>الاختبار الأول أو الثاني؟</b> كل نشاط فيه محتوى للاختبار القصير الأول ومحتوى للثاني، والملفات ما تقول إذا الدرجة تنحسب مرة لكل اختبار أو مرة وحدة. اسأل المعلم في أول ساعة مكتبية، وابدأ بمحتوى الاختبار الثاني لأنه الأقرب.</li>
+      <li><b>عدد مهارات IXL:</b> نص المهمة يقول سبع مهارات، والقوائم فيها أقل أو أكثر (الرياضيات 5 لكل اختبار، والعلوم 6 و5، والإنجليزي 5 من خطة MAP). خلّص كل المهارات المكتوبة لين SmartScore 90، وتأكد من المعلم.</li>
+      <li>الملفات الأصلية في <a href="https://drive.google.com/drive/folders/1cxniQVwK8GXGwhF8fr8UQGMVwSMbc9TB" target="_blank" rel="noopener">مجلد الأنشطة على Drive</a>، ورابط كل ملف تحت نشاطه. إذا اختلف شيء، المعتمد كلام المدرسة.</li>
+    </ul>
+  </section>
+
+  <nav class="jump" id="jump" aria-label="المواد"></nav>
+  <div class="subjects" id="subjects"></div>
+
+  <footer class="foot">
+    <p>من ملفات «أنشطة الدرجات الإضافية» للصف السادس التي أرسلتها المدرسة. العلامات محفوظة على هذا الجهاز وتتزامن مع أجهزة العائلة، وكل خطوة لها نقاط في الإنجازات.</p>
+    <div class="links no-print"><button class="btn sm" id="resetBtn" type="button">امسح كل العلامات</button></div>
+  </footer>
+</main>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* Bonus marks (bonus/index.html): the school's 13 Grade 6 bonus activities in Arabic, Math, English and Science, from the
+   documents in its "Bonus Marks Activities" folder. Each activity lists what to do and how the teacher checks it, with ticks
+   for the preparation steps (done) and one for presenting it to the teacher (shown). Saved in monmon-bonus-v1
+   ({done:{id:true}, shown:{activity id:true}}), synced by assets/sync.js; assets/rewards.js gives 10 points a step and
+   50 an activity presented. The Arabic dictation passages have a trainer (a passage written correctly ticks itself),
+   and the Science cards show the definitions from science/whizz/terms.js. No names of teachers or of the school. */
+const KEY = "monmon-bonus-v1", TZ = "Asia/Riyadh";
+const FINALS = "2026-12-27", LAST_DAY = "2026-12-24";
+const doc = id => "https://docs.google.com/document/d/" + id + "/edit";
+const pdf = id => "https://drive.google.com/file/d/" + id + "/view";
+const ixlM = s => "https://www.ixl.com/math/grade-6/" + s, ixlS = s => "https://www.ixl.com/science/grade-6/" + s;
+const WD = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const TIME = "2:30–3:00 م";
+
+/* the dictation passages, with the school's vowel marks */
+const DICT = [
+  {id:"d11", q:1, name:"الاختبار الأول · الفقرة 1: خديجة رضي الله عنها", t:"وُلِدَتْ أُمُّ الْمُؤْمِنِينَ خَدِيجَةُ رَضِيَ اللهُ عَنْهَا فِي مَكَّةَ الْمُكَرَّمَةِ قَبْلَ عَامِ الْفِيلِ بِخَمْسَ عَشْرَةَ سَنَةً. نَشَأَتْ فِي بَيْتٍ طَيِّبٍ كَرِيمٍ، وَرَغِبَتْ فِي الزَّوَاجِ مِنْ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ بَعْدَ مَا عَلِمَتْ مِنْ فَضْلِهِ وَأَمَانَتِهِ. كَانَتْ أَوَّلَ مَنْ صَدَّقَ الرَّسُولَ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَآزَرَهُ، وَوَقَفَتْ مَعَهُ بِمَالِهَا وَنَفْسِهَا."},
+  {id:"d12", q:1, name:"الاختبار الأول · الفقرة 2: أبو بكر الصديق", t:"كَانَ أَبُو بَكْرٍ الصِّدِّيقُ رَضِيَ اللهُ عَنْهُ نَحِيفًا، أَبْيَضَ الْوَجْهِ، رَقِيقَ الْقَلْبِ، وَكَانَ تَاجِرًا كَرِيمًا أَنْفَقَ مَالَهُ فِي نُصْرَةِ الْإِسْلَامِ. وَفِي رِحْلَةِ الْهِجْرَةِ رَافَقَ النَّبِيَّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَحَرَسَهُ فِي الْغَارِ، وَكَانَتِ ابْنَتُهُ أَسْمَاءُ تَأْتِيهِمَا بِالطَّعَامِ."},
+  {id:"d13", q:1, name:"الاختبار الأول · الفقرة 3: خلافة أبي بكر", t:"لَمَّا تَوَلَّى أَبُو بَكْرٍ الْخِلَافَةَ صَعِدَ الْمِنْبَرَ وَقَالَ: «أَيُّهَا النَّاسُ، إِنِّي قَدْ وُلِّيتُ عَلَيْكُمْ وَلَسْتُ بِخَيْرِكُمْ، فَإِنْ أَحْسَنْتُ فَأَعِينُونِي، وَإِنْ أَسَأْتُ فَقَوِّمُونِي. الصِّدْقُ أَمَانَةٌ وَالْكَذِبُ خِيَانَةٌ». وَظَلَّ الصِّدْقُ وَالْعَدْلُ وَالتَّوَاضُعُ مَنْهَجًا لَهُ حَتَّى وَفَاتِهِ."},
+  {id:"d21", q:2, name:"الاختبار الثاني · الفقرة 1: الاتصال", t:"كَانَ الِاتِّصَالُ وَلَا يَزَالُ إِحْدَى الدَّعَائِمِ الْأَسَاسِيَّةِ الَّتِي تَقُومُ عَلَيْهَا حَيَاةُ الْإِنْسَانِ. وَقَدِ ازْدَادَتْ أَهَمِّيَّتُهُ الْيَوْمَ بِفَضْلِ التَّقَدُّمِ الْكَبِيرِ فِي أَجْهِزَةِ الْهَاتِفِ وَالتِّلْفَازِ وَشَبَكَةِ الْإِنْتَرْنِتِ، فَصَارَتْ تَنْقُلُ الصُّوَرَ وَالْبَيَانَاتِ مِنَ الْأَمَاكِنِ الْبَعِيدَةِ عَبْرَ الْأَقْمَارِ الصِّنَاعِيَّةِ."},
+  {id:"d22", q:2, name:"الاختبار الثاني · الفقرة 2: الأجهزة الذكية والبلوتوث", t:"الْأَجْهِزَةُ الذَّكِيَّةُ أَجْهِزَةٌ إِلِكْتِرُونِيَّةٌ مُتَعَدِّدَةُ الْمَهَامِّ، يَسْتَطِيعُ الْمُسْتَخْدِمُ بِهَا تَصَفُّحَ الْإِنْتَرْنِتِ وَمُتَابَعَةَ الْأَخْبَارِ وَمَقَاطِعِ الْفِيدِيُو. أَمَّا الْبُلُوتُوثُ فَتِقْنِيَّةٌ لَاسِلْكِيَّةٌ تَنْقُلُ الْبَيَانَاتِ لِمَسَافَاتٍ قَصِيرَةٍ بَيْنَ الْهَوَاتِفِ الْمَحْمُولَةِ وَأَجْهِزَةِ الْحَاسِبِ."},
+  {id:"d23", q:2, name:"الاختبار الثاني · الفقرة 3: مجمع الملك فهد", t:"يَقَعُ مَجْمَعُ الْمَلِكِ فَهْدٍ لِطِبَاعَةِ الْمُصْحَفِ الشَّرِيفِ فِي الْمَدِينَةِ الْمُنَوَّرَةِ. وَضَعَ الْمَلِكُ فَهْدُ بْنُ عَبْدِ الْعَزِيزِ رَحِمَهُ اللهُ حَجَرَ أَسَاسِهِ، وَيُقَدِّمُ الْمَجْمَعُ مَلَايِينَ النُّسَخِ هَدِيَّةً لِحُجَّاجِ بَيْتِ اللهِ الْحَرَامِ، وَيَخْدُمُ الْقُرْآنَ الْكَرِيمَ وَعُلُومَهُ، وَيُتَرْجِمُ مَعَانِيَهُ إِلَى لُغَاتِ الْعَالَمِ."}
+];
+
+/* the Science cards that are not among the 145 Science Whizz terms */
+const EXTRA_DEFS = {
+  "Mitochondria": ["Organelles that break down food to release the energy the cell needs (cellular respiration).", "الميتوكوندريا"],
+  "Ribosomes": ["Tiny cell parts that make proteins.", "الرايبوسومات"],
+  "Level of Organization": ["The order living things are built in: cells → tissues → organs → organ systems → organism.", "مستويات التنظيم"]
+};
+
+/* items: [id, text, link or null, small note]; chips: tickable words; pick: choose one of the items */
+const SUBJECTS = [
+  {id:"ar", name:"لغتي", cls:"s-ar", days:[0, 1], acts:[
+    {id:"ar1", name:"خريطة الكلمة", marks:1,
+     what:"عشر كلمات من القائمة، لكل كلمة: الجذر، والمعنى، والضد، والجمع، وجملة من إنشائه. يكتبها بخط يده على ورقة A4.",
+     check:"يعرضها في الفصل، ويسأله المعلم عن ثلاث كلمات منها.",
+     wmap:true, chipsNeed:10,
+     lists:[{title:"كلمات الاختبار الأول", q:1, chips:["الصَّدِيقُ","وَرَدَتْ","تَصْعَدُ","رَغِبَتْ","ابْتَاعَ","الْمَيْمُونُ","النُّورُ","قَائِظَةَ","أَسْلَمَ","وَفَاةُ","تَقْطَعُ","أَغْرَقُ","التَّوَاضُعُ","طَيِّب","كَرِيمَةٌ"]},
+            {title:"كلمات الاختبار الثاني", q:2, chips:["عَالِيًا","مَحْبُوبًا","رَقِيقًا","يَعْلِفُهَا","احْتِمَال","التَّوَاضُعُ","إِنْشَاءُ","الْمُتَقَدِّمَةُ","عَالِمًا","يَأْلَفُهُ","اسْتَعَدَّ","صَبَاحًا","شُجَاعًا","جِوَار","مُخْتَلِفَةٌ"]}],
+     tip:"علّم على الكلمة إذا كتبت خريطتها كاملة. المثال في ملف المعلم كلمة «الأمانة».",
+     links:[[doc("1M_5CF_ZMx-CewES3lQoUWeQjU4ltlG05Fib6azyJ-jI"), "ملف النشاط"]]},
+    {id:"ar2", name:"التعبير الكتابي", marks:1,
+     what:"يختار موضوعًا واحدًا من الثلاثة ويتدرب على كتابة خمس جمل عنه.",
+     check:"يكتب الجمل الخمس عند المعلم في الساعات المكتبية.",
+     pick:true, items:[
+       ["ar2-t1", "أبو بكر الصديق رضي الله عنه", null, ["التعريف به", "صفاته", "موقفه في الهجرة والغار", "خلافته", "واجبي نحو الصحابة"]],
+       ["ar2-t2", "أهمية الاتصال وتقنياته الحديثة", null, ["مفهومه", "أمثلة: الأجهزة الذكية، البلوتوث، إنترنت الأشياء", "فوائدها", "الاستخدام الآمن"]],
+       ["ar2-t3", "مجمع الملك فهد لطباعة المصحف الشريف", null, ["موقعه", "سبب إنشائه", "أبرز أعماله", "كيف أحافظ على القرآن"]]],
+     tip:"جملة لكل نقطة تكفي للخمس جمل. فقرات الإملاء تحت فيها جمل جاهزة عن نفس المواضيع تساعدك، بس اكتب بأسلوبك.",
+     links:[[doc("1-yeNINq1n0uV-rfRn5nrgVKCUdJMuxksOTLxb7_3hWU"), "ملف النشاط"]]},
+    {id:"ar3", name:"الإملاء", marks:2,
+     what:"يتدرب على الفقرات الإملائية: ثلاث من دروس الاختبار الأول وثلاث من دروس الاختبار الثاني.",
+     check:"يختبره المعلم في الساعات المكتبية في إحدى الفقرات الثلاث.",
+     dict:true, items:DICT.map(d => [d.id, d.name, null]),
+     tip:"الفقرة تنعلَّم لحالها إذا كتبتها صحيحة في المدرّب. اسمعها بزر «أملِ عليّ» واكتبها بدون تشكيل، والتصحيح يتجاهل الحركات.",
+     links:[[doc("1JCFUg1Ww8Djn_Pb53bqG_mi_tyOM7RNmdwI13dRy6mU"), "ملف النشاط"]]}
+  ]},
+  {id:"math", name:"الرياضيات", cls:"s-math", days:[1, 3], acts:[
+    {id:"m1", name:"ورقة عمل المعلم", en:"Teacher Worksheet", marks:2,
+     what:"يحل ورقة العمل في الدفتر ويكتب خطوات الحل.",
+     check:"يعرض الحل في الفصل ويجاوب على ثلاثة أسئلة يتحقق بها المعلم.",
+     items:[["m1-q1", "ورقة الاختبار الأول: الدروس 1-1 إلى 1-5 (20 سؤالًا في الكسور العشرية والكسور)", pdf("15LyGDGFyn3A01mC9quVxOfXgifkK06mu")],
+            ["m1-q2", "ورقة الاختبار الثاني: الدروس 2-1 إلى 2-6 و3-1", pdf("1YdokAmvC0T9ZhntAcCJeeO3FxS0DbZ_4")]],
+     tip:"لأسئلة الاختبار الثاني: الأعداد الصحيحة والقيمة المطلقة في مختبر خط الأعداد، والمسافات في المستوى الإحداثي، والأسس في صفحتها.",
+     links:[[doc("1pldj_ivNzEfltL6hxiAx4zm-wRL2AqIUrDltWsUBBxM"), "ملف النشاط"], ["../math/integers-rational/index.html", "مختبر خط الأعداد", 1], ["../math/coordinate-plane/index.html", "المستوى الإحداثي", 1], ["../math/exponents/index.html", "الأسس", 1]]},
+    {id:"m2", name:"مشروع الرياضيات", en:"Math Project", marks:1,
+     what:"لوحة A4 بخط يده عن مهارة واحدة: شرح المهارة ومثال محلول.",
+     check:"يشرحها في الفصل مع مثال.",
+     pick:true, items:[
+       ["m2-11", "1-1 Fluently Add, Subtract, and Multiply Decimals", null, "الاختبار الأول"],
+       ["m2-13", "1-3 Multiply Fractions", null, "الاختبار الأول"],
+       ["m2-15", "1-5 Divide Fractions by Fractions", null, "الاختبار الأول"],
+       ["m2-21", "2-1 Understand Integers", "../math/integers-rational/index.html#/zone/1", "الاختبار الثاني"],
+       ["m2-23", "2-3 Absolute Values of Rational Numbers", "../math/integers-rational/index.html#/zone/3", "الاختبار الثاني"],
+       ["m2-25", "2-5 Find Distances on the Coordinate Plane", "../math/coordinate-plane/index.html", "الاختبار الثاني"]],
+     tip:"علّم على المهارة اللي سويت لها اللوحة. لوحة واضحة: عنوان المهارة، القاعدة بكلماتك، مثال محلول خطوة بخطوة، ورسمة (خط أعداد أو شبكة).",
+     links:[[doc("1ulk96SUzbJB9Ett0VevcfH5Gr3n8b0TsZlM5gI-n3ro"), "ملف النشاط"]]},
+    {id:"m3", name:"IXL رياضيات", en:"IXL Math", marks:1,
+     what:"يحل مهارات IXL لين SmartScore 90 في المدرسة خلال الساعات المكتبية، ويكتب الحلول في الدفتر.",
+     check:"سؤال واحد من كل مهارة.",
+     items:[["m3-1", "Add and subtract decimals", ixlM("add-and-subtract-decimals"), "الاختبار الأول"],
+            ["m3-2", "Divide decimals", ixlM("divide-decimals"), "الاختبار الأول"],
+            ["m3-3", "Divide fractions and whole numbers", ixlM("divide-fractions-and-whole-numbers"), "الاختبار الأول"],
+            ["m3-4", "Multiply two fractions", ixlM("multiply-two-fractions"), "الاختبار الأول"],
+            ["m3-5", "Divide with fractions: word problems", ixlM("divide-with-fractions-word-problems"), "الاختبار الأول"],
+            ["m3-6", "Comparing and ordering integers", ixlM("comparing-and-ordering-integers"), "الاختبار الثاني"],
+            ["m3-7", "Compare and order up to five rational numbers", ixlM("compare-and-order-up-to-five-rational-numbers"), "الاختبار الثاني"],
+            ["m3-8", "Absolute value of a number", ixlM("absolute-value-of-a-number"), "الاختبار الثاني"],
+            ["m3-9", "Reflections of points", ixlM("reflections-of-points"), "الاختبار الثاني"],
+            ["m3-10", "Distance between two points", ixlM("distance-between-two-points"), "الاختبار الثاني"]],
+     ixl:true, tip:"علّم على المهارة إذا وصلت 90. يقدر يتدرب عليها في البيت، والمطلوب يكمّلها في المدرسة.",
+     links:[[doc("1Lhz9iePXbCwZeFxpcalW0SmVzvvmHEDkTnxo1mfs4Fg"), "ملف النشاط"]]}
+  ]},
+  {id:"eng", name:"الإنجليزي", cls:"s-eng", days:[2, 3], acts:[
+    {id:"e1", name:"بطاقات المفردات", en:"Vocabulary Cards", marks:1,
+     what:"عشر بطاقات بخط يده ومغلّفة، في كل بطاقة: معنى الكلمة، وجملة من تأليفه، وصورة.",
+     check:"يتهجى ثلاث كلمات ويستخدمها في جمل.",
+     items:[["e1-q1", "كلمات الاختبار الأول: Vocabulary Workshop Level A, pp. 14–20 (Unit 1)", "../vocabulary/review-units-1-3/index.html"],
+            ["e1-q2", "كلمات الاختبار الثاني: Vocabulary Workshop Level A, pp. 52–54 (Unit 4)", "../vocabulary/unit-04/index.html"]],
+     tip:"علّم إذا خلّصت البطاقات العشر. صفحتا الكلمات في الموقع فيها المعنى وأمثلة، والجملة لازم تكون من تأليفك.",
+     links:[[doc("1pbMk2lZIy58jE-p5-V6olBzWiFDTQT2MzkjnEKnVL1Q"), "ملف النشاط"]]},
+    {id:"e2", name:"قراءة قصة", en:"Story Reading", marks:2,
+     what:"يقرأ القصة اللي يختارها في المدة المحددة.",
+     check:"يلخّصها في الفصل، ويكتب فقرة عنها في الدفتر.",
+     pick:true, items:[
+       ["e2-1", "Speaking to Wolves", null, "Unit 1 · Lesson 5"], ["e2-2", "Faithful", null, "Unit 1 · Lesson 5"],
+       ["e2-3", "Moon Kids Earth Kids", null, "Unit 2 · Lesson 4"], ["e2-4", "The Domes on Mars", null, "Unit 2 · Lesson 4"],
+       ["e2-5", "Uncovering the Secret of Ancient Egypt", null, "Unit 2 · Lesson 5"], ["e2-6", "Ancient Life Along the Nile", null, "Unit 2 · Lesson 5"],
+       ["e2-7", "When Julie Got Lost", null, "Unit 3 · Lesson 1"], ["e2-8", "The Adventures in Matunaland", null, "Unit 3 · Lesson 1"]],
+     tip:"بعد القراءة جهّز: مين الشخصيات، وين ومتى، وش المشكلة وكيف انحلت، وش تعلمت. هذي تصير ملخّصك وفقرتك.",
+     links:[["https://drive.google.com/drive/folders/1cPiVJPjcJOQ7n2iVVqSiunqPpIi7Iz7X", "مجلد القصص"], [doc("1-Clz7iqUyOkgqDMvzNLSU2CDqDBxm0UgidKnRxWvnKA"), "ملف النشاط"]]},
+    {id:"e3", name:"IXL إنجليزي", en:"IXL English", marks:1,
+     what:"خمس مهارات لغة من خطة MAP الشخصية في IXL، حسب معايير المعلم في الساعات المكتبية، لين SmartScore 90.",
+     check:"سؤال واحد من كل مهارة.",
+     items:[1, 2, 3, 4, 5].map(n => ["e3-" + n, "مهارة اللغة " + n + " من خطة MAP", "../ixl/index.html"]),
+     ixl:true, tip:"خطة IXL في الموقع فيها مهارات Language من خطته. نص المهمة يقول سبع مهارات، والمطلوب المكتوب خمس: تأكد من المعلم.",
+     links:[[doc("1d3tycN4WfvyL0DnK8TgCeq_Rdr1LL2kiE4RhR9tSByY"), "ملف النشاط"], ["../ixl/index.html", "خطة IXL", 1]]},
+    {id:"e4", name:"IXL قراءة", en:"IXL Reading", marks:1,
+     what:"خمس مهارات قراءة من خطة MAP الشخصية في IXL، حسب معايير المعلم في الساعات المكتبية، لين SmartScore 90.",
+     check:"سؤال واحد من كل مهارة.",
+     items:[1, 2, 3, 4, 5].map(n => ["e4-" + n, "مهارة القراءة " + n + " من خطة MAP", "../ixl/index.html"]),
+     ixl:true, tip:"مهارات القراءة هدفها 90 أصلًا في خطة IXL، فكل مهارة يخلّصها هناك تنفع هنا.",
+     links:[[doc("1P-wqg0nYe00wFhPshSFHDNcodcyRg4SV6jIT8jjCnJ4"), "ملف النشاط"], ["../ixl/index.html", "خطة IXL", 1]]}
+  ]},
+  {id:"sci", name:"العلوم", cls:"s-sci", days:[0, 2], acts:[
+    {id:"s1", name:"IXL علوم", en:"IXL Science", marks:1,
+     what:"مهارات IXL في العلوم لين SmartScore 90.",
+     check:"سؤال واحد من كل مهارة.",
+     items:[["s1-1", "Understanding cells", ixlS("understanding-cells"), "الاختبار الأول"],
+            ["s1-2", "Identify functions of plant cell parts", ixlS("identify-functions-of-plant-cell-parts"), "الاختبار الأول"],
+            ["s1-3", "Identify functions of animal cell parts", ixlS("identify-functions-of-animal-cell-parts"), "الاختبار الأول"],
+            ["s1-4", "Plant cell diagrams: label parts", ixlS("plant-cell-diagrams-label-parts"), "الاختبار الأول"],
+            ["s1-5", "Animal cell diagrams: label parts", ixlS("animal-cell-diagrams-label-parts"), "الاختبار الأول"],
+            ["s1-6", "Compare cells and cell parts", ixlS("compare-cells-and-cell-parts"), "الاختبار الأول"],
+            ["s1-7", "Body systems: circulation and respiration", ixlS("body-systems-circulation-and-respiration"), "الاختبار الثاني"],
+            ["s1-8", "Body systems: digestion", ixlS("body-systems-digestion"), "الاختبار الثاني"],
+            ["s1-9", "Body systems: removing waste", ixlS("body-systems-removing-waste"), "الاختبار الثاني"],
+            ["s1-10", "Body systems: perception and motion", ixlS("body-systems-perception-and-motion"), "الاختبار الثاني"],
+            ["s1-11", "How does the nervous system produce phantom pain?", ixlS("science-literacy-how-does-the-nervous-system-produce-phantom-pain"), "الاختبار الثاني"]],
+     ixl:true, tip:"علّم على المهارة إذا وصلت 90. نص المهمة يقول سبع مهارات، والقائمة فيها 6 للاختبار الأول و5 للثاني.",
+     links:[[pdf("1lSXrD5QQ1_yymG-ZpvmrKm7mRPsme65W"), "ملف النشاط"]]},
+    {id:"s2", name:"بطاقات الكلمات والصور", en:"Word and Picture Cards", marks:1,
+     what:"عشر بطاقات بخط يده ومغلّفة، في كل بطاقة: معنى المصطلح، ورسمة بيده عليها أسماء الأجزاء.",
+     check:"يختار المعلم ثلاث بطاقات في الفصل.",
+     terms:[{q:1, list:["Cell", "Cell differentiation", "Cell membrane", "Cell theory", "Cell wall", "Chloroplast", "Photosynthesis", "Mitochondria", "Ribosomes", "Level of Organization"]},
+            {q:2, list:["Artery", "Atria", "Bronchus", "Calorie", "Capillary", "Cardiac muscle", "Cellular respiration", "Central nervous system", "Chemical digestion", "Closed circulatory system"]}],
+     tip:"علّم على المصطلح إذا خلّصت بطاقته. التعريفات من قائمة Science Whizz، وMitochondria وRibosomes وLevel of Organization مو في قائمة المسابقة فتعريفها مكتوب هنا.",
+     links:[[pdf("1WK8cqx17b8kfAJ7uWEbUcwu2ttTYKwnz"), "ملف النشاط"], ["../science/whizz/index.html", "Science Whizz", 1]]},
+    {id:"s3", name:"علّمها لزملائك", en:"Teach It", marks:2,
+     what:"درس مدته دقيقتان يشرحه للفصل باستخدام نموذج (مجسّم أو رسمة كبيرة).",
+     check:"يقدّمه أمام الفصل. والمعلم يساعد في الساعات المكتبية لمن يحتاج.",
+     pick:true, items:[
+       ["s3-1", "Cell Theory", "../science/moving-material/index.html", "الاختبار الأول"],
+       ["s3-2", "Function of Ribosomes", "../science/moving-material/index.html", "الاختبار الأول"],
+       ["s3-3", "Selectivity of the Cell Membrane", "../science/moving-material/index.html", "الاختبار الأول"],
+       ["s3-4", "How do enzymes work?", "../science/quiz-2/index.html", "الاختبار الثاني"],
+       ["s3-5", "Diffusion vs Osmosis", "../science/moving-material/index.html", "الاختبار الثاني"],
+       ["s3-6", "The science behind reflexes", "../science/control-information/index.html", "الاختبار الثاني"]],
+     plan:["سؤال يشد الانتباه (10 ثوانٍ)", "الفكرة بجملة واحدة", "اشرحها على النموذج (دقيقة)", "مثال من الحياة", "سؤال للفصل وخلاصة (20 ثانية)"],
+     tip:"علّم على الفكرة اللي اخترتها إذا تدربت عليها بصوت عالٍ مع ساعة. كل فكرة لها صفحة مراجعة في الموقع.",
+     links:[[pdf("1xwapPMhQv7L4qlscOMV3E8yELbv8ip3K"), "ملف النشاط"]]}
+  ]}
+];
+const ACTS = SUBJECTS.flatMap(s => s.acts.map(a => Object.assign(a, {subj:s})));
+const TOTAL_MARKS = ACTS.reduce((n, a) => n + a.marks, 0);
+
+const ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function todayISO(){
+  try { return new Intl.DateTimeFormat("en-CA", {timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); }
+  catch (e) { return new Date().toISOString().slice(0, 10); }
+}
+function utc(iso){ const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d); }
+function dayDiff(a, b){ return Math.round((utc(b) - utc(a)) / 864e5); }
+function addDays(iso, n){ return new Date(utc(iso) + n * 864e5).toISOString().slice(0, 10); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function announce(t){ const l = document.getElementById("live"); l.textContent = ""; setTimeout(() => { l.textContent = t; }, 40); }
+const isObj = x => x !== null && typeof x === "object" && !Array.isArray(x);
+
+function load(){
+  try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (isObj(v)) return {done:isObj(v.done) ? v.done : {}, shown:isObj(v.shown) ? v.shown : {}}; } catch (e) {}
+  return {done:{}, shown:{}};
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+let S = load();
+const TODAY = todayISO();
+
+/* every tick id of an activity: its items, chips and cards */
+function stepIds(a){
+  const ids = (a.items || []).map(i => i[0]);
+  (a.lists || []).forEach(l => l.chips.forEach((w, k) => ids.push(a.id + "-q" + l.q + "-" + k)));
+  (a.terms || []).forEach(l => l.list.forEach((t, k) => ids.push(a.id + "-q" + l.q + "-" + k)));
+  return ids;
+}
+const nDone = ids => ids.filter(id => S.done[id]).length;
+
+/* ---------- office hours ---------- */
+/* the next school day (Sun–Wed) with office hours, from today on; after the last day before the finals, none */
+function hoursOn(wd){ return SUBJECTS.filter(s => s.days.includes(wd)); }
+/* minutes since midnight in Riyadh; today's office hours count until they end at 3:00 pm */
+function nowMin(){
+  try { const p = new Intl.DateTimeFormat("en-GB", {timeZone:TZ, hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).formatToParts(new Date());
+        return +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value; }
+  catch (e) { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+}
+function nextHours(){
+  for (let k = nowMin() >= 15 * 60 ? 1 : 0; k < 8; k++){
+    const d = addDays(TODAY, k), wd = new Date(utc(d)).getUTCDay();
+    if (d > LAST_DAY) return null;
+    if (wd <= 3 && hoursOn(wd).length) return {d, k, wd};
+  }
+  return null;
+}
+function renderHours(){
+  const wdToday = new Date(utc(TODAY)).getUTCDay();
+  document.getElementById("hours").innerHTML = [0, 1, 2, 3].map(wd => '<div class="day' + (wd === wdToday && TODAY <= LAST_DAY ? " today" : "") + '"><h3>' + WD[wd] +
+    (wd === wdToday && TODAY <= LAST_DAY ? '<small>اليوم</small>' : "") + '</h3>' +
+    hoursOn(wd).map(s => '<span class="s ' + s.cls + '">' + esc(s.name) + '</span>').join("") + '<span class="tm">' + TIME + '</span></div>').join("");
+}
+
+/* ---------- top ---------- */
+function renderTop(){
+  const shown = ACTS.filter(a => S.shown[a.id]), marks = shown.reduce((n, a) => n + a.marks, 0);
+  const steps = ACTS.reduce((n, a) => n + nDone(stepIds(a)), 0);
+  document.getElementById("statShown").textContent = shown.length + "/" + ACTS.length;
+  document.getElementById("statMarks").textContent = marks + "/" + TOTAL_MARKS;
+  document.getElementById("statPrep").textContent = steps;
+  const bar = document.getElementById("allBar");
+  bar.firstChild.style.width = (marks / TOTAL_MARKS * 100).toFixed(1) + "%";
+  bar.setAttribute("aria-label", "قدّم أنشطة " + marks + " من " + TOTAL_MARKS + " درجة");
+  const el = document.getElementById("next"), nx = nextHours();
+  if (shown.length === ACTS.length){ el.innerHTML = '<span class="lbl">كفو</span><span class="what">قدّم كل الأنشطة الثلاثة عشر 🎉</span>'; return; }
+  if (!nx){
+    el.innerHTML = '<span class="lbl">انتبه</span><span class="what">' + (TODAY >= FINALS ? "هذي فترة اختبارات نهاية الفصل أو بعدها." : "ما بقي ساعات مكتبية قبل اختبارات نهاية الفصل (الأحد 27/12).") + '</span><span class="more">اسأل المعلمين عن الأنشطة اللي ما انقدّمت.</span>';
+    return;
+  }
+  const subs = hoursOn(nx.wd), when = nx.k === 0 ? "اليوم" : nx.k === 1 ? "بكرة" : WD[nx.wd] + " " + Number(nx.d.slice(8)) + "/" + Number(nx.d.slice(5, 7));
+  const ready = subs.flatMap(s => s.acts.filter(a => !S.shown[a.id]));
+  el.innerHTML = '<span class="lbl">الساعات المكتبية ' + when + ' · ' + TIME + '</span><span class="what">' + subs.map(s => esc(s.name)).join(" و") + '</span>' +
+    (ready.length ? '<span class="more">جاهز تقدّم: ' + ready.slice(0, 4).map(a => '<a href="#' + a.id + '">' + esc(a.name) + '</a>').join("، ") + '</span>'
+                  : '<span class="more">قدّمت كل أنشطة ' + subs.map(s => esc(s.name)).join(" و") + '.</span>');
+}
+
+/* ---------- activities ---------- */
+const chk = (id, on, label) => '<button class="check" type="button" role="checkbox" aria-checked="' + on + '" data-id="' + id + '" aria-label="' + esc(label) + '">' + ICON_CHECK + '</button>';
+const isEn = s => /^[A-Za-z0-9]/.test(s);
+function rowHTML(a, it){
+  const [id, t, href, note] = it, on = !!S.done[id], en = isEn(t);
+  const sub = Array.isArray(note) ? '<ul class="outline">' + note.map(n => '<li>' + esc(n) + '</li>').join("") + '</ul>' : note ? '<small>' + esc(note) + '</small>' : "";
+  const go = href ? '<a class="go" href="' + href + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "") + '>' + (a.ixl && /ixl\.com/.test(href) ? "افتح في IXL" : /^https?:/.test(href) ? "افتح الملف" : "تدرّب") + ' ←</a>' : "";
+  return '<li class="row' + (on ? " is-done" : "") + '">' + chk(id, on, (a.ixl ? "وصلت 90: " : "خلصت: ") + t) +
+    '<div class="t"><span' + (en ? ' dir="ltr" style="display:block"' : "") + '>' + esc(t) + '</span>' + sub + '</div>' + go + '</li>';
+}
+function chipHTML(id, label, en){
+  const on = !!S.done[id];
+  return '<button class="tchip" type="button" role="checkbox" aria-checked="' + on + '" data-id="' + id + '"' + (en ? ' dir="ltr"' : "") + '><span class="bx">' + ICON_CHECK + '</span>' + esc(label) + '</button>';
+}
+function termDef(name){
+  if (EXTRA_DEFS[name]) return EXTRA_DEFS[name];
+  for (const tp of (window.WHIZZ_TOPICS || [])) for (const t of tp.terms) if (t[0].toLowerCase() === name.toLowerCase()) return [t[1], t[3]];
+  return ["", ""];
+}
+function actHTML(a){
+  const ids = stepIds(a), n = nDone(ids), shown = !!S.shown[a.id];
+  let h = '<article class="act' + (shown ? " is-shown" : "") + '" id="' + a.id + '" aria-labelledby="h-' + a.id + '">' +
+    '<div class="act-head"><h3 id="h-' + a.id + '">' + esc(a.name) + '</h3>' + (a.en ? '<span class="en" dir="ltr">' + esc(a.en) + '</span>' : "") +
+    '<span class="marks">' + (a.marks === 1 ? "درجة" : "درجتان") + '</span>' +
+    (ids.length ? '<span class="prog">' + (a.chipsNeed ? n + " من " + a.chipsNeed : a.pick ? (n ? "اختار ✓" : "اختر واحدًا") : n + " من " + ids.length) + '</span>' : "") + '</div>' +
+    '<div class="what"><p><b>المطلوب:</b> ' + esc(a.what) + '</p><p><b>كيف يتحقق المعلم:</b> ' + esc(a.check) + '</p></div>';
+  if (a.wmap) h += '<div class="wmap" aria-label="خانات خريطة الكلمة"><span>الكلمة</span><span>الجذر</span><span>المعنى</span><span>الضد</span><span>الجمع</span><span style="grid-column:1/-1">جملة من إنشائي</span></div>';
+  (a.lists || []).forEach(l => { h += '<p class="lst-title">' + esc(l.title) + '</p><div class="chips">' + l.chips.map((w, k) => chipHTML(a.id + "-q" + l.q + "-" + k, w, false)).join("") + '</div>'; });
+  if (a.terms) a.terms.forEach(l => {
+    h += '<p class="lst-title">بطاقات الاختبار ' + (l.q === 1 ? "الأول" : "الثاني") + '</p><ul class="rows">' + l.list.map((t, k) => {
+      const id = a.id + "-q" + l.q + "-" + k, on = !!S.done[id], [def, ar] = termDef(t);
+      return '<li class="row' + (on ? " is-done" : "") + '">' + chk(id, on, "خلصت بطاقة: " + t) + '<div class="t" dir="ltr"><span>' + esc(t) + (ar ? ' · <span lang="ar">' + esc(ar) + '</span>' : "") + '</span><span class="def">' + esc(def) + '</span></div></li>';
+    }).join("") + '</ul>';
+  });
+  if (a.items) h += '<ul class="rows">' + a.items.map(it => rowHTML(a, it)).join("") + '</ul>';
+  if (a.plan) h += '<p class="lst-title">خطة الدقيقتين</p><ol class="outline">' + a.plan.map(p => '<li>' + esc(p) + '</li>').join("") + '</ol>';
+  if (a.dict) h += '<div class="dict" id="dictBox"></div>';
+  if (a.tip) h += '<p class="tip">' + esc(a.tip) + '</p>';
+  h += '<div class="links">' + a.links.map(([href, label, local]) => '<a class="btn sm' + (local ? "" : " col") + '" href="' + href + '"' + (local ? "" : ' target="_blank" rel="noopener"') + '>' + esc(label) + (local ? " ←" : " ↗") + '</a>').join("") + '</div>';
+  h += '<button class="shown" type="button" role="checkbox" aria-checked="' + shown + '" data-shown="' + a.id + '"><span class="check" aria-hidden="true">' + ICON_CHECK + '</span><span>' +
+    (shown ? "قدّمه للمعلم ✓" : "قدّمته للمعلم") + '<small>علّم هنا بعد ما يقدّمه أو يشرحه للمعلم</small></span></button>';
+  return h + '</article>';
+}
+function subjHTML(s){
+  const shown = s.acts.filter(a => S.shown[a.id]).length, marks = s.acts.reduce((n, a) => n + a.marks, 0);
+  return '<section class="subj panel ' + s.cls + '" id="' + s.id + '" aria-labelledby="h-' + s.id + '"><div class="subj-head"><h2 id="h-' + s.id + '">' + esc(s.name) + '</h2>' +
+    '<span class="when">' + marks + ' درجات · الساعات المكتبية ' + s.days.map(d => WD[d]).join(" و") + '</span>' +
+    (shown === s.acts.length ? '<span class="badge done">قدّم الكل</span>' : "") + '<span class="prog">قدّم ' + shown + ' من ' + s.acts.length + '</span></div>' +
+    s.acts.map(actHTML).join("") + '</section>';
+}
+function render(){
+  const y = window.scrollY, dictState = D.i, typed = document.getElementById("dictIn") ? document.getElementById("dictIn").value : "";
+  document.getElementById("subjects").innerHTML = SUBJECTS.map(subjHTML).join("");
+  document.getElementById("jump").innerHTML = SUBJECTS.map(s => '<a class="' + s.cls + '" href="#' + s.id + '">' + esc(s.name) + ' · ' + s.acts.filter(a => S.shown[a.id]).length + '/' + s.acts.length + '</a>').join("");
+  renderTop(); renderHours(); D.i = dictState; renderDict(); if (typed) document.getElementById("dictIn").value = typed;
+  window.scrollTo(0, y);
+}
+
+/* ---------- dictation (as in arabic/quiz-2) ---------- */
+let D = {i:0, timer:0};
+const clean = s => String(s).replace(/[ً-ٰٟـ]/g, "").replace(/[،؛.,!؟?«»"':()\-]/g, " ").replace(/\s+/g, " ").trim();
+const voice = () => { if (window.MonmonVoice) return MonmonVoice.pick("ar"); try { return (speechSynthesis.getVoices() || []).find(v => /^ar/i.test(v.lang)) || null; } catch (e) { return null; } };
+function speak(text){ if (window.MonmonVoice && voice()) return MonmonVoice.speak(text, {lang:"ar", rate:.8}); return false; }
+function dictCheck(target, typed){
+  const T = clean(target).split(" "), G = clean(typed).split(" ").filter(Boolean);
+  const n = T.length, m = G.length, L = Array.from({length:n + 1}, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = T[i] === G[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0;
+  while (i < n){
+    if (j < m && T[i] === G[j]){ out.push({w:T[i], ok:true}); i++; j++; }
+    else if (j < m && L[i][j + 1] > L[i + 1][j]){ j++; }
+    else { const near = j < m && L[i + 1][j + 1] === L[i][j] ? G[j] : ""; out.push({w:T[i], ok:false, got:near}); if (near) j++; i++; }
+  }
+  return out;
+}
+function renderDict(){
+  const box = document.getElementById("dictBox"); if (!box) return;
+  const s = DICT[D.i], hasVoice = !!voice(), done = !!S.done[s.id];
+  box.innerHTML = '<div class="ctl"><label for="dictSel" class="sr-only">اختر الفقرة</label><select id="dictSel">' + DICT.map((d, i) => '<option value="' + i + '"' + (i === D.i ? " selected" : "") + '>' + (S.done[d.id] ? "✓ " : "") + esc(d.name) + '</option>').join("") + '</select></div>' +
+    '<div class="ctl">' + (hasVoice ? '<button class="btn go sm" type="button" data-act="sayslow" title="الفقرة كاملة، ثم كل جزء مرتين مع وقت للكتابة">✍️ أملِ عليّ</button><button class="btn sm" type="button" data-act="say">🔊 اسمعها</button><button class="btn sm" type="button" data-act="saystop">⏹ إيقاف</button>' : "") +
+    '<button class="btn sm" type="button" data-voice-panel="ar">🗣️ صوت القراءة</button><button class="btn sm" type="button" data-act="flash">اعرضها 8 ثوانٍ</button></div>' +
+    (hasVoice ? "" : '<p class="tip">جهازك ما فيه صوت عربي للقراءة. خلّ أحدًا يمليها عليك، أو استخدم «اعرضها 8 ثوانٍ» واكتب من ذاكرتك. وزر «صوت القراءة» يشرح كيف تضيف صوتًا عربيًا.</p>') +
+    '<div class="flashbox" id="flash" aria-live="polite">' + (done ? "✓ كتبتها صحيحة من قبل" : "اسمع الفقرة أو اعرضها، ثم اكتبها") + '</div>' +
+    '<label for="dictIn" class="sr-only">اكتب الفقرة</label><textarea id="dictIn" spellcheck="false" placeholder="اكتب الفقرة هنا مع علامات الترقيم"></textarea>' +
+    '<div class="ctl"><button class="btn go" type="button" data-act="dictcheck">صحّح</button><button class="btn sm" type="button" data-act="dictshow">اعرض الفقرة</button></div><div id="dictRes" aria-live="polite"></div>';
+}
+function dictResult(){
+  const s = DICT[D.i], typed = document.getElementById("dictIn").value;
+  if (!clean(typed)){ announce("اكتب الفقرة أولًا."); document.getElementById("dictIn").focus(); return; }
+  const words = dictCheck(s.t, typed), right = words.filter(w => w.ok).length, all = right === words.length;
+  const marks = [];
+  if ((s.t.match(/،/g) || []).length > (typed.match(/[،,]/g) || []).length) marks.push("ضع الفواصل (،) في أماكنها.");
+  if ((s.t.match(/\./g) || []).length > (typed.match(/\./g) || []).length) marks.push("ضع النقطة في آخر كل جملة.");
+  if (/«/.test(s.t) && !/[«"]/.test(typed)) marks.push("كلام أبي بكر بين علامتي تنصيص « ».");
+  const res = '<div class="fb ' + (all ? "ok" : "no") + '"><span class="burst">' + (all ? "إملاء صحيح! ✔" : right + " من " + words.length + " كلمة صحيحة") + '</span>' +
+    '<div class="words">' + words.map(w => '<span class="wd' + (w.ok ? "" : " bad") + '">' + esc(w.w) + (w.ok ? "" : w.got ? '<s>' + esc(w.got) + '</s>' : '<s>ناقصة</s>') + '</span>').join("") + '</div>' +
+    (marks.length ? '<p class="tip">' + marks.join(" ") + '</p>' : "") + '</div>';
+  if (all && !S.done[s.id]){ S.done[s.id] = true; save(); render(); }
+  document.getElementById("dictIn").value = typed;
+  document.getElementById("dictRes").innerHTML = res;
+  announce(all ? "إملاء صحيح." : right + " من " + words.length + " كلمة صحيحة.");
+}
+
+/* ---------- events ---------- */
+document.getElementById("subjects").addEventListener("click", e => {
+  const t = e.target.closest("[data-id]");
+  if (t && (t.classList.contains("check") || t.classList.contains("tchip"))){
+    const id = t.dataset.id;
+    if (S.done[id]) delete S.done[id]; else S.done[id] = true;
+    save(); render();
+    const again = document.querySelector('[data-id="' + id + '"]'); if (again) again.focus({preventScroll:true});
+    return;
+  }
+  const sh = e.target.closest("[data-shown]");
+  if (sh){
+    const id = sh.dataset.shown;
+    if (S.shown[id]) delete S.shown[id]; else S.shown[id] = true;
+    save(); render();
+    const again = document.querySelector('[data-shown="' + id + '"]'); if (again) again.focus({preventScroll:true});
+    announce(S.shown[id] ? "تم: قدّمه للمعلم." : "انشال التعليم.");
+    return;
+  }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const a = b.dataset.act, s = DICT[D.i];
+  if (a === "say") speak(s.t);
+  else if (a === "sayslow" && window.MonmonVoice) MonmonVoice.dictate(s.t, {lang:"ar"});
+  else if (a === "saystop"){ if (window.MonmonVoice) MonmonVoice.stop(); else try { speechSynthesis.cancel(); } catch (err) {} }
+  else if (a === "flash"){ const f = document.getElementById("flash"); f.textContent = s.t; clearTimeout(D.timer); D.timer = setTimeout(() => { f.textContent = "اكتبها الحين من ذاكرتك"; document.getElementById("dictIn").focus(); }, 8000); }
+  else if (a === "dictshow") document.getElementById("flash").textContent = s.t;
+  else if (a === "dictcheck") dictResult();
+});
+document.addEventListener("change", e => { if (e.target.id === "dictSel"){ D.i = +e.target.value; clearTimeout(D.timer); renderDict(); } });
+try { speechSynthesis.addEventListener("voiceschanged", () => { const t = document.getElementById("dictIn"); if (t && !t.value) renderDict(); }); } catch (e) {}
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("تمسح كل علامات الدرجات الإضافية؟ على جهاز مربوط تنمسح من أجهزة العائلة الثانية بعد.")) return;
+  S = {done:{}, shown:{}}; save(); render();
+});
+/* another device's ticks arrived: redraw here instead of reloading */
+window.addEventListener("monmon-sync", e => { S = load(); render(); e.preventDefault(); });
+render();
+if (location.hash && document.getElementById(location.hash.slice(1))) document.getElementById(location.hash.slice(1)).scrollIntoView();
+</script>
+</body>
+</html>
