@@ -12,7 +12,12 @@
    the rewards once per question, and each topic test or the Grand Final at 80% or more is an arcade part (assets/arcade.js).
    Each term has a box (0 new … 5): a right answer moves it up one box (from box 2 up, once a day; choosing from options
    can lift it to box 3 only, so boxes 4 and 5 need the term typed or defined), a wrong one sends it back to box 1.
-   Box 4 or 5 = mastered. Boxes come back for review after 0, 1, 2, 4 and 7 days. */
+   Box 4 or 5 = mastered. Boxes come back for review after 0, 1, 2, 4 and 7 days.
+   The readiness check (24 questions from all 9 topics), the topic tests, the Grand Final and the rounds keep their last try
+   in S.hx, so a retake is different: last time's wrong terms come back in another kind of question, weak topics get more,
+   and the terms asked last time make room for others. Each ends with a report of what to focus on (topics, skill, mix-ups,
+   terms); the wrong terms go on the focus list. "Don't mix them up" explains the confusable terms (WHIZZ_MIXUPS in terms.js),
+   which are also the hard wrong options. */
 :root{
   --ink:#14163A; --ink-2:#4A4D78; --ink-3:#8A8DB0;
   --paper:#FFFFFF; --page:#E4F2FF; --dot:rgba(20,22,58,.07);
@@ -141,6 +146,50 @@ textarea.typein{min-height:110px;resize:vertical;font-size:16.5px;line-height:1.
 .res-list li{padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-size:15px}
 .res-list li.no{background:var(--bad-bg)} .res-list li.mid{background:var(--mid-bg)}
 
+.mode.wide{grid-column:1/-1;background:linear-gradient(135deg,#DDF8EC,#fff 70%)}
+.steps{list-style:none;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:15px;font-weight:400}
+.steps li.done{background:var(--good-bg)}
+.steps .em{font-size:26px;line-height:1}
+.steps b{display:block;font-size:16.5px}
+.steps small{display:block;color:var(--ink-2);font-size:14px;line-height:1.35}
+.steps .btn{min-height:42px;padding:6px 12px}
+.steps .btn:disabled{opacity:.5;cursor:default}
+.today p.ar{font-size:15.5px;line-height:1.7}
+.term-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qcard > .icon-btn{justify-self:start}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfrow .opt{text-align:center}
+.blank{display:inline-block;padding:0 4px;color:var(--ink-3);letter-spacing:.05em}
+.kinds{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.kinds li{padding:2px 9px;border:2px solid var(--ink);border-radius:99px;font-size:14px;font-weight:700;background:var(--tint)}
+.tip{padding:10px 12px;border:2px dashed var(--ink);border-radius:10px;background:var(--sun-2);font-size:15.5px;line-height:1.5}
+.rep{display:grid;gap:10px}
+.rep h3{font-family:var(--body);font-weight:800;font-size:18px;letter-spacing:0;margin-top:4px}
+.focus-box{padding:14px;border:3px solid var(--ink);border-radius:14px;background:var(--sun-2);display:grid;gap:8px}
+.focus-box ul{padding-inline-start:20px;display:grid;gap:4px}
+.focus-box .change{font-weight:800}
+.rrows{display:grid;gap:6px}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,120px) auto;gap:10px;align-items:center;padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff}
+.rrow.weak{background:var(--bad-bg)}
+.rrow small{display:block;font-size:13px;color:var(--ink-2);line-height:1.3}
+.rrow .bar i{background:var(--col,var(--good))}
+.rrow .acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.rrow .acts button{min-height:40px;padding:4px 10px;border:2px solid var(--ink);border-radius:9px;background:var(--tint,#fff);font-size:14px;font-weight:800}
+.mixpair{padding:10px;border:2px solid var(--ink);border-radius:10px;background:#fff;display:grid;gap:6px}
+.ar-sum{padding:10px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-size:16px;line-height:1.75}
+.mixes{display:grid;gap:10px}
+.mixtp{border:3px solid var(--ink);border-radius:var(--r);background:#fff;box-shadow:var(--shadow-sm);border-left:10px solid var(--col);overflow:hidden}
+.mixtp summary{padding:12px 14px;cursor:pointer;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-height:48px}
+.mixtp summary b{font-size:17px}
+.mixtp summary small{color:var(--ink-2);font-weight:700;font-size:14px}
+.mixg{padding:12px 14px;border-top:2px solid var(--ink);display:grid;gap:8px}
+.mixg .names{display:flex;flex-wrap:wrap;gap:6px}
+.mixg .names span{padding:2px 10px;border:2px solid var(--ink);border-radius:99px;font-weight:800;background:var(--tint)}
+.mixg .ar{font-size:15px;line-height:1.7;color:var(--ink-2)}
+.mixg ul{list-style:none;display:grid;gap:4px;font-size:14.5px;line-height:1.5}
+.mixg mark{background:var(--sun);padding:0 3px;border-radius:4px;color:inherit}
+
 /* learn cards and flashcards */
 .cards{display:grid;gap:10px}
 .lcard{padding:12px;border:3px solid var(--ink);border-radius:12px;background:#fff;display:grid;gap:6px}
@@ -175,6 +224,9 @@ textarea.typein{min-height:110px;resize:vertical;font-size:16.5px;line-height:1.
 }
 @media (max-width:520px){
   .modes,.topics{grid-template-columns:1fr}
+  .steps li{grid-template-columns:auto minmax(0,1fr)}
+  .steps li .btn{grid-column:1/-1}
+  .rrow{grid-template-columns:minmax(0,1fr) 70px auto}
   .stats{grid-template-columns:1fr 1fr 1fr;gap:6px}
   .stat{padding:8px}
   .stat b{font-size:19px}
@@ -182,7 +234,7 @@ textarea.typein{min-height:110px;resize:vertical;font-size:16.5px;line-height:1.
   .all li .boxes{grid-column:2}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media print{.topbar,.modes,.run,.icon-btn,.btn-row,.search{display:none!important}body{background:#fff}.panel{box-shadow:none}}
+@media print{.topbar,.modes,.run,.icon-btn,.btn-row,.search,.mixg .btn{display:none!important}body{background:#fff}.panel{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -224,6 +276,7 @@ textarea.typein{min-height:110px;resize:vertical;font-size:16.5px;line-height:1.
 
   <div class="sec-h"><h2>Competition practice</h2><p>Like the real rounds.</p></div>
   <section class="modes" aria-label="Competition practice">
+    <button class="mode wide" type="button" data-act="check"><span class="em" aria-hidden="true">🩺</span><b>Readiness check</b><small>24 questions from all 9 topics, every kind. Then a report: the topics, the skill and the terms to focus on. Every time you take it the questions are different: the terms you missed come back in a new form.</small><span class="best" id="bestCheck"></span></button>
     <button class="mode" type="button" data-act="whizz"><span class="em" aria-hidden="true">⚡</span><b>Whizz Round</b><small>You see a term and hear it. Say (or type) its definition in 20 seconds, then check the key words. 10 terms.</small><span class="best" id="bestWhizz"></span></button>
     <button class="mode" type="button" data-act="rapid"><span class="em" aria-hidden="true">🔥</span><b>Rapid Fire</b><small>Read a definition and pick the term before the 8-second bar runs out. 15 in a row.</small><span class="best" id="bestRapid"></span></button>
     <button class="mode" type="button" data-act="final"><span class="em" aria-hidden="true">🏆</span><b>Grand Final test</b><small>30 questions from all 9 topics, every kind. 80% passes.</small><span class="best" id="bestFinal"></span></button>
@@ -233,6 +286,10 @@ textarea.typein{min-height:110px;resize:vertical;font-size:16.5px;line-height:1.
 
   <div class="sec-h"><h2>The 9 topics</h2><p>Learn, flip the cards, practise, then pass the topic test (80%).</p></div>
   <section class="topics" id="topics" aria-label="Topics"></section>
+
+  <div class="sec-h"><h2>Don't mix them up</h2><p>Terms that sound alike or go together, each with a tip to tell them apart.</p></div>
+  <div class="btn-row" style="margin-bottom:12px"><button class="btn btn-main" type="button" data-act="mix">🔀 Mix-up drill · 12 questions</button></div>
+  <section class="mixes" id="mixes" aria-label="Mix-ups"></section>
 
   <div class="sec-h"><h2>All 145 terms</h2><p>Search, listen, and see each term's box.</p></div>
   <input class="search" id="search" type="search" placeholder="Search a term or a word in a definition" aria-label="Search the terms">
@@ -245,6 +302,9 @@ textarea.typein{min-height:110px;resize:vertical;font-size:16.5px;line-height:1.
       <li>الخطة بالأعلى توزّع المصطلحات الـ145 على الأيام حتى 3/12، ويبقى يوما 4 و5/12 للمراجعة. إجازة الخريف (20–28/11) فرصة ممتازة للتقدّم.</li>
       <li>اطلب منه أن يقول التعريف بصوت عالٍ، وانتبه للكلمات المفتاحية المظلّلة: هي ما يبحث عنه المحكّم.</li>
       <li>المصطلح «متقَن» عندما يصل الصندوق 4 من 5: يعني أنه كتبه أو عرّفه صح في يومين مختلفين على الأقل.</li>
+      <li><b>فحص الجاهزية</b>: 24 سؤال من الموضوعات التسعة، وبعده تقرير يقول وش يركّز عليه: الموضوعات الأضعف، والمهارة الأضعف (التعرّف أو التذكّر أو التعريف)، والمصطلحات اللي خلط بينها، والمصطلحات اللي أخطأ فيها. كل مرة يعيده تجيه أسئلة مختلفة: اللي أخطأ فيها ترجع بشكل آخر، والموضوعات الأضعف لها أسئلة أكثر، والباقي مصطلحات ما انسأل عنها المرة الماضية. نفس الشي في اختبار كل موضوع وفي Grand Final.</li>
+      <li><b>قائمة التركيز</b>: كل مصطلح يخطئ فيه يدخلها، ويطلع منها لما يجاوبه صح (مرتين إذا كان الخطأ في كتابته أو تعريفه).</li>
+      <li>قسم <span class="en">Don't mix them up</span> يشرح المصطلحات المتشابهة (مثل الشريان والوريد، والخشب واللحاء) مع حيلة للتفريق بينها، وتدريب عليها.</li>
       <li>كل إجاباته تصلك في تقرير المذاكرة كالعادة.</li>
     </ul>
   </section>
@@ -280,10 +340,13 @@ const dnum = s => Math.round(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.sli
 const daysBetween = (a, b) => dnum(b) - dnum(a);
 
 /* ---------- saved progress ---------- */
-function fresh() { return {v: 1, xp: 0, xq: {}, t: {}, mastered: {}, best: {}, sound: true}; }
+/* hx: each kind of round's last try (terms asked and missed, score, topics), so the next one is different;
+   focus: the terms to train (how many right answers each still needs); cf: which terms he took for which; day: what he did today */
+function fresh() { return {v: 1, xp: 0, xq: {}, t: {}, mastered: {}, best: {}, hx: {}, focus: {}, cf: {}, day: {}, sound: true}; }
+const tidy = () => ["xq", "t", "mastered", "best", "hx", "focus", "cf", "day"].forEach(k => { if (!S[k] || typeof S[k] !== "object" || Array.isArray(S[k])) S[k] = {}; });
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) { /* storage unavailable */ }
-["xq", "t", "mastered", "best"].forEach(k => { if (!S[k] || typeof S[k] !== "object") S[k] = {}; });
+tidy();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable */ } paintXp(); }
 
 
@@ -323,9 +386,10 @@ const sayBtn = (text, label) => h("button", {class: "icon-btn", type: "button", 
 
 /* ---------- key words ---------- */
 const norm = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9°.' ]+/g, " ").replace(/\s+/g, " ").trim();
+const keyRe = a => new RegExp("(" + a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "[\\s-]+") + ")", "i");
 function markKeys(t) {
   let html = esc(t.d);
-  t.k.forEach(alts => { for (const a of alts) { const re = new RegExp("(" + a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "[\\s-]+") + ")", "i"); if (re.test(html)) { html = html.replace(re, "<mark>$1</mark>"); break; } } });
+  t.k.forEach(alts => { for (const a of alts) { const re = keyRe(a); if (re.test(html)) { html = html.replace(re, "<mark>$1</mark>"); break; } } });
   return html;
 }
 /* does a typed definition contain this key word? each word may match a word of the answer by its stem */
@@ -346,7 +410,7 @@ function dist(a, b) { const m = a.length, n = b.length, d = Array.from({length: 
 function plan() {
   const d = today(), left = daysBetween(d, KICKOFF), newDays = Math.max(1, daysBetween(d, LAST_NEW) + 1);
   const unseen = TERMS.filter(t => !seen(t.id));
-  const per = left <= 2 ? 0 : Math.min(15, Math.max(6, Math.ceil(unseen.length / newDays)));
+  const per = left < 0 ? Math.min(8, unseen.length) : left <= 2 ? 0 : Math.min(15, Math.max(6, Math.ceil(unseen.length / newDays)));
   const learnedToday = TERMS.filter(t => S.t[t.id] && S.t[t.id].f === d).length;
   const fresh = unseen.slice(0, Math.max(0, per - learnedToday));
   const dueList = TERMS.filter(t => seen(t.id) && due(t.id) && !fresh.includes(t));
@@ -359,17 +423,23 @@ function paintHero() {
   const P = plan(), nSeen = TERMS.filter(t => seen(t.id)).length, nM = TERMS.filter(t => mastered(t.id)).length, nT = TOPICS.filter(tp => S.mastered[tp.id]).length;
   $("#daysLeft").textContent = Math.max(0, P.left);
   $("#daysWord").textContent = P.left === 1 ? "day" : "days";
-  $("#countText").textContent = P.left > 0 ? "until the kick-off on Sunday 6 December. " + (P.unseen ? P.unseen + " terms still to learn: about " + P.per + " a day." : "All 145 terms learned: now keep them fresh.")
+  $("#countText").textContent = P.left > 0 ? (P.left === 1 ? "until the kick-off tomorrow, Sunday 6 December. " : "until the kick-off on Sunday 6 December. ") + (P.unseen ? P.unseen + " terms still to learn" + (P.per ? ": about " + P.per + " a day." : ": the plan below fits them in.") : "All 145 terms learned: now keep them fresh.")
     : P.left === 0 ? "Science Whizz starts today. Good luck!" : "Science Whizz has started: keep practising for the next round.";
   $("#stSeen").textContent = nSeen; $("#stMast").textContent = nM; $("#stTop").textContent = nT;
   requestAnimationFrame(() => { $("#barSeen").style.width = (nSeen / 1.45) + "%"; $("#barMast").style.width = (nM / 1.45) + "%"; $("#barTop").style.width = (nT / 9 * 100) + "%"; });
   const T = $("#today"); T.innerHTML = "";
-  const n = P.fresh.length + Math.min(P.dueList.length, 20);
+  const H = S.hx.check;
+  $("#bestCheck").textContent = H && H.a ? "Last: " + H.pct + "%" + (typeof H.prev === "number" ? " (before: " + H.prev + "%)" : "") + " · taken " + H.a + (H.a === 1 ? " time" : " times") : "";
+  if (P.left === 0 || P.left === 1) return prepPlan(T, P);
+  const n = P.fresh.length + Math.min(P.dueList.length, 20), nF = Object.keys(S.focus).length;
   put(T, h("h2", null, "Today's session"),
     h("p", null, P.fresh.length ? "Learn " + P.fresh.length + " new term" + (P.fresh.length === 1 ? "" : "s") + (P.dueList.length ? " and review " + Math.min(P.dueList.length, 20) + "." : ", then a quick check.")
       : P.dueList.length ? "No new terms today: review " + Math.min(P.dueList.length, 20) + " term" + (P.dueList.length === 1 ? "" : "s") + "." : P.unseen ? "Today's new terms are done. Try a Whizz Round or a topic test!" : "Everything is up to date. Try a Whizz Round!"),
     P.fresh.length ? h("ul", null, P.fresh.map(t => h("li", {style: "--tint:" + t.topic.tint}, t.t))) : null,
-    h("div", {class: "btn-row"}, n ? h("button", {class: "btn btn-main", type: "button", "data-act": "session", onclick: () => startSession()}, "▶ Start today's session") : h("button", {class: "btn btn-main", type: "button", onclick: () => startWhizz()}, "⚡ Whizz Round")));
+    nF ? h("p", null, "🎯 Focus list: " + nF + " term" + (nF === 1 ? "" : "s") + " you got wrong, waiting to be trained.") : null,
+    h("div", {class: "btn-row"}, n ? h("button", {class: "btn btn-main", type: "button", "data-act": "session", onclick: () => startSession()}, "▶ Start today's session") : h("button", {class: "btn btn-main", type: "button", onclick: () => startWhizz()}, "⚡ Whizz Round"),
+      nF ? h("button", {class: "btn btn-go", type: "button", onclick: () => startFocus()}, "🎯 Train the focus list") : null,
+      P.left < 0 ? h("button", {class: "btn", type: "button", onclick: startCheck}, "🩺 Readiness check") : null));
   $("#bestWhizz").textContent = S.best.whizz ? "Best: " + S.best.whizz + "/10" : "";
   $("#bestRapid").textContent = S.best.rapid ? "Best: " + S.best.rapid + "/15" : "";
   $("#bestFinal").textContent = S.best.final ? "Best: " + S.best.final + "%" + (S.mastered.final ? " ✓ passed" : "") : "";
@@ -391,7 +461,48 @@ function paintTopics() {
         h("button", {type: "button", "data-act": "test", onclick: () => startRound("test", tp)}, "🎯 Test"))));
   });
 }
-function paintAll() { paintXp(); paintHero(); paintTopics(); paintList(); }
+/* the night before and the day itself: a short plan, ticked as he goes */
+function prepPlan(T, P) {
+  const D = S.day && S.day.d === P.d && S.day.done ? S.day.done : {}, nF = Object.keys(S.focus).length, eve = P.left === 1;
+  const steps = (eve ? [
+    {k: "check", em: "🩺", t: "Readiness check", s: "24 questions from all 9 topics. The report tells you what to focus on.", go: startCheck},
+    P.unseen ? {k: "session", em: "📖", t: "Meet new terms", s: P.unseen + " term" + (P.unseen === 1 ? "" : "s") + " you have not learned yet: learn " + Math.min(10, P.unseen) + " now.", go: () => startSession(TERMS.filter(t => !seen(t.id)).slice(0, 10))} : null,
+    {k: "focus", em: "🎯", t: "Train your focus list", s: nF ? nF + " term" + (nF === 1 ? "" : "s") + " to fix, each asked in a new way." : D.check ? "Nothing to fix. Brilliant!" : "It fills up after the check.", go: () => startFocus(), off: !nF},
+    {k: "mix", em: "🔀", t: "Mix-up drill", s: "12 questions on terms that are easy to confuse.", go: () => startMix()},
+    {k: "whizz", em: "⚡", t: "Whizz Round", s: "Say 10 definitions aloud with their key words, like the competition.", go: startWhizz}
+  ] : [
+    {k: "rapid", em: "🔥", t: "Rapid Fire warm-up", s: "15 quick ones to wake your brain up.", go: startRapid},
+    {k: "check", em: "🩺", t: "Readiness check", s: "New questions again; the report shows the last things to fix.", go: startCheck},
+    {k: "focus", em: "🎯", t: "Focus list", s: nF ? nF + " term" + (nF === 1 ? "" : "s") + ": one last look." : "Empty ✓", go: () => startFocus(), off: !nF}
+  ]).filter(Boolean);
+  put(T, h("h2", null, eve ? "Tonight's plan: the night before" : "Competition day: good luck!"),
+    h("p", {class: "ar", lang: "ar"}, eve ? "خطة الليلة: فحص الجاهزية ← تدريب المصطلحات اللي أخطأ فيها ← المصطلحات المتشابهة ← جولة Whizz. وبكرة الصبح قبل المدرسة: Rapid Fire ثم فحص ثاني بأسئلة مختلفة."
+      : "يوم المسابقة: تسخين سريع، ثم فحص بأسئلة جديدة، ونظرة أخيرة على قائمة التركيز. بالتوفيق!"),
+    h("ol", {class: "steps"}, steps.map(x => {
+      const ok = D[x.k] || (x.k === "focus" && D.check && !nF);
+      return h("li", {class: ok ? "done" : null, "data-step": x.k}, h("span", {class: "em", "aria-hidden": "true"}, ok ? "✅" : x.em), h("div", null, h("b", null, x.t), h("small", null, x.s)),
+        h("button", {class: "btn" + (ok || x.off ? "" : " btn-main"), type: "button", disabled: x.off ? true : null, onclick: x.go}, ok ? "Again" : "Start"));
+    })),
+    eve ? h("p", {class: "muted"}, "🌅 Tomorrow morning: a Rapid Fire, then a second readiness check with different questions. Then sleep is part of the plan: a rested brain remembers more.") : null);
+}
+/* "Don't mix them up": the mix-up groups by topic, with their tips and definitions */
+function paintMix() {
+  const M = $("#mixes"), open = new Set([...M.querySelectorAll("details[open]")].map(d => d.dataset.topic));
+  M.innerHTML = "";
+  TOPICS.forEach(tp => {
+    const gs = MIXUPS.filter(g => g.topic === tp); if (!gs.length) return;
+    const hot = gs.filter(g => g.ts.some(t => g.ts.some(x => (S.cf[t.id] || {})[x.id]))).length;
+    M.append(h("details", {class: "mixtp", style: "--col:" + tp.col + ";--tint:" + tp.tint, "data-topic": tp.id, open: open.has(tp.id) ? true : null},
+      h("summary", null, h("b", null, tp.name), h("small", null, gs.length + " mix-up" + (gs.length === 1 ? "" : "s") + (hot ? " · ⚠️ " + hot + " you mixed up" : ""))),
+      gs.map(g => h("div", {class: "mixg", "data-group": g.id},
+        h("div", {class: "names"}, g.ts.map(t => h("span", null, t.t))),
+        h("p", {class: "tip"}, "💡 " + g.tip),
+        h("p", {class: "ar", lang: "ar"}, g.ar),
+        h("ul", null, g.ts.map(t => h("li", null, h("b", null, t.t), ": ", h("span", {html: markKeys(t)})))),
+        h("div", null, h("button", {class: "btn", type: "button", "data-mix": g.id, onclick: () => startMix([g])}, "🔀 Quiz me on these"))))));
+  });
+}
+function paintAll() { paintXp(); paintHero(); paintTopics(); paintMix(); paintList(); }
 function paintList() {
   const raw = ($("#search").value || "").trim(), q = norm(raw), arabic = /[\u0600-\u06FF]/.test(raw), L = $("#all"); L.innerHTML = "";
   TERMS.filter(t => !raw || (arabic ? t.ar.includes(raw) : q && norm(t.t + " " + t.d).includes(q))).forEach(t => L.append(h("li", null,
@@ -449,21 +560,59 @@ function showFlash(tp) {
   draw();
 }
 
-/* ---------- questions ---------- */
-function others(t, n, sameTopic) {
-  let pool = TERMS.filter(x => x !== t && (!sameTopic || x.topic === t.topic));
-  if (pool.length < n) pool = TERMS.filter(x => x !== t);
-  return shuffle(pool).slice(0, n);
+/* ---------- mix-ups: terms that are easy to confuse (WHIZZ_MIXUPS in terms.js) ---------- */
+const MIXUPS = (window.WHIZZ_MIXUPS || []).map((g, i) => ({id: "m" + i, ts: g.ts.map(n => BY_ID[slug(n)]).filter(Boolean), tip: g.tip, ar: g.ar})).filter(g => g.ts.length >= 2);
+MIXUPS.forEach(g => { g.topic = g.ts[0].topic; });
+const MIX_OF = {};
+MIXUPS.forEach(g => g.ts.forEach(t => (MIX_OF[t.id] = MIX_OF[t.id] || []).push(g)));
+const tipFor = (a, b) => (MIX_OF[a.id] || []).find(g => g.ts.includes(b));
+/* the terms a term gets mixed up with: the one he confused it with most, then its mix-up groups */
+function confusables(t) {
+  const cf = S.cf[t.id] || {}, out = Object.keys(cf).sort((a, b) => cf[b] - cf[a]).map(id => BY_ID[id]).filter(x => x && x !== t).slice(0, 1);
+  shuffle([].concat(...(MIX_OF[t.id] || []).map(g => g.ts))).forEach(x => { if (x !== t && !out.includes(x)) out.push(x); });
+  return out;
 }
+
+/* ---------- questions ---------- */
+/* wrong options: up to two terms it is easy to confuse with, then others from the same topic */
+function others(t, n, sameTopic) {
+  const out = confusables(t).slice(0, Math.min(2, n));
+  let pool = TERMS.filter(x => x !== t && !out.includes(x) && (!sameTopic || x.topic === t.topic));
+  if (pool.length < n - out.length) pool = TERMS.filter(x => x !== t && !out.includes(x));
+  return out.concat(shuffle(pool).slice(0, n - out.length));
+}
+/* the key words of a definition that can be left out for "missing key word" (not a word of the term itself) */
+function gapsOf(t) {
+  const tw = norm(t.t).split(" "), out = [];
+  t.k.forEach((alts, i) => { for (const a of alts) { const m = keyRe(a).exec(t.d); if (m) { if (!norm(m[0]).split(" ").every(w => tw.includes(w))) out.push({i, at: m.index, w: m[0]}); break; } } });
+  return out;
+}
+const canGap = t => gapsOf(t).length > 0;
 function makeQ(type, t) {
+  if (type === "gap") {
+    const gs = gapsOf(t);
+    if (gs.length) { const g = pick(gs); return {type, t, prompt: "Fill in the missing key word.", term: t.t, before: t.d.slice(0, g.at), after: t.d.slice(g.at + g.w.length), ans: g.w, alts: [g.w].concat(t.k[g.i])}; }
+    type = "type-term";
+  }
+  if (type === "tf") { const x = Math.random() < .5 ? null : others(t, 1, true)[0]; return {type, t, prompt: "True or false: is this the definition of the term?", term: t.t, show: (x || t).d, truth: !x, x}; }
   if (type === "pick-term") return {type, t, prompt: "Which term matches this definition?", show: t.d, opts: shuffle([t].concat(others(t, 3, true))).map(x => ({x, ok: x === t}))};
   if (type === "pick-def") return {type, t, prompt: "What does this term mean?", term: t.t, opts: shuffle([t].concat(others(t, 3, true))).map(x => ({x, ok: x === t}))};
   if (type === "type-term") return {type, t, prompt: "Type the term for this definition.", show: t.d};
   return {type: "define", t, prompt: "Define this term.", term: t.t};
 }
-const KIND = {"pick-term": "Definition → term", "pick-def": "Term → definition", "type-term": "Type the term", "define": "Define it"};
-/* the kind of question a term gets, from its box: options first, then typing, then defining */
-const kindFor = t => { const b = box(t.id); return b <= 1 ? pick(["pick-term", "pick-def"]) : b === 2 ? pick(["pick-term", "type-term"]) : b === 3 ? pick(["type-term", "define"]) : "define"; };
+const KIND = {"pick-term": "Definition → term", "pick-def": "Term → definition", "type-term": "Type the term", "define": "Define it", tf: "True or false", gap: "Missing key word"};
+/* three skills: recognise (choose), recall (type) and define (the competition) */
+const SKILL = {"pick-term": "rec", "pick-def": "rec", tf: "rec", "type-term": "recall", gap: "recall", define: "def"};
+const SKN = {rec: "Recognise", recall: "Recall", def: "Define"};
+const SKD = {rec: "choose the term or the definition, true or false", recall: "type the term or the missing key word", def: "say or write the definition with its key words"};
+const SKA = {rec: "التعرّف على المصطلح", recall: "تذكّر المصطلح وكتابته", def: "التعريف بالكلمات المفتاحية"};
+const ADV = {rec: "Learn the weak topics with the cards first, then Practise them.", recall: "Flip the cards: read the definition and say the term, then type it.", def: "Do a Whizz Round: say each definition aloud and hit the highlighted key words."};
+/* the kind of question a term gets in practice, from its box (options, then typing, then defining), never the kind it had last time */
+const kindFor = t => {
+  const b = box(t.id), lk = st(t.id).lk;
+  const ks = (b <= 1 ? ["pick-term", "pick-def", "tf"] : b === 2 ? ["pick-term", "type-term", "gap", "tf"] : b === 3 ? ["type-term", "define", "gap"] : ["define", "define", "gap"]).filter(k => k !== lk && (k !== "gap" || canGap(t)));
+  return ks.length ? pick(ks) : b >= 3 ? "define" : "pick-term";
+};
 function weighted(list, n) {
   let pool = list.slice(); const out = [];
   while (out.length < n && pool.length) {
@@ -473,24 +622,67 @@ function weighted(list, n) {
   }
   return out;
 }
+/* which terms a round asks: last time's wrong ones first, then the focus list, weak and rarely asked terms;
+   the ones asked last time (and right) wait, so a retake brings different questions */
+function choose(scope, pool, n) {
+  const H = S.hx[scope] || {}, miss = H.miss || [], last = H.last || [];
+  return pool.map(t => {
+    const s = st(t.id), m = miss.includes(t.id);
+    return [t, (m ? 60 : last.includes(t.id) ? -40 : 0) + (S.focus[t.id] ? 25 : 0) + (5 - (s.b || 0)) * 4 + Math.min(4, s.w || 0) * 3 + ((s.r || 0) + (s.w || 0) ? 0 : 6) + Math.random() * 14];
+  }).sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]);
+}
+/* how many questions each topic gets: at least `min`, the rest by its size; after a first try, more for the topics he missed most */
+function spread(scope, n, min) {
+  const last = (S.hx[scope] || {}).tp;
+  const w = TOPICS.map(tp => { const r = last && last[tp.id]; return tp.list.length * (r && r[1] ? .3 + (1 - r[0] / r[1]) * 2 : 1); });
+  const cnt = TOPICS.map(tp => Math.min(min, tp.list.length)), rest = n - cnt.reduce((a, b) => a + b, 0), W = w.reduce((a, b) => a + b, 0);
+  const add = w.map(x => rest * x / W);
+  add.forEach((x, i) => { cnt[i] = Math.min(TOPICS[i].list.length, cnt[i] + Math.floor(x)); });
+  let left = n - cnt.reduce((a, b) => a + b, 0);
+  while (left > 0) {
+    const i = add.map((x, k) => [x % 1 + (cnt[k] < TOPICS[k].list.length ? 0 : -9), k]).sort((a, b) => b[0] - a[0])[0][1];
+    cnt[i]++; add[i] = Math.floor(add[i]); left--;
+  }
+  return cnt;
+}
+/* the kinds for a list of terms, in these proportions; each term gets a kind it did not have last time,
+   and a term he has not learned yet is not asked to define it while another kind is left */
+function kindsFor(ts, mix) {
+  const n = ts.length, ks = Object.keys(mix), tot = ks.reduce((a, k) => a + mix[k], 0);
+  const c = ks.map(k => n * mix[k] / tot), cnt = c.map(Math.floor);
+  let left = n - cnt.reduce((a, b) => a + b, 0);
+  c.map((x, i) => [x % 1, i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { cnt[i]++; left--; } });
+  const pool = shuffle(ks.flatMap((k, i) => Array(cnt[i]).fill(k)));
+  return ts.map(t => {
+    const lk = st(t.id).lk, ok = k => k !== lk && (k !== "gap" || canGap(t));
+    let i = pool.findIndex(k => ok(k) && (k !== "define" || box(t.id) >= 1));
+    if (i < 0) i = pool.findIndex(ok);
+    if (i < 0) i = 0;
+    return pool.splice(i, 1)[0];
+  });
+}
+const MIX_CHECK = {define: 6, "type-term": 4, gap: 4, tf: 3, "pick-term": 4, "pick-def": 3};
+const MIX_TEST = {define: 2, "type-term": 2, gap: 2, tf: 2, "pick-term": 2, "pick-def": 2};
+const MIX_FINAL = {define: 7, "type-term": 5, gap: 5, tf: 4, "pick-term": 5, "pick-def": 4};
+const focusList = () => Object.keys(S.focus).map(id => BY_ID[id]).filter(Boolean);
+function dayDone(k) { if (!S.day || S.day.d !== today()) S.day = {d: today(), done: {}}; if (!S.day.done || typeof S.day.done !== "object") S.day.done = {}; S.day.done[k] = 1; }
 
-/* a round: {name, mode, qs, tp, timed (seconds), onEnd} */
+/* a round: {name, mode, scope (its history in S.hx), qs, tp, timed (seconds), groups} */
 let R0 = null;
 function startRound(mode, tp) {
   let qs;
-  if (mode === "practice") qs = weighted(tp.list, Math.min(10, tp.list.length)).map(t => makeQ(kindFor(t), t));
-  else if (mode === "test") {   /* 12 questions (fewer in a small topic), every kind: about a sixth typed, a sixth defined, the rest with options */
-    const ts = shuffle(tp.list), n = Math.min(12, ts.length), d = Math.max(1, Math.round(n / 6)), ty = Math.max(1, Math.round(n / 6)), pt = Math.ceil((n - d - ty) / 2);
-    const kinds = [].concat(Array(d).fill("define"), Array(ty).fill("type-term"), Array(pt).fill("pick-term"), Array(n - d - ty - pt).fill("pick-def"));
-    qs = shuffle(ts.slice(0, n).map((t, i) => makeQ(kinds[i], t)));
+  if (mode === "practice") qs = choose("p:" + tp.id, tp.list, Math.min(10, tp.list.length)).map(t => makeQ(kindFor(t), t));
+  else {   /* 12 questions (fewer in a small topic) of every kind, different terms and kinds from the last test */
+    const ts = choose("t:" + tp.id, tp.list, Math.min(12, tp.list.length)), ks = kindsFor(ts, MIX_TEST);
+    qs = shuffle(ts.map((t, i) => makeQ(ks[i], t)));
   }
-  runRound({name: (mode === "test" ? "🎯 Topic test · " : "✏️ Practise · ") + tp.name, mode, tp, qs});
+  runRound({name: (mode === "test" ? "🎯 Topic test · " : "✏️ Practise · ") + tp.name, mode, tp, qs, scope: (mode === "test" ? "t:" : "p:") + tp.id});
 }
-function startSession() {
-  const P = plan(), fresh = P.fresh, rev = weighted(P.dueList, Math.min(20, P.dueList.length));
+/* today's session; or, given a list, learn those terms one by one, then a check of them */
+function startSession(list) {
+  const P = plan(), fresh = list || P.fresh, rev = list ? [] : weighted(P.dueList, Math.min(20, P.dueList.length));
   if (!fresh.length) return runRound({name: "▶ Today's review", mode: "session", qs: shuffle(rev.map(t => makeQ(kindFor(t), t)))});
-  /* first learn the new terms one by one, then the questions */
-  let i = 0; const R = openRun("▶ Today's new terms", "");
+  let i = 0; const R = openRun("▶ " + (list ? "New terms" : "Today's new terms"), "");
   const area = h("div", {class: "qcard"}); R.append(area);
   const draw = () => {
     area.innerHTML = ""; $("#prog").textContent = (i + 1) + " / " + fresh.length;
@@ -498,28 +690,64 @@ function startSession() {
     area.append(h("p", {class: "qsec"}, "New term · " + t.topic.name), learnCard(t),
       h("p", {class: "muted"}, "Say it aloud twice: the term, then its definition with the key words."),
       h("div", {class: "qfoot"}, i ? h("button", {class: "btn", type: "button", onclick: () => { i--; draw(); }}, "← Back") : null,
-        h("button", {class: "btn btn-main", type: "button", onclick: () => { if (++i < fresh.length) draw(); else runRound({name: "▶ Today's check", mode: "session", qs: shuffle(fresh.map(t => makeQ(pick(["pick-term", "pick-def"]), t)).concat(rev.map(t => makeQ(kindFor(t), t))))}); }}, i < fresh.length - 1 ? "Next term →" : "Check myself →")));
+        h("button", {class: "btn btn-main", type: "button", onclick: () => { if (++i < fresh.length) draw(); else runRound({name: "▶ " + (list ? "Check the new terms" : "Today's check"), mode: "session", qs: shuffle(fresh.map(t => makeQ(pick(["pick-term", "pick-def"]), t)).concat(rev.map(t => makeQ(kindFor(t), t))))}); }}, i < fresh.length - 1 ? "Next term →" : "Check myself →")));
     speak(t.t + ". " + t.d);
   };
   draw();
 }
 function startWhizz() {
-  const pool = TERMS.filter(t => seen(t.id)), list = pool.length >= 10 ? weighted(pool, 10) : weighted(TERMS.filter(t => t.topic === TOPICS[0]).concat(pool), 10);
-  runRound({name: "⚡ Whizz Round", mode: "whizz", qs: list.map(t => makeQ("define", t)), timed: 20});
+  const pool = TERMS.filter(t => seen(t.id)), base = pool.length >= 10 ? pool : [...new Set(TOPICS[0].list.concat(pool))];
+  runRound({name: "⚡ Whizz Round", mode: "whizz", scope: "whizz", qs: shuffle(choose("whizz", base, 10)).map(t => makeQ("define", t)), timed: 20});
 }
 function startRapid() {
-  const pool = TERMS.filter(t => seen(t.id)), list = weighted(pool.length >= 15 ? pool : TERMS, 15);
-  runRound({name: "🔥 Rapid Fire", mode: "rapid", qs: list.map(t => makeQ("pick-term", t)), timed: 8});
+  const pool = TERMS.filter(t => seen(t.id));
+  runRound({name: "🔥 Rapid Fire", mode: "rapid", scope: "rapid", qs: shuffle(choose("rapid", pool.length >= 15 ? pool : TERMS, 15)).map(t => makeQ("pick-term", t)), timed: 8});
 }
-function startFinal() {
-  const per = TOPICS.map(tp => shuffle(tp.list)), all = []; let k = 0;
-  while (all.length < 30) { const tp = per[k % per.length]; if (tp.length) all.push(tp.shift()); k++; }
-  const kinds = [].concat(Array(10).fill("pick-term"), Array(8).fill("pick-def"), Array(6).fill("type-term"), Array(6).fill("define"));
-  runRound({name: "🏆 Grand Final test", mode: "final", qs: shuffle(all.map((t, i) => makeQ(kinds[i], t)))});
+function startFinal() {   /* 30 questions from all 9 topics, every kind; a retake brings different terms and kinds */
+  const cnt = spread("final", 30, 3), ts = [];
+  TOPICS.forEach((tp, i) => ts.push(...choose("final", tp.list, cnt[i])));
+  const ks = kindsFor(ts, MIX_FINAL);
+  runRound({name: "🏆 Grand Final test", mode: "final", scope: "final", qs: shuffle(ts.map((t, i) => makeQ(ks[i], t)))});
+}
+/* the readiness check: 24 questions from all 9 topics and every kind, then a report of what to focus on.
+   Each retake is different: last time's wrong terms come back in another kind, weak topics get more questions,
+   and the terms asked last time (and right) make room for others. */
+function startCheck() {
+  const H = S.hx.check || {}, cnt = spread("check", 24, 2), ts = [];
+  TOPICS.forEach((tp, i) => ts.push(...choose("check", tp.list, cnt[i])));
+  const ks = kindsFor(ts, MIX_CHECK), qs = shuffle(ts.map((t, i) => makeQ(ks[i], t)));
+  const n = (H.a || 0) + 1, back = ts.filter(t => (H.miss || []).includes(t.id)).length, name = "🩺 Readiness check #" + n;
+  const R = openRun(name, qs.length + " questions");
+  const kc = {}; qs.forEach(q => { kc[q.type] = (kc[q.type] || 0) + 1; });
+  R.append(h("div", {class: "qcard"},
+    h("p", {class: "qp"}, n === 1 ? qs.length + " questions from all 9 topics, every kind. At the end, a report: which topics, which skill and which terms to focus on."
+      : "New questions this time. " + (back ? back + " of the terms you missed last time come back in a different form; the rest" : "They") + " were not asked last time" + (H.tp ? ", and your weaker topics get more questions." : ".")),
+    h("p", {class: "ar", lang: "ar"}, n === 1 ? qs.length + " سؤال من الموضوعات التسعة، وبعدها تقرير: وش الموضوعات والمهارة والمصطلحات اللي تحتاج تركيز." : "أسئلة جديدة: اللي أخطأت فيها ترجع بشكل مختلف، والموضوعات الأضعف لها أسئلة أكثر."),
+    h("ul", {class: "kinds"}, Object.keys(KIND).filter(k => kc[k]).map(k => h("li", null, KIND[k] + " × " + kc[k]))),
+    h("div", {class: "qfoot"}, h("button", {class: "btn btn-main", type: "button", "data-go": "", onclick: () => runRound({name, mode: "check", scope: "check", qs})}, "Start →"))));
+}
+/* the focus list: the terms he got wrong, looked at again, then asked in a different kind from last time */
+const focusKind = t => { const lk = st(t.id).lk, ks = ["gap", "type-term", "define", "pick-def", "tf"].filter(k => k !== lk && (k !== "gap" || canGap(t)) && (k !== "define" || box(t.id) >= 2)); return ks.length ? pick(ks) : "pick-def"; };
+function startFocus(list) {
+  const ts = (list && list.length ? list : choose("focus", focusList(), 12)).slice(0, 12);
+  if (!ts.length) return;
+  const R = openRun("🎯 Focus training", ts.length + " term" + (ts.length === 1 ? "" : "s"));
+  R.append(h("p", {class: "muted"}, "First look at them again: read, listen and say each definition with its key words. Then the questions, each in a different form from last time."),
+    h("div", {class: "cards"}, ts.map(learnCard)),
+    h("div", {class: "btn-row"}, h("button", {class: "btn btn-main", type: "button", "data-go": "", onclick: () => runRound({name: "🎯 Focus training", mode: "focus", scope: "focus", qs: shuffle(ts.map(t => makeQ(focusKind(t), t)))})}, "Start the questions →")));
+}
+/* the mix-up drill: true or false and choosing, with the confusing terms as the wrong options */
+function startMix(groups) {
+  const H = S.hx.mix || {};
+  const gs = groups || MIXUPS.map(g => [g, g.ts.reduce((a, t) => a + (S.cf[t.id] ? 12 : 0) + (S.focus[t.id] ? 6 : 0) + (5 - box(t.id)), 0) / g.ts.length * 2 + ((H.g || []).includes(g.id) ? -12 : 0) + Math.random() * 10])
+    .sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x[0]);
+  const qs = [];
+  gs.forEach(g => g.ts.forEach(t => { const ks = shuffle(["tf", "pick-term", "pick-def"].filter(k => k !== st(t.id).lk)); qs.push(makeQ(ks[0], t)); if (gs.length === 1) qs.push(makeQ(ks[1], t)); }));
+  runRound({name: "🔀 Mix-up drill", mode: "mix", scope: "mix", groups: gs, qs: shuffle(qs).slice(0, 12)});
 }
 
 function runRound(round) {
-  R0 = Object.assign({i: 0, score: 0, answers: [], streak: 0}, round);
+  R0 = Object.assign({i: 0, score: 0, answers: [], streak: 0, mix: []}, round);
   openRun(round.name, "");
   showQ();
 }
@@ -528,33 +756,47 @@ function showQ() {
   if (window.MonmonAnswers) MonmonAnswers.ask();
   [...RUN.children].slice(1).forEach(e => e.remove());   /* keep only the header */
   $("#prog").textContent = (z.i + 1) + " / " + z.qs.length;
-  const card = h("section", {class: "qcard", style: "--col:" + t.topic.col + ";--tint:" + t.topic.tint});
+  const card = h("section", {class: "qcard", style: "--col:" + t.topic.col + ";--tint:" + t.topic.tint, "data-kind": q.type});
   card.append(h("p", {class: "qsec"}, KIND[q.type] + " · " + t.topic.name), h("p", {class: "qp"}, q.prompt));
   let timerBar = null;
   if (z.timed) { timerBar = h("div", {class: "timer", role: "img", "aria-label": z.timed + " seconds"}, h("i")); card.append(timerBar); }
-  if (q.show) card.append(h("div", {class: "def"}, q.show), sayBtn(q.show, "Hear the definition"));
-  if (q.term) put(card, h("div", {style: "display:flex;align-items:center;gap:10px;flex-wrap:wrap"}, h("span", {class: "term-big"}, q.term), sayBtn(q.term, "Hear the term")), t.p ? h("span", {class: "say"}, "/" + t.p + "/") : null);
+  const termRow = () => [h("div", {class: "term-row"}, h("span", {class: "term-big"}, q.term), sayBtn(q.term, "Hear the term")), t.p ? h("span", {class: "say"}, "/" + t.p + "/") : null];
+  if (q.type === "tf") put(card, termRow(), h("div", {class: "def"}, q.show), sayBtn(q.show, "Hear the definition"));
+  else if (q.type === "gap") put(card, termRow(), h("div", {class: "def"}, q.before, h("b", {class: "blank", "aria-label": "missing word"}, "______"), q.after));
+  else {
+    if (q.show) card.append(h("div", {class: "def"}, q.show), sayBtn(q.show, "Hear the definition"));
+    if (q.term) put(card, termRow());
+  }
   const foot = h("div", {class: "qfoot"}), fbBox = h("div");
   let answered = false;
-  const next = h("button", {class: "btn btn-main", type: "button", onclick: () => { z.i++; z.i < z.qs.length ? showQ() : finish(); }}, z.i < z.qs.length - 1 ? "Next →" : "See my score");
-  const done = (score, yours, extra) => {
+  const next = h("button", {class: "btn btn-main", type: "button", onclick: () => { z.i++; z.i < z.qs.length ? showQ() : finish(); }}, z.i < z.qs.length - 1 ? "Next →" : "See my report");
+  /* score 1 right, .5 almost, 0 wrong; conf: the term he took it for */
+  const done = (score, yours, extra, conf) => {
     if (answered) return; answered = true; clearTimeout(timerId);
     if (timerBar) { const i = timerBar.firstChild, w = getComputedStyle(i).transform; i.style.transition = "none"; i.style.transform = w; }
     z.score += score; z.streak = score >= 1 ? z.streak + 1 : 0;
     z.answers.push({q, score, yours});
     const strong = q.type === "type-term" || q.type === "define";
     record(t.id, score, strong);
+    S.t[t.id].lk = q.type;
+    if (score >= 1 && S.focus[t.id]) { S.focus[t.id]--; if (S.focus[t.id] <= 0) delete S.focus[t.id]; }
+    if (conf && conf !== t) {
+      z.mix.push([t.id, conf.id]);
+      const a = S.cf[t.id] || (S.cf[t.id] = {}), b = S.cf[conf.id] || (S.cf[conf.id] = {});
+      a[conf.id] = (a[conf.id] || 0) + 1; b[t.id] = (b[t.id] || 0) + 1;
+    }
     const rep = score > 0 && !xpOnce([q.type, t.id].join("|"), Math.round(score * 10));
     save();
-    const right = q.type === "pick-def" || q.type === "define" ? t.d : t.t;
-    if (window.MonmonAnswers) MonmonAnswers.log({tp: t.id, tn: "Science Whizz: " + t.topic.name, k: q.type, q: (q.term ? q.term + " · " : "") + q.prompt + (q.show ? " · " + q.show : ""), a: yours, r: right, ok: score >= 1,
+    const right = q.type === "pick-def" || q.type === "define" ? t.d : q.type === "tf" ? (q.truth ? "True" : "False") : q.type === "gap" ? q.ans : t.t;
+    if (window.MonmonAnswers) MonmonAnswers.log({tp: t.id, tn: "Science Whizz: " + t.topic.name, k: q.type, q: (q.term ? q.term + " · " : "") + q.prompt + (q.show ? " · " + q.show : "") + (q.type === "gap" ? " · " + q.before + "_____" + q.after : ""), a: yours, r: right, ok: score >= 1,
       w: q.type === "define" ? "Key words: " + t.k.map(keyLabel).join(", ") + (extra ? " · " + extra : "") : t.t + ": " + t.d, m: z.mode});
-    const cls = score >= 1 ? "ok" : score > 0 ? "mid" : "no";
+    const cls = score >= 1 ? "ok" : score > 0 ? "mid" : "no", tip = conf && tipFor(t, conf);
     fbBox.append(h("div", {class: "fb " + cls}, h("span", {class: "fi", "aria-hidden": "true"}, score >= 1 ? (z.streak >= 3 ? "🔥" : "✅") : score > 0 ? "🟡" : "❌"),
       h("div", null, h("b", {class: "t"}, score >= 1 ? pick(["Correct!", "Yes!", "Spot on!", "Whizz!"]) + (z.streak >= 3 ? " " + z.streak + " in a row!" : "") : score > 0 ? "Almost!" : yours === "(time)" ? "Time's up." : "Not quite."),
         extra && q.type !== "define" ? h("div", null, extra) : null,
         q.type !== "define" ? h("div", null, h("b", null, t.t), ": ", h("span", {html: markKeys(t)})) : null,
         h("div", {class: "ar", lang: "ar", style: "font-size:15px"}, t.ar),
+        tip ? h("p", {class: "tip", style: "margin-top:6px"}, "💡 " + tip.tip) : null,
         rep ? h("div", {class: "muted", style: "font-size:14px;margin-top:4px"}, "⭐ Already counted: you got points for this question before.") : null)));
     foot.innerHTML = ""; foot.append(next); setTimeout(() => next.focus({preventScroll: true}), 60);
     const s = $("#streak"); if (s) s.textContent = z.streak >= 2 ? "🔥 " + z.streak : "";
@@ -565,18 +807,34 @@ function showQ() {
       box.querySelectorAll("button").forEach(b => b.disabled = true);
       q.opts.forEach((p, k) => { if (p.ok) box.children[k].classList.add("ok"); });
       if (!o.ok) e.currentTarget.classList.add("no");
-      done(o.ok ? 1 : 0, q.type === "pick-term" ? o.x.t : o.x.d);
+      done(o.ok ? 1 : 0, q.type === "pick-term" ? o.x.t : o.x.d, null, o.ok ? null : o.x);
     }}, q.type === "pick-term" ? o.x.t : o.x.d)));
     card.append(box);
-  } else if (q.type === "type-term") {
-    const inp = h("input", {class: "typein", type: "text", autocomplete: "off", autocapitalize: "none", spellcheck: "false", "aria-label": "The term"});
+  } else if (q.type === "tf") {
+    const row = h("div", {class: "tfrow"});
+    [[true, "✓ True"], [false, "✗ False"]].forEach(([v, label]) => row.append(h("button", {class: "opt term", type: "button", "data-tf": String(v), onclick: e => {
+      row.querySelectorAll("button").forEach(b => b.disabled = true);
+      const ok = v === q.truth;
+      row.children[q.truth ? 0 : 1].classList.add("ok"); if (!ok) e.currentTarget.classList.add("no");
+      done(ok ? 1 : 0, v ? "True" : "False", q.truth ? null : "False: that is the definition of " + q.x.t + ".", !ok && !q.truth ? q.x : null);
+    }}, label)));
+    card.append(row);
+  } else if (q.type === "type-term" || q.type === "gap") {
+    const gap = q.type === "gap";
+    const inp = h("input", {class: "typein", type: "text", autocomplete: "off", autocapitalize: "none", spellcheck: "false", "aria-label": gap ? "The missing key word" : "The term"});
     const go = () => {
       const v = inp.value.trim(); if (!v) { inp.focus(); return; }
       inp.disabled = true;
-      const a = norm(v).replace(/-/g, " "), b = norm(t.t).replace(/-/g, " "), d = dist(a, b);
+      const a = norm(v).replace(/-/g, " ");
+      if (gap) {
+        if (hasKey(v, q.alts)) return done(1, v, "The missing word: " + q.ans);
+        const b = norm(q.ans), d = dist(a, b);
+        return d <= (b.length >= 8 ? 2 : 1) ? done(.5, v, "Spelling: " + q.ans) : done(0, v, "The missing word: " + q.ans);
+      }
+      const b = norm(t.t).replace(/-/g, " "), d = dist(a, b);
       if (d === 0) done(1, v);
       else if (d <= (b.length >= 8 ? 2 : 1)) done(.5, v, "Spelling: " + t.t);
-      else done(0, v);
+      else { const other = TERMS.find(x => x !== t && norm(x.t).replace(/-/g, " ") === a); done(0, v, other ? "That is a different term: " + other.t + "." : null, other); }
     };
     inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
     card.append(inp); foot.append(h("button", {class: "btn btn-main", type: "button", onclick: go}, "Check"));
@@ -612,9 +870,78 @@ function showQ() {
     timerId = setTimeout(() => {
       if (answered) return;
       if (q.opts) { card.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (q.opts[k].ok) b.classList.add("ok"); }); done(0, "(time)"); }
-      else { const ta = card.querySelector("textarea"), b = foot.querySelector(ta && ta.value.trim() ? "[data-check]" : "[data-said]"); if (b) b.click(); }
+      else if (q.type === "define") { const ta = card.querySelector("textarea"), b = foot.querySelector(ta && ta.value.trim() ? "[data-check]" : "[data-said]"); if (b) b.click(); }
     }, z.timed * 1000);
   }
+}
+
+/* ---------- the report: what to focus on ---------- */
+const fmt = x => Math.round(x * 10) / 10;
+/* Arabic counted nouns: one, two, 3 to 10, 11 and up */
+const arCount = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n + " " + (n <= 10 ? few : many);
+function logRun(z, pct) {
+  const H = S.hx[z.scope] || (S.hx[z.scope] = {});
+  H.a = (H.a || 0) + 1;
+  if (typeof H.pct === "number") H.prev = H.pct;
+  H.pct = pct; H.d = today();
+  H.last = z.qs.map(q => q.t.id);
+  H.miss = z.answers.filter(a => a.score < 1).map(a => a.q.t.id);
+  if (z.groups) H.g = z.groups.map(g => g.id);
+  if (z.mode === "check" || z.mode === "final") { H.tp = {}; z.answers.forEach(a => { const r = H.tp[a.q.t.topic.id] || (H.tp[a.q.t.topic.id] = [0, 0]); r[0] += a.score; r[1]++; }); }
+}
+function report(z, pct, prev) {
+  const A = z.answers, wrong = A.filter(a => a.score < 1);
+  const byTp = {}, bySk = {};
+  A.forEach(a => {
+    const tp = a.q.t.topic, o = byTp[tp.id] || (byTp[tp.id] = {tp, n: 0, s: 0}); o.n++; o.s += a.score;
+    const k = SKILL[a.q.type], p = bySk[k] || (bySk[k] = {k, n: 0, s: 0}); p.n++; p.s += a.score;
+  });
+  const tps = Object.values(byTp).sort((a, b) => a.s / a.n - b.s / b.n || b.n - a.n), weakT = tps.filter(o => o.s / o.n < PASS);
+  const sks = ["rec", "recall", "def"].map(k => bySk[k]).filter(Boolean), weakS = sks.filter(o => o.s / o.n < PASS).sort((a, b) => a.s / a.n - b.s / b.n)[0];
+  const pairs = [];
+  z.mix.forEach(([a, b]) => { if (!pairs.some(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a))) pairs.push([a, b]); });
+  const uniq = [...new Set(wrong.map(a => a.q.t))];
+  const R = h("div", {class: "rep"});
+  /* the headline */
+  const lines = [
+    tps.length > 1 ? (weakT.length ? ["Topics", weakT.slice(0, 3).map(o => o.tp.name).join(" · ")] : ["Topics", "all at 80% or more ✓"]) : null,
+    sks.length > 1 ? (weakS ? ["Skill", SKN[weakS.k] + ": " + SKD[weakS.k]] : ["Skills", "all strong ✓"]) : null,
+    pairs.length ? ["Mix-ups", pairs.map(p => BY_ID[p[0]].t + " ↔ " + BY_ID[p[1]].t).join(" · ")] : null,
+    ["Terms", uniq.length ? uniq.length + " to train (they are on your focus list now)" : "none to train ✓"]
+  ].filter(Boolean);
+  put(R, h("div", {class: "focus-box"}, h("h3", null, "🎯 What to focus on"),
+    h("ul", null, lines.map(([k, v]) => h("li", null, h("b", null, k + ": "), v))),
+    weakS ? h("p", null, "💪 " + ADV[weakS.k]) : null,
+    typeof prev === "number" ? h("p", {class: "change"}, "Last time " + prev + "% → now " + pct + "% (" + (pct - prev >= 0 ? "+" : "") + (pct - prev) + ")" + (pct > prev ? " 📈" : "")) : null,
+    z.scope && z.mode !== "session" ? h("p", {class: "muted"}, "Next time the questions are different: the terms you missed come back in another form.") : null));
+  /* by topic, weakest first */
+  if (tps.length > 1) put(R, h("h3", null, "By topic"), h("div", {class: "rrows"}, tps.map(o => {
+    const p = Math.round(o.s / o.n * 100);
+    return h("div", {class: "rrow" + (p < 80 ? " weak" : ""), style: "--col:" + o.tp.col + ";--tint:" + o.tp.tint, "data-topic": o.tp.id},
+      h("b", null, o.tp.name), h("div", {class: "bar"}, h("i", {style: "width:" + p + "%"})), h("span", {class: "num"}, fmt(o.s) + "/" + o.n),
+      p < 80 ? h("div", {class: "acts"}, h("button", {type: "button", onclick: () => showLearn(o.tp)}, "📖 Learn"), h("button", {type: "button", onclick: () => startRound("practice", o.tp)}, "✏️ Practise")) : null);
+  })));
+  /* by skill */
+  if (sks.length > 1) put(R, h("h3", null, "By skill"), h("div", {class: "rrows"}, sks.map(o => {
+    const p = Math.round(o.s / o.n * 100);
+    return h("div", {class: "rrow" + (p < 80 ? " weak" : ""), "data-skill": o.k}, h("span", null, h("b", null, SKN[o.k]), h("small", null, SKD[o.k])), h("div", {class: "bar"}, h("i", {style: "width:" + p + "%"})), h("span", {class: "num"}, p + "%"));
+  })));
+  /* mix-ups */
+  if (pairs.length) {
+    const gs = [...new Set(pairs.map(([a, b]) => tipFor(BY_ID[a], BY_ID[b])).filter(Boolean))].slice(0, 5);
+    put(R, h("h3", null, "Mixed up"), h("div", {class: "rrows"}, pairs.map(([a, b]) => {
+      const x = BY_ID[a], y = BY_ID[b], g = tipFor(x, y);
+      return h("div", {class: "mixpair"}, h("b", null, x.t + " ↔ " + y.t), g ? h("p", {class: "tip"}, "💡 " + g.tip) : h("p", null, h("b", null, x.t), ": " + x.d, h("br"), h("b", null, y.t), ": " + y.d));
+    })), h("div", {class: "btn-row"}, h("button", {class: "btn", type: "button", "data-drill": "", onclick: () => startMix(gs.length ? gs : null)}, "🔀 Drill these mix-ups")));
+  }
+  /* the terms to train */
+  put(R, uniq.length ? h("div", null, h("h3", null, "Terms to train"), h("ul", {class: "res-list"}, wrong.map(a => h("li", {class: a.score > 0 ? "mid" : "no"}, h("b", null, a.q.t.t), ": ", h("span", {html: markKeys(a.q.t)}), h("small", {class: "muted"}, " · asked: " + KIND[a.q.type]))))) : h("p", null, "No mistakes. Brilliant!"));
+  /* for the parent, in Arabic */
+  const ar = (tps.length > 1 ? (weakT.length ? "ركّز على: " + weakT.slice(0, 3).map(o => o.tp.ar).join("، ") + "." : "كل الموضوعات 80% أو أكثر.") : "") +
+    (weakS ? " المهارة الأضعف: " + SKA[weakS.k] + "." : "") + (pairs.length ? " خلط بين " + arCount(pairs.length, "زوج واحد", "زوجين", "أزواج", "زوجًا") + " من المصطلحات المتشابهة." : "") +
+    (uniq.length ? " " + arCount(uniq.length, "مصطلح واحد دخل", "مصطلحان دخلا", "مصطلحات دخلت", "مصطلحًا دخلت") + " قائمة التركيز، وترجع له في الإعادة بشكل مختلف." : " ما فيه أخطاء.");
+  R.append(h("p", {class: "ar ar-sum", lang: "ar"}, "الملخّص: " + ar.trim()));
+  return {el: R, uniq};
 }
 function finish() {
   clearTimeout(timerId); hush();
@@ -623,36 +950,45 @@ function finish() {
   if (z.mode === "test" && z.tp) {
     if (pct > (S.best[z.tp.id] || 0)) S.best[z.tp.id] = pct;
     if (pct >= PASS * 100 && !S.mastered[z.tp.id]) { S.mastered[z.tp.id] = 1; note = "Topic test passed: " + z.tp.name + " ✓"; }
-    else if (pct < PASS * 100) note = "80% passes the topic test. Practise the red ones, then try again.";
+    else if (pct < PASS * 100) note = "80% passes the topic test. Train the terms below, then try again: it will ask different questions.";
   }
   if (z.mode === "final") {
     if (pct > (S.best.final || 0)) S.best.final = pct;
     if (pct >= PASS * 100 && !S.mastered.final) { S.mastered.final = 1; note = "Grand Final test passed! 🏆"; }
-    else if (pct < PASS * 100) note = "80% passes. Look at the topics of the red ones.";
+    else if (pct < PASS * 100) note = "80% passes. Follow the report below.";
   }
   if (z.mode === "whizz" && right > (S.best.whizz || 0)) S.best.whizz = right;
   if (z.mode === "rapid" && right > (S.best.rapid || 0)) S.best.rapid = right;
+  const prev = z.scope && S.hx[z.scope] ? S.hx[z.scope].pct : undefined;
+  if (z.scope) logRun(z, pct);
+  /* the focus list: a wrong term needs one right answer to leave it, or two when he could not type or define it */
+  z.answers.forEach(a => { if (a.score < 1) { const id = a.q.t.id, need = SKILL[a.q.type] === "rec" || a.score > 0 ? 1 : 2; S.focus[id] = Math.max(S.focus[id] || 0, need); } });
+  dayDone(z.mode);
   save();
   const R = openRun(z.name.replace(/^\S+\s/, "") + ": done", "");
-  const wrong = z.answers.filter(a => a.score < 1);
+  const rep = report(z, pct, prev), nF = Object.keys(S.focus).length;
+  const again = () => z.mode === "whizz" ? startWhizz() : z.mode === "rapid" ? startRapid() : z.mode === "final" ? startFinal() : z.mode === "check" ? startCheck() : z.mode === "mix" ? startMix(z.groups && z.groups.length === 1 ? z.groups : null) : z.mode === "focus" ? startFocus() : z.tp ? startRound(z.mode, z.tp) : startSession();
   R.append(h("div", {style: "display:flex;align-items:center;gap:16px;flex-wrap:wrap"}, h("span", {class: "score-big num"}, z.mode === "whizz" || z.mode === "rapid" ? right + "/" + n : pct + "%"),
       h("div", null, h("b", {style: "font-size:19px"}, pct >= 90 ? "Whizz level! 🌟" : pct >= 80 ? "Great work! 💪" : pct >= 60 ? "Good effort: keep going." : "Every try helps you learn."), h("div", {class: "muted"}, right + " right out of " + n + (note ? " · " + note : "")))),
-    wrong.length ? h("div", null, h("p", {style: "font-weight:800;margin-bottom:6px"}, "Learn these again:"), h("ul", {class: "res-list"}, wrong.map(a => h("li", {class: a.score > 0 ? "mid" : "no"}, h("b", null, a.q.t.t), ": ", h("span", {html: markKeys(a.q.t)}))))) : h("p", null, "No mistakes. Brilliant!"),
+    rep.el,
     h("div", {class: "btn-row"},
-      h("button", {class: "btn btn-main", type: "button", onclick: () => z.mode === "whizz" ? startWhizz() : z.mode === "rapid" ? startRapid() : z.mode === "final" ? startFinal() : z.tp ? startRound(z.mode, z.tp) : startSession()}, "↺ Again"),
+      rep.uniq.length ? h("button", {class: "btn btn-go", type: "button", "data-train": "", onclick: () => startFocus(rep.uniq)}, "🎯 Train these now") : null,
+      z.mode === "focus" && !nF ? null : h("button", {class: rep.uniq.length ? "btn" : "btn btn-main", type: "button", "data-again": "", onclick: again}, z.scope ? "↺ New questions" : "↺ Again"),
       h("button", {class: "btn", type: "button", onclick: closeRun}, "Back to the plan")));
-  paintHero(); paintTopics(); paintList();
+  paintHero(); paintTopics(); paintMix(); paintList();
 }
 
 /* ---------- wiring ---------- */
 /* progress from another device: show it here at once, unless a round is running (then sync.js shows its banner) */
 window.addEventListener("monmon-sync", e => {
   if (!RUN.hidden) return;
-  try { const raw = localStorage.getItem(KEY); if (raw) { S = Object.assign(fresh(), JSON.parse(raw)); ["xq", "t", "mastered", "best"].forEach(k => { if (!S[k] || typeof S[k] !== "object") S[k] = {}; }); paintAll(); e.preventDefault(); } } catch (err) {}
+  try { const raw = localStorage.getItem(KEY); if (raw) { S = Object.assign(fresh(), JSON.parse(raw)); tidy(); paintAll(); e.preventDefault(); } } catch (err) {}
 });
 document.querySelector('[data-act="whizz"]').addEventListener("click", startWhizz);
 document.querySelector('[data-act="rapid"]').addEventListener("click", startRapid);
 document.querySelector('[data-act="final"]').addEventListener("click", startFinal);
+document.querySelector('[data-act="check"]').addEventListener("click", startCheck);
+document.querySelector('[data-act="mix"]').addEventListener("click", () => startMix());
 $("#search").addEventListener("input", paintList);
 const sb = $("#soundBtn");
 const paintSound = () => { sb.setAttribute("aria-pressed", S.sound ? "true" : "false"); sb.textContent = S.sound ? "🔊" : "🔈"; };
