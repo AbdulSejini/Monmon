@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مراجعة لغتي: الاختبار النهائي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%23FFE8C2%22 stroke=%22%2314163A%22 stroke-width=%225%22/%3E%3Cpath d=%22M44 18v20a8 8 0 0 1-16 0M20 30h6%22 fill=%22none%22 stroke=%22%23F39200%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2236%22 cy=%2213%22 r=%224%22 fill=%22%2314163A%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --ink:#14163A; --ink-2:#4A4D78; --ink-3:#8A8DB0;
+  --paper:#FFFFFF; --page:#E4F2FF; --dot:rgba(20,22,58,.07);
+  --sun:#FFD23F; --sun-2:#FFF3C4;
+  --good:#12A15E; --good-bg:#DCF7E9;
+  --bad:#E23D45; --bad-bg:#FFE1E2;
+  --col:#F39200; --tint:#FFE8C2;
+  --shadow:4px 4px 0 var(--ink); --shadow-sm:3px 3px 0 var(--ink);
+  --r:14px; --r-sm:10px;
+  --font:"Tajawal","Segoe UI","Geeza Pro",Tahoma,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--page);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.7px);background-size:18px 18px;color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.3;font-weight:800;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0}
+:focus-visible{outline:3px solid #2F7DE1;outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow)}
+.u-a1{--col:#9A4FE0;--tint:#EEE0FF} .u-a2{--col:#2F7DE1;--tint:#DCEBFF} .u-a3{--col:#0E8C9E;--tint:#D3F2F6} .u-a4{--col:#B8559A;--tint:#F6E0F0} .u-a5{--col:#119C77;--tint:#D2F4E8}
+.u-a6{--col:#F39200;--tint:#FFE8C2} .u-a7{--col:#E23F66;--tint:#FFDDE6} .u-a8{--col:#1E7A46;--tint:#D9F0E2} .u-mock{--col:#E23D45;--tint:#FFE1E2}
+
+.topbar{background:var(--paper);border-bottom:3px solid var(--ink)}
+.topbar-in{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-size:26px;font-weight:800;color:#FFB24D;-webkit-text-stroke:1.2px var(--ink);text-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg);white-space:nowrap;line-height:1.2}
+.chip{font-size:13px;font-weight:800;background:var(--ink);color:#fff;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.xp{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--sun-2);border:2px solid var(--ink);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.spacer{flex:1}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px;background:var(--sun-2);box-shadow:2px 2px 0 var(--ink);text-decoration:none;padding:0}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 16px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);font-weight:800;text-decoration:none;box-shadow:var(--shadow-sm);text-align:center}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn.go{background:var(--sun)}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.sm{min-height:40px;padding:5px 12px;font-size:15px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.hero{margin-top:20px;padding:18px;display:grid;gap:12px;border-inline-start:12px solid var(--col)}
+.hero h1{font-size:clamp(26px,5.6vw,38px)}
+.hero .sub{color:var(--ink-2);font-weight:700}
+.badge{font-size:13px;font-weight:800;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--sun-2);white-space:nowrap}
+.badge.hot{background:var(--bad);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border:2px solid var(--ink);border-radius:var(--r-sm);padding:8px;background:var(--page);text-align:center;display:grid}
+.stat b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:13px;font-weight:700;color:var(--ink-2)}
+.sec{margin-top:30px}
+.sec-head{margin-bottom:12px;display:grid;gap:2px}
+.sec-head h2{font-size:27px}
+.sec-head p{color:var(--ink-2);font-size:15px}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mode{padding:14px;display:grid;gap:6px;text-align:start;border:3px solid var(--ink);border-radius:var(--r);background:var(--paper);box-shadow:var(--shadow-sm);border-inline-start:10px solid var(--col)}
+.mode b{font-size:19px}
+.mode span{font-size:14px;color:var(--ink-2);font-weight:600}
+.mode.mock{grid-column:1 / -1;background:var(--sun-2)}
+
+/* lessons */
+.lessons{display:grid;gap:12px}
+.lesson{padding:14px 16px;border-inline-start:10px solid var(--col);display:grid;gap:8px;scroll-margin-top:12px}
+.lesson h3{font-size:21px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.lesson h3 small{font-size:13px;font-weight:700;color:var(--ink-2)}
+.lesson ul{padding-inline-start:20px;display:grid;gap:5px}
+.lesson li{font-size:16px}
+.def{border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--tint);padding:8px 12px;font-weight:700}
+.rules{width:100%;border-collapse:collapse;font-size:15.5px}
+.rules th,.rules td{border:2px solid var(--ink);padding:6px 8px;text-align:start;vertical-align:top}
+.rules th{background:var(--tint)}
+.big-ex{font-size:20px;font-weight:800;text-align:center;border:2px dashed var(--ink);border-radius:var(--r-sm);padding:8px;background:#fff}
+.big-ex b{color:var(--col)}
+.passage{border-inline-start:5px solid var(--col);background:var(--tint);border-radius:8px 0 0 8px;padding:10px 14px;font-size:21px;font-weight:700;line-height:2}
+
+/* practice */
+.run{margin-top:20px;padding:16px;display:grid;gap:14px;border-inline-start:10px solid var(--col)}
+.run-top{display:flex;align-items:center;gap:10px}
+.run-top b{font-size:18px}
+.counter{margin-inline-start:auto;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.progress{height:12px;border:2px solid var(--ink);border-radius:999px;background:var(--page);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--col);transition:width .3s}
+.q-part{font-size:14px;font-weight:800;color:var(--col)}
+.q-text{font-size:21px;font-weight:700;line-height:1.8}
+.q-text .w{color:var(--col);font-size:24px}
+.q-text small{display:block;font-size:15px;color:var(--ink-2);font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:var(--shadow-sm);font-weight:700;text-align:start;font-size:19px}
+.opt .k{display:grid;place-items:center;width:30px;height:30px;flex:none;border:2px solid var(--ink);border-radius:8px;background:var(--tint);font-weight:800}
+.opt.right{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf .opt{justify-content:center;font-size:22px;min-height:64px}
+.typein input{width:100%;min-height:52px;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;font-size:21px;font-weight:700;background:#fff}
+.fb{border:3px solid var(--ink);border-radius:var(--r-sm);padding:10px 14px;display:grid;gap:6px}
+.fb.ok{background:var(--good-bg)}
+.fb.no{background:var(--bad-bg)}
+.fb .burst{font-size:20px;font-weight:800}
+.fb .why{font-size:16px}
+.peek{border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--paper);padding:4px 12px}
+.peek summary{font-weight:800;color:#1F5FB8;cursor:pointer;min-height:40px;padding-block:6px}
+.peek-in{display:grid;gap:8px;padding:2px 0 10px;font-size:15px}
+.peek-in ul{padding-inline-start:20px;display:grid;gap:4px}
+.peek-in .rules{font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.result{margin-top:20px;padding:18px;display:grid;gap:12px;text-align:center}
+.result .big{font-size:44px;font-weight:800;line-height:1.2}
+.result .big small{font-size:20px;color:var(--ink-2)}
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.parts .stat{border-inline-start:6px solid var(--col)}
+.miss-list{display:grid;gap:10px;margin-top:12px}
+.miss{padding:10px 14px;display:grid;gap:4px;text-align:start}
+.miss .q{font-weight:700}
+.miss .a{font-size:15px;color:var(--ink-2);font-weight:700}
+.miss a{font-weight:800;color:#1F5FB8}
+
+/* this page: link tiles, the passage, the إعراب cards */
+.tbl{overflow-x:auto}
+.lesson.tile{background:var(--tint)}
+.lesson.tile p{font-size:16px}
+.ptext-box{border:2px solid var(--ink);border-radius:var(--r-sm);background:#fff;padding:10px 12px}
+.ptext-in{display:grid;gap:8px}
+.ptext-in h4{margin:0;font-size:19px;font-weight:800;color:var(--col)}
+.gloss{font-size:14.5px;color:var(--ink-2);font-weight:600}
+.run .ptext summary{color:var(--col)}
+.run .ptext .passage{font-size:19px}
+.erab{display:grid;gap:10px}
+.erab-it{border-inline-start:8px solid var(--col)}
+.erab-it summary{font-size:19px;color:var(--ink)}
+.erab-it th{white-space:nowrap;width:1%}
+.tip{font-size:14px;color:var(--ink-2)}
+.foot{margin-top:28px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:620px){.modes{grid-template-columns:1fr}.parts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.chip{display:none}.q-text{font-size:19px}.stat b{font-size:21px}.passage{font-size:19px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* print: the rules, then the passage and a practice test with an answer key */
+.print-sheet{display:none}
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important}
+  body{background-image:none!important;color:#000;font-size:9.6pt;line-height:1.5}
+  .topbar,main{display:none!important}
+  .print-sheet{display:block}
+  .ps-head{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;border-bottom:1.5pt solid #000;padding-bottom:3pt;margin-bottom:5pt}
+  .ps-head h1{font-size:15pt}
+  .ps-head p{font-size:9pt;font-weight:700}
+  .ps-cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:start}
+  .ps-l{break-inside:avoid;margin-bottom:5pt}
+  .ps-l h3{font-size:10.5pt;border-bottom:.75pt solid #999;margin-bottom:2pt}
+  .ps-l ul{padding-inline-start:12pt}
+  .ps-l li{margin-bottom:1pt}
+  .ps-l table{width:100%;border-collapse:collapse;font-size:9pt}
+  .ps-l td,.ps-l th{border:.75pt solid #999;padding:2pt 4pt;text-align:start}
+  .ps-page2{break-before:page}
+  .ps-q{margin-bottom:7pt}
+  .ps-q h2{font-size:11pt;margin-bottom:3pt}
+  .ps-q ol{padding-inline-start:16pt}
+  .ps-q li{margin-bottom:4pt}
+  .ps-line{border-bottom:.75pt solid #000;height:20pt}
+  .ps-key{border-top:1pt solid #000;margin-top:6pt;padding-top:3pt;font-size:8.5pt}
+  .ps-key h3{font-size:10pt}
+  .ps-passage p{font-size:10.5pt;line-height:1.8;border:.75pt solid #999;padding:4pt 6pt}
+  .ps-two{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm}
+  .ps-tbl{width:100%;border-collapse:collapse;font-size:9.6pt}
+  .ps-tbl td,.ps-tbl th{border:.75pt solid #000;padding:2pt 6pt;height:16pt;text-align:start}
+  .ps-tight{font-size:9pt;line-height:1.42}
+  .ps-tight .ps-l{margin-bottom:3pt}
+  .ps-erab-w h3{font-size:10.5pt;border-bottom:.75pt solid #999;margin-bottom:3pt}
+  .ps-erab{display:grid;grid-template-columns:1fr 1fr;gap:4pt 6mm}
+  .ps-e{break-inside:avoid}
+  .ps-e table{width:100%;border-collapse:collapse;font-size:8.4pt;line-height:1.35;margin-top:1pt}
+  .ps-e td,.ps-e th{border:.75pt solid #999;padding:1pt 4pt;text-align:start;vertical-align:top}
+  .ps-e th{white-space:nowrap;width:1%}
+}
+</style>
+</head>
+<body>
+<script src="../../assets/sync.js"></script>
+<script src="../../assets/answers.js"></script>
+<script src="../../assets/site-nav.js" data-root="../../"></script>
+<script src="../../assets/rewards.js" data-root="../../"></script>
+<script src="../../assets/arcade.js" data-root="../../"></script>
+<script src="../../assets/fx.js" data-sound="1" data-enter=".run"></script>
+<script src="../../assets/voice.js"></script>
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="logo">لغتي</span>
+    <span class="chip">الاختبار النهائي</span>
+    <span class="spacer"></span>
+    <span class="xp" title="نقاطك في هذه الصفحة">⭐ <b id="xpVal">0</b></span>
+    <button class="icon-btn" id="printBtn" type="button" aria-label="طباعة ورقة المراجعة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></button>
+    <a class="icon-btn" href="../../index.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<section class="print-sheet" id="printSheet" aria-hidden="true"></section>
+
+<script>
+"use strict";
+/* لغتي، الاختبار النهائي للفصل الأول (الاثنين 4 يناير 2027): the lessons of the outline that had no page yet (المدح والذم،
+   الإغراء والتحذير، إن وأخواتها، اسم الفاعل واسم المفعول، اسم الآلة) each summarised with a round of practice, and the unit-1
+   test drill (pp. 156–160) as a passage written for this page with comprehension and grammar questions from it. The final
+   hamza and كان وأخواتها are taught in arabic/quiz-2; here they are tiles that link there, and a few of their questions join
+   the 30-question practice test. The rules are the standard ones of Arabic grammar and spelling; the passage, the questions
+   and the إعراب are written for this page. Progress is saved in arabic-g6-finals-t1-v1 (synced, xp counts towards the
+   rewards, mastered parts open the arcade). review/finals-t1 links each lesson here (#l-a1 … #l-a8). */
+const KEY = "arabic-g6-finals-t1-v1", TZ = "Asia/Riyadh", EXAM_DAY = "2027-01-04";
+
+/* ---------- THE LESSONS ---------- */
+const LESSONS = [
+  {id:"a1", t:"الأسلوب اللغوي: المدح والذم", sh:"المدح والذم", pg:"48–50",
+   def:"أسلوب <b>المدح</b> للثناء على شخص أو شيء، ويكون بـ«نِعْمَ» و«حبّذا». وأسلوب <b>الذم</b> لتقبيح شخص أو شيء، ويكون بـ«بِئْسَ» و«لا حبّذا».",
+   ex:"<b>نِعْمَ</b> الخُلُقُ <b>الصدقُ</b> · <b>بِئْسَ</b> الخُلُقُ <b>الكذبُ</b>",
+   table:[["أركان الأسلوب", "المدح", "الذم"],
+     ["الفعل", "نِعْمَ · حبّذا", "بِئْسَ · لا حبّذا"],
+     ["الفاعل (بعد نِعْمَ وبِئْسَ)", "نِعْمَ <b>الخُلُقُ</b> الصدقُ", "بِئْسَ <b>الخُلُقُ</b> الكذبُ"],
+     ["المخصوص (المقصود بالمدح أو الذم)", "نِعْمَ الخُلُقُ <b>الصدقُ</b> · حبّذا <b>الوفاءُ</b>", "بِئْسَ الخُلُقُ <b>الكذبُ</b> · لا حبّذا <b>الغدرُ</b>"]],
+   pts:["<b>نِعْمَ وبِئْسَ</b> فعلان ماضيان جامدان: لا يأتي منهما مضارع ولا أمر.",
+     "<b>الفاعل</b> بعد نِعْمَ وبِئْسَ اسم مرفوع فيه «ال» (نِعْمَ <b>الصديقُ</b> الكتابُ)، أو مضاف إلى اسم فيه «ال» (نِعْمَ <b>خُلُقُ</b> المسلمِ الأمانةُ).",
+     "<b>المخصوص بالمدح أو الذم</b> اسم مرفوع يأتي بعد الفاعل، وهو المقصود بالمدح أو الذم: نِعْمَ الرياضةُ <b>السباحةُ</b>.",
+     "<b>حبّذا</b> = حبَّ + ذا، و<b>لا حبّذا</b> للذم، ويأتي المخصوص بعدهما مباشرة: حبّذا <b>العملُ</b>، لا حبّذا <b>الكسلُ</b>.",
+     "<b>لتعرف المخصوص</b> اسأل: ما الذي مُدح أو ذُمّ؟ في «نِعْمَ القائدُ خالدٌ» الممدوح خالد، فهو المخصوص.",
+     "مع الفاعل المؤنث يجوز الوجهان: نِعْمَ الصفةُ الأمانةُ، ونِعْمَتِ الصفةُ الأمانةُ."]},
+  {id:"a2", t:"الأسلوب اللغوي: الإغراء والتحذير", sh:"الإغراء والتحذير", pg:"51–52",
+   def:"<b>الإغراء:</b> تنبيه المخاطَب إلى أمر محبوب ليفعله: الصدقَ الصدقَ. <b>التحذير:</b> تنبيه المخاطَب إلى أمر مكروه ليتجنّبه: إيّاكَ والكذبَ.",
+   ex:"<b>الأمانةَ</b> الأمانةَ (إغراء) · <b>إيّاكَ</b> والغشَّ (تحذير)",
+   table:[["", "الإغراء", "التحذير"],
+     ["الغرض", "الحث على أمر محبوب", "التنبيه من أمر مكروه"],
+     ["صوره", "اسم مفرد: الصبرَ<br>اسم مكرر: الصبرَ الصبرَ<br>اسم معطوف عليه اسم: الصبرَ والأمانةَ", "اسم مفرد: النارَ<br>اسم مكرر: النارَ النارَ<br>«إيّاكَ» + و + الاسم: إيّاكَ والكذبَ"],
+     ["الاسم بعده", "منصوب بفعل محذوف تقديره «الزمْ»", "منصوب بفعل محذوف تقديره «احذرْ»"]],
+   pts:["<b>المغرى به</b> و<b>المحذَّر منه</b> يأتيان منصوبَين دائمًا: الصدقَ، النارَ، الكذبَ.",
+     "<b>«إيّاكَ»</b> للمخاطَب، وتتغيّر حسب من نحذّره: إيّاكَ (للمذكر)، إيّاكِ (للمؤنث)، إيّاكما (للمثنى)، إيّاكم (لجمع الذكور)، إيّاكنّ (لجمع الإناث).",
+     "<b>للتمييز:</b> إذا كان الأمر حسنًا نلزمه فهو إغراء (الصلاةَ الصلاةَ)، وإذا كان سيئًا أو خطرًا نبتعد عنه فهو تحذير (الأسدَ الأسدَ).",
+     "<b>انتبه:</b> «الأسدَ الأسدَ» و«الصدقَ الصدقَ» لهما الصورة نفسها، والمعنى هو الذي يحدّد النوع."]},
+  {id:"a3", t:"الهمزة المتطرفة", sh:"الهمزة المتطرفة", pg:"78–83", review:true,
+   def:"تُكتب الهمزة المتطرفة (في آخر الكلمة) حسب حركة الحرف الذي قبلها فقط.",
+   table:[["الحرف الذي قبلها", "تُكتب على", "أمثلة"],
+     ["مفتوح", "الألف (أ)", "بَدَأَ، قَرَأَ، مَلْجَأ"], ["مضموم", "الواو (ؤ)", "التَّباطُؤ، لُؤْلُؤ، جَرُؤَ"],
+     ["مكسور", "الياء (ئ)", "شاطِئ، قارِئ، يُبْطِئ"], ["ساكن (ومنه حروف المد)", "السطر (ء)", "شَيْء، جُزْء، سَماء، هُدوء"]]},
+  {id:"a4", t:"الأفعال الناسخة (كان وأخواتها)", sh:"كان وأخواتها", pg:"85–90", review:true,
+   def:"كان وأخواتها أفعال تدخل على الجملة الاسمية، فترفع المبتدأ ويُسمّى اسمَها، وتنصب الخبر ويُسمّى خبرَها.",
+   ex:"الجوُّ جميلٌ ← <b>كانَ</b> الجوُّ <b>جميلًا</b>",
+   pts:["أخواتها: أصبح، أضحى، أمسى، ظلّ، بات، صار، ليس، ما زال، ما دام.", "مع الاسم المؤنث تتصل بالفعل تاء التأنيث: كانت السماءُ صافيةً."]},
+  {id:"a5", t:"الحروف الناسخة (إنّ وأخواتها)", sh:"إنّ وأخواتها", pg:"91–98",
+   def:"إنّ وأخواتها حروف تدخل على الجملة الاسمية، فتنصب المبتدأ ويُسمّى اسمَها، وترفع الخبر ويُسمّى خبرَها.",
+   ex:"العلمُ نورٌ ← <b>إنّ</b> العلمَ <b>نورٌ</b>",
+   table:[["الحرف", "معناه", "مثال"],
+     ["إنّ", "التوكيد", "إنّ الصدقَ منجاةٌ"], ["أنّ", "التوكيد", "علمتُ أنّ الامتحانَ قريبٌ"], ["كأنّ", "التشبيه", "كأنّ القمرَ مصباحٌ"],
+     ["لكنّ", "الاستدراك", "الجوُّ حارٌّ لكنّ النسيمَ عليلٌ"], ["ليت", "التمني (لأمر بعيد أو مستحيل)", "ليت الشبابَ يعودُ"], ["لعلّ", "الترجي (لأمر ممكن)", "لعلّ المطرَ نازلٌ"]],
+   pts:["<b>علامات نصب اسمها:</b> الفتحة في المفرد وجمع التكسير (إنّ الأبطالَ شجعانٌ)، والياء في المثنى وجمع المذكر السالم (إنّ اللاعبَيْنِ ماهرانِ، إنّ المعلمينَ مخلصونَ)، والكسرة في جمع المؤنث السالم (إنّ الطالباتِ مجتهداتٌ).",
+     "<b>أنواع الخبر:</b> مفرد (إنّ الجوَّ <b>جميلٌ</b>)، أو جملة فعلية (إنّ الطالبَ <b>يجتهدُ</b>)، أو جملة اسمية (إنّ الشجرةَ <b>ثمارُها ناضجةٌ</b>)، أو شبه جملة (إنّ الكتابَ <b>على المكتبِ</b>).",
+     "<b>قد يكون اسمها ضميرًا متصلًا:</b> إنّكَ مجتهدٌ، لعلّكم ناجحونَ، كأنّه بطلٌ.",
+     "<b>قارن:</b> كان ترفع الاسم وتنصب الخبر (كان الجوُّ جميلًا)، وإنّ عكسها: تنصب الاسم وترفع الخبر (إنّ الجوَّ جميلٌ)."]},
+  {id:"a6", t:"المشتقات: اسم الفاعل واسم المفعول من الفعل الثلاثي", sh:"اسم الفاعل والمفعول", pg:"99–104",
+   def:"<b>اسم الفاعل:</b> اسم مشتق يدل على من قام بالفعل، ويُصاغ من الفعل الثلاثي على وزن <b>فاعِل</b>. <b>اسم المفعول:</b> اسم مشتق يدل على من وقع عليه الفعل، ويُصاغ من الفعل الثلاثي على وزن <b>مَفْعول</b>.",
+   ex:"كَتَبَ ← <b>كاتِب</b> (الذي يكتب) · <b>مَكْتوب</b> (الذي كُتب)",
+   table:[["الفعل", "اسم الفاعل (فاعِل)", "اسم المفعول (مَفْعول)"],
+     ["شَكَرَ", "شاكِر", "مَشْكور"], ["فَهِمَ", "فاهِم", "مَفْهوم"], ["حَفِظَ", "حافِظ", "مَحْفوظ"], ["صَنَعَ", "صانِع", "مَصْنوع"],
+     ["قَرَأَ", "قارِئ", "مَقْروء"], ["قالَ", "قائِل", "مَقول"], ["باعَ", "بائِع", "مَبيع"]],
+   pts:["<b>اسم الفاعل</b> يدل على الفاعل: «الكاتبُ» هو الذي يكتب. و<b>اسم المفعول</b> يدل على ما وقع عليه الفعل: «الدرسُ المكتوبُ» هو الذي كُتب.",
+     "<b>الفعل الذي وسطه ألف</b> (قالَ، باعَ، صامَ): تُقلب الألف همزة في اسم الفاعل (قائل، بائع، صائم)، واسم المفعول منه قصير: مَقول، مَبيع، مَصون.",
+     "<b>الفعل الذي آخره ألف</b> (دعا، رمى): اسم الفاعل داعٍ (الداعي)، رامٍ (الرامي)، واسم المفعول مَدْعُوّ، مَرْمِيّ.",
+     "<b>لتمييزهما في الجملة</b> اسأل: هل هو الذي فعل؟ فهو اسم فاعل: «الطالبُ <b>الناجحُ</b> سعيدٌ». هل هو الذي وقع عليه الفعل؟ فهو اسم مفعول: «الدرسُ <b>المفهومُ</b> سهلٌ».",
+     "تتصل بهما تاء التأنيث: كاتِبة، مَكْتوبة."]},
+  {id:"a7", t:"المشتقات: اسم الآلة", sh:"اسم الآلة", pg:"105–108",
+   def:"اسم الآلة اسم مشتق من الفعل الثلاثي (المتعدي غالبًا)، يدل على الأداة التي يتم بها الفعل.",
+   ex:"فَتَحَ ← <b>مِفْتاح</b> (الأداة التي نفتح بها)",
+   table:[["الوزن", "أمثلة"],
+     ["مِفْعَل", "مِبْرَد، مِشْرَط، مِقَصّ، مِثْقَب، مِغْزَل"], ["مِفْعال", "مِفْتاح، مِنْشار، مِحْراث، مِنْظار، مِسْمار"],
+     ["مِفْعَلة", "مِكْنَسة، مِلْعَقة، مِطْرَقة، مِسْطَرة، مِغْرَفة"], ["فَعّالة", "ثَلّاجة، غَسّالة، سَيّارة، نَظّارة، جَرّافة"],
+     ["فاعِلة", "ساقِية، رافِعة، حاسِبة، ناقِلة"], ["فاعُول", "ساطُور، حاسُوب، ناقُوس"]],
+   pts:["<b>أشهر الأوزان أربعة:</b> مِفْعَل، مِفْعال، مِفْعَلة، فَعّالة. وأقرّ مجمع اللغة العربية وزنين آخرين: فاعِلة، فاعُول.",
+     "<b>انتبه للميم المكسورة:</b> مِفْتاح، مِكْنَسة. أما «مَكْتَب» و«مَلْعَب» بفتح الميم فهما اسما مكان، لا اسما آلة.",
+     "<b>أسماء آلة جامدة</b> ليست مشتقة من فعل: سِكّين، فَأْس، قَلَم، سَيْف، إِبْرة.",
+     "<b>لتصوغ اسم الآلة</b> ضع حروف الفعل الثلاثة في الوزن: نَشَرَ ← مِنْشار، كَنَسَ ← مِكْنَسة، غَسَلَ ← غَسّالة."]},
+  {id:"a8", t:"تدريبات: اختبار الوحدة الأولى (قدوات ومثل عليا)", sh:"نص الوحدة", pg:"156–160",
+   def:"اختبار الوحدة يجمع القراءة والفهم مع قواعد الوحدة. اقرأ النص (مكتوب لهذه الصفحة) مرتين، ثم أجب، وارجع للنص لتجد الإجابة.",
+   pts:["<b>في النص من قواعد الوحدة:</b> كان وأخواتها، إنّ وأخواتها، المدح والذم، الإغراء والتحذير، اسم الفاعل واسم المفعول، اسم الآلة، الهمزة المتطرفة، وحذف ألف «ابن».",
+     "<b>أسئلة النص نوعان:</b> فهم (ماذا قال النص؟ ولماذا؟) وقواعد (استخرج من النص…)."]}
+];
+const LESSON = Object.fromEntries(LESSONS.map(l => [l.id, l]));
+/* the passage of the unit drill, written for this page */
+const PASSAGE = {title:"قدوتي: العالِمُ الصبور",
+  t:"نشأَ في البصرةِ عالِمٌ زاهدٌ اسمُهُ الخليلُ بنُ أحمدَ الفراهيديُّ. كان بيتُهُ صغيرًا، لكنّ علمَهُ كان واسعًا، فقصدَهُ طلابُ العلمِ من كلِّ مكانٍ. ويُروى أنّه مرَّ يومًا بسوقِ الصفّارينَ، فسمعَ دقّاتِ المِطرقةِ على النحاسِ، فخطرَ له أنّ للشعرِ أنغامًا يمكنُ أن تُوزَنَ، فوضعَ علمَ العروضِ، فصارَ العروضُ ميزانًا يُعرَفُ به الشعرُ الصحيحُ من المكسورِ. إنّ العلمَ كنزٌ لا يفنى، فنِعْمَ القدوةُ العالِمُ الصبورُ، وبِئْسَ الطبعُ الكسلُ. فيا طالبَ العلمِ: الصبرَ الصبرَ، وإيّاكَ واليأسَ، لعلَّ النجاحَ قريبٌ.",
+  gloss:[["قصدَهُ", "ذهب إليه"], ["الصفّارون", "صُنّاع الأواني من النحاس"], ["العروض", "علم يُعرف به وزن الشعر"]]};
+/* order of the lessons on the page and in the outline */
+const ORDER = ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8"];
+const PRACTICE = ["a1", "a2", "a5", "a6", "a7", "a8"];
+
+/* ---------- THE QUESTION BANKS ---------- */
+/* multiple choice: o[0] is right; w says why. In a8, k is c (understanding the passage) or g (grammar from it). */
+const MC = [
+  {l:"a1", q:"الأسلوب في «نِعْمَ الصديقُ الكتابُ»:", o:["مدح", "ذم", "تحذير"], w:"«نِعْمَ» فعل للمدح."},
+  {l:"a1", q:"الأسلوب في «بِئْسَ العادةُ الكذبُ»:", o:["ذم", "مدح", "إغراء"], w:"«بِئْسَ» فعل للذم."},
+  {l:"a1", q:"المخصوص بالمدح في «نِعْمَ الخُلُقُ الأمانةُ»:", o:["الأمانةُ", "الخُلُقُ", "نِعْمَ"], w:"المخصوص هو المقصود بالمدح، ويأتي بعد الفاعل: الأمانة."},
+  {l:"a1", q:"الفاعل في «بِئْسَ الطبعُ البخلُ»:", o:["الطبعُ", "البخلُ", "بِئْسَ"], w:"الفاعل يأتي بعد «بِئْسَ» مباشرة: الطبعُ. والبخلُ هو المخصوص بالذم."},
+  {l:"a1", q:"«نِعْمَ» و«بِئْسَ» فعلان:", o:["ماضيان جامدان", "مضارعان", "أمران"], w:"لا يأتي منهما مضارع ولا أمر."},
+  {l:"a1", q:"أكمل بأسلوب ذم: «___ الطبعُ الكسلُ»", o:["بِئْسَ", "نِعْمَ", "حبّذا"], w:"الكسل طبع قبيح، فنذمّه بـ«بِئْسَ»."},
+  {l:"a1", q:"أكمل بأسلوب مدح: «___ الرياضةُ المشيُ»", o:["نِعْمَ", "بِئْسَ", "لا حبّذا"], w:"المشي رياضة مفيدة، فنمدحها بـ«نِعْمَ»."},
+  {l:"a1", q:"«حبّذا الوفاءُ» أسلوب:", o:["مدح", "ذم", "تحذير"], w:"«حبّذا» للمدح، و«لا حبّذا» للذم."},
+  {l:"a1", q:"المخصوص بالذم في «لا حبّذا الغدرُ»:", o:["الغدرُ", "لا", "حبّذا"], w:"المخصوص يأتي بعد «لا حبّذا» مباشرة."},
+  {l:"a1", q:"عكس «نِعْمَ الخُلُقُ الصدقُ» بأسلوب ذم:", o:["بِئْسَ الخُلُقُ الكذبُ", "نِعْمَ الخُلُقُ الكذبُ", "بِئْسَ الخُلُقُ الصدقُ"], w:"نذمّ الصفة القبيحة (الكذب) بـ«بِئْسَ»."},
+  {l:"a1", q:"الفاعل في «نِعْمَ خُلُقُ المسلمِ الأمانةُ»:", o:["خُلُقُ", "المسلمِ", "الأمانةُ"], w:"الفاعل «خُلُقُ» مضاف إلى اسم فيه «ال» (المسلم)، والأمانة هي المخصوص."},
+  {l:"a1", q:"حكم المخصوص بالمدح أو الذم:", o:["مرفوع", "منصوب", "مجرور"], w:"المخصوص اسم مرفوع: نِعْمَ الخُلُقُ الصدقُ."},
+  {l:"a1", q:"أي الجمل فيها أسلوب مدح؟", o:["نِعْمَ العملُ الإتقانُ", "بِئْسَ العملُ الغشُّ", "إيّاكَ والغشَّ"], w:"«نِعْمَ» للمدح. الثانية ذم، والثالثة تحذير."},
+  {l:"a1", q:"«حبّذا» مكوّنة من:", o:["حبَّ + ذا", "حبْ + إذا", "حبّة + ذا"], w:"حبّذا = الفعل حبَّ + اسم الإشارة ذا."},
+  {l:"a1", q:"أي الجمل فيها أسلوب ذم؟", o:["لا حبّذا التسرّعُ", "حبّذا الصبرُ", "نِعْمَ الرفيقُ الصبرُ"], w:"«لا حبّذا» للذم."},
+  {l:"a2", q:"«الصدقَ الصدقَ» أسلوب:", o:["إغراء", "تحذير", "مدح"], w:"الصدق أمر محبوب نحث عليه: إغراء."},
+  {l:"a2", q:"«إيّاكَ والكذبَ» أسلوب:", o:["تحذير", "إغراء", "ذم"], w:"نحذّر من الكذب، وهو أمر مكروه."},
+  {l:"a2", q:"«النارَ النارَ» أسلوب:", o:["تحذير", "إغراء", "مدح"], w:"النار خطر نحذّر منه."},
+  {l:"a2", q:"الإغراء هو:", o:["تنبيه المخاطَب إلى أمر محبوب ليفعله", "تنبيه المخاطَب إلى أمر مكروه ليتجنّبه", "الثناء على شخص بـ«نِعْمَ»"], w:"الإغراء حثّ على أمر محبوب."},
+  {l:"a2", q:"التحذير هو:", o:["تنبيه المخاطَب إلى أمر مكروه ليتجنّبه", "تنبيه المخاطَب إلى أمر محبوب ليفعله", "تقبيح شيء بـ«بِئْسَ»"], w:"التحذير تنبيه من أمر مكروه أو خطر."},
+  {l:"a2", q:"حكم الاسم في «الأمانةَ الأمانةَ»:", o:["منصوب", "مرفوع", "مجرور"], w:"المغرى به منصوب بفعل محذوف تقديره «الزمْ»."},
+  {l:"a2", q:"تقدير الفعل المحذوف في الإغراء:", o:["الزمْ", "احذرْ", "اتركْ"], w:"في الإغراء نقول للمخاطَب: الزمْ هذا الأمر."},
+  {l:"a2", q:"تقدير الفعل المحذوف في التحذير «الإهمالَ»:", o:["احذرْ", "الزمْ", "افعلْ"], w:"في التحذير نقول للمخاطَب: احذرْ هذا الأمر."},
+  {l:"a2", q:"نحذّر طالبةً من الإسراف فنقول:", o:["إيّاكِ والإسرافَ", "إيّاكَ والإسرافَ", "إيّاكم والإسرافَ"], w:"«إيّاكِ» بكسر الكاف للمؤنث."},
+  {l:"a2", q:"نحذّر مجموعة من الطلاب من الغش فنقول:", o:["إيّاكم والغشَّ", "إيّاكَ والغشَّ", "إيّاكما والغشَّ"], w:"«إيّاكم» لجمع الذكور."},
+  {l:"a2", q:"أكمل بأسلوب إغراء: «___ يا بنيّ»", o:["الصبرَ الصبرَ", "الكسلَ الكسلَ", "إيّاكَ والصبرَ"], w:"الصبر أمر محبوب، فنغري به."},
+  {l:"a2", q:"أي الجمل فيها تحذير؟", o:["إيّاكَ والتأخّرَ", "الاجتهادَ الاجتهادَ", "نِعْمَ الخُلُقُ الصبرُ"], w:"«إيّاكَ» مع أمر مكروه: تحذير."},
+  {l:"a2", q:"أي الجمل فيها إغراء؟", o:["الوفاءَ والإخلاصَ", "إيّاكَ والكذبَ", "بِئْسَ الخُلُقُ الكذبُ"], w:"الوفاء والإخلاص أمران محبوبان: إغراء."},
+  {l:"a2", q:"صورة الإغراء في «الصبرَ والأمانةَ»:", o:["اسم معطوف عليه اسم", "اسم مكرر", "«إيّاكَ» مع الاسم"], w:"«الصبرَ» عُطف عليه «الأمانةَ» بالواو."},
+  {l:"a2", q:"«الطريقَ الطريقَ» (لطفل يلعب في الشارع) أسلوب:", o:["تحذير", "إغراء", "مدح"], w:"نحذّره من خطر الطريق، فالمعنى هو الذي يحدّد النوع."},
+  {l:"a3", q:"اختر الكتابة الصحيحة: «شاطِـ…»", o:["شاطئ", "شاطأ", "شاطء"], w:"همزة متطرفة قبلها كسرة ← على الياء."},
+  {l:"a3", q:"اختر الكتابة الصحيحة: «التَّباطُـ…»", o:["التباطؤ", "التباطئ", "التباطء"], w:"قبلها ضمة ← على الواو."},
+  {l:"a3", q:"اختر الكتابة الصحيحة: «شَيْـ…»", o:["شيء", "شيئ", "شيأ"], w:"قبلها ساكن ← على السطر."},
+  {l:"a3", q:"الفعل «نَنْشَـ…ُ» يُكتب:", o:["ننشأ", "ننشئ", "ننشء"], w:"قبلها فتحة ← على الألف."},
+  {l:"a3", q:"تُكتب الهمزة المتطرفة حسب:", o:["حركة الحرف الذي قبلها", "حركتها هي", "أقوى الحركتين"], w:"المتطرفة تتبع حركة ما قبلها فقط."},
+  {l:"a3", q:"اختر الكتابة الصحيحة: «سَما…»", o:["سماء", "سمائ", "سماأ"], w:"قبلها ألف ساكنة ← على السطر."},
+  {l:"a4", q:"عند دخول «كان» على «الجوُّ جميلٌ» نقول:", o:["كان الجوُّ جميلًا", "كان الجوَّ جميلٌ", "كان الجوِّ جميلٍ"], w:"كان ترفع الاسم وتنصب الخبر."},
+  {l:"a4", q:"في «صار الماءُ ثلجًا» خبر «صار»:", o:["ثلجًا", "الماءُ", "صار"], w:"الخبر هو المنصوب."},
+  {l:"a4", q:"الفعل الناسخ الذي يفيد النفي:", o:["ليس", "صار", "ظلّ"], w:"ليس للنفي: ليس الكسلُ مفيدًا."},
+  {l:"a4", q:"اختر الصواب مع «كان» (المثنى):", o:["كان اللاعبانِ ماهرَيْنِ", "كان اللاعبانِ ماهرانِ", "كان اللاعبَيْنِ ماهرانِ"], w:"خبر كان المثنى منصوب بالياء."},
+  {l:"a4", q:"معنى «بات»:", o:["اتصاف الاسم بالخبر طوال الليل", "في الصباح", "التحوّل"], w:"بات: طوال الليل. أصبح: في الصباح. صار: التحوّل."},
+  {l:"a4", q:"الفعل المناسب: «___ الحديقةُ جميلةً» (في الصباح)", o:["أصبحت", "أصبح", "أمست"], w:"«أصبح» للصباح، ومع الاسم المؤنث تتصل به تاء التأنيث."},
+  {l:"a5", q:"عند دخول «إنّ» على «العلمُ نورٌ» نقول:", o:["إنّ العلمَ نورٌ", "إنّ العلمُ نورًا", "إنّ العلمَ نورًا"], w:"إنّ تنصب الاسم (العلمَ) وترفع الخبر (نورٌ)."},
+  {l:"a5", q:"اسم «إنّ» في «إنّ الصبرَ مفتاحُ الفرجِ»:", o:["الصبرَ", "مفتاحُ", "الفرجِ"], w:"الاسم هو المنصوب بعد الحرف الناسخ."},
+  {l:"a5", q:"خبر «لعلّ» في «لعلّ الفرجَ قريبٌ»:", o:["قريبٌ", "الفرجَ", "لعلّ"], w:"الخبر هو المرفوع."},
+  {l:"a5", q:"معنى «كأنّ»:", o:["التشبيه", "التمني", "الترجي"], w:"كأنّ للتشبيه: كأنّ القمرَ مصباحٌ."},
+  {l:"a5", q:"معنى «ليت» في «ليت الشبابَ يعودُ»:", o:["التمني", "الترجي", "التوكيد"], w:"ليت للتمني، وتكون غالبًا لأمر بعيد أو مستحيل."},
+  {l:"a5", q:"معنى «لعلّ» في «لعلّ المطرَ نازلٌ»:", o:["الترجي", "التمني", "التشبيه"], w:"لعلّ للترجي: نرجو أمرًا ممكنًا."},
+  {l:"a5", q:"معنى «لكنّ»:", o:["الاستدراك", "التشبيه", "التوكيد"], w:"لكنّ للاستدراك: الجوُّ حارٌّ لكنّ النسيمَ عليلٌ."},
+  {l:"a5", q:"اختر الصواب مع «إنّ» (المثنى):", o:["إنّ اللاعبَيْنِ ماهرانِ", "إنّ اللاعبانِ ماهرَيْنِ", "إنّ اللاعبَيْنِ ماهرَيْنِ"], w:"اسم إنّ المثنى منصوب بالياء، والخبر مرفوع بالألف."},
+  {l:"a5", q:"اختر الصواب مع «إنّ» (جمع المذكر السالم):", o:["إنّ المعلمينَ مخلصونَ", "إنّ المعلمونَ مخلصينَ", "إنّ المعلمينَ مخلصينَ"], w:"اسم إنّ جمع مذكر سالم منصوب بالياء، والخبر مرفوع بالواو."},
+  {l:"a5", q:"اختر الصواب مع «إنّ» (جمع المؤنث السالم):", o:["إنّ الطالباتِ مجتهداتٌ", "إنّ الطالباتُ مجتهداتٍ", "إنّ الطالباتَ مجتهداتٌ"], w:"جمع المؤنث السالم يُنصب بالكسرة: الطالباتِ."},
+  {l:"a5", q:"نوع الخبر في «إنّ الطالبَ يجتهدُ»:", o:["جملة فعلية", "مفرد", "شبه جملة"], w:"الخبر «يجتهدُ» فعل مع فاعله: جملة فعلية."},
+  {l:"a5", q:"نوع الخبر في «إنّ الكتابَ على المكتبِ»:", o:["شبه جملة", "مفرد", "جملة اسمية"], w:"«على المكتبِ» جار ومجرور: شبه جملة."},
+  {l:"a5", q:"نوع الخبر في «إنّ الشجرةَ ثمارُها ناضجةٌ»:", o:["جملة اسمية", "جملة فعلية", "مفرد"], w:"«ثمارُها ناضجةٌ» مبتدأ وخبر: جملة اسمية."},
+  {l:"a5", q:"اسم «إنّ» في «إنّكَ مجتهدٌ»:", o:["الكاف (ضمير متصل)", "مجتهدٌ", "إنّ"], w:"الكاف ضمير متصل مبني في محل نصب اسم إنّ."},
+  {l:"a5", q:"الفرق بين «كان» و«إنّ»:", o:["كان ترفع الاسم وتنصب الخبر، وإنّ تنصب الاسم وترفع الخبر", "كلاهما يرفع الاسم وينصب الخبر", "كلاهما ينصب الاسم ويرفع الخبر"], w:"إنّ عكس كان في العمل."},
+  {l:"a5", q:"الحرف المناسب للتشبيه: «___ الجنودَ أسودٌ»", o:["كأنّ", "لعلّ", "لكنّ"], w:"نشبّه الجنود بالأسود في الشجاعة: كأنّ."},
+  {l:"a6", q:"اسم الفاعل من «كَتَبَ»:", o:["كاتِب", "مَكْتوب", "كِتاب"], w:"اسم الفاعل من الثلاثي على وزن فاعِل."},
+  {l:"a6", q:"اسم المفعول من «شَكَرَ»:", o:["مَشْكور", "شاكِر", "شُكْر"], w:"اسم المفعول من الثلاثي على وزن مَفْعول."},
+  {l:"a6", q:"وزن اسم الفاعل من الفعل الثلاثي:", o:["فاعِل", "مَفْعول", "مِفْعال"], w:"كاتِب، شاكِر، حافِظ: فاعِل."},
+  {l:"a6", q:"وزن اسم المفعول من الفعل الثلاثي:", o:["مَفْعول", "فاعِل", "مِفْعَل"], w:"مَكْتوب، مَشْكور، مَحْفوظ: مَفْعول."},
+  {l:"a6", q:"اسم الفاعل يدل على:", o:["من قام بالفعل", "من وقع عليه الفعل", "الأداة التي يتم بها الفعل"], w:"الكاتب هو الذي يكتب."},
+  {l:"a6", q:"اسم المفعول يدل على:", o:["من وقع عليه الفعل", "من قام بالفعل", "زمان الفعل"], w:"المكتوب هو الذي كُتب."},
+  {l:"a6", q:"نوع «الناجحُ» في «الطالبُ الناجحُ سعيدٌ»:", o:["اسم فاعل", "اسم مفعول", "اسم آلة"], w:"الناجح هو الذي نجح، على وزن فاعِل."},
+  {l:"a6", q:"نوع «المفهومُ» في «الدرسُ المفهومُ سهلٌ»:", o:["اسم مفعول", "اسم فاعل", "اسم آلة"], w:"المفهوم هو الذي فُهم، على وزن مَفْعول."},
+  {l:"a6", q:"اسم الفاعل من «قالَ»:", o:["قائِل", "قاوِل", "مَقول"], w:"الألف في وسط الفعل تُقلب همزة في اسم الفاعل: قائل."},
+  {l:"a6", q:"اسم المفعول من «باعَ»:", o:["مَبيع", "مَبْيوع", "بائِع"], w:"اسم المفعول من الفعل الذي وسطه ألف قصير: مَبيع."},
+  {l:"a6", q:"اسم الفاعل من «صامَ»:", o:["صائِم", "صاوِم", "مَصوم"], w:"الألف في وسط الفعل تُقلب همزة: صائم."},
+  {l:"a6", q:"اسم المفعول من «قَرَأَ»:", o:["مَقْروء", "قارِئ", "مَقْرَأ"], w:"على وزن مَفْعول: مَقْروء."},
+  {l:"a6", q:"اسم الفاعل من «قَرَأَ»:", o:["قارِئ", "قارِأ", "مَقْروء"], w:"على وزن فاعِل، والهمزة المتطرفة بعد كسرة تُكتب على الياء."},
+  {l:"a6", q:"«المحفوظ» اسم مفعول من الفعل:", o:["حَفِظَ", "حافَظَ", "احتفظَ"], w:"مَحْفوظ على وزن مَفْعول من الثلاثي حَفِظَ."},
+  {l:"a6", q:"أي الكلمات اسم فاعل؟", o:["صانِع", "مَصْنوع", "مَصْنَع"], w:"صانع على وزن فاعِل. مصنوع اسم مفعول، ومَصْنَع اسم مكان."},
+  {l:"a6", q:"أي الكلمات اسم مفعول؟", o:["مَسْموع", "سامِع", "سَماع"], w:"مسموع على وزن مَفْعول."},
+  {l:"a6", q:"اسم الفاعل من «دعا»:", o:["داعٍ", "مَدْعُوّ", "دَعْوة"], w:"من الفعل الذي آخره ألف: داعٍ (الداعي)."},
+  {l:"a7", q:"اسم الآلة يدل على:", o:["الأداة التي يتم بها الفعل", "من قام بالفعل", "مكان الفعل"], w:"المفتاح أداة نفتح بها."},
+  {l:"a7", q:"اسم الآلة من «فَتَحَ»:", o:["مِفْتاح", "فاتِح", "مَفْتوح"], w:"مِفْتاح على وزن مِفْعال. فاتح اسم فاعل، ومفتوح اسم مفعول."},
+  {l:"a7", q:"وزن «مِبْرَد»:", o:["مِفْعَل", "مِفْعال", "مِفْعَلة"], w:"مِبْرَد: مِفْعَل."},
+  {l:"a7", q:"وزن «مِنْشار»:", o:["مِفْعال", "مِفْعَل", "فَعّالة"], w:"مِنْشار: مِفْعال."},
+  {l:"a7", q:"وزن «مِكْنَسة»:", o:["مِفْعَلة", "مِفْعال", "فاعِلة"], w:"مِكْنَسة: مِفْعَلة."},
+  {l:"a7", q:"وزن «ثَلّاجة»:", o:["فَعّالة", "فاعِلة", "مِفْعَلة"], w:"ثَلّاجة: فَعّالة."},
+  {l:"a7", q:"وزن «حاسُوب»:", o:["فاعُول", "فاعِل", "فَعّالة"], w:"حاسُوب: فاعُول."},
+  {l:"a7", q:"اسم الآلة من «طَرَقَ» على وزن مِفْعَلة:", o:["مِطْرَقة", "مَطْروق", "طارِق"], w:"مِطْرَقة: مِفْعَلة. مطروق اسم مفعول، وطارق اسم فاعل."},
+  {l:"a7", q:"اسم الآلة من «غَسَلَ» على وزن فَعّالة:", o:["غَسّالة", "غاسِل", "مَغْسول"], w:"غَسّالة: فَعّالة."},
+  {l:"a7", q:"أي الكلمات اسم آلة جامد؟", o:["سِكّين", "مِفْتاح", "مِنْشار"], w:"سكين ليست مشتقة من فعل على وزن من أوزان اسم الآلة."},
+  {l:"a7", q:"أي الكلمات اسم آلة؟", o:["مِلْعَقة", "مَلْعَب", "لاعِب"], w:"ملعقة على وزن مِفْعَلة. مَلْعَب اسم مكان، ولاعب اسم فاعل."},
+  {l:"a7", q:"«مَكْتَب» (بفتح الميم):", o:["اسم مكان، لا اسم آلة", "اسم آلة على وزن مِفْعَل", "اسم فاعل"], w:"ميم اسم الآلة مكسورة، و«مَكْتَب» مكان الكتابة."},
+  {l:"a7", q:"الأداة التي نحرث بها الأرض:", o:["مِحْراث", "حارِث", "مَحْروث"], w:"مِحْراث: اسم آلة على وزن مِفْعال."},
+  {l:"a7", q:"الأداة التي ننظر بها إلى البعيد:", o:["مِنْظار", "ناظِر", "مَنْظور"], w:"مِنْظار: اسم آلة على وزن مِفْعال."},
+  {l:"a7", q:"وزن «رافِعة»:", o:["فاعِلة", "فَعّالة", "مِفْعَلة"], w:"رافِعة: فاعِلة."},
+  {l:"a8", k:"c", q:"ما العلم الذي وضعه الخليل في النص؟", o:["علم العروض", "علم الحساب", "علم الفلك"], w:"«فوضعَ علمَ العروضِ»."},
+  {l:"a8", k:"c", q:"ما الذي أوحى للخليل بفكرة العروض؟", o:["دقّات المطرقة على النحاس", "صوت المطر", "أصوات الطيور"], w:"«فسمعَ دقّاتِ المِطرقةِ على النحاسِ، فخطرَ له…»."},
+  {l:"a8", k:"c", q:"العروض علم يُعرف به:", o:["الشعر الصحيح من المكسور", "وزن النحاس", "حساب الأيام"], w:"«ميزانًا يُعرَفُ به الشعرُ الصحيحُ من المكسورِ»."},
+  {l:"a8", k:"c", q:"مرادف «قصدَهُ» في النص:", o:["ذهب إليه", "تركه", "نسيه"], w:"قصده الطلاب: ذهبوا إليه ليتعلموا."},
+  {l:"a8", k:"c", q:"ضد «اليأس»:", o:["الأمل", "الكسل", "الحزن"], w:"اليأس انقطاع الأمل، وضده الأمل."},
+  {l:"a8", k:"c", q:"«كان بيتُهُ صغيرًا، لكنّ علمَهُ كان واسعًا» نفهم منها أن:", o:["قيمة الإنسان بعلمه لا ببيته", "الخليل كان غنيًا", "الطلاب لم يحبوه"], w:"البيت صغير والعلم واسع، والطلاب قصدوه لعلمه."},
+  {l:"a8", k:"c", q:"القيمة التي يدعو إليها آخر النص:", o:["الصبر وعدم اليأس", "حب السفر", "جمع المال"], w:"«الصبرَ الصبرَ، وإيّاكَ واليأسَ»."},
+  {l:"a8", k:"c", q:"الصفّارون في النص هم:", o:["صُنّاع الأواني من النحاس", "بائعو الكتب", "الشعراء"], w:"سوق الصفّارين: سوق صُنّاع النحاس، ولذلك سمع دقّات المطرقة."},
+  {l:"a8", k:"c", q:"عنوان مناسب للنص:", o:["الخليل: قدوة في العلم والصبر", "رحلة إلى السوق", "صناعة النحاس"], w:"النص عن عالِم صبور وما تعلّمناه منه."},
+  {l:"a8", k:"g", q:"أسلوب المدح في النص:", o:["نِعْمَ القدوةُ العالِمُ الصبورُ", "بِئْسَ الطبعُ الكسلُ", "الصبرَ الصبرَ"], w:"«نِعْمَ» للمدح."},
+  {l:"a8", k:"g", q:"المخصوص بالذم في «بِئْسَ الطبعُ الكسلُ»:", o:["الكسلُ", "الطبعُ", "بِئْسَ"], w:"المخصوص يأتي بعد الفاعل: الكسلُ."},
+  {l:"a8", k:"g", q:"«الصبرَ الصبرَ» في النص أسلوب:", o:["إغراء", "تحذير", "مدح"], w:"حثّ على أمر محبوب، بتكرار الاسم المنصوب."},
+  {l:"a8", k:"g", q:"«إيّاكَ واليأسَ» في النص أسلوب:", o:["تحذير", "إغراء", "ذم"], w:"تنبيه من أمر مكروه بـ«إيّاكَ»."},
+  {l:"a8", k:"g", q:"اسم «إنّ» في «إنّ العلمَ كنزٌ لا يفنى»:", o:["العلمَ", "كنزٌ", "يفنى"], w:"العلمَ: اسم إنّ منصوب، وكنزٌ خبرها."},
+  {l:"a8", k:"g", q:"معنى «لعلّ» في «لعلّ النجاحَ قريبٌ»:", o:["الترجي", "التمني", "التشبيه"], w:"نرجو النجاح، وهو أمر ممكن."},
+  {l:"a8", k:"g", q:"اسم الآلة في النص:", o:["المِطرقة", "النحاس", "العروض"], w:"المِطرقة على وزن مِفْعَلة، وهي أداة الطرق."},
+  {l:"a8", k:"g", q:"وزن «ميزان» في النص:", o:["مِفْعال", "مِفْعَل", "فاعُول"], w:"ميزان من «وَزَنَ»، أصلها مِوْزان، على وزن مِفْعال."},
+  {l:"a8", k:"g", q:"كلمة «زاهد» في النص:", o:["اسم فاعل", "اسم مفعول", "اسم آلة"], w:"زاهِد على وزن فاعِل من «زَهِدَ»."},
+  {l:"a8", k:"g", q:"كلمة «المكسور» في النص:", o:["اسم مفعول من «كَسَرَ»", "اسم فاعل من «كَسَرَ»", "اسم آلة"], w:"مَكْسور على وزن مَفْعول."},
+  {l:"a8", k:"g", q:"خبر «كان» في «كان بيتُهُ صغيرًا»:", o:["صغيرًا", "بيتُهُ", "كان"], w:"خبر كان منصوب: صغيرًا."},
+  {l:"a8", k:"g", q:"اسم «صار» في «فصارَ العروضُ ميزانًا»:", o:["العروضُ", "ميزانًا", "صار"], w:"اسم صار مرفوع: العروضُ، وخبرها ميزانًا."},
+  {l:"a8", k:"g", q:"كُتبت الهمزة على الألف في «نشأَ» لأن:", o:["ما قبلها مفتوح", "ما قبلها مكسور", "ما قبلها ساكن"], w:"همزة متطرفة بعد فتحة ← على الألف."},
+  {l:"a8", k:"g", q:"حُذفت ألف «ابن» في «الخليلُ بنُ أحمدَ» لأنها:", o:["بين علمين، والثاني أبٌ للأول", "في أول السطر", "بعد اسم مؤنث"], w:"تُحذف ألف «ابن» بين علمين ثانيهما أبٌ للأول."},
+  {l:"a8", k:"g", q:"اسم «لكنّ» في «لكنّ علمَهُ كان واسعًا»:", o:["علمَهُ", "واسعًا", "كان"], w:"علمَهُ: اسم لكنّ منصوب، وجملة «كان واسعًا» خبرها."}
+];
+/* true or false */
+const TF = [
+  {l:"a1", q:"«نِعْمَ» و«بِئْسَ» فعلان ماضيان جامدان.", a:true, w:"نعم: لا يأتي منهما مضارع ولا أمر."},
+  {l:"a1", q:"يأتي المخصوص بالمدح قبل «نِعْمَ».", a:false, w:"يأتي بعد الفاعل: نِعْمَ الخُلُقُ الصدقُ."},
+  {l:"a1", q:"«لا حبّذا» تُستعمل للمدح.", a:false, w:"«لا حبّذا» للذم، و«حبّذا» للمدح."},
+  {l:"a1", q:"في «بِئْسَ الطالبُ المهملُ» المخصوص بالذم «المهملُ».", a:true, w:"نعم: المهمل هو المقصود بالذم."},
+  {l:"a1", q:"فاعل «نِعْمَ» يكون منصوبًا.", a:false, w:"فاعل نِعْمَ وبِئْسَ مرفوع."},
+  {l:"a1", q:"يجوز أن نقول: نِعْمَتِ الصفةُ الأمانةُ.", a:true, w:"نعم: مع الفاعل المؤنث تجوز تاء التأنيث."},
+  {l:"a2", q:"الاسم في الإغراء والتحذير منصوب.", a:true, w:"نعم: بفعل محذوف تقديره «الزمْ» أو «احذرْ»."},
+  {l:"a2", q:"«إيّاكَ والكسلَ» أسلوب إغراء.", a:false, w:"الكسل مكروه، فهو تحذير."},
+  {l:"a2", q:"«إيّاكِ» تُقال للمؤنث.", a:true, w:"نعم، بكسر الكاف."},
+  {l:"a2", q:"الإغراء يكون في الأمر المكروه.", a:false, w:"الإغراء في الأمر المحبوب، والتحذير في المكروه."},
+  {l:"a2", q:"يمكن أن يأتي المغرى به مكررًا: الصلاةَ الصلاةَ.", a:true, w:"نعم، ويأتي مفردًا أو معطوفًا عليه أيضًا."},
+  {l:"a2", q:"الفعل المحذوف في التحذير تقديره «الزمْ».", a:false, w:"تقديره «احذرْ»، و«الزمْ» للإغراء."},
+  {l:"a3", q:"الهمزة في «ضوء» على الواو.", a:false, w:"قبلها ساكن، فهي على السطر: ضوء."},
+  {l:"a4", q:"كان ترفع الخبر وتنصب الاسم.", a:false, w:"العكس: ترفع الاسم وتنصب الخبر."},
+  {l:"a5", q:"إنّ وأخواتها تنصب المبتدأ وترفع الخبر.", a:true, w:"نعم: إنّ العلمَ نورٌ."},
+  {l:"a5", q:"«ليت» تفيد الترجي.", a:false, w:"ليت للتمني، ولعلّ للترجي."},
+  {l:"a5", q:"اسم إنّ المثنى يُنصب بالياء.", a:true, w:"نعم: إنّ اللاعبَيْنِ ماهرانِ."},
+  {l:"a5", q:"خبر إنّ منصوب.", a:false, w:"خبر إنّ مرفوع، واسمها منصوب."},
+  {l:"a5", q:"«لكنّ» تفيد الاستدراك.", a:true, w:"نعم: الجوُّ حارٌّ لكنّ النسيمَ عليلٌ."},
+  {l:"a5", q:"في «علمتُ أنّ الامتحانَ قريبٌ» الخبر «قريبٌ» مرفوع.", a:true, w:"نعم: خبر أنّ مرفوع."},
+  {l:"a6", q:"اسم الفاعل من الثلاثي على وزن فاعِل.", a:true, w:"نعم: كاتِب، شاكِر."},
+  {l:"a6", q:"«مَكْسور» اسم فاعل.", a:false, w:"على وزن مَفْعول: اسم مفعول من كَسَرَ."},
+  {l:"a6", q:"اسم المفعول يدل على من وقع عليه الفعل.", a:true, w:"نعم: المكتوب هو الذي كُتب."},
+  {l:"a6", q:"اسم الفاعل من «نامَ» هو «ناوِم».", a:false, w:"تُقلب الألف همزة: نائم."},
+  {l:"a6", q:"«حارِس» اسم فاعل من «حَرَسَ».", a:true, w:"نعم: على وزن فاعِل."},
+  {l:"a6", q:"اسم المفعول من «فَتَحَ» هو «مَفْتوح».", a:true, w:"نعم: على وزن مَفْعول."},
+  {l:"a7", q:"«مِسْطَرة» اسم آلة على وزن مِفْعَلة.", a:true, w:"نعم، من «سَطَرَ»."},
+  {l:"a7", q:"«مَلْعَب» اسم آلة.", a:false, w:"مَلْعَب بفتح الميم اسم مكان."},
+  {l:"a7", q:"«قَلَم» اسم آلة جامد.", a:true, w:"نعم: ليس مشتقًا على وزن من أوزان اسم الآلة."},
+  {l:"a7", q:"«سَيّارة» على وزن فاعِلة.", a:false, w:"سَيّارة على وزن فَعّالة."},
+  {l:"a7", q:"اسم الآلة يُصاغ من الفعل الثلاثي.", a:true, w:"نعم، والمتعدي غالبًا."},
+  {l:"a7", q:"«مِقَصّ» على وزن مِفْعال.", a:false, w:"مِقَصّ على وزن مِفْعَل (أصله مِقْصَص)."},
+  {l:"a8", q:"نشأ الخليل بن أحمد في البصرة.", a:true, w:"«نشأَ في البصرةِ عالِمٌ زاهدٌ اسمُهُ الخليلُ…»."},
+  {l:"a8", q:"كان بيت الخليل كبيرًا.", a:false, w:"«كان بيتُهُ صغيرًا»."},
+  {l:"a8", q:"سمع الخليل دقّات المطرقة في سوق الصفّارين.", a:true, w:"نعم، ومنها خطرت له فكرة العروض."},
+  {l:"a8", q:"«عالِم» في النص اسم مفعول.", a:false, w:"عالِم على وزن فاعِل: اسم فاعل من «عَلِمَ»."},
+  {l:"a8", q:"في النص أسلوب تحذير.", a:true, w:"«إيّاكَ واليأسَ»."}
+];
+/* type the answer: checked without the vowel marks; alt holds other right answers; tr names a hint */
+const TYPE = [
+  {l:"a1", q:"اكتب المخصوص بالمدح في «نِعْمَ الهديةُ الكتابُ»:", a:"الكتاب", w:"المخصوص هو المقصود بالمدح، ويأتي بعد الفاعل (الهدية)."},
+  {l:"a1", q:"اكتب الفاعل في «بِئْسَ الخُلُقُ الكذبُ»:", a:"الخلق", w:"الفاعل يأتي بعد «بِئْسَ» مباشرة: الخُلُقُ."},
+  {l:"a1", q:"أكمل بفعل مدح: «___ الرفيقُ الكتابُ»", a:"نعم", w:"نِعْمَ الرفيقُ الكتابُ."},
+  {l:"a1", q:"أكمل بفعل ذم: «___ العادةُ السهرُ»", a:"بئس", alt:["بئست"], w:"بِئْسَ العادةُ السهرُ (ويجوز: بِئْسَتِ)."},
+  {l:"a1", q:"اكتب المخصوص بالذم في «لا حبّذا الكسلُ»:", a:"الكسل", w:"المخصوص يأتي بعد «لا حبّذا» مباشرة."},
+  {l:"a2", q:"حذّر صديقك من الكذب مستعملًا «إيّاكَ»:", a:"إياك والكذب", w:"إيّاكَ والكذبَ.", tr:"hamza"},
+  {l:"a2", q:"اكتب أسلوب إغراء بتكرار كلمة «الصدق»:", a:"الصدق الصدق", w:"الصدقَ الصدقَ: اسم منصوب مكرر."},
+  {l:"a2", q:"اكتب تقدير الفعل المحذوف في «الأمانةَ الأمانةَ»:", a:"الزم", w:"في الإغراء يُقدّر الفعل «الزمْ»."},
+  {l:"a2", q:"اكتب تقدير الفعل المحذوف في «النارَ النارَ»:", a:"احذر", w:"في التحذير يُقدّر الفعل «احذرْ»."},
+  {l:"a5", q:"أدخل «إنّ» على الجملة: «اللاعبانِ ماهرانِ»", a:"إن اللاعبين ماهران", w:"إنّ اللاعبَيْنِ ماهرانِ: الاسم مثنى منصوب بالياء، والخبر مرفوع بالألف.", tr:"inna"},
+  {l:"a5", q:"أدخل «لعلّ» على الجملة: «المسافرونَ قادمونَ»", a:"لعل المسافرين قادمون", w:"لعلّ المسافرينَ قادمونَ: الاسم جمع مذكر سالم منصوب بالياء.", tr:"inna"},
+  {l:"a5", q:"أدخل «إنّ» على الجملة: «المعلمونَ مخلصونَ»", a:"إن المعلمين مخلصون", w:"إنّ المعلمينَ مخلصونَ.", tr:"inna"},
+  {l:"a5", q:"أدخل «ليت» على الجملة: «الصديقانِ حاضرانِ»", a:"ليت الصديقين حاضران", w:"ليت الصديقَيْنِ حاضرانِ.", tr:"inna"},
+  {l:"a5", q:"اكتب اسم «إنّ» في «إنّ الأمانةَ كنزٌ»:", a:"الأمانة", w:"الأمانةَ: اسم إنّ منصوب."},
+  {l:"a5", q:"اكتب خبر «كأنّ» في «كأنّ القمرَ مصباحٌ»:", a:"مصباح", w:"مصباحٌ: خبر كأنّ مرفوع."},
+  {l:"a6", q:"اكتب اسم الفاعل من «سَمِعَ»:", a:"سامع", w:"على وزن فاعِل: سامِع."},
+  {l:"a6", q:"اكتب اسم المفعول من «فَهِمَ»:", a:"مفهوم", w:"على وزن مَفْعول: مَفْهوم."},
+  {l:"a6", q:"اكتب اسم الفاعل من «زارَ»:", a:"زائر", w:"الألف في وسط الفعل تُقلب همزة: زائِر.", tr:"hamza"},
+  {l:"a6", q:"اكتب اسم المفعول من «كَسَرَ»:", a:"مكسور", w:"على وزن مَفْعول: مَكْسور."},
+  {l:"a6", q:"اكتب اسم الفاعل من «لَعِبَ»:", a:"لاعب", w:"على وزن فاعِل: لاعِب."},
+  {l:"a6", q:"اكتب اسم المفعول من «صَنَعَ»:", a:"مصنوع", w:"على وزن مَفْعول: مَصْنوع."},
+  {l:"a6", q:"اكتب اسم المفعول من «قالَ»:", a:"مقول", w:"من الفعل الذي وسطه ألف: مَقول."},
+  {l:"a7", q:"اكتب اسم الآلة من «نَشَرَ» على وزن مِفْعال:", a:"منشار", w:"مِنْشار."},
+  {l:"a7", q:"اكتب اسم الآلة من «كَنَسَ» على وزن مِفْعَلة:", a:"مكنسة", w:"مِكْنَسة."},
+  {l:"a7", q:"اكتب اسم الآلة من «بَرَدَ» على وزن مِفْعَل:", a:"مبرد", w:"مِبْرَد."},
+  {l:"a7", q:"اكتب اسم الآلة من «ثَلَجَ» على وزن فَعّالة:", a:"ثلاجة", w:"ثَلّاجة."},
+  {l:"a7", q:"اكتب اسم الآلة من «لَعِقَ» على وزن مِفْعَلة:", a:"ملعقة", w:"مِلْعَقة."},
+  {l:"a7", q:"اكتب اسم الآلة من «حَرَثَ» على وزن مِفْعال:", a:"محراث", w:"مِحْراث."},
+  {l:"a8", q:"استخرج من النص اسم آلة على وزن مِفْعَلة:", a:"المطرقة", alt:["مطرقة"], w:"المِطرقة: مِفْعَلة."},
+  {l:"a8", q:"استخرج من النص اسم مفعول:", a:"المكسور", alt:["مكسور"], w:"المكسور: مَفْعول من «كَسَرَ»."},
+  {l:"a8", q:"استخرج من النص المخصوص بالذم:", a:"الكسل", w:"«بِئْسَ الطبعُ الكسلُ»."},
+  {l:"a8", q:"استخرج من النص خبر «إنّ»:", a:"كنز", w:"«إنّ العلمَ كنزٌ»: كنزٌ خبر إنّ مرفوع."},
+  {l:"a8", q:"اكتب اسم الفاعل من «صَبَرَ»:", a:"صابر", w:"على وزن فاعِل: صابِر."}
+];
+/* إعراب: model answers, opened after he says or writes his own */
+const ERAB = [
+  {l:"a5", s:"إنَّ العلمَ نورٌ", r:[["إنَّ", "حرف توكيد ونصب."], ["العلمَ", "اسم إنّ منصوب، وعلامة نصبه الفتحة الظاهرة."], ["نورٌ", "خبر إنّ مرفوع، وعلامة رفعه الضمة الظاهرة."]]},
+  {l:"a5", s:"لعلَّ المسافرينَ قادمونَ", r:[["لعلَّ", "حرف ترجٍّ ونصب."], ["المسافرينَ", "اسم لعلّ منصوب، وعلامة نصبه الياء لأنه جمع مذكر سالم."], ["قادمونَ", "خبر لعلّ مرفوع، وعلامة رفعه الواو لأنه جمع مذكر سالم."]]},
+  {l:"a5", s:"كأنَّ الطالباتِ نجومٌ", r:[["كأنَّ", "حرف تشبيه ونصب."], ["الطالباتِ", "اسم كأنّ منصوب، وعلامة نصبه الكسرة لأنه جمع مؤنث سالم."], ["نجومٌ", "خبر كأنّ مرفوع، وعلامة رفعه الضمة الظاهرة."]]},
+  {l:"a5", s:"ليتَ الشبابَ يعودُ", r:[["ليتَ", "حرف تمنٍّ ونصب."], ["الشبابَ", "اسم ليت منصوب، وعلامة نصبه الفتحة الظاهرة."], ["يعودُ", "فعل مضارع مرفوع، والفاعل ضمير مستتر تقديره هو، والجملة الفعلية في محل رفع خبر ليت."]]},
+  {l:"a5", s:"إنّكَ مجتهدٌ", r:[["إنّ", "حرف توكيد ونصب."], ["الكاف", "ضمير متصل مبني في محل نصب اسم إنّ."], ["مجتهدٌ", "خبر إنّ مرفوع، وعلامة رفعه الضمة الظاهرة."]]},
+  {l:"a1", s:"نِعْمَ الخُلُقُ الصدقُ", r:[["نِعْمَ", "فعل ماضٍ جامد لإنشاء المدح، مبني على الفتح."], ["الخُلُقُ", "فاعل مرفوع، وعلامة رفعه الضمة الظاهرة."], ["الصدقُ", "المخصوص بالمدح، مرفوع وعلامة رفعه الضمة الظاهرة."]]},
+  {l:"a1", s:"بِئْسَ الصديقُ الخائنُ", r:[["بِئْسَ", "فعل ماضٍ جامد لإنشاء الذم، مبني على الفتح."], ["الصديقُ", "فاعل مرفوع، وعلامة رفعه الضمة الظاهرة."], ["الخائنُ", "المخصوص بالذم، مرفوع وعلامة رفعه الضمة الظاهرة."]]},
+  {l:"a2", s:"الصدقَ الصدقَ", r:[["الصدقَ", "مفعول به لفعل محذوف تقديره «الزمْ»، منصوب وعلامة نصبه الفتحة الظاهرة."], ["الصدقَ", "توكيد لفظي منصوب، وعلامة نصبه الفتحة الظاهرة."]]},
+  {l:"a2", s:"إيّاكَ والكذبَ", r:[["إيّاكَ", "ضمير مبني في محل نصب مفعول به لفعل محذوف تقديره «أُحذّرُ»."], ["الواو", "حرف عطف."], ["الكذبَ", "اسم معطوف منصوب، وعلامة نصبه الفتحة الظاهرة."]]},
+  {l:"a4", s:"كان الجوُّ جميلًا", r:[["كان", "فعل ماضٍ ناسخ مبني على الفتح."], ["الجوُّ", "اسم كان مرفوع، وعلامة رفعه الضمة الظاهرة."], ["جميلًا", "خبر كان منصوب، وعلامة نصبه الفتحة الظاهرة."]]}
+];
+
+/* ---------- HELPERS ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+/* without the vowel marks, the tatweel and the punctuation; the hamza and alif forms are kept, since spelling counts */
+const clean = s => String(s).replace(/[ً-ٰٟـ]/g, "").replace(/[،؛.,!؟?«»"':()\-]/g, " ").replace(/\s+/g, " ").trim();
+const noHamza = s => clean(s).replace(/[أإآ]/g, "ا").replace(/ئ/g, "ي").replace(/ؤ/g, "و").replace(/ء/g, "");
+function todayISO(){ try { return new Intl.DateTimeFormat("en-CA", {timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+const dayDiff = (a, b) => Math.round((Date.UTC(...b.split("-").map((x, i) => i === 1 ? x - 1 : +x)) - Date.UTC(...a.split("-").map((x, i) => i === 1 ? x - 1 : +x))) / 864e5);
+const count = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n <= 10 ? n + " " + few : n + " " + many;
+function announce(t){ const l = $("#live"); if (l){ l.textContent = ""; setTimeout(() => { l.textContent = t; }, 40); } }
+
+/* ---------- SAVED PROGRESS ---------- */
+const fresh = () => ({xp:0, xq:{}, best:null, mocks:0, rounds:0, mastered:{}, erab:{}});
+let S = (() => { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && typeof v === "object") return Object.assign(fresh(), v); } catch (e) {} return fresh(); })();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function addXP(n){ S.xp += n; save(); $("#xpVal").textContent = S.xp; }
+/* points once per question: a right answer to a question already rewarded (same kind, text and answer) gives no new xp */
+function xqKey(){ const s = Array.prototype.join.call(arguments, "|"); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+/* a part mastered: the arcade (assets/arcade.js) gives play time for it, once */
+function master(m){ if (!S.mastered || typeof S.mastered !== "object") S.mastered = {}; if (!S.mastered[m]) S.mastered[m] = Date.now(); }
+const masteredCount = () => PRACTICE.filter(id => S.mastered && S.mastered[id]).length;
+
+/* ---------- ROUNDS ---------- */
+const mcStep = q => ({type:"mc", q, order:shuffle([0, 1, 2])});
+const tfStep = q => ({type:"tf", q});
+const tyStep = q => ({type:"type", q});
+const READ = {type:"read", q:{l:"a8"}};
+const of = (a, l, k) => a.filter(q => q.l === l && (!k || q.k === k));
+const lessonRound = (l, mc, tf, ty) => shuffle(pick(of(MC, l), mc).map(mcStep).concat(pick(of(TF, l), tf).map(tfStep))).concat(pick(of(TYPE, l), ty).map(tyStep));
+/* the unit drill: read the passage, then questions on what it says, then grammar from it */
+const unitRound = (c, g, tf, ty) => [READ].concat(pick(of(MC, "a8", "c"), c).map(mcStep), shuffle(pick(of(MC, "a8", "g"), g).map(mcStep).concat(pick(of(TF, "a8"), tf).map(tfStep))), pick(of(TYPE, "a8"), ty).map(tyStep));
+const MOCK_N = 30, MOCK_PASS = 24;
+const MODES = {
+  a1:{name:"المدح والذم", sub:"نِعْمَ وبِئْسَ وحبّذا: الفاعل والمخصوص", steps:() => lessonRound("a1", 5, 2, 1)},
+  a2:{name:"الإغراء والتحذير", sub:"الصدقَ الصدقَ، وإيّاكَ والكذبَ", steps:() => lessonRound("a2", 5, 2, 1)},
+  a5:{name:"إنّ وأخواتها", sub:"معاني الحروف، ونصب الاسم ورفع الخبر", steps:() => lessonRound("a5", 4, 2, 2)},
+  a6:{name:"اسم الفاعل واسم المفعول", sub:"فاعِل ومَفْعول، ومن الفعل الذي وسطه ألف", steps:() => lessonRound("a6", 4, 2, 2)},
+  a7:{name:"اسم الآلة", sub:"مِفْعَل، مِفْعال، مِفْعَلة، فَعّالة…", steps:() => lessonRound("a7", 5, 2, 1)},
+  a8:{name:"اختبار الوحدة الأولى", sub:"نص عن قدوة، ثم أسئلة فهم وقواعد منه", steps:() => unitRound(4, 5, 1, 2)},
+  mock:{name:"اختبار تجريبي", steps:() => unitRound(3, 2, 0, 0).concat(lessonRound("a1", 3, 1, 0), lessonRound("a2", 3, 1, 0), lessonRound("a5", 3, 1, 1),
+    lessonRound("a6", 3, 1, 1), lessonRound("a7", 2, 0, 1), pick(of(MC, "a3"), 2).map(mcStep), pick(of(MC, "a4"), 2).map(mcStep))}
+};
+const PART = {mc:"اختر الإجابة الصحيحة", tf:"صح أو خطأ؟", type:"اكتب الإجابة"};
+let R = null;
+function start(mode){ R = {mode, steps:MODES[mode].steps(), i:0, res:[], locked:false}; renderStep(); window.scrollTo(0, 0); }
+const qCount = () => R.steps.filter(s => s.type !== "read").length;
+const qIndex = () => R.steps.slice(0, R.i + 1).filter(s => s.type !== "read").length;
+
+/* ---------- THE PASSAGE ---------- */
+function passageBox(){
+  return '<div class="ptext-in"><h4>' + esc(PASSAGE.title) + '</h4><p class="passage">' + esc(PASSAGE.t) + '</p>'
+    + '<p class="gloss"><b>معاني الكلمات:</b> ' + PASSAGE.gloss.map(g => '<span>' + esc(g[0]) + ': ' + esc(g[1]) + '</span>').join(" · ") + '</p></div>';
+}
+const listenBtn = () => '<button class="btn sm" type="button" data-act="say">🔊 استمع للنص</button>';
+const voice = () => { if (window.MonmonVoice) return MonmonVoice.pick("ar"); try { return (speechSynthesis.getVoices() || []).find(v => /^ar/i.test(v.lang)) || null; } catch (e) { return null; } };
+function speak(text){
+  if (window.MonmonVoice) return voice() ? MonmonVoice.speak(text, {lang:"ar", rate:.85}) : false;
+  try { const v = voice(); if (!v) return false; const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); return true; } catch (e) { return false; }
+}
+
+function renderStep(){
+  const st = R.steps[R.i], n = qCount();
+  R.locked = false;
+  const top = '<div class="run-top"><button class="btn sm" type="button" data-act="home">→ الصفحة</button><b>' + esc(MODES[R.mode].name) + '</b><span class="counter">'
+    + (st.type === "read" ? "النص" : qIndex() + ' / ' + n) + '</span></div>'
+    + '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + (qIndex() - (st.type === "read" ? 0 : 1)) + '" aria-label="الأسئلة المنجزة"><i style="width:' + Math.round((qIndex() - (st.type === "read" ? 0 : 1)) / n * 100) + '%"></i></div>';
+  if (st.type === "read"){
+    R.locked = true;
+    $("#main").innerHTML = '<section class="run panel u-a8">' + top + '<p class="q-part">' + esc(LESSON.a8.t) + ' · اقرأ النص بتمعّن، ثم أجب</p>' + passageBox()
+      + '<div class="actions">' + listenBtn() + '<button class="btn ink" type="button" data-act="next" id="nextBtn">ابدأ الأسئلة ←</button></div></section>';
+    $("#nextBtn").focus({preventScroll:true});
+    return;
+  }
+  let body = "";
+  if (st.type === "mc") body = '<p class="q-text" id="qtext">' + esc(st.q.q) + '</p><div class="opts" role="group" aria-labelledby="qtext">'
+    + st.order.map((k, i) => '<button class="opt" type="button" data-act="mc" data-k="' + k + '"><span class="k" aria-hidden="true">' + "أبج"[i] + '</span><span>' + esc(st.q.o[k]) + '</span></button>').join("") + '</div>';
+  else if (st.type === "tf") body = '<p class="q-text" id="qtext">' + esc(st.q.q) + '</p><div class="tf" role="group" aria-labelledby="qtext">'
+    + '<button class="opt" type="button" data-act="tf" data-v="1">✔ صح</button><button class="opt" type="button" data-act="tf" data-v="0">✖ خطأ</button></div>';
+  else body = '<p class="q-text" id="qtext">' + esc(st.q.q) + '</p><div class="typein"><input id="typeIn" type="text" autocomplete="off" spellcheck="false" aria-labelledby="qtext" placeholder="اكتب هنا"></div>'
+    + '<div class="actions"><button class="btn go" type="button" data-act="checktype">تحقّق</button></div>';
+  const l = st.q.l;
+  $("#main").innerHTML = '<section class="run panel u-' + l + '">' + top
+    + '<p class="q-part">' + esc(LESSON[l].sh) + ' · ' + PART[st.type] + '</p>'
+    + (l === "a8" ? '<details class="peek ptext"><summary>📖 النص: ' + esc(PASSAGE.title) + '</summary>' + passageBox() + '</details>' : "")
+    + body + '<div id="fbBox"></div></section>';
+  if (window.MonmonAnswers) MonmonAnswers.ask();
+  const f = $(".opt") || $("#typeIn");
+  if (f && window.matchMedia && matchMedia("(pointer: fine)").matches) f.focus({preventScroll:true});
+}
+
+/* ---------- LESSON CARDS ---------- */
+function lessonBody(l){
+  return (l.def ? '<p class="def">' + l.def + '</p>' : "") + (l.ex ? '<p class="big-ex">' + l.ex + '</p>' : "")
+    + (l.table ? '<div class="tbl"><table class="rules">' + l.table.map((r, i) => '<tr>' + r.map(c => i ? '<td>' + c + '</td>' : '<th>' + c + '</th>').join("") + '</tr>').join("") + '</table></div>' : "")
+    + (l.pts ? '<ul>' + l.pts.map(p => '<li>' + p + '</li>').join("") + '</ul>' : "");
+}
+const lessonPeek = id => '<details class="peek"><summary>راجع درس «' + esc(LESSON[id].sh) + '»</summary><div class="peek-in">' + lessonBody(LESSON[id]) + '</div></details>';
+const lessonLink = id => LESSON[id].review ? '<a href="../quiz-2/index.html#l-' + id + '">راجع درس «' + esc(LESSON[id].sh) + '» في مراجعة الاختبار القصير 2 ←</a>'
+  : '<a href="#l-' + id + '" data-act="lesson" data-l="' + id + '">راجع درس «' + esc(LESSON[id].sh) + '» ←</a>';
+
+/* ---------- ANSWERS ---------- */
+function record(ok, given, right, why, l, text){
+  /* every answer goes to the parent's report (assets/answers.js) */
+  if (window.MonmonAnswers) MonmonAnswers.log({tp:l, tn:LESSON[l].t, k:R.steps[R.i].type, q:text, a:given, r:right, ok, w:why, m:R.mode});
+  R.res.push({ok, given, right, why, l, text, type:R.steps[R.i].type});
+  R.rep = false;
+  if (ok){
+    if (!S.xq || typeof S.xq !== "object") S.xq = {};
+    const k = xqKey(R.steps[R.i].type, text, right);
+    if (S.xq[k]) R.rep = true; else { S.xq[k] = 1; addXP(10); }
+  }
+}
+function feedback(ok, why, l, extra){
+  R.locked = true;
+  const last = R.i === R.steps.length - 1;
+  $("#fbBox").innerHTML = '<div class="fb ' + (ok ? "ok" : "no") + '"><span class="burst">' + (ok ? "أحسنت! ✔" : "انتبه ✖") + '</span>' + (ok && R.rep ? '<p class="why">⭐ هذا السؤال أخذت نقاطه من قبل، فما فيه نقاط جديدة. النقاط الجديدة من أسئلة ما جاوبتها صح قبل.</p>' : "") + (extra || "")
+    + '<p class="why">' + esc(why) + '</p>' + (ok ? "" : lessonPeek(l)) + '</div>'
+    + '<div class="actions"><button class="btn ink" type="button" data-act="next" id="nextBtn">' + (last ? "النتيجة ←" : "التالي ←") + '</button></div>';
+  announce((ok ? "صحيح. " : "خطأ. ") + why);
+  $("#nextBtn").focus({preventScroll:true});
+}
+function answerMC(k){
+  const st = R.steps[R.i]; if (R.locked) return;
+  const ok = k === 0;
+  document.querySelectorAll(".opt").forEach(b => { const bk = +b.dataset.k; b.disabled = true; b.classList.add(bk === 0 ? "right" : bk === k ? "wrong" : "dim"); });
+  record(ok, st.q.o[k], st.q.o[0], st.q.w, st.q.l, st.q.q);
+  feedback(ok, st.q.w, st.q.l);
+}
+function answerTF(v){
+  const st = R.steps[R.i]; if (R.locked) return;
+  const ok = v === st.q.a;
+  document.querySelectorAll(".opt").forEach(b => { const bv = b.dataset.v === "1"; b.disabled = true; b.classList.add(bv === st.q.a ? "right" : bv === v ? "wrong" : "dim"); });
+  record(ok, v ? "✔" : "✖", st.q.a ? "✔" : "✖", st.q.w, st.q.l, st.q.q);
+  feedback(ok, st.q.w, st.q.l);
+}
+/* a hint when the answer is close: the hamza, the round ta, or the ending of the noun after إنّ */
+function typeHint(q, given){
+  const g = clean(given), w = clean(q.a);
+  if (noHamza(g) === noHamza(w)) return "انتبه لكتابة الهمزة: «" + q.a + "».";
+  if (g.replace(/ه(?= |$)/g, "ة") === w) return "انتبه للتاء المربوطة (ة) في آخر الكلمة.";
+  if (q.tr === "inna"){
+    const gw = g.split(" "), ww = w.split(" ");
+    if (gw.length === ww.length && ww.length === 3){
+      if (ww[1].endsWith("ين") && gw[1] !== ww[1] && (gw[1].endsWith("ان") || gw[1].endsWith("ون"))) return "اسم «" + ww[0] + "» منصوب، والمثنى وجمع المذكر السالم يُنصبان بالياء: «" + ww[1] + "».";
+      if (gw[1] === ww[1] && gw[2] !== ww[2] && gw[2].endsWith("ين")) return "خبر «" + ww[0] + "» مرفوع: «" + ww[2] + "».";
+    }
+  }
+  return "";
+}
+function checkType(){
+  const st = R.steps[R.i]; if (R.locked) return;
+  const inp = $("#typeIn"), v = clean(inp.value);
+  if (!v){ announce("اكتب إجابتك أولًا."); inp.focus(); return; }
+  const ok = [st.q.a].concat(st.q.alt || []).some(a => clean(a) === v);
+  inp.readOnly = true;
+  const hint = ok ? "" : typeHint(st.q, inp.value);
+  record(ok, inp.value.trim(), st.q.a, st.q.w, st.q.l, st.q.q);
+  feedback(ok, st.q.w, st.q.l, ok ? "" : '<p><b>الصحيح: ' + esc(st.q.a) + '</b></p>' + (hint ? '<p>' + esc(hint) + '</p>' : ""));
+}
+function next(){ if (R.i < R.steps.length - 1){ R.i++; renderStep(); window.scrollTo(0, 0); } else result(); }
+
+/* ---------- RESULT ---------- */
+function result(){
+  const res = R.res, right = res.filter(r => r.ok).length;
+  let h = '<section class="result panel">', say = right + " من " + res.length;
+  if (R.mode === "mock"){
+    const nb = S.best === null || right > S.best; S.mocks++; if (nb) S.best = right;
+    if (right >= MOCK_PASS) master("mock");
+    if (nb) addXP(20);   /* only a new best score earns the test bonus */
+    h += '<p class="q-part">الاختبار التجريبي</p><div class="big">' + right + ' <small>من ' + res.length + '</small></div><div class="parts">'
+      + ["a8", "a1", "a2", "a5", "a6", "a7", "a3", "a4"].map(id => { const mine = res.filter(r => r.l === id); return '<div class="stat u-' + id + '"><b>' + mine.filter(r => r.ok).length + '/' + mine.length + '</b><span>' + esc(LESSON[id].sh) + '</span></div>'; }).join("") + '</div>'
+      + '<p>' + (right >= 27 ? "ممتاز، أنت جاهز! 🌟" : right >= MOCK_PASS ? "جيد جدًا. صحّح الأخطاء تحت، ثم جرّب مرة ثانية." : "راجع الدروس المذكورة تحت، ثم جرّب اختبارًا جديدًا.") + '</p>';
+  } else {
+    S.rounds++;
+    if (right / res.length >= .8) master(R.mode);
+    h += '<p class="q-part">' + esc(MODES[R.mode].name) + '</p><div class="big">' + right + ' <small>من ' + res.length + '</small></div>'
+      + '<p>' + (right === res.length ? "كلها صحيحة! 🌟" : "صحّح الأخطاء تحت، والأسئلة تتغيّر في كل جولة.") + '</p>';
+  }
+  save();
+  h += '<div class="row" style="justify-content:center"><button class="btn go" type="button" data-act="start" data-m="' + R.mode + '">جولة جديدة</button>'
+    + (R.mode !== "mock" ? '<button class="btn" type="button" data-act="start" data-m="mock">اختبار تجريبي (30)</button>' : "") + '<button class="btn sm" type="button" data-act="home">الصفحة</button></div></section>';
+  const miss = res.filter(r => !r.ok);
+  if (miss.length) h += '<div class="sec"><div class="sec-head"><h2>صحّح هذه</h2><p>اقرأ السبب، ثم ارجع للدرس.</p></div><div class="miss-list">'
+    + miss.map(r => '<div class="miss panel"><p class="q">' + esc(r.text) + '</p><p class="a">إجابتك: ' + esc(r.given) + ' · الصحيح: ' + esc(r.right) + '</p><p>' + esc(r.why) + '</p><p>' + lessonLink(r.l) + '</p></div>').join("") + '</div></div>';
+  $("#main").innerHTML = h;
+  window.scrollTo(0, 0);
+  announce("النتيجة: " + say);
+}
+
+/* ---------- HOME ---------- */
+function lessonCard(id){
+  const l = LESSON[id], head = '<h3>' + esc(l.t) + ' <small>ص ' + l.pg + '</small></h3>';
+  if (l.review) return '<article class="lesson tile panel u-' + id + '" id="l-' + id + '">' + head
+    + '<p>هذا الدرس مشروح مع تدريبه في مراجعة الاختبار القصير 2، وأسئلته داخلة في الاختبار التجريبي هنا.</p>'
+    + '<div class="row"><a class="btn go sm" href="../quiz-2/index.html#l-' + id + '">افتحه في مراجعة الاختبار القصير 2 ←</a></div></article>';
+  if (id === "a8") return '<article class="lesson panel u-a8" id="l-a8">' + head + lessonBody(l) + '<div class="ptext-box">' + passageBox() + '</div>'
+    + '<div class="row">' + listenBtn() + '<button class="btn go sm" type="button" data-act="start" data-m="a8">ابدأ أسئلة النص (12 سؤالًا)</button></div></article>';
+  return '<article class="lesson panel u-' + id + '" id="l-' + id + '">' + head + lessonBody(l)
+    + '<div class="row"><button class="btn go sm" type="button" data-act="start" data-m="' + id + '">تدرّب على الدرس (8 أسئلة)</button></div></article>';
+}
+function renderHome(){
+  const n = dayDiff(todayISO(), EXAM_DAY), when = n < 0 ? "خلص الاختبار" : n === 0 ? "اليوم" : n === 1 ? "غدًا" : "بعد " + count(n, "يوم واحد", "يومين", "أيام", "يومًا");
+  let h = '<section class="hero panel u-a6"><h1>لغتي: مراجعة الاختبار النهائي</h1>'
+    + '<p class="sub">الاثنين 4 يناير 2027 · الفصل الأول · الأساليب والنواسخ والمشتقات واختبار الوحدة الأولى <span class="badge' + (n >= 0 && n <= 1 ? " hot" : "") + '">' + when + '</span></p>'
+    + '<div class="stats"><div class="stat"><b>' + (S.best === null ? "–" : S.best + "/" + MOCK_N) + '</b><span>أفضل اختبار تجريبي</span></div><div class="stat"><b>' + masteredCount() + '/' + PRACTICE.length + '</b><span>دروس أتقنتها</span></div><div class="stat"><b>' + S.xp + '</b><span>نقاط</span></div></div>'
+    + '<div class="row"><button class="btn go" type="button" data-act="start" data-m="mock">ابدأ اختبارًا تجريبيًا</button><a class="btn" href="#l-a8">نص الوحدة</a><a class="btn" href="#erab">تدرّب على الإعراب</a><a class="btn sm" href="../../review/finals-t1/index.html#ar">قائمة الاختبارات النهائية</a></div></section>';
+  h += '<section class="sec"><div class="sec-head"><h2>تدرّب</h2><p>الأسئلة تتغيّر في كل جولة، ومع كل إجابة سببها. 80% في الجولة تعني أنك أتقنت الدرس.</p></div><div class="modes">'
+    + PRACTICE.map(id => '<button class="mode u-' + id + '" type="button" data-act="start" data-m="' + id + '"><b>' + (S.mastered && S.mastered[id] ? "✓ " : "") + esc(MODES[id].name) + '</b><span>' + esc(MODES[id].sub) + '</span></button>').join("")
+    + '<button class="mode mock u-mock" type="button" data-act="start" data-m="mock"><b>اختبار تجريبي (' + MOCK_N + ' سؤالًا)</b><span>نص قصير وأسئلته، ثم كل الدروس ومعها الهمزة المتطرفة وكان وأخواتها، ثم نتيجتك في كل درس.</span></button></div></section>';
+  h += '<section class="sec" id="lessons"><div class="sec-head"><h2>الدروس</h2><p>نطاق الاختبار من مفصلة الاختبار النهائي، بترتيبها ومع صفحات الكتاب.</p></div><div class="lessons">'
+    + ORDER.map(lessonCard).join("")
+    + '<article class="lesson tile panel u-a3" id="l-a9"><h3>الإملاء</h3><p>القطع الإملائية في أوراق المراجعة: يكتبها إملاءً ويصحّحها. وللتدرّب في الموقع مدرّب إملاء فيه ست فقرات من دروس الفصل، وإملاء الهمزات من الاختبار القصير 2.</p>'
+    + '<div class="row"><a class="btn go sm" href="../../bonus/index.html#ar3">مدرّب الإملاء ←</a><a class="btn sm" href="../quiz-2/index.html#dict">إملاء الهمزات ←</a></div></article></div></section>';
+  h += '<section class="sec" id="erab"><div class="sec-head"><h2>أعرب</h2><p>أعرب الجملة في دفترك أو بصوتك أولًا، ثم افتح الإعراب وقارن. إذا طابق إعرابك اضغط «أعربتها صحيحة».</p></div><div class="erab">'
+    + ERAB.map((e, i) => '<details class="peek erab-it u-' + e.l + '"><summary>' + (S.erab && S.erab[i] ? "✓ " : "") + (i + 1) + '. ' + esc(e.s) + '</summary><div class="peek-in"><div class="tbl"><table class="rules">'
+      + e.r.map(r => '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join("") + '</table></div>'
+      + '<div class="row"><button class="btn sm go" type="button" data-act="erabok" data-i="' + i + '"' + (S.erab && S.erab[i] ? " disabled" : "") + '>' + (S.erab && S.erab[i] ? "✓ أعربتها صحيحة" : "أعربتها صحيحة ✔") + '</button></div></div></details>').join("") + '</div></section>';
+  h += '<footer class="foot"><p>النطاق والصفحات من مفصلة الاختبار النهائي للفصل الأول. القواعد هي قواعد النحو والإملاء المعروفة، والنص والأسئلة والإعراب مكتوبة لهذه الصفحة، وليست منقولة من الكتاب. إذا اختلف شيء عن الكتاب، المعتمد كلام المعلم والكتاب.</p></footer>';
+  $("#main").innerHTML = h;
+}
+function erabOK(i){
+  if (!S.erab || typeof S.erab !== "object") S.erab = {};
+  if (S.erab[i]) return;
+  S.erab[i] = Date.now(); addXP(10);
+  const b = document.querySelector('[data-act="erabok"][data-i="' + i + '"]');
+  if (b){ b.disabled = true; b.textContent = "✓ أعربتها صحيحة · ⭐ +10"; const s = b.closest("details").querySelector("summary"); if (!/^✓/.test(s.textContent)) s.textContent = "✓ " + s.textContent; }
+  announce("أحسنت. عشر نقاط.");
+}
+
+/* ---------- PRINT ---------- */
+const PT = {
+  read:[["ما العلم الذي وضعه الخليل؟", "علم العروض"], ["ما الذي أوحى له بفكرته؟", "دقّات المطرقة على النحاس في سوق الصفّارين"], ["ما القيمة التي يدعو إليها النص؟", "الصبر وعدم اليأس"]],
+  find:[["أسلوب مدح", "نِعْمَ القدوةُ العالِمُ الصبورُ"], ["المخصوص بالذم", "الكسلُ"], ["أسلوب إغراء", "الصبرَ الصبرَ"], ["أسلوب تحذير", "إيّاكَ واليأسَ"], ["اسم آلة", "المِطرقة (أو: ميزان)"], ["اسم مفعول", "المكسور"], ["اسم إنّ وخبرها", "العلمَ · كنزٌ"]],
+  der:[["سَمِعَ", "سامِع", "مَسْموع"], ["نَصَرَ", "ناصِر", "مَنْصور"], ["زارَ", "زائِر", "مَزور"], ["رَسَمَ", "راسِم", "مَرْسوم"]],
+  tool:[["صَعِدَ (مِفْعَل)", "مِصْعَد"], ["قاسَ (مِفْعال)", "مِقْياس"], ["نَشَفَ (مِفْعَلة)", "مِنْشَفة"], ["خَلَطَ (فَعّالة)", "خَلّاطة"]],
+  inna:[["إنّ", "الفائزانِ مسرورانِ", "إنّ الفائزَيْنِ مسرورانِ"], ["لعلّ", "الغائبونَ حاضرونَ", "لعلّ الغائبينَ حاضرونَ"], ["كأنّ", "الفتياتُ زهراتٌ", "كأنّ الفتياتِ زهراتٌ"]],
+  erab:{s:"إنّ الصدقَ منجاةٌ", r:[["إنّ", "حرف توكيد ونصب."], ["الصدقَ", "اسم إنّ منصوب، وعلامة نصبه الفتحة الظاهرة."], ["منجاةٌ", "خبر إنّ مرفوع، وعلامة رفعه الضمة الظاهرة."]]}
+};
+function renderPrint(){
+  const ps = id => { const l = LESSON[id]; return '<div class="ps-l"><h3>' + esc(l.sh) + ' · ص ' + l.pg + '</h3>' + (l.def ? '<p><b>' + l.def + '</b></p>' : "") + (l.ex ? '<p>' + l.ex + '</p>' : "")
+    + (l.table ? '<table>' + l.table.map((r, i) => '<tr>' + r.map(c => i ? '<td>' + c + '</td>' : '<th>' + c + '</th>').join("") + '</tr>').join("") + '</table>' : "")
+    + (l.pts ? '<ul>' + l.pts.map(p => '<li>' + p + '</li>').join("") + '</ul>' : "") + '</div>'; };
+  const erab = PT.erab;
+  $("#printSheet").innerHTML = '<header class="ps-head"><h1>لغتي: ملخص الاختبار النهائي</h1><p>الصف السادس · الاثنين 4/1/2027</p></header><div class="ps-cols"><div>'
+    + ["a1", "a2"].map(ps).join("") + '</div><div>' + ps("a5") + '</div></div>'
+    + '<section class="ps-page2 ps-tight"><header class="ps-head"><h1>المشتقات ونماذج الإعراب</h1><p>لغتي · الصف السادس</p></header><div class="ps-cols"><div>' + ps("a6") + '</div><div>' + ps("a7") + '</div></div>'
+    + '<div class="ps-erab-w"><h3>نماذج إعراب</h3><div class="ps-erab">' + ERAB.map(e => '<div class="ps-e"><b>' + esc(e.s) + '</b><table>' + e.r.map(r => '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join("") + '</table></div>').join("") + '</div></div></section>'
+    + '<section class="ps-page2"><header class="ps-head"><h1>اختبار تجريبي</h1><p>الاسم: ……………………</p></header>'
+    + '<div class="ps-q ps-passage"><h2>' + esc(PASSAGE.title) + '</h2><p>' + esc(PASSAGE.t) + '</p></div>'
+    + '<div class="ps-q"><h2>السؤال الأول: أجب من النص</h2><ol>' + PT.read.map(r => '<li>' + esc(r[0]) + ' ………………………………………</li>').join("") + '</ol></div>'
+    + '<div class="ps-q"><h2>السؤال الثاني: استخرج من النص</h2><ol class="ps-two">' + PT.find.map(r => '<li>' + esc(r[0]) + ': ……………………</li>').join("") + '</ol></div>'
+    + '<div class="ps-q"><h2>السؤال الثالث: أكمل الجدول</h2><table class="ps-tbl"><tr><th>الفعل</th><th>اسم الفاعل</th><th>اسم المفعول</th></tr>' + PT.der.map(r => '<tr><td>' + r[0] + '</td><td></td><td></td></tr>').join("") + '</table></div>'
+    + '<div class="ps-q"><h2>السؤال الرابع: اكتب اسم الآلة على الوزن المذكور</h2><ol class="ps-two">' + PT.tool.map(r => '<li>' + r[0] + ' ← ……………</li>').join("") + '</ol></div>'
+    + '<div class="ps-q"><h2>السؤال الخامس: أدخل الحرف الناسخ على الجملة، واضبط آخر الكلمات</h2><ol>' + PT.inna.map(r => '<li>' + r[0] + ' + ' + r[1] + ' ← ………………………………</li>').join("") + '</ol></div>'
+    + '<div class="ps-q"><h2>السؤال السادس: أعرب «' + esc(erab.s) + '»</h2><div class="ps-line"></div><div class="ps-line"></div></div>'
+    + '<div class="ps-key"><h3>الإجابات</h3><p><b>الأول:</b> ' + PT.read.map((r, i) => (i + 1) + ') ' + esc(r[1])).join(" · ") + '</p>'
+    + '<p><b>الثاني:</b> ' + PT.find.map((r, i) => (i + 1) + ') ' + esc(r[1])).join(" · ") + '</p>'
+    + '<p><b>الثالث:</b> ' + PT.der.map(r => r[0] + ': ' + r[1] + '، ' + r[2]).join(" · ") + '</p>'
+    + '<p><b>الرابع:</b> ' + PT.tool.map((r, i) => (i + 1) + ') ' + r[1]).join(" · ") + '</p>'
+    + '<p><b>الخامس:</b> ' + PT.inna.map((r, i) => (i + 1) + ') ' + r[2]).join(" · ") + '</p>'
+    + '<p><b>السادس:</b> ' + erab.r.map(r => esc(r[0]) + ': ' + esc(r[1])).join(" ") + '</p></div></section>';
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+  const a = b.dataset.act;
+  if (a === "start") start(b.dataset.m);
+  else if (a === "mc") answerMC(+b.dataset.k);
+  else if (a === "tf") answerTF(b.dataset.v === "1");
+  else if (a === "checktype") checkType();
+  else if (a === "next") next();
+  else if (a === "home"){ R = null; renderHome(); window.scrollTo(0, 0); }
+  else if (a === "lesson"){ e.preventDefault(); R = null; renderHome(); const t = document.getElementById("l-" + b.dataset.l); if (t) t.scrollIntoView(); }
+  else if (a === "say"){ if (!speak(PASSAGE.t)) announce("جهازك ما فيه صوت عربي للقراءة. اقرأ النص بصوت عالٍ."); }
+  else if (a === "erabok") erabOK(+b.dataset.i);
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "typeIn" && R && !R.locked){ e.preventDefault(); checkType(); } });
+$("#printBtn").addEventListener("click", () => window.print());
+window.addEventListener("monmon-sync", e => {
+  try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v) S = Object.assign(fresh(), v); } catch (err) {}
+  $("#xpVal").textContent = S.xp;
+  if (!R){ const st = document.querySelectorAll(".hero .stat b"); if (st.length === 3){ st[0].textContent = S.best === null ? "–" : S.best + "/" + MOCK_N; st[1].textContent = masteredCount() + "/" + PRACTICE.length; st[2].textContent = S.xp; } }
+  e.preventDefault();
+});
+
+$("#xpVal").textContent = S.xp;
+renderHome();
+renderPrint();
+if (location.hash.length > 1){ const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+</script>
+</body>
+</html>
