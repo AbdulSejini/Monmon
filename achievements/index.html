@@ -222,7 +222,9 @@ const PRAISE = [   /* the teachers' words, quoted; each one credited to its subj
   {s:"الحاسب", q:"Well done Mohammed, great job, everything is done correctly… Bravo for taking from your personal time to train on ICT.", when:"29/10", en:true, wide:true},
   {s:"التربية الفنية", q:"سلوك إيجابي", when:"10/11", plain:true},
   {s:"العلوم", q:"سلوك إيجابي", when:"1/12", plain:true}];
-const MEDAL = {t:"مسابقة الأذان «أحفاد بلال»", text:"اجتاز المرحلة الأولى، وترشّح للمرحلة الثانية", when:"6/10"};
+const MEDALS = [   /* competitions, newest first */
+  {t:"مسابقة Science Whizz للمصطلحات العلمية", text:"من أفضل طلاب فصله في الجولة الأولى، وتأهّل للجولة الثانية على مستوى الصف", when:"7/12"},
+  {t:"مسابقة الأذان «أحفاد بلال»", text:"اجتاز المرحلة الأولى، وترشّح للمرحلة الثانية", when:"6/10"}];
 const FOCUS = [   /* every remark that asks for more, summarised gently */
   {ic:"🎒", t:"إحضار الكتب والدفاتر", p:"الإنجليزي: كتاب المفردات (21/9)، والكتاب والدفتر (16/11). لغتي: كتاب الخط (8/10).", tip:"تجهيز الحقيبة من الليلة على جدول الغد يحلّها كلها."},
   {ic:"🎯", t:"التركيز واتباع التعليمات في الحصة", p:"الإنجليزي: يلتزم بالنشاط المطلوب على الجهاز، كان على مواقع أخرى بدل IXL (21/10 و2/12)، ويبقى في الحصة حتى نهايتها (27/10)، ويقلّل الكلام الجانبي (16/11). الرياضيات: المزاح في الحصة مكانه بعدها (8/11).", tip:"نشاطه حلو، وإذا وجّهه للدرس يزيد تفوّقه في الإنجليزي."},
@@ -296,7 +298,7 @@ $("praise").innerHTML = PRAISE.map(x => '<figure class="quote panel' + (x.wide ?
   + '<blockquote' + (x.en ? ' class="en" lang="en" dir="ltr"' : "") + '>' + (x.plain ? esc(x.q) : (x.en ? "“" + esc(x.q) + "”" : "«" + esc(x.q) + "»")) + '</blockquote>'
   + '<figcaption class="meta">' + (/^من /.test(x.when) ? "من " + N(x.when.replace(/^من /, "").replace(" إلى ", "</span> إلى <span class=\"num\">")) : day(x.when) + " " + N(x.when))
   + (x.times ? '<span class="times">' + N(x.times) + ' مرات</span>' : "") + (x.extra ? " · " + (x.extra === "Punctuality" ? '<span class="en">Punctuality</span>' : dates(esc(x.extra))) : "") + '</figcaption></figure>').join("")
-  + '<figure class="quote panel wide medal" style="--c:#C98A00;margin:0"><span class="tag">🥇 إنجاز</span><blockquote>' + esc(MEDAL.t) + '</blockquote><figcaption class="meta">' + esc(MEDAL.text) + " · " + day(MEDAL.when) + " " + N(MEDAL.when) + '</figcaption></figure>';
+  + MEDALS.map(m => '<figure class="quote panel wide medal" style="--c:#C98A00;margin:0"><span class="tag">🥇 إنجاز</span><blockquote>' + esc(m.t) + '</blockquote><figcaption class="meta">' + esc(m.text) + " · " + day(m.when) + " " + N(m.when) + '</figcaption></figure>').join("");
 
 /* a little focus */
 $("focus").innerHTML = FOCUS.map(x => '<li><span class="ic" aria-hidden="true">' + x.ic + '</span><div><b>' + esc(x.t) + '</b><p>' + dates(esc(x.p)).replace(/IXL/g, '<span class="en">IXL</span>') + '<span class="tip">' + esc(x.tip) + '</span></p></div></li>').join("");

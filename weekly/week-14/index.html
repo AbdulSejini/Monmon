@@ -290,9 +290,9 @@ details.helper[open] summary::before{content:"−"}
     </div>
     <div class="stats">
       <div class="stat"><b id="statHw">10</b><span>Homework</span></div>
-      <div class="stat"><b id="statTests">5</b><span>Tests</span></div>
+      <div class="stat"><b id="statTests">6</b><span>Tests</span></div>
       <div class="stat"><b id="statLeft">10</b><span>To do</span></div>
-      <p class="stats-note"><b>A busy week:</b> Science Whizz Round 1 on Sunday, the English Penmanship Contest on Monday, a Qur'an recitation check on Wednesday, and ICT Quiz 2 (practical, P4–P5U) with a memorisation check on Thursday. Most homework is due on Saturday 12/12.</p>
+      <p class="stats-note"><b>A busy week:</b> Science Whizz Round 1 on Sunday, the English Penmanship Contest on Monday, Science Whizz Round 2 (he's through!) and a Qur'an recitation check on Wednesday, and ICT Quiz 2 (practical, P4–P5U) with a memorisation check on Thursday. Most homework is due on Saturday 12/12.</p>
     </div>
   </section>
 
@@ -353,6 +353,7 @@ const T = {};
 /* pages and the helpers in the homework list (#hw-...) */
 const PAGES = {
   whizz:{href:"../../science/whizz/index.html", label:"Science Whizz trainer"},
+  speed:{href:"../../science/whizz/speed/index.html", label:"Whizz Speed Lab"},
   eq:{href:"../../math/equations/index.html", label:"Equation Lab"},
   eq2:{href:"../../math/equations/index.html#/zone/2", label:"Equation Lab: Solution Checker"},
   eq6:{href:"../../math/equations/index.html#/zone/6", label:"Equation Lab: Undo & Solve"},
@@ -443,6 +444,10 @@ const TESTS = [
    tag:"Contest"},
   {id:"kahf", s:"quran", day:"wed", per:"P8", title:"Qur'an recitation check", flag:"Recitation check", ps:"CHECK", kind:"Recitation check",
    ar:"تقييم تلاوة", lines:["سورة الكهف 42-45"], tag:"Check", soft:true},
+  {id:"whizz2", s:"sci", day:"wed", per:"During the school day", title:"Science Whizz – Round 2", flag:"Science Whizz Round 2", ps:"WHIZZ 2", kind:"Competition",
+   en:["He's through from Round 1! Round 2 is across the grade: the class winners of every Grade 6 class compete, and only 4 go on to the Grand Final. The terms are the same list of 145.",
+       "The teacher says it is answered on a device and speed counts. The Speed Lab trains it: a simulator on the clock, Lightning 60, Buzz In, speed spelling and a speed map of the slow terms."],
+   page:"speed", pageLabel:"Whizz Speed Lab", tag:"Round 2"},
   {id:"ict", s:"ict", day:"thu", per:"P4–P5U", title:"ICT Quiz 2 (practical)", flag:"ICT Quiz 2", ps:"QUIZ", kind:"Small exam",
    en:["Term 1 Quiz 2 in periods P4 and P5U: the TechnoFuture book, pages 31, 33–43 and 45–54 (EduPage). The Quiz 2 outline says it is practical, so expect to do it in PowerPoint.",
        "Future Lab covers pages 1–30, the PowerPoint skills these pages build on. Go through pages 31–54 in the book, and try each step in PowerPoint if a computer is free."],
@@ -495,8 +500,9 @@ const PLAN = {
   mon:[["Math HW 14.1 on IXL (70%): a round of the Solution Checker first, then the IXL skill.", "eq2", true],
        ["Science HW 14.1 on IXL (70%): genetic variation in sexual reproduction. Its homework card has a short reminder.", null],
        ["Read Al-Kahf 42–45 aloud for tomorrow's recitation lesson (P4): the recitation check is on Wednesday (P8).", null],
-       ["Science Whizz: if you go through to Round 2, keep going with the trainer's plan for the day.", "whizz"]],
-  tue:[["English HW 14.1 on IXL (70%): irregular past tense. Go through the verbs list on its homework card first.", "hweng", true],
+       ["Science Whizz Round 2 on Wednesday: tonight's Speed Lab plan (a speed scan of the 145 terms, fix the slow ones, a simulator, Lightning 60 twice).", "speed", true]],
+  tue:[["Science Whizz Round 2 is tomorrow: tonight's Speed Lab plan (simulator, Buzz In, speed spelling, Lightning 60), then charge the device and sleep early.", "speed", true],
+       ["English HW 14.1 on IXL (70%): irregular past tense. Go through the verbs list on its homework card first.", "hweng", true],
        ["Recite Al-Kahf 42–45 aloud twice: the recitation check is tomorrow (P8).", null],
        ["Arabic homework: read the text on page 122 and fill in the map on page 124 (due Saturday 12/12).", "hwar"],
        ["Al-Qalam 48–50 from memory once.", null]],
@@ -832,7 +838,7 @@ function renderPrint(){
     '<thead><tr><th>Done</th><th>Subject</th><th>Task</th><th>Due</th></tr></thead><tbody>' + hw + '</tbody></table>' +
     '<p class="ps-foot">Source: the school\'s Week 14 Weekly Study Plan and EduPage. The timetable and the evening plan are on page 2.</p>' +
     '<div class="ps-break">' + head("Timetable and evening plan") + grid +
-    '<p class="ps-foot">WHIZZ = Science Whizz Round 1 · CONTEST = Penmanship Contest · QUIZ = ICT Quiz 2 · CHECK = Qur\'an recitation or memorisation check · HW = homework set in that lesson · BRING = something to bring.</p>' +
+    '<p class="ps-foot">WHIZZ = Science Whizz Round 1 · WHIZZ 2 = Science Whizz Round 2 · CONTEST = Penmanship Contest · QUIZ = ICT Quiz 2 · CHECK = Qur\'an recitation or memorisation check · HW = homework set in that lesson · BRING = something to bring.</p>' +
     '<h2 class="ps-sec">Evening plan <small>Bold job = the most important one that evening</small></h2>' +
     '<table class="ps-table ps-plan"><colgroup><col style="width:12%"><col></colgroup><tbody>' + plan + '</tbody></table></div>';
 }
