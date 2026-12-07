@@ -260,6 +260,10 @@ details.think p{padding:2px 0 10px;color:var(--ink-2)}
    the rewards. The letter being written stays on this device only (english-g6-quiz2-letter is not synced).
    review/quiz-2 links each part here (#p-read, #p-idea, #p-vocab, #p-gram, #p-write). */
 const KEY = "english-g6-quiz2-v1", DRAFT = "english-g6-quiz2-letter", TZ = "Asia/Riyadh", QUIZ_DAY = "2026-11-12";
+/* After Quiz 2 the letter is practice for the final writing assessment (Wednesday 30 Dec 2026), which asks for eight
+   sentences and is marked out of 3 (review/finals-t1 has the outline). */
+const AFTER_QUIZ = todayISO() > QUIZ_DAY;
+const LETTER = AFTER_QUIZ ? {n:8, word:"eight", test:"the final writing test"} : {n:6, word:"six", test:"the quiz"};
 
 const PARTS = [
   {id:"read", name:"Reading: “Individual Twin”", short:"Reading", src:"StudySync, personal statement", pg:"42–44"},
@@ -486,7 +490,7 @@ const GRAM_TF = [
 /* ---------- WRITING: a friendly letter ---------- */
 const MODEL = {heading:"November 12, 2026", greeting:"Dear Uncle Khalid,", closing:"Your nephew,", signature:"Sami",
   body:["Thanks so much for the telescope you sent for my birthday! I couldn’t wait to try it, so I set it up on the roof that same night. The Moon looked huge and bright, and I could even see its craters. My little brother and I took turns until Mom called us inside.",
-    "I’ve wanted a telescope for a long time, so I was thrilled when I opened the box. Now I feel like a real astronomer. I’m planning to look at Saturn next week, and I’ll tell you what I see."]};
+    "I’ve wanted a telescope for a long time, so I was thrilled when I opened the box. Now I feel like a real astronomer. I’m planning to look at Saturn next week, and I’ll tell you what I see. Thank you again for such a wonderful gift!"]};
 const PROMPTS = ["Thank a relative for a gift you love.", "Thank a friend who helped you with something hard.", "Tell a friend about the best day of your holiday.",
   "Invite a cousin to visit, and tell him what you will do together.", "Thank your teacher for something special he did for the class.", "Write to a friend who moved away, and share your news."];
 const WRITE_MC = [
@@ -500,7 +504,7 @@ const WRITE_MC = [
   {q:"What comes right after the closing?", o:["The signature: your name", "The greeting", "The heading"], w:"Order: heading, greeting, body, closing, signature."},
   {q:"You are thanking your aunt for a scarf. Which detail does <b>not</b> belong?", o:["My friend gave me a football last year.", "The scarf is soft and warm.", "I wore it to school the next day."], w:"Stay on topic: cross out details that are not about the scarf."},
   {q:"Which sentence uses a <b>sensory detail</b>?", o:["The warm bread smelled of butter and honey.", "The bread was nice.", "I got some bread."], w:"Sensory details tell what you saw, heard, smelled, tasted or felt."},
-  {q:"How many complete sentences does the quiz letter need?", o:["At least six", "Exactly two", "One long sentence"], w:"The outline asks for six complete sentences, with the date, a greeting, a friendly closing and your name."},
+  {q:"How many complete sentences does the letter on " + LETTER.test + " need?", o:["At least " + LETTER.word, "Exactly two", "One long sentence"], w:"The outline asks for " + LETTER.word + " complete sentences, with the date, a greeting, a friendly closing and your name."},
   {q:"Which closing is too formal for a friendly letter?", o:["Yours faithfully,", "Talk to you soon,", "See you soon,"], w:"Friendly closings: Your friend, Talk to you soon, See you soon."},
   {q:"In a thank-you letter with two body paragraphs, what does the second one usually tell?", o:["How it made you feel", "The date", "Your address"], w:"Paragraph 1: what the person did. Paragraph 2: how it made you feel."},
   {q:"Which mark is for clear, neat handwriting?", o:["Presentation (0.5)", "Ideas and content (1)", "Organization (1)"], w:"Ideas 1 + Organization 1 + Language accuracy 1 + Presentation 0.5 = 3.5."}
@@ -719,7 +723,7 @@ function result(){
 }
 
 /* ---------- THE LETTER CHECKER ----------
-   Looks for what the outline asks for (the date, a greeting, six complete sentences, a friendly closing, the name) and the
+   Looks for what the outline asks for (the date, a greeting, six complete sentences, eight after Quiz 2, a friendly closing, the name) and the
    commas and capitals of the lesson. It is a checklist, not a mark: the teacher marks the ideas and the handwriting. */
 const MONTHS = "(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)";
 const DATE_MDY = new RegExp("\\b" + MONTHS + "\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(\\s*,)?\\s*(\\d{4})\\b", "i");
@@ -737,7 +741,7 @@ function letterCheck(raw){
   const idx = T.map((s, i) => s ? i : -1).filter(i => i >= 0);
   const items = [];   /* {g: rubric group, ok: "ok"|"no"|"tip", t} */
   const add = (g, ok, t) => items.push({g, ok, t});
-  if (idx.length < 3) return {items:[{g:"org", ok:"no", t:"Write your letter first: the date, a greeting, at least six sentences, a closing and your name."}], pass:false, sentences:0, unit4:[]};
+  if (idx.length < 3) return {items:[{g:"org", ok:"no", t:"Write your letter first: the date, a greeting, at least " + LETTER.word + " sentences, a closing and your name."}], pass:false, sentences:0, unit4:[]};
   /* the date, in the heading (the first three lines) */
   let dateAt = -1;
   for (const i of idx.slice(0, 3)){
@@ -783,8 +787,8 @@ function letterCheck(raw){
   const sents = sentencesOf(bodyText);
   const complete = sents.filter(s => s.split(/\s+/).filter(w => /[A-Za-z]/.test(w)).length >= 3 && /[.!?]["”’)]*$/.test(s) && /^["“‘(]*[A-Z]/.test(s));
   const lower = sents.filter(s => /^["“‘(]*[a-z]/.test(s)), unended = sents.filter(s => !/[.!?]["”’)]*$/.test(s));
-  if (complete.length >= 6) add("ideas", "ok", complete.length + " complete sentences (the quiz asks for six).");
-  else add("ideas", "no", complete.length + " complete sentence" + (complete.length === 1 ? "" : "s") + " so far. The quiz asks for at least six.");
+  if (complete.length >= LETTER.n) add("ideas", "ok", complete.length + " complete sentences (" + LETTER.test + " asks for " + LETTER.word + ").");
+  else add("ideas", "no", complete.length + " complete sentence" + (complete.length === 1 ? "" : "s") + " so far. " + LETTER.test.charAt(0).toUpperCase() + LETTER.test.slice(1) + " asks for at least " + LETTER.word + ".");
   if (lower.length) add("lang", "no", "Begin every sentence with a capital letter: “" + lower[0].slice(0, 40) + (lower[0].length > 40 ? "…" : "") + "”");
   if (unended.length) add("lang", "no", "End every sentence with . ! or ?: “" + unended[0].slice(-40) + "”");
   if (/(^|[^A-Za-z'’])i(?=[^A-Za-z]|$)/.test(bodyText)) add("lang", "no", "Write the word I as a capital letter: I, I’m, I’ve.");
@@ -875,17 +879,17 @@ function renderHome(){
   h += '<section class="sec part p-write" id="p-write"><div class="part-head"><h2>5. Writing: a friendly letter</h2><span>pp. 46–49</span></div>'
     + '<article class="card panel"><h3>The five parts</h3>' + writeBody()
     + '<p><b>Sound friendly:</b> write the way you talk: contractions (<i>I’m, can’t</i>), friendly words (<i>Thanks so much! awesome</i>) and details you saw, heard, smelled, tasted or felt. Stay on one topic.</p>'
-    + '<p class="big-idea">On the quiz: at least six complete sentences, with the date, a greeting, a friendly closing and your name.</p>'
-    + '<h4>How it is marked (3.5)</h4><div class="marks"><div><b>1</b><span>Ideas and content: clear, relevant ideas</span></div><div><b>1</b><span>Organization: ideas in a logical order</span></div>'
-    + '<div><b>1</b><span>Language accuracy: grammar, spelling, punctuation</span></div><div><b>0.5</b><span>Presentation: clear, neat handwriting</span></div></div></article>'
+    + '<p class="big-idea">' + (AFTER_QUIZ ? "On the final writing test (Wednesday 30 December, Period 2)" : "On the quiz") + ': at least ' + LETTER.word + ' complete sentences, with the date, a greeting, a friendly closing and your name.</p>'
+    + '<h4>How it is marked (' + (AFTER_QUIZ ? "3" : "3.5") + ')</h4><div class="marks"><div><b>1</b><span>Ideas and content: clear, relevant ideas</span></div><div><b>' + (AFTER_QUIZ ? "0.75" : "1") + '</b><span>Organization: ideas in a logical order</span></div>'
+    + '<div><b>' + (AFTER_QUIZ ? "0.75" : "1") + '</b><span>Language accuracy: grammar, spelling, punctuation</span></div><div><b>0.5</b><span>Presentation: clear, neat handwriting</span></div></div></article>'
     + '<article class="card panel"><h3>Model letter</h3><div class="letter">'
     + '<div class="lp"><span>Heading</span><p>' + MODEL.heading + '</p></div><div class="lp"><span>Greeting</span><p>' + MODEL.greeting + '</p></div>'
     + '<div class="lp body"><span>Body</span><div>' + MODEL.body.map(p => '<p>' + esc(p) + '</p>').join("") + '</div></div>'
     + '<div class="lp"><span>Closing</span><p>' + MODEL.closing + '</p></div><div class="lp"><span>Signature</span><p>' + MODEL.signature + '</p></div></div>'
-    + '<p>Paragraph 1 tells what Uncle Khalid did and what happened; paragraph 2 tells how it made Sami feel. Seven complete sentences.</p></article>'
+    + '<p>Paragraph 1 tells what Uncle Khalid did and what happened; paragraph 2 tells how it made Sami feel. Eight complete sentences.</p></article>'
     + '<article class="checker panel" id="letter"><h3 style="font-size:28px">Write a letter and check it</h3>'
     + '<div class="prompt"><p id="promptText">' + esc(PROMPTS[0]) + '</p><button class="btn sm" type="button" data-act="prompt">New topic</button></div>'
-    + '<label for="letterIn" class="hint">Write the date, a greeting, your message (at least six sentences), a closing and your name, each part on its own line. This stays on this device only.</label>'
+    + '<label for="letterIn" class="hint">Write the date, a greeting, your message (at least ' + LETTER.word + ' sentences), a closing and your name, each part on its own line. This stays on this device only.</label>'
     + '<textarea id="letterIn" spellcheck="true" autocapitalize="sentences"></textarea>'
     + '<div class="row"><button class="btn go" type="button" data-act="checkletter">Check my letter</button><button class="btn sm" type="button" data-act="clearletter">Clear</button></div>'
     + '<div class="report" id="report" aria-live="polite"></div></article>'

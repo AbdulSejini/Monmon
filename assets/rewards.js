@@ -23,7 +23,7 @@
   var ALBUM = root + "rewards/index.html";
   var onAlbum = /\/rewards\/(index\.html)?$/.test(location.pathname);
   var TZ = "Asia/Riyadh", T0 = Date.now();
-  var DONE = "monmon-done-v1", PLAN = "monmon-ixl-plan-v1", PRAC = "monmon-ixl-practice-v1", COACH = "monmon-ixl-coach-v1", QUIZ = "monmon-quiz2-v1", BONUS = "monmon-bonus-v1", ACT = "monmon-activity-v1", FXK = "monmon-fx-v1";
+  var DONE = "monmon-done-v1", PLAN = "monmon-ixl-plan-v1", PRAC = "monmon-ixl-practice-v1", COACH = "monmon-ixl-coach-v1", QUIZ = "monmon-quiz2-v1", BONUS = "monmon-bonus-v1", FINALS = "monmon-finals-t1-v1", ACT = "monmon-activity-v1", FXK = "monmon-fx-v1";
   var GOAL = 100, STREAK_MIN = 30, GOLD = 500;
 
   /* ---------- points, from the saved progress ---------- */
@@ -39,6 +39,7 @@
     if (k === PRAC) { var s = 0; if (isObj(v.best)) for (var id in v.best) if (own(v.best, id)) s += num(v.best[id], 1000); return s * 10; }
     if (k === COACH) return ticks(v.passed) * 40;   /* each IXL Coach ready check passed */
     if (k === QUIZ) return ticks(v.done) * 20;   /* each lesson reviewed for Quiz 2 (review/quiz-2) */
+    if (k === FINALS) return ticks(v.done) * 20 + ticks(v.again) * 10;   /* the finals (review/finals-t1): a lesson in round 1, then in round 2 */
     if (k === BONUS) return ticks(v.done) * 10 + ticks(v.shown) * 50;   /* bonus marks (bonus/): a step prepared, an activity presented */
     return num(v.xp, 1e6);   /* the interactive lessons */
   }
@@ -374,7 +375,7 @@
     flushTimer = setTimeout(flush, 60);
   });
   window.addEventListener("pagehide", function () { if (flushTimer) { clearTimeout(flushTimer); flush(); } });
-  var KIND = {}; KIND[DONE] = "done"; KIND[PLAN] = "ixl"; KIND[PRAC] = "best"; KIND[COACH] = "coach"; KIND[QUIZ] = "quiz"; KIND[BONUS] = "bonus";
+  var KIND = {}; KIND[DONE] = "done"; KIND[PLAN] = "ixl"; KIND[PRAC] = "best"; KIND[COACH] = "coach"; KIND[QUIZ] = "quiz"; KIND[BONUS] = "bonus"; KIND[FINALS] = "quiz";
   function flush() {
     flushTimer = 0;
     var items = queue.splice(0, queue.length), gain = 0, shown = 0, kinds = {}, quiet = false;
