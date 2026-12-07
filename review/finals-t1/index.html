@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مراجعة الاختبارات النهائية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%23FFD23F%22 stroke=%22%2314163A%22 stroke-width=%225%22/%3E%3Cpath d=%22M18 33l9 9 19-21%22 fill=%22none%22 stroke=%22%2314163A%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --ink:#14163A; --ink-2:#4A4D78; --ink-3:#8A8DB0;
+  --paper:#FFFFFF; --page:#E4F2FF; --dot:rgba(20,22,58,.07);
+  --sun:#FFD23F; --sun-2:#FFF3C4;
+  --good:#12A15E; --good-bg:#DCF7E9;
+  --bad:#E23D45; --bad-bg:#FFE1E2;
+  --col:#5B6270; --tint:#E7E9EE;
+  --shadow:4px 4px 0 var(--ink); --shadow-sm:3px 3px 0 var(--ink);
+  --r:14px; --r-sm:10px;
+  --font:"Tajawal","Segoe UI","Geeza Pro",Tahoma,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--page);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.7px);background-size:18px 18px;color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:800;text-wrap:balance}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid #2F7DE1;outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow)}
+/* subject colours, as on the dashboard */
+.s-math{--col:#2F7DE1;--tint:#DCEBFF} .s-ar{--col:#F39200;--tint:#FFE8C2}
+.s-sci{--col:#119C77;--tint:#D2F4E8} .s-eng{--col:#E23F66;--tint:#FFDDE6}
+
+.topbar{background:var(--paper);border-bottom:3px solid var(--ink)}
+.topbar-in{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-size:26px;font-weight:800;color:var(--sun);-webkit-text-stroke:1.2px var(--ink);text-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg);white-space:nowrap;line-height:1.2}
+.chip{font-size:13px;font-weight:800;background:var(--ink);color:#fff;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.spacer{flex:1}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px;background:var(--sun-2);box-shadow:2px 2px 0 var(--ink);text-decoration:none;padding:0}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* top: what's next and how far he is */
+.hero{margin-top:20px;padding:18px;display:grid;gap:12px}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(28px,6vw,40px)}
+.hero .sub{color:var(--ink-2);font-weight:700}
+.next{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border:3px solid var(--ink);border-radius:var(--r-sm);background:var(--sun);padding:10px 14px;box-shadow:var(--shadow-sm);font-weight:800;text-decoration:none}
+.next .lbl{font-size:14px;padding:1px 9px;border-radius:999px;background:var(--ink);color:#fff}
+.next .what{font-size:19px}
+.next .more{font-size:15px;font-weight:700}
+.next.done{background:var(--good-bg)}
+.rounds{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.overall{display:grid;gap:4px;font-weight:700;color:var(--ink-2);min-width:0}
+.overall b{color:var(--ink);font-size:22px;font-variant-numeric:tabular-nums}
+.bar{height:16px;border:3px solid var(--ink);border-radius:999px;background:var(--page);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);transition:width .4s}
+.bar.two i{background:#2F7DE1}
+.how{font-size:15px;color:var(--ink-2)}
+.how b{color:var(--ink)}
+
+/* today's share of the plan */
+.today{margin-top:18px;padding:14px 16px 16px;display:grid;gap:10px;border-inline-start:12px solid var(--sun)}
+.today>*{min-width:0}
+.today-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.today-head h2{font-size:24px}
+.today-head .cnt{margin-inline-start:auto;font-size:15px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.today .why{font-size:14px;color:var(--ink-2);font-weight:600}
+.today .yay{font-weight:800;font-size:18px;color:var(--good)}
+.plan{display:grid;gap:8px}
+.plan .lesson{border-inline-start:8px solid var(--col)}
+.sj{font-size:13px;font-weight:800;color:var(--col)}
+
+/* jump to a subject */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.jump a{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:2px solid var(--ink);border-radius:999px;background:var(--tint);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.jump a.past{opacity:.6}
+.jump a .ok{color:var(--good)}
+
+/* one subject */
+.subjects{display:grid;gap:18px;margin-top:18px}
+.subj{padding:14px 16px 16px;border-inline-start:12px solid var(--col);display:grid;gap:10px;scroll-margin-top:12px}
+.subj>*{min-width:0}
+.subj-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.subj-head h2{font-size:25px}
+.subj-head .date{font-weight:800;color:var(--ink-2)}
+.badge{font-size:13px;font-weight:800;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--sun-2);white-space:nowrap}
+.badge.hot{background:var(--bad);color:#fff}
+.badge.done{background:var(--good);color:#fff}
+.prog{margin-inline-start:auto;font-size:14px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lessons{display:grid;gap:8px}
+.unit{font-size:14px;font-weight:800;color:var(--col);margin-top:4px}
+.lesson{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;padding:8px 10px;border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--paper)}
+.lesson>*{min-width:0}
+.lesson.is-done{background:var(--good-bg)}
+.lesson.is-again .t{text-decoration:line-through;text-decoration-color:var(--good);text-decoration-thickness:2px}
+.check{width:42px;height:42px;border:3px solid var(--ink);border-radius:10px;background:var(--paper);display:grid;place-items:center;padding:0;box-shadow:2px 2px 0 var(--ink)}
+.check svg{width:26px;height:26px;opacity:0;transform:scale(.4);transition:transform .2s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+.check[aria-checked="true"]{background:var(--good)}
+.check.r2[aria-checked="true"]{background:#2F7DE1}
+.check[aria-checked="true"] svg{opacity:1;transform:none}
+.lesson .body{display:grid;gap:1px}
+.lesson .body[dir="ltr"]{text-align:left}
+.lesson .t{font-weight:700;overflow-wrap:anywhere}
+.lesson .pg{font-size:13px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.acts{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.again{font-size:13px;font-weight:800;border:2px solid var(--ink);border-radius:999px;background:var(--paper);padding:3px 10px;box-shadow:2px 2px 0 var(--ink);white-space:nowrap;min-height:32px}
+.again[aria-checked="true"]{background:#2F7DE1;color:#fff}
+.again:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+.go{font-size:14px;font-weight:800;color:#1F5FB8;white-space:nowrap}
+.note{font-size:15px;font-weight:600;border-inline-start:4px solid var(--col);background:var(--tint);border-radius:0 8px 8px 0;padding:8px 12px;display:grid;gap:6px}
+.note b{font-weight:800}
+.rubric{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rubric div{border:2px solid var(--ink);border-radius:8px;background:var(--paper);padding:6px 8px;display:grid;gap:2px;align-content:start}
+.rubric b{font-size:20px;font-variant-numeric:tabular-nums}
+.rubric span{font-size:13px;line-height:1.4}
+.past-btn{justify-self:start;font-size:14px;font-weight:800;border:2px solid var(--ink);border-radius:10px;background:var(--paper);padding:5px 12px;box-shadow:2px 2px 0 var(--ink)}
+.subj.is-past{opacity:.85}
+.subj.is-past:not(.open) .lessons,.subj.is-past:not(.open) .note{display:none}
+.foot{margin-top:28px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+
+@media (max-width:520px){
+  .lesson{grid-template-columns:auto 1fr}
+  .acts{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+  .subj-head h2{font-size:22px}
+  .chip{display:none}
+  .rounds{grid-template-columns:1fr}
+  .rubric{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* print: the whole plan on paper, every lesson with a box for each round */
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important}
+  body{background-image:none!important;color:#000;font-size:9.5pt;line-height:1.35}
+  .topbar,.jump,.how,.go,.past-btn,.next .more,.today{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .panel{box-shadow:none;border-width:1.2pt;border-radius:6pt}
+  .hero{margin:0 0 6pt;padding:6pt 8pt;gap:4pt}
+  .hero h1{font-size:15pt}
+  .next{box-shadow:none;border-width:1.2pt;padding:3pt 8pt;background:#fff!important}
+  .next .what{font-size:11pt}
+  .bar{height:7pt;border-width:1pt}
+  .overall b{font-size:11pt}
+  .subjects{display:block;column-count:2;column-gap:5mm;margin-top:4pt}
+  .subj{break-inside:avoid;padding:5pt 7pt;gap:3pt;border-inline-start-width:5pt;margin-bottom:5pt}
+  .lesson .body{display:block}
+  .lesson .pg{margin-inline-start:5pt}
+  .subj.is-past .lessons,.subj.is-past .note{display:grid!important}
+  .subj-head h2{font-size:12pt}
+  .badge{font-size:8pt;border-width:1pt;padding:0 5pt}
+  .prog{font-size:8pt}
+  .lesson{grid-template-columns:auto 1fr auto;border:0;padding:1pt 0;gap:2pt 5pt;background:none!important}
+  .acts{grid-column:auto;flex-direction:row}
+  .check{width:11pt;height:11pt;border-width:1pt;border-radius:2pt;box-shadow:none}
+  .check svg{width:9pt;height:9pt}
+  .check[aria-checked="true"],.again[aria-checked="true"]{background:#000;color:#fff}
+  .again{font-size:7pt;min-height:0;padding:0 4pt;border-width:1pt;box-shadow:none;opacity:1}
+  .again:disabled{opacity:1}
+  .lesson .pg{font-size:8pt}
+  .note{font-size:8.5pt;padding:2pt 6pt;border-inline-start-width:2pt}
+  .rubric{gap:3pt}
+  .rubric div{border-width:1pt;padding:2pt 4pt}
+  .rubric b{font-size:10pt}
+  .rubric span{font-size:7.5pt}
+  .foot{display:none}
+}
+</style>
+</head>
+<body>
+<script src="../../assets/sync.js"></script>
+<script src="../../assets/site-nav.js" data-root="../../"></script>
+<script src="../../assets/rewards.js" data-root="../../"></script>
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="logo">مراجعة</span>
+    <span class="chip">الاختبارات النهائية</span>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="printBtn" type="button" aria-label="طباعة خطة المراجعة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></button>
+    <a class="icon-btn" href="../../index.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero panel" aria-labelledby="title">
+    <h1 id="title">مراجعة الاختبارات النهائية</h1>
+    <p class="sub">الفصل الأول · من الأربعاء 30 ديسمبر إلى الثلاثاء 5 يناير</p>
+    <a class="next" id="next" href="#"></a>
+    <div class="rounds">
+      <div class="overall"><span>الجولة الأولى: <b id="n1">0</b> من <span class="allN">0</span> درس</span><div class="bar" role="img" id="bar1"><i></i></div></div>
+      <div class="overall"><span>الجولة الثانية: <b id="n2">0</b> من <span class="allN">0</span> درس</span><div class="bar two" role="img" id="bar2"><i></i></div></div>
+    </div>
+    <p class="how"><b>الجولة الأولى:</b> يقرأ الدرس من صفحاته في الكتاب، ويحل تمارينه، ويتدرّب على صفحته في الموقع إذا لها صفحة. <b>الجولة الثانية:</b> مراجعة سريعة لنفس الدرس في الأسبوع الأخير قبل اختبار المادة، تثبّته في الذاكرة. «مذاكرة اليوم» توزّع الدروس على الأيام الباقية لحالها. العلامات تتزامن بين أجهزة العائلة.</p>
+  </section>
+
+  <section class="today panel" id="today" aria-labelledby="h-today"></section>
+
+  <nav class="jump" id="jump" aria-label="المواد"></nav>
+  <div class="subjects" id="subjects"></div>
+
+  <footer class="foot">
+    <p>المواعيد والنطاق والصفحات من مفصلة الاختبار النهائي للفصل الأول. المفصلة فيها أربع مواد فقط، وتقويم المدرسة يجعل فترة الاختبارات النهائية من الأحد 27 ديسمبر إلى الخميس 7 يناير؛ إذا وصلت مواعيد مواد ثانية تنضاف هنا.</p>
+    <p>إذا اختلف شيء، المعتمد هو كلام المدرسة.</p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+/* The Term 1 final exams, lesson by lesson, from the school's final exam outline. Each lesson is reviewed in two rounds:
+   round 1 (read the pages, solve the exercises, practise on its page here) and round 2 (a quick review in the week
+   before that subject's exam). The ticks are saved in monmon-finals-t1-v1 ({done: {lesson id: date}, again: {lesson id:
+   date}}, the date it was ticked), synced by assets/sync.js and worth 20 points (round 1) and 10 (round 2) in
+   assets/rewards.js. "Today" spreads what is left over the days before each exam. The dashboard lists the same exams in
+   EXTRA (ids final-…) and links here by subject (#writing, #math, #sci, #ar, #eng). */
+const KEY = "monmon-finals-t1-v1", TZ = "Asia/Riyadh";
+const REV = 7;   /* the last week before an exam is for round 2 */
+const SUBJECTS = [
+  {id:"writing", name:"الكتابة (إنجليزي)", cls:"s-eng", date:"2026-12-30", lessons:[
+    {id:"w1", t:"Writing: a friendly letter about a given topic", pg:"46–49", go:["../../english/quiz-2/index.html#p-write", "الأجزاء ورسالة نموذجية"]},
+    {id:"w2", t:"رسالة تدريب 1: يكتبها بخطه على ورقة، 8 جمل كاملة، ثم أحد يصحّحها بالمعايير الأربعة تحت", go:["../../english/quiz-2/index.html#letter", "يفحصها هنا بعد ما يكتبها"]},
+    {id:"w3", t:"رسالة تدريب 2: موضوع جديد بخطه، ويصحّح أخطاء الرسالة الأولى", go:["../../english/quiz-2/index.html#letter", "يفحصها هنا بعد ما يكتبها"]}],
+   note:'<p><b>في الحصة الثانية يوم الأربعاء 30 ديسمبر</b>، منفصلة عن اختبار الإنجليزي (الثلاثاء 5 يناير). رسالة ودية عن موضوع يحدّده الاختبار: <b>8 جمل كاملة</b> (في الاختبار القصير 2 كانت 6)، وفيها التاريخ والتحية والختام الودي واسمه.</p>' +
+     '<p><b>الدرجة من 3:</b></p><div class="rubric"><div><b>1</b><span>الأفكار والمحتوى: أفكار واضحة عن الموضوع</span></div><div><b>0.75</b><span>ترتيب الأفكار: ترتيب منطقي</span></div>' +
+     '<div><b>0.75</b><span>صحة اللغة: القواعد والإملاء والترقيم</span></div><div><b>0.5</b><span>العرض: خط واضح ومرتّب</span></div></div>'},
+  {id:"math", name:"رياضيات", cls:"s-math", date:"2026-12-31", lessons:[
+    {id:"m13", unit:"Topic 1: Use Positive Rational Numbers", t:"Lesson 1-3: Multiply Fractions", pg:"21–26"},
+    {id:"m15", t:"Lesson 1-5: Divide Fractions by Fractions", pg:"39–44"},
+    {id:"m25", unit:"Topic 2: Integers and Rational Numbers", t:"Lesson 2-5: Find Distances on the Coordinate Plane", pg:"99–104", go:["../../math/coordinate-plane/index.html", "تدرّب عليه"]},
+    {id:"m26", t:"Lesson 2-6: Represent Polygons on the Coordinate Plane", pg:"105–110", go:["../../math/coordinate-plane/index.html", "تدرّب عليه"]},
+    {id:"m32", unit:"Topic 3: Numeric and Algebraic Expressions", t:"Lesson 3-2: Find Greatest Common Factor and Least Common Multiple", pg:"129–136", go:["../../math/factors-expressions/index.html#/zone/1", "تدرّب عليه"]},
+    {id:"m35", t:"Lesson 3-5: Evaluate Algebraic Expressions", pg:"151–156", go:["../../math/algebraic-expressions/index.html#/zone/3", "تدرّب عليه"]},
+    {id:"m37", t:"Lesson 3-7: Simplify Algebraic Expressions", pg:"167–172", go:["../../math/algebraic-expressions/index.html#/zone/6", "تدرّب عليه"]},
+    {id:"m41", unit:"Topic 4: Represent and Solve Equations and Inequalities", t:"Lesson 4-1: Understand Equations and Solutions", pg:"185–190", go:["../../math/equations/index.html#/zone/1", "تدرّب عليه"]},
+    {id:"m43", t:"Lesson 4-3: Write and Solve Addition and Subtraction Equations", pg:"197–202", go:["../../math/equations/index.html#/zone/6", "تدرّب عليه"]},
+    {id:"m44", t:"Lesson 4-4: Write and Solve Multiplication and Division Equations", pg:"203–208", go:["../../math/equations/index.html#/zone/7", "تدرّب عليه"]},
+    {id:"m46", t:"Lesson 4-6: Understand and Write Inequalities", pg:"219–224"},
+    {id:"m47", t:"Lesson 4-7: Solve Inequalities", pg:"225–230"}],
+   note:'<p>12 درسًا من أربعة مواضيع. يحل تمارين كل درس في دفتر الرياضيات مع خطوات الحل، وللدروس اللي لها مختبر في الموقع زر «تدرّب عليه».</p>'},
+  {id:"sci", name:"علوم", cls:"s-sci", date:"2027-01-03", lessons:[
+    {id:"s12", unit:"Unit 1 · Module 1: Cells and Life", t:"Lesson 2: Cell Structure and Function"},
+    {id:"s23", unit:"Unit 1 · Module 2: Body Systems", t:"Lesson 3: Obtaining Energy and Removing Wastes", go:["../../science/quiz-2/index.html#p-l3", "راجعه وتدرّب"]},
+    {id:"r1", unit:"Unit 2 · Module 1: Reproduction of Organisms", t:"Lesson 1: Inheritance"},
+    {id:"r2", t:"Lesson 2: Types of Reproduction"},
+    {id:"r3", t:"Lesson 3: Reproduction and Growth of Animals"},
+    {id:"r4", t:"Lesson 4: Reproduction and Growth of Plants"}],
+   note:'<p>المفصلة ما تذكر صفحات للعلوم، وتطلب مراجعة ملفات إجابات الكتاب (Book Answers) اللي يرسلها القسم للتأكد من الصفحات والموضوعات الرئيسة. مصطلحات الدروس كلها بالإنجليزي، ومنها اللي في قائمة Science Whizz.</p>'},
+  {id:"ar", name:"لغتي", cls:"s-ar", date:"2027-01-04", lessons:[
+    {id:"a1", t:"الأسلوب اللغوي: المدح والذم", pg:"48–50"},
+    {id:"a2", t:"الأسلوب اللغوي: الإغراء والتحذير", pg:"51–52"},
+    {id:"a3", t:"الهمزة المتطرفة", pg:"78–83", go:["../../arabic/quiz-2/index.html#l-a3", "راجعه وتدرّب"]},
+    {id:"a4", t:"الأفعال الناسخة (كان وأخواتها)", pg:"85–90", go:["../../arabic/quiz-2/index.html#l-a4", "راجعه وتدرّب"]},
+    {id:"a5", t:"الحروف الناسخة (إن وأخواتها)", pg:"91–98"},
+    {id:"a6", t:"المشتقات: اسم الفاعل واسم المفعول من الفعل الثلاثي", pg:"99–104"},
+    {id:"a7", t:"المشتقات: اسم الآلة", pg:"105–108"},
+    {id:"a8", t:"تدريبات: اختبار الوحدة الأولى (قدوات ومثل عليا)", pg:"156–160"},
+    {id:"a9", t:"الإملاء: التدرّب على القطع الإملائية في أوراق المراجعة", go:["../../bonus/index.html#ar3", "مدرّب الإملاء"]}],
+   note:'<p><b>الإملاء:</b> القطع في أوراق المراجعة اللي يوزّعها المعلم؛ يكتبها إملاءً ويصحّحها. وفي صفحة الدرجات الإضافية مدرّب إملاء فيه ست فقرات من دروس الفصل.</p>'},
+  {id:"eng", name:"إنجليزي", cls:"s-eng", date:"2027-01-05", lessons:[
+    {id:"e1", t:"Vocabulary: Level A Vocabulary Workshop, Unit 6", pg:"72–78"},
+    {id:"e2", t:"Reading: StudySync “Everybody Jump”", pg:"62–65"},
+    {id:"e3", t:"Reading: StudySync “The Puzzle of the Pyramids”", pg:"71–74"},
+    {id:"e4", t:"Reading skill: Informational Text Structure", pg:"67–68"},
+    {id:"e5", t:"Grammar: Chapter 7, Lesson 7.1: Nouns", pg:"141–142", go:["../../english/quiz-2/index.html#p-gram", "راجعه وتدرّب"]},
+    {id:"e6", t:"Grammar: Chapter 8, Lessons 8.2, 8.3 (Irregular Verbs) and 8.4", pg:"163–168", go:["../../weekly/week-14/index.html#hw-eng141", "الأفعال الشاذة (8.3)"]}],
+   note:'<p>الكتابة (الرسالة الودية) لها اختبار لحالها يوم الأربعاء 30 ديسمبر، وهي أول قسم في هذه الصفحة.</p>'}
+];
+const WD = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function todayISO(){
+  try { return new Intl.DateTimeFormat("en-CA", {timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); }
+  catch (e) { return new Date().toISOString().slice(0, 10); }
+}
+function parts(iso){ const [y, m, d] = iso.split("-").map(Number); return {y, m, d, wd:new Date(Date.UTC(y, m - 1, d)).getUTCDay()}; }
+function dayDiff(a, b){ const t = s => { const p = parts(s); return Date.UTC(p.y, p.m - 1, p.d); }; return Math.round((t(b) - t(a)) / 864e5); }
+function longDate(iso){ const p = parts(iso); return WD[p.wd] + " " + p.d + " " + MONTHS[p.m - 1]; }
+function count(n, one, two, few, many){ return n === 1 ? one : n === 2 ? two : n <= 10 ? n + " " + few : n + " " + many; }
+function days(n){ return count(n, "يوم واحد", "يومين", "أيام", "يومًا"); }
+function lessonsN(n){ return count(n, "درس واحد", "درسين", "دروس", "درسًا"); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function load(){
+  try {
+    const v = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (v && typeof v === "object") return {done:v.done && typeof v.done === "object" ? v.done : {}, again:v.again && typeof v.again === "object" ? v.again : {}};
+  } catch (e) {}
+  return {done:{}, again:{}};
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+let S = load();
+const TODAY = todayISO();
+const opened = {};   /* passed subjects shown again by tapping */
+const ALL = SUBJECTS.flatMap(s => s.lessons.map(l => ({s, l})));
+const BY_ID = {}; ALL.forEach(x => { BY_ID[x.l.id] = x; });
+
+/* where a subject's exam stands today */
+function status(s){
+  const n = dayDiff(TODAY, s.date);
+  if (n < 0) return {past:true, label:"خلص", cls:"done", n};
+  return {when:longDate(s.date), label:n === 0 ? "اليوم" : n === 1 ? "غدًا" : "بعد " + days(n), cls:n <= 1 ? "hot" : "", n};
+}
+const in1 = s => s.lessons.filter(l => S.done[l.id]).length;
+const in2 = s => s.lessons.filter(l => S.again[l.id]).length;
+
+/* Today's share. For each subject still ahead (d days to go): round 1 is spread over the days before its last week,
+   and in its last week everything left (round 1, then round 2) is spread over the days to go. The work counted is
+   what was left this morning, so ticking a lesson doesn't move today's target. Lessons are picked from the subject
+   furthest behind its share; round 2 is offered only in the last week. */
+function planToday(){
+  const rows = SUBJECTS.map(s => ({s, d:dayDiff(TODAY, s.date)})).filter(r => r.d >= 1).map(r => {
+    const s = r.s, left1 = s.lessons.filter(l => !S.done[l.id] || S.done[l.id] === TODAY).length;
+    const left2 = s.lessons.filter(l => !S.again[l.id] || S.again[l.id] === TODAY).length;
+    const quota = r.d > REV ? left1 / (r.d - REV) : (left1 + left2) / r.d;
+    const today = s.lessons.filter(l => S.done[l.id] === TODAY).length + s.lessons.filter(l => S.again[l.id] === TODAY).length;
+    const open = s.lessons.filter(l => !S.done[l.id]).map(l => ({s, l, r:1}))
+      .concat(r.d <= REV ? s.lessons.filter(l => S.done[l.id] && !S.again[l.id]).map(l => ({s, l, r:2})) : []);
+    return Object.assign(r, {quota, today, open, picked:0});
+  });
+  const want = rows.reduce((a, r) => a + r.quota, 0), done = rows.reduce((a, r) => a + r.today, 0);
+  const target = want > 0 ? Math.min(6, Math.max(1, Math.round(want))) : 0;
+  const slots = Math.max(target - done, 0), picks = [];
+  for (let k = 0; k < (slots || 1); k++) {
+    let best = null;
+    rows.forEach(r => {
+      if (r.picked >= r.open.length) return;
+      const need = r.quota - r.today - r.picked;
+      if (!best || need > best.need + 1e-9 || (Math.abs(need - best.need) <= 1e-9 && r.d < best.r.d)) best = {r, need};
+    });
+    if (!best) break;
+    picks.push(best.r.open[best.r.picked++]);
+  }
+  return {target, done, picks, extra:slots === 0, ahead:rows.length > 0};
+}
+
+const isEn = t => /^[A-Za-z]/.test(t);
+function goHTML(l){ return l.go ? '<a class="go" href="' + l.go[0] + '">' + esc(l.go[1]) + ' ←</a>' : ""; }
+function bodyHTML(l, top){
+  const en = isEn(l.t);
+  return '<div class="body"' + (en ? ' dir="ltr"' : '') + '>' + (top || "") + '<span class="t">' + esc(l.t) + '</span>' +
+    (l.pg ? '<span class="pg">' + (en ? "pp. " : "ص ") + l.pg + '</span>' : "") + '</div>';
+}
+function lessonHTML(l){
+  const d1 = !!S.done[l.id], d2 = !!S.again[l.id];
+  return '<li class="lesson' + (d1 ? " is-done" : "") + (d2 ? " is-again" : "") + '" id="l-' + l.id + '"><button class="check" type="button" role="checkbox" aria-checked="' + d1 + '" data-id="' + l.id +
+    '" data-r="1" aria-label="الجولة الأولى: ' + esc(l.t) + '">' + ICON_CHECK + '</button>' + bodyHTML(l) +
+    '<div class="acts"><button class="again" type="button" role="checkbox" aria-checked="' + d2 + '" data-id="' + l.id + '" data-r="2"' + (d1 ? "" : " disabled") +
+    ' aria-label="الجولة الثانية: ' + esc(l.t) + '">' + (d2 ? "✓ " : "") + 'الجولة 2</button>' + goHTML(l) + '</div></li>';
+}
+function subjHTML(s){
+  const st = status(s), total = s.lessons.length;
+  let units = "", list = "";
+  s.lessons.forEach(l => {
+    if (l.unit && l.unit !== units) { units = l.unit; list += '<li class="unit"' + (isEn(l.unit) ? ' dir="ltr"' : '') + '>' + esc(l.unit) + '</li>'; }
+    list += lessonHTML(l);
+  });
+  return '<section class="subj panel ' + s.cls + (st.past ? " is-past" : "") + (opened[s.id] ? " open" : "") + '" id="' + s.id + '" aria-labelledby="h-' + s.id + '">' +
+    '<div class="subj-head"><h2 id="h-' + s.id + '">' + esc(s.name) + '</h2>' + (st.past ? "" : '<span class="date">' + esc(st.when) + '</span>') +
+    '<span class="badge ' + st.cls + '">' + st.label + '</span><span class="prog">الجولة 1: ' + in1(s) + ' من ' + total + ' · الجولة 2: ' + in2(s) + ' من ' + total + '</span></div>' +
+    (st.past ? '<button class="past-btn" type="button" data-open="' + s.id + '">' + (opened[s.id] ? "اخفِ الدروس" : "اعرض الدروس") + '</button>' : "") +
+    '<ul class="lessons">' + list + '</ul>' + (s.note ? '<div class="note">' + s.note + '</div>' : "") + '</section>';
+}
+function planRowHTML(p){
+  const on = p.r === 1 ? !!S.done[p.l.id] : !!S.again[p.l.id];
+  return '<li class="lesson ' + p.s.cls + (on ? " is-done" : "") + '"><button class="check' + (p.r === 2 ? " r2" : "") + '" type="button" role="checkbox" aria-checked="' + on + '" data-id="' + p.l.id + '" data-r="' + p.r +
+    '" aria-label="' + (p.r === 1 ? "الجولة الأولى: " : "الجولة الثانية: ") + esc(p.l.t) + '">' + ICON_CHECK + '</button>' +
+    bodyHTML(p.l, '<span class="sj" dir="rtl">' + esc(p.s.name) + ' · ' + (p.r === 1 ? "الجولة 1: يفهمه ويحل تمارينه" : "الجولة 2: مراجعة سريعة") + '</span>') +
+    '<div class="acts">' + goHTML(p.l) + '</div></li>';
+}
+
+let shown = [], shownExtra = false;   /* today's list stays put while lessons in it are ticked */
+function renderToday(keep){
+  const box = document.getElementById("today"), P = planToday();
+  if (!P.ahead) { box.hidden = true; return; }
+  if (!keep) { shown = P.picks.map(p => ({id:p.l.id, r:p.r})); shownExtra = P.extra; }
+  const rows = shown.map(x => ({s:BY_ID[x.id].s, l:BY_ID[x.id].l, r:x.r}));
+  const left = ALL.some(x => !S.done[x.l.id] || !S.again[x.l.id]);
+  let h = '<div class="today-head"><h2 id="h-today">مذاكرة اليوم</h2>' + (P.target ? '<span class="cnt">خلّص ' + Math.min(P.done, P.target) + ' من ' + P.target + '</span>' : "") + '</div>';
+  if (P.target && P.done >= P.target) h += '<p class="yay">خلّصت مذاكرة اليوم 🎉</p>' + (shownExtra && rows.length ? '<p class="why">لو تبي تكمل، هذا اللي بعده:</p>' : "");
+  else if (!rows.length) h += '<p class="yay">' + (left ? "ما فيه شي اليوم: الجولة الثانية تبدأ في الأسبوع الأخير قبل كل اختبار." : "راجعت كل الدروس مرتين، الله يوفقك 🎉") + '</p>';
+  else h += '<p class="why">الخطة توزّع اللي باقي على الأيام قبل كل اختبار: الجولة الأولى تخلص قبل الاختبار بأسبوع، والأسبوع الأخير للجولة الثانية.</p>';
+  if (rows.length) h += '<ul class="plan">' + rows.map(planRowHTML).join("") + '</ul>';
+  box.hidden = false;
+  box.innerHTML = h;
+}
+
+function render(keep){
+  const upcoming = SUBJECTS.filter(s => !status(s).past), past = SUBJECTS.filter(s => status(s).past);
+  document.getElementById("subjects").innerHTML = upcoming.concat(past).map(subjHTML).join("");
+  document.getElementById("jump").innerHTML = SUBJECTS.map(s => {
+    const st = status(s), all = in1(s) === s.lessons.length, p = parts(s.date);
+    return '<a class="' + s.cls + (st.past ? " past" : "") + '" href="#' + s.id + '">' + esc(s.name) + ' · ' + p.d + "/" + p.m +
+      (all ? ' <span class="ok" aria-label="خلّص الجولة الأولى">✓</span>' : "") + '</a>';
+  }).join("");
+  const N = ALL.length, n1 = ALL.filter(x => S.done[x.l.id]).length, n2 = ALL.filter(x => S.again[x.l.id]).length;
+  document.querySelectorAll(".allN").forEach(el => { el.textContent = N; });
+  [[n1, "bar1", "n1", "الجولة الأولى"], [n2, "bar2", "n2", "الجولة الثانية"]].forEach(([n, bar, num, name]) => {
+    document.getElementById(num).textContent = n;
+    const b = document.getElementById(bar);
+    b.firstChild.style.width = (n / N * 100).toFixed(1) + "%";
+    b.setAttribute("aria-label", name + ": " + n + " من " + N + " درس");
+  });
+  renderToday(keep);
+  const next = upcoming[0], el = document.getElementById("next");
+  if (!next) { el.className = "next done"; el.href = "#subjects"; el.innerHTML = '<span class="what">خلصت الاختبارات النهائية 🎉</span>'; return; }
+  const st = status(next);
+  el.className = "next"; el.href = "#" + next.id;
+  el.innerHTML = '<span class="lbl">أقرب اختبار</span><span class="what">' + esc(next.name) + ' · ' + esc(st.when) + ' · ' + st.label + '</span>' +
+    '<span class="more">الجولة 1: ' + in1(next) + ' من ' + lessonsN(next.lessons.length) + ' ←</span>';
+}
+
+function toggle(id, r){
+  if (r === 1) { if (S.done[id]) { delete S.done[id]; delete S.again[id]; } else S.done[id] = TODAY; }
+  else if (S.done[id]) { if (S.again[id]) delete S.again[id]; else S.again[id] = TODAY; }
+  save();
+}
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-id][data-r]");
+  if (btn && !btn.disabled) {
+    const id = btn.dataset.id, r = +btn.dataset.r, inPlan = !!btn.closest("#today");
+    toggle(id, r);
+    render(true);
+    const again = document.querySelector((inPlan ? "#today " : "#subjects ") + '[data-id="' + id + '"][data-r="' + r + '"]');
+    if (again) again.focus({preventScroll:true});
+    return;
+  }
+  const open = e.target.closest("[data-open]");
+  if (open) { opened[open.dataset.open] = !opened[open.dataset.open]; render(true); }
+});
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+/* another device's ticks arrived: redraw here instead of reloading */
+window.addEventListener("monmon-sync", e => { S = load(); render(false); e.preventDefault(); });
+render(false);
+</script>
+</body>
+</html>
