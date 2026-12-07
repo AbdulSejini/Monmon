@@ -147,6 +147,7 @@ textarea.typein{min-height:110px;resize:vertical;font-size:16.5px;line-height:1.
 .res-list li.no{background:var(--bad-bg)} .res-list li.mid{background:var(--mid-bg)}
 
 .mode.wide{grid-column:1/-1;background:linear-gradient(135deg,#DDF8EC,#fff 70%)}
+.mode.speed{background:linear-gradient(135deg,#FFE58A,#fff 70%);text-decoration:none;color:inherit}
 .steps{list-style:none;display:grid;gap:8px}
 .steps li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:15px;font-weight:400}
 .steps li.done{background:var(--good-bg)}
@@ -260,6 +261,7 @@ textarea.typein{min-height:110px;resize:vertical;font-size:16.5px;line-height:1.
     <h1 id="heroTitle">Become the class Science Whizz</h1>
     <p class="lead">In Science Whizz you <b>define scientific terms</b>. Learn the 145 terms on the Grade 6 list a few each day, then practise saying each definition with its <mark style="background:var(--sun);padding:0 3px;border-radius:4px">key words</mark>. <span class="ar">المسابقة: تعرّف المصطلحات العلمية بالإنجليزي. نتعلّم كم مصطلح كل يوم ونكرر.</span></p>
     <div class="count"><div class="days"><b id="daysLeft" class="num">–</b><small id="daysWord">days</small></div><p id="countText"></p></div>
+    <div class="btn-row" id="speedLink" hidden><a class="btn btn-main" href="speed/index.html">⚡ Open the Round 2 Speed Lab</a></div>
     <div class="stats">
       <div class="stat"><b class="num" id="stSeen">0</b><small>of 145 learned</small><div class="bar"><i id="barSeen"></i></div></div>
       <div class="stat"><b class="num" id="stMast">0</b><small>of 145 mastered</small><div class="bar"><i id="barMast"></i></div></div>
@@ -267,15 +269,16 @@ textarea.typein{min-height:110px;resize:vertical;font-size:16.5px;line-height:1.
     </div>
     <div class="today" id="today"></div>
     <div class="timeline" aria-label="How the competition goes">
-      <div class="tl now"><b>Kick-off · Sun 6 Dec</b>The challenge starts in science class.</div>
-      <div class="tl"><b>Round 1 · Class</b>Define the terms; the best in each class go on.</div>
-      <div class="tl"><b>Round 2 · Grade</b>Class winners meet the other classes.</div>
+      <div class="tl"><b>Kick-off · Sun 6 Dec</b>The challenge starts in science class.</div>
+      <div class="tl"><b>Round 1 · Class ✓</b>Define the terms; the best in each class go on. You're through!</div>
+      <div class="tl now"><b>Round 2 · Wed 9 Dec</b>Class winners meet the other classes, on a device, against the clock.</div>
       <div class="tl"><b>Grand Final</b>The top 4 of each grade.</div>
     </div>
   </section>
 
   <div class="sec-h"><h2>Competition practice</h2><p>Like the real rounds.</p></div>
   <section class="modes" aria-label="Competition practice">
+    <a class="mode wide speed" href="speed/index.html"><span class="em" aria-hidden="true">🏁</span><b>Round 2 Speed Lab</b><small>Round 2 (Wednesday 9 Dec) is answered on a device and speed counts. A simulator on the clock, Lightning 60, Buzz In, speed spelling, and a speed map of all 145 terms that shows which ones are still slow.</small><span class="best">Open the Speed Lab →</span></a>
     <button class="mode wide" type="button" data-act="check"><span class="em" aria-hidden="true">🩺</span><b>Readiness check</b><small>24 questions from all 9 topics, every kind. Then a report: the topics, the skill and the terms to focus on. Every time you take it the questions are different: the terms you missed come back in a new form.</small><span class="best" id="bestCheck"></span></button>
     <button class="mode" type="button" data-act="whizz"><span class="em" aria-hidden="true">⚡</span><b>Whizz Round</b><small>You see a term and hear it. Say (or type) its definition in 20 seconds, then check the key words. 10 terms.</small><span class="best" id="bestWhizz"></span></button>
     <button class="mode" type="button" data-act="rapid"><span class="em" aria-hidden="true">🔥</span><b>Rapid Fire</b><small>Read a definition and pick the term before the 8-second bar runs out. 15 in a row.</small><span class="best" id="bestRapid"></span></button>
@@ -298,6 +301,7 @@ textarea.typein{min-height:110px;resize:vertical;font-size:16.5px;line-height:1.
   <section class="parent panel" aria-labelledby="parentTitle">
     <h2 id="parentTitle">للأهل: كيف تساعده</h2>
     <ul>
+      <li><b>تأهّل للجولة الثانية</b> (الأربعاء 9/12 أثناء اليوم الدراسي): الجولة على الجهاز وتعتمد على السرعة. صفحة <a href="speed/index.html">تدريب السرعة</a> فيها خطة الأيام الباقية، ومحاكي للجولة على الوقت، وخريطة تبيّن المصطلحات اللي لسا بطيئة.</li>
       <li>المسابقة تبدأ <b>الأحد 6/12</b> في حصص العلوم: يُطلب منه <b>تعريف المصطلح</b> بالإنجليزي. الجولة 1 داخل الفصل، والجولة 2 بين فصول الصف، والنهائي لأفضل 4 في كل صف.</li>
       <li>الخطة بالأعلى توزّع المصطلحات الـ145 على الأيام حتى 3/12، ويبقى يوما 4 و5/12 للمراجعة. إجازة الخريف (20–28/11) فرصة ممتازة للتقدّم.</li>
       <li>اطلب منه أن يقول التعريف بصوت عالٍ، وانتبه للكلمات المفتاحية المظلّلة: هي ما يبحث عنه المحكّم.</li>
@@ -313,7 +317,7 @@ textarea.typein{min-height:110px;resize:vertical;font-size:16.5px;line-height:1.
 <script>
 "use strict";
 const KEY = "science-g6-whizz-v1";
-const KICKOFF = "2026-12-06", LAST_NEW = "2026-12-03";   /* new terms until Thursday 3 Dec; Fri 4 and Sat 5 for review */
+const KICKOFF = "2026-12-06", LAST_NEW = "2026-12-03", ROUND2 = "2026-12-09";   /* new terms until Thursday 3 Dec; Fri 4 and Sat 5 for review; Round 2 on Wed 9 Dec (on a device and timed: speed/) */
 const PASS = .8, INTERVAL = [0, 0, 1, 2, 4, 7];       /* days until a term in box n comes back */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -425,6 +429,14 @@ function paintHero() {
   $("#daysWord").textContent = P.left === 1 ? "day" : "days";
   $("#countText").textContent = P.left > 0 ? (P.left === 1 ? "until the kick-off tomorrow, Sunday 6 December. " : "until the kick-off on Sunday 6 December. ") + (P.unseen ? P.unseen + " terms still to learn" + (P.per ? ": about " + P.per + " a day." : ": the plan below fits them in.") : "All 145 terms learned: now keep them fresh.")
     : P.left === 0 ? "Science Whizz starts today. Good luck!" : "Science Whizz has started: keep practising for the next round.";
+  /* after the kick-off the countdown is to Round 2, which is answered on a device and timed: the Speed Lab trains it */
+  const r2 = daysBetween(P.d, ROUND2);
+  $("#speedLink").hidden = !(P.left < 0 && r2 >= 0);
+  if (P.left < 0 && r2 >= 0) {
+    $("#daysLeft").textContent = r2; $("#daysWord").textContent = r2 === 1 ? "day" : "days";
+    $("#countText").textContent = r2 === 0 ? "Round 2 is today! A short warm-up in the Speed Lab, then do your best."
+      : (r2 === 1 ? "until Round 2 tomorrow, Wednesday 9 December. " : "until Round 2 on Wednesday 9 December. ") + "It's answered on a device and speed counts: train in the Speed Lab.";
+  }
   $("#stSeen").textContent = nSeen; $("#stMast").textContent = nM; $("#stTop").textContent = nT;
   requestAnimationFrame(() => { $("#barSeen").style.width = (nSeen / 1.45) + "%"; $("#barMast").style.width = (nM / 1.45) + "%"; $("#barTop").style.width = (nT / 9 * 100) + "%"; });
   const T = $("#today"); T.innerHTML = "";

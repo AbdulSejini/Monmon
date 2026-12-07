@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Whizz Speed Lab · Round 2</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%23FFD23F%22 stroke=%22%2314163A%22 stroke-width=%224%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2232%22 text-anchor=%22middle%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Lexend:wght@400;500;700;800&family=Tajawal:wght@500;700;800&display=swap">
+<style>
+/* Whizz Speed Lab (science/whizz/speed): speed training for Science Whizz Round 2 (Wednesday 9 Dec 2026, during the school
+   day). He qualified from Round 1; Round 2 is answered on a device and speed counts (the teacher's words), so this page
+   trains spotting each of the 145 terms (../terms.js) in seconds, with the same definitions and key words as the trainer.
+   The real question types are not known, so it trains the likely ones: definition → term, term → definition, true or
+   false, and typing the term with the right spelling.
+   - Speed map: each term's colour comes from its last answers here: fast (its definition → term answers average under a
+     time that grows with the definition's length: 2.8 s + 0.12 s a word, 3.5–7 s), slow, missed (the last answer was
+     wrong) or not timed yet. The rounds ask the missed and slow terms most, then the terms not timed, then the weak terms
+     of the trainer (its boxes and focus list in science-g6-whizz-v1, read only), and spread the questions over the topics.
+   - Round 2 Simulator (20 questions, a timer on each, points for speed: 1000 at once down to 500 at the buzzer, plus a
+     streak bonus), Lightning 60 (as many as he can in 60 s, a wrong answer costs 3 s), Buzz In (the definition appears
+     word by word: answer as early as you can), Speed Spelling (type the term) and Fix my slow terms (each red or orange
+     term until it is answered fast twice in a row); a Speed scan times every term once to colour the map.
+   - Fair, close wrong options: what he confused the term with before, its look-alikes, then "close cousins" (the terms whose
+     definitions share the most words), never "a kind of" the answer (NEST: budding and asexual reproduction, evaporation
+     and vaporization…) and never a term whose name is written in the question, unless the two are look-alikes. True or
+     false uses a look-alike's definition the same way. A Look-alike sprint asks 15 terms against their look-alikes (8 s).
+   - "Fast twice in a row" in Fix my slow terms is what turns a term green: the map averages the last two timed answers.
+   - A plan for Mon 7, Tue 8 and the morning of Wed 9 Dec, ticked as he goes.
+   Progress is saved in science-g6-whizz-speed-v1, synced by assets/sync.js: xp counts towards the rewards (10 for a right
+   answer, once a day for each term and kind), every answer goes to the parent's report (assets/answers.js), and five
+   parts are arcade parts (assets/arcade.js): Simulator 17/20, Lightning 60 with 18, Buzz In 10/12, Speed Spelling 10/12,
+   and 120 terms fast on the map. */
+:root{
+  --ink:#14163A; --ink-2:#4A4D78; --ink-3:#8A8DB0;
+  --paper:#FFFFFF; --page:#FFF6DE; --dot:rgba(20,22,58,.07);
+  --sun:#FFD23F; --sun-2:#FFF3C4;
+  --good:#12A15E; --good-bg:#DCF7E9;
+  --bad:#E23D45; --bad-bg:#FFE1E2;
+  --mid:#B26A00; --mid-bg:#FFE9C2;
+  --col:#119C77; --tint:#D2F4E8;
+  --t1:#D93242; --t2:#1E63C9; --t3:#B07A00; --t4:#1F8A3D;
+  --shadow:4px 4px 0 var(--ink); --shadow-sm:3px 3px 0 var(--ink);
+  --r:14px;
+  --display:"Bangers","Impact","Arial Black",sans-serif;
+  --body:"Lexend","Segoe UI",system-ui,-apple-system,sans-serif;
+  --ar:"Tajawal","Geeza Pro","Noto Sans Arabic",system-ui,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--page);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.7px);background-size:18px 18px;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.03em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0}
+:focus-visible{outline:3px solid #2F7DE1;outline-offset:3px}
+.ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate}
+.wrap{max-width:900px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow)}
+.muted{color:var(--ink-2)}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.topbar{background:var(--paper);border-bottom:3px solid var(--ink)}
+.topbar .in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-size:28px;letter-spacing:.05em;color:var(--sun);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg);white-space:nowrap;line-height:1.2}
+.chip{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:#fff;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.sp{flex:1}
+.xp{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--sun-2);border:2px solid var(--ink);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;box-shadow:2px 2px 0 var(--ink);font-weight:800;text-decoration:none;white-space:nowrap}
+.icon-btn{min-width:44px;min-height:44px;display:inline-grid;place-items:center;padding:0 10px;border:2px solid var(--ink);border-radius:10px;background:#fff;box-shadow:2px 2px 0 var(--ink);font-weight:800}
+
+/* hero */
+.hero{margin-top:18px;padding:18px;display:grid;gap:14px;background:linear-gradient(135deg,#FFE58A,#fff 62%)}
+.hero h1{font-size:clamp(34px,7vw,52px)}
+.hero .lead{font-size:16.5px;color:var(--ink-2)}
+.hero .lead .ar{display:block;margin-top:4px;font-size:16px}
+.count{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.days{display:grid;place-items:center;min-width:92px;padding:6px 12px;border:3px solid var(--ink);border-radius:14px;background:var(--sun);box-shadow:var(--shadow-sm);text-align:center;line-height:1.05}
+.days b{font-family:var(--display);font-size:40px;font-weight:400}
+.days small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.count p{flex:1;min-width:200px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{padding:10px;border:2px solid var(--ink);border-radius:12px;background:#fff;display:grid;gap:2px}
+.stat b{font-size:24px;font-weight:800;line-height:1.2}
+.stat small{font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.3}
+.stat.fast{background:var(--good-bg)} .stat.slow{background:var(--mid-bg)} .stat.miss{background:var(--bad-bg)}
+.stack{display:flex;height:14px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}
+.stack i{display:block;height:100%;transition:width .6s ease}
+.stack .fast{background:var(--good)} .stack .slow{background:#F2A31B} .stack .miss{background:var(--bad)}
+.today{padding:14px;border:3px dashed var(--ink);border-radius:14px;background:#fff;display:grid;gap:10px}
+.today h2{font-size:24px}
+.steps{list-style:none;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:15px}
+.steps li.done{background:var(--good-bg)}
+.steps .em{font-size:26px;line-height:1}
+.steps b{display:block;font-size:16.5px}
+.steps small{display:block;color:var(--ink-2);font-size:14px;line-height:1.35}
+.steps .btn{min-height:42px;padding:6px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 16px;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:var(--shadow-sm);font-weight:800;text-decoration:none;text-align:center}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-main{background:var(--sun)}
+.btn-go{background:#5FD9A9}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* sections and modes */
+.sec-h{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec-h h2{font-size:30px}
+.sec-h p{color:var(--ink-2);font-size:15px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mode{padding:14px;display:grid;gap:8px;align-content:start;text-align:start;border:3px solid var(--ink);border-radius:var(--r);background:#fff;box-shadow:var(--shadow)}
+.mode .em{font-size:30px;line-height:1}
+.mode b{font-size:18px}
+.mode small{color:var(--ink-2);font-size:14px;line-height:1.4}
+.mode .best{font-size:13px;font-weight:800;color:var(--good);min-height:1em}
+.mode .btn-row{gap:8px}
+.mode .btn{min-height:44px;padding:6px 12px}
+.mode.wide{grid-column:1/-1;background:linear-gradient(135deg,#FFE7A3,#fff 70%)}
+.mode.fix{background:linear-gradient(135deg,#FFE1E2,#fff 70%)}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{min-height:40px;padding:4px 12px;border:0;border-inline-start:2px solid var(--ink);background:#fff;font-weight:800;font-size:14px}
+.seg button:first-child{border-inline-start:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.hist{display:flex;align-items:flex-end;gap:4px;height:34px}
+.hist i{display:block;width:12px;border:2px solid var(--ink);border-radius:3px 3px 0 0;background:var(--sun)}
+.hist i.top{background:var(--good)}
+
+/* the run area */
+.run{margin-top:18px;padding:16px;display:grid;gap:12px;scroll-margin-top:calc(var(--site-nav-h,0px) + 12px)}
+.run-h{display:flex;align-items:center;gap:8px}
+.run-h h2{font-size:26px;flex:1;min-width:0}
+.hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px 10px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill.hot{background:#FFDCC2}
+.pill.big{font-size:20px;background:var(--sun)}
+.pill.warn{background:var(--bad);color:#fff}
+.qcard{display:grid;gap:12px}
+.qsec{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.qdef{padding:12px 14px;border:3px solid var(--ink);border-radius:12px;background:var(--sun-2);font-size:clamp(17px,2.6vw,20px);font-weight:600;line-height:1.5}
+.term-big{font-family:var(--display);font-size:clamp(34px,8vw,52px);letter-spacing:.03em;line-height:1.05}
+.timer{height:12px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}
+.timer i{display:block;height:100%;width:100%;background:var(--sun);transform-origin:left}
+.timer.low i{background:var(--bad)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles.long{grid-template-columns:1fr}
+.tile{position:relative;min-height:74px;width:100%;padding:10px 12px 10px 46px;border:3px solid var(--ink);border-radius:12px;color:#fff;box-shadow:var(--shadow-sm);text-align:start;font-weight:800;font-size:18px;line-height:1.25;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.tiles.long .tile{min-height:60px;font-size:15.5px;font-weight:600;line-height:1.4}
+.tile:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.tile .sh{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:20px;line-height:1;opacity:.95}
+.tile .kb{position:absolute;right:8px;top:6px;font-size:11px;font-weight:800;opacity:.7}
+.tile.c1{background:var(--t1)} .tile.c2{background:var(--t2)} .tile.c3{background:var(--t3)} .tile.c4{background:var(--t4)}
+.tile.cT{background:var(--t2)} .tile.cF{background:var(--t1)}
+.tile:disabled{cursor:default}
+.tiles.done .tile{opacity:.35}
+.tiles.done .tile.ok,.tiles.done .tile.no{opacity:1}
+.tile.ok{box-shadow:0 0 0 4px var(--good),var(--shadow-sm)}
+.tile.ok::after{content:"✓";position:absolute;right:10px;bottom:6px;font-size:22px}
+.tile.no::after{content:"✗";position:absolute;right:10px;bottom:6px;font-size:22px}
+.typein{width:100%;min-height:54px;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;font-size:20px;font-weight:700}
+.typerow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.fb{display:flex;gap:10px;align-items:flex-start;padding:12px;border:3px solid var(--ink);border-radius:12px}
+.fb.ok{background:var(--good-bg)} .fb.no{background:var(--bad-bg)} .fb.mid{background:var(--mid-bg)}
+.fb .fi{font-size:24px;line-height:1}
+.fb .t{display:block;font-size:17px}
+.fb .pts{font-family:var(--display);font-size:28px;line-height:1;color:var(--good);letter-spacing:.03em}
+.fb .ar{display:block;font-size:15px;line-height:1.7;color:var(--ink-2)}
+.fb mark,.def mark{background:var(--sun);padding:0 3px;border-radius:4px;color:inherit;font-weight:700}
+.def{padding:10px 12px;border-left:6px solid var(--col);border-radius:8px;background:var(--tint);font-size:16px;line-height:1.5}
+.qfoot{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.reveal .w{border-radius:4px;transition:color .12s}
+.reveal .w.off{color:transparent;background:rgba(20,22,58,.1)}
+.clock{font-family:var(--display);font-size:44px;line-height:1;letter-spacing:.04em;min-width:70px;text-align:center}
+.clock.low{color:var(--bad)}
+.minus{font-weight:800;color:var(--bad)}
+.diff{font-size:20px;font-weight:800;letter-spacing:.04em}
+.diff .x{background:var(--bad);color:#fff;border-radius:3px;padding:0 1px}
+.diff .m{background:var(--sun);border-radius:3px;padding:0 1px}
+.score-big{font-family:var(--display);font-size:60px;line-height:1}
+.res-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.res-stats div{padding:8px;border:2px solid var(--ink);border-radius:10px;background:#fff;display:grid}
+.res-stats b{font-size:20px}
+.res-stats small{font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.3}
+.verdict{padding:12px;border:3px solid var(--ink);border-radius:12px;background:var(--sun-2);font-weight:700}
+.verdict .ar{display:block;font-weight:600;font-size:15.5px;line-height:1.7;color:var(--ink-2)}
+.res-list{display:grid;gap:6px;list-style:none}
+.res-list li{padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-size:15px}
+.res-list li.no{background:var(--bad-bg)} .res-list li.mid{background:var(--mid-bg)}
+.res-list .tm{float:right;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.look{display:grid;gap:8px}
+.lcard{padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;display:grid;gap:4px;border-left:8px solid var(--col)}
+.lcard .t{font-size:19px;font-weight:800}
+.lcard .ar{font-size:15px;color:var(--ink-2);font-weight:700}
+.lcard .tip{font-size:14.5px;color:var(--ink-2)}
+.lcard mark{background:var(--sun);padding:0 3px;border-radius:4px;color:inherit;font-weight:700}
+.cd{display:grid;place-items:center;min-height:240px;font-family:var(--display);font-size:120px;line-height:1;letter-spacing:.04em;text-shadow:5px 5px 0 var(--sun)}
+.goal{padding:10px 12px;border:2px dashed var(--ink);border-radius:10px;background:#fff;font-weight:700}
+.goal.met{background:var(--good-bg)}
+.tprows{display:grid;gap:6px}
+.tprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:2px solid var(--ink);border-left:8px solid var(--col);border-radius:10px;background:#fff}
+.tprow b{flex:1;min-width:140px}
+.tprow button{min-height:38px;padding:2px 10px;border:2px solid var(--ink);border-radius:9px;background:var(--tint);font-weight:800;font-size:13.5px}
+.res-list .tipl{display:block;font-size:13.5px;color:var(--ink-2);line-height:1.4;margin-top:2px}
+.need{display:inline-flex;gap:3px;vertical-align:middle}
+.need i{width:11px;height:11px;border:2px solid var(--ink);border-radius:50%;background:#fff}
+.need i.on{background:var(--good)}
+
+/* speed map */
+.legend{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:14px;border:2px solid var(--ink);border-radius:4px;display:inline-block}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.filters button{min-height:40px;padding:4px 12px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-weight:800;font-size:14px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.maps{display:grid;gap:10px}
+.mtp{padding:12px;border:3px solid var(--ink);border-radius:var(--r);background:#fff;box-shadow:var(--shadow-sm);border-top:8px solid var(--col);display:grid;gap:8px}
+.mtp-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mtp-h h3{font-size:21px;flex:1;min-width:140px}
+.mtp-h small{font-weight:700;color:var(--ink-2);font-size:13.5px}
+.mtp-h button{min-height:38px;padding:2px 10px;border:2px solid var(--ink);border-radius:9px;background:var(--tint);font-weight:800;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{min-height:38px;padding:3px 10px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-weight:700;font-size:14px;line-height:1.2}
+.tchip.fast{background:#BDF0D5} .tchip.ok{background:var(--good-bg);border-style:dashed} .tchip.slow{background:#FFD48A} .tchip.miss{background:#FFB3B7} .tchip.new{border-style:dashed;color:var(--ink-2)}
+.tchip[aria-expanded="true"]{outline:3px solid #2F7DE1;outline-offset:2px}
+.minfo{padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--sun-2);display:grid;gap:6px}
+.minfo .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.minfo .t{font-size:19px;font-weight:800;flex:1;min-width:120px}
+.minfo .ar{color:var(--ink-2);font-weight:700}
+.minfo .times{font-size:14px;font-weight:700;color:var(--ink-2)}
+
+/* tips and parent's note */
+.tips{padding:16px;display:grid;gap:10px}
+.tips ol{list-style:none;display:grid;gap:8px;counter-reset:t}
+.tips li{counter-increment:t;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px;border:2px solid var(--ink);border-radius:12px;background:#fff}
+.tips li::before{content:counter(t);display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--ink);border-radius:50%;background:var(--sun);font-weight:800}
+.tips b{display:block}
+.tips .ar{display:block;font-size:15px;line-height:1.7;color:var(--ink-2)}
+.parent{margin-top:26px;padding:16px;display:grid;gap:8px;direction:rtl;font-family:var(--ar);font-size:16.5px;line-height:1.75}
+.parent h2{font-family:var(--ar);font-weight:800;font-size:22px;letter-spacing:0}
+.parent ul{padding-inline-start:20px;display:grid;gap:4px}
+.parent .en{font-family:var(--body);direction:ltr;unicode-bidi:isolate}
+
+@media (max-width:760px){
+  .modes{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .res-stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .modes{grid-template-columns:1fr}
+  .steps li{grid-template-columns:auto minmax(0,1fr)}
+  .steps li .btn{grid-column:1/-1}
+  .tiles{grid-template-columns:1fr;gap:8px}
+  .tile{min-height:54px;font-size:17px;padding:8px 12px 8px 40px}
+  .tiles.long .tile{min-height:54px;font-size:15px}
+  .tile .sh{left:12px;font-size:17px}
+  .run-h h2{font-size:23px}
+  .tile .kb{display:none}
+  .run{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.topbar,.modes,.run,.btn-row,.filters,.icon-btn{display:none!important}body{background:#fff}.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<script src="../../../assets/sync.js"></script>
+<script src="../../../assets/answers.js"></script>
+<script src="../../../assets/site-nav.js" data-root="../../../"></script>
+<script src="../../../assets/rewards.js" data-root="../../../"></script>
+<script src="../../../assets/arcade.js" data-root="../../../"></script>
+<script src="../../../assets/fx.js" data-sound="1" data-enter=".run"></script>
+<script src="../../../assets/voice.js"></script>
+<script src="../terms.js"></script>
+
+<header class="topbar"><div class="in">
+  <span class="logo">SPEED LAB</span><span class="chip">Science Whizz · Round 2</span>
+  <span class="sp"></span>
+  <span class="xp" title="Points from this page"><span aria-hidden="true">⭐</span><span id="xp" class="num">0</span></span>
+  <a class="back" href="../index.html">← Trainer</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero panel" aria-labelledby="heroTitle">
+    <h1 id="heroTitle">Round 2: fast and right</h1>
+    <p class="lead">You made it through Round 1. In Round 2 you answer <b>on a device</b> and <b>speed counts</b>, against the class winners of the whole grade; only 4 go on to the Grand Final. Train your eyes to spot each term in a second or two. <span class="ar">مبروك التأهل! الجولة 2 على الجهاز والسرعة لها وزن، ضد الفائزين من كل فصول الصف، ويتأهل 4 فقط للنهائي.</span></p>
+    <div class="count"><div class="days"><b id="daysLeft" class="num">–</b><small id="daysWord">days</small></div><p id="countText"></p></div>
+    <div class="stats" aria-label="Your speed map">
+      <div class="stat fast"><b class="num" id="nFast">0</b><small>⚡ fast</small></div>
+      <div class="stat slow"><b class="num" id="nSlow">0</b><small>🐢 slow</small></div>
+      <div class="stat miss"><b class="num" id="nMiss">0</b><small>✗ to fix</small></div>
+      <div class="stat"><b class="num" id="nNew">0</b><small>not timed yet</small></div>
+    </div>
+    <div class="stack" aria-hidden="true"><i class="fast" id="bFast"></i><i class="slow" id="bSlow"></i><i class="miss" id="bMiss"></i></div>
+    <div class="today" id="today"></div>
+  </section>
+
+  <div class="sec-h"><h2>Speed training</h2><p>Every round asks your red and orange terms first.</p></div>
+  <section class="modes" aria-label="Speed training">
+    <div class="mode wide">
+      <span class="em" aria-hidden="true">🏁</span><b>Round 2 Simulator</b>
+      <small>20 questions on the clock, like a live quiz: pick the term, pick the definition, true or false, and type the term. Points for being right <i>and</i> quick (up to 1000 each), plus a streak bonus.</small>
+      <div class="btn-row"><button class="btn btn-main" type="button" data-act="sim">▶ Start</button>
+        <span class="seg" role="group" aria-label="Time for each question"><button type="button" data-timer="20" aria-pressed="true">20 s</button><button type="button" data-timer="10" aria-pressed="false">Tough 10 s</button></span></div>
+      <span class="best" id="bestSim"></span><span class="hist" id="histSim" aria-hidden="true"></span>
+    </div>
+    <div class="mode">
+      <span class="em" aria-hidden="true">⚡</span><b>Lightning 60</b>
+      <small>As many as you can in 60 seconds. A wrong answer costs 3 seconds.</small>
+      <div class="btn-row"><button class="btn btn-main" type="button" data-act="blitz">▶ Definition → term</button><button class="btn" type="button" data-act="blitzR">Term → definition</button></div>
+      <span class="best" id="bestBlitz"></span><span class="hist" id="histBlitz" aria-hidden="true"></span>
+    </div>
+    <div class="mode">
+      <span class="em" aria-hidden="true">🔔</span><b>Buzz In</b>
+      <small>The definition appears word by word. Answer the moment you know it: the earlier, the more points. Trains you to find the key word.</small>
+      <div class="btn-row"><button class="btn btn-main" type="button" data-act="buzz">▶ 12 definitions</button></div>
+      <span class="best" id="bestBuzz"></span>
+    </div>
+    <div class="mode">
+      <span class="em" aria-hidden="true">⌨️</span><b>Speed Spelling</b>
+      <small>Read the definition and type the term, spelled exactly. The long and tricky ones come up most.</small>
+      <div class="btn-row"><button class="btn btn-main" type="button" data-act="spell">▶ 12 terms</button></div>
+      <span class="best" id="bestSpell"></span>
+    </div>
+    <div class="mode">
+      <span class="em" aria-hidden="true">🔀</span><b>Look-alike sprint</b>
+      <small>15 terms against their look-alikes (artery or vein, xylem or phloem, heat or temperature), 8 seconds each. The ones you've mixed up before come back first.</small>
+      <div class="btn-row"><button class="btn btn-main" type="button" data-act="look">▶ 15 terms</button></div>
+      <span class="best" id="bestLook"></span>
+    </div>
+    <div class="mode fix">
+      <span class="em" aria-hidden="true">🎯</span><b>Fix my slow terms</b>
+      <small>Your red and orange terms: a quick look, then each one until you answer it fast twice in a row.</small>
+      <div class="btn-row"><button class="btn btn-main" type="button" data-act="fix">▶ Fix them</button></div>
+      <span class="best" id="fixNote"></span>
+    </div>
+    <div class="mode">
+      <span class="em" aria-hidden="true">🗺️</span><b>Speed scan</b>
+      <small>Every term once, 10 seconds each, to colour your speed map. Stop when you like: it carries on later.</small>
+      <div class="btn-row"><button class="btn btn-main" type="button" data-act="scan">▶ Scan</button></div>
+      <span class="best" id="scanNote"></span>
+    </div>
+  </section>
+
+  <section class="run panel" id="run" hidden aria-live="polite"></section>
+
+  <div class="sec-h"><h2>Your speed map</h2><p>Each term's colour comes from your answers here. Tap a term to see it.</p></div>
+  <div class="legend"><span><i style="background:#BDF0D5"></i>fast</span><span><i style="background:#FFD48A"></i>slow</span><span><i style="background:#FFB3B7"></i>missed last time</span><span><i style="background:#fff;border-style:dashed"></i>not timed yet</span></div>
+  <div class="filters" role="group" aria-label="Show">
+    <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="miss" aria-pressed="false">✗ To fix</button><button type="button" data-f="slow" aria-pressed="false">🐢 Slow</button><button type="button" data-f="new" aria-pressed="false">Not timed</button>
+  </div>
+  <section class="maps" id="maps" aria-label="Speed map by topic"></section>
+
+  <div class="sec-h"><h2>How to be fast and right</h2></div>
+  <section class="tips panel" aria-label="Tips">
+    <ol>
+      <li><span><b>Hunt for the key word.</b> You rarely need the whole definition: "away from the heart" is enough for artery, "collisions between particles" for conduction. Buzz In trains exactly this.<span class="ar" lang="ar">دوّر على الكلمة المفتاحية؛ ما تحتاج تقرأ التعريف كله.</span></span></li>
+      <li><span><b>Glance at all four answers once.</b> The trap is usually the look-alike: artery or vein, xylem or phloem, conduction or convection.<span class="ar" lang="ar">اقرأ الخيارات الأربعة بسرعة؛ الفخ غالبًا المصطلح الشبيه.</span></span></li>
+      <li><span><b>Right beats fast.</b> In a speed quiz a wrong answer usually scores nothing, while one extra second costs only a few points.<span class="ar" lang="ar">الصح أهم من السرعة: الإجابة الخطأ غالبًا صفر، والثانية الزيادة تنقص نقاط قليلة.</span></span></li>
+      <li><span><b>Trust your first answer.</b> Change it only if you spot the key word that proves it wrong.<span class="ar" lang="ar">لا تغيّر إجابتك إلا إذا شفت كلمة تثبت إنها غلط.</span></span></li>
+      <li><span><b>Typed answers: spell it exactly.</b> Check every letter before you press Enter, and watch out for autocorrect changing your word.<span class="ar" lang="ar">في الكتابة: تأكد من كل حرف قبل الإرسال، وانتبه للتصحيح التلقائي.</span></span></li>
+      <li><span><b>Missed one? Let it go.</b> The next question is a fresh start; a calm brain is a fast brain.<span class="ar" lang="ar">أخطأت؟ انسَ وكمّل؛ السؤال الجاي بداية جديدة.</span></span></li>
+      <li><span><b>Ready to go.</b> Device charged, screen bright, notifications off, sit up, finger ready.<span class="ar" lang="ar">الجهاز مشحون، الشاشة واضحة، الإشعارات مقفلة، واجلس معتدل.</span></span></li>
+    </ol>
+  </section>
+
+  <section class="parent panel" aria-labelledby="parentTitle">
+    <h2 id="parentTitle">للأهل: الجولة الثانية</h2>
+    <ul>
+      <li>تأهّل للجولة الثانية من <span class="en">Science Whizz</span> لأنه كان من أفضل طلاب فصله في الجولة الأولى. الجولة 2 يوم <b>الأربعاء 9/12</b> أثناء اليوم الدراسي، ينافس فيها الفائزون من كل فصول الصف السادس، ويتأهل <b>4 فقط</b> من الصف للنهائي.</li>
+      <li>حسب كلام المعلم: الجولة <b>على الجهاز وتعتمد على السرعة</b>. ما نعرف شكل الأسئلة بالضبط، فالتدريب يغطي الأشكال المحتملة: اختيار المصطلح من التعريف، واختيار التعريف للمصطلح، وصح أو خطأ، وكتابة المصطلح بتهجئة صحيحة.</li>
+      <li><b>خريطة السرعة</b>: كل مصطلح لونه حسب سرعته هنا: أخضر سريع، برتقالي بطيء، أحمر أخطأ فيه آخر مرة، ومتقطّع ما اختُبر بعد. كل تدريب يبدأ بالأحمر والبرتقالي.</li>
+      <li><b>الخطة</b>: الاثنين مسح كامل للمصطلحات (حوالي 10 دقائق) ثم تدريب البطيء ثم المحاكي ثم <span class="en">Lightning 60</span> مرتين. الثلاثاء المحاكي وBuzz In والتهجئة، ثم نوم مبكر. الأربعاء صباحًا إحماء 5 دقائق فقط.</li>
+      <li><b>جودة الأسئلة</b>: الخيارات الخاطئة مصطلحات قريبة فعلًا (المتشابهات وما يشاركه في الكلمات)، وما يجتمع في سؤال واحد مصطلح مع «نوع منه» (مثل التبرعم والتكاثر اللاجنسي) عشان ما يصير فيه جوابين صح. وأي مصطلح خلط بينه وبين غيره يرجع له كخيار في الأسئلة الجاية، وفي <span class="en">Look-alike sprint</span>.</li>
+      <li>شجّعه على <b>الدقة قبل السرعة</b>: الإجابة السريعة الخطأ تخسر النقاط كلها، والسرعة تجي مع التكرار.</li>
+      <li>ليلة الثلاثاء: الجهاز مشحون، والنوم مبكر. كل إجاباته تصلك في تقرير المذاكرة كالعادة.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+"use strict";
+const KEY = "science-g6-whizz-speed-v1", MAIN = "science-g6-whizz-v1", ROUND2 = "2026-12-09";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const put = (el, ...kids) => { el.append(...kids.flat(2).filter(k => k != null && k !== false)); return el; };
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const still = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) { const v = attrs[k]; if (v == null || v === false) continue; if (k === "html") e.innerHTML = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v); }
+  kids.flat(2).forEach(k => { if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(k)); });
+  return e;
+}
+const sec = ms => (ms / 1000).toFixed(1) + " s";
+const fmt = n => Math.round(n).toLocaleString("en-US");
+
+/* ---------- the terms (../terms.js, the same as the trainer) ---------- */
+const TOPICS = window.WHIZZ_TOPICS, TERMS = [];
+TOPICS.forEach(tp => { tp.list = tp.terms.map(x => { const t = {id: slug(x[0]), t: x[0], d: x[1], k: x[2].split("|").map(k => k.split("/")), ar: x[3], topic: tp}; TERMS.push(t); return t; }); });
+const BY_ID = Object.fromEntries(TERMS.map(t => [t.id, t]));
+/* the look-alike groups (WHIZZ_MIXUPS): the hard wrong options, and the tip when he picks one */
+const MIXOF = {};
+(window.WHIZZ_MIXUPS || []).forEach(g => { const ts = g.ts.map(n => BY_ID[slug(n)]).filter(Boolean); ts.forEach(a => (MIXOF[a.id] || (MIXOF[a.id] = [])).push({g, ts: ts.filter(b => b !== a)})); });
+const mixTip = (a, b) => { const m = b && (MIXOF[a.id] || []).find(x => x.ts.includes(b)); return m ? m.g : null; };
+const mates = t => [].concat(...(MIXOF[t.id] || []).map(m => m.ts)).filter((x, i, a) => a.indexOf(x) === i);
+/* "a kind of" pairs (the first term, then its kinds): one as a wrong option for the other, or in true or false, would make
+   two answers defensible (budding IS asexual reproduction, evaporation IS vaporization), so they never meet in a question */
+const NEST = [["Digestion", "Mechanical digestion", "Chemical digestion"], ["Asexual reproduction", "Budding", "Vegetative reproduction", "Regeneration"],
+  ["Nervous system", "Central nervous system", "Peripheral nervous system"], ["Muscle", "Smooth muscle", "Cardiac muscle"],
+  ["Organ system", "Skeletal system", "Excretory system", "Nervous system", "Sensory system", "Closed circulatory system", "Open circulatory system"],
+  ["Organ", "Kidney", "Lungs", "Esophagus"], ["Organelle", "Nucleus", "Chloroplast"], ["Tissue", "Vascular tissue", "Xylem", "Phloem"], ["Vascular tissue", "Xylem", "Phloem"],
+  ["Precipitation", "Acid precipitation"], ["Pollution", "Air pollution", "Particulate matter", "Photochemical smog", "Acid precipitation"],
+  ["Air pollution", "Particulate matter", "Photochemical smog"], ["Vaporization", "Evaporation"], ["Climate change", "Global warming"],
+  ["Heat", "Conduction", "Convection", "Radiation"], ["Wind", "Trade winds", "Prevailing westerlies", "Polar easterlies"]];
+const NESTED = new Set();
+NEST.forEach(([p, ...ks]) => { const P = BY_ID[slug(p)]; ks.forEach(k => { const K = BY_ID[slug(k)]; if (P && K) { NESTED.add(P.id + "|" + K.id); NESTED.add(K.id + "|" + P.id); } }); });
+const nameRe = t => t.re || (t.re = new RegExp("\\b" + reEsc(t.t) + "s?\\b", "i"));
+/* a fair wrong option: not "a kind of" the answer, and its name is not written in the question (a wording trap), unless
+   the two are look-alikes the competition is about (cell wall and cell membrane) */
+function fair(t, x, kind) {
+  if (!x || x === t || NESTED.has(t.id + "|" + x.id)) return false;
+  if (kind === "tf") return true;
+  const trap = kind === "def" ? nameRe(t).test(x.d) : nameRe(x).test(t.d);
+  return !trap || mates(t).includes(x);
+}
+/* close cousins: the terms whose definitions share the most words with this one (Jaccard on word stems) */
+const STOPW = new Set("the and that for from with which its this into are can has have their through when one two such other used part parts made".split(" "));
+TERMS.forEach(t => { t.st = new Set((t.t + " " + t.d).toLowerCase().replace(/[^a-z ]+/g, " ").split(/\s+/).filter(w => w.length > 2 && !STOPW.has(w)).map(w => w.slice(0, 5))); });
+TERMS.forEach(t => { t.sim = TERMS.filter(x => x !== t).map(x => { let n = 0; t.st.forEach(w => { if (x.st.has(w)) n++; }); return [x, n / (t.st.size + x.st.size - n)]; }).sort((a, b) => b[1] - a[1]).slice(0, 8).map(a => a[0]); });
+/* a definition that names its own term (Cell, Gene, Calorie) hides it */
+const masked = t => t.d.replace(new RegExp("\\b" + reEsc(t.t) + "s?\\b", "gi"), "____");
+const keyRe = a => new RegExp("(" + reEsc(a).replace(/\s+/g, "[\\s-]+") + ")", "i");
+function markKeys(t, text) {
+  let html = esc(text == null ? t.d : text);
+  t.k.forEach(alts => { for (const a of alts) { const re = keyRe(a); if (re.test(html)) { html = html.replace(re, "<mark>$1</mark>"); break; } } });
+  return html;
+}
+/* the key words in the order they appear in the definition */
+function keysInOrder(t) {
+  const d = masked(t), out = [];
+  t.k.forEach(alts => { for (const a of alts) { const m = keyRe(a).exec(d); if (m) { out.push({w: m[0], at: m.index}); break; } } });
+  return out.sort((a, b) => a.at - b.at).map(x => x.w);
+}
+const keysShort = t => t.k.map(a => a[0]).join(" · ");
+const nWords = s => s.split(/\s+/).filter(Boolean).length;
+/* "fast": a definition → term answer under 2.8 s + 0.12 s a word of the definition (3.5 to 7 s); the last two timed answers count */
+const limit = t => Math.round(Math.min(7, Math.max(3.5, 2.8 + .12 * nWords(t.d))) * 1000);
+
+/* ---------- dates (Riyadh) ---------- */
+const today = () => new Date().toLocaleDateString("en-CA", {timeZone: "Asia/Riyadh"});
+const dnum = s => Math.round(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000);
+const daysBetween = (a, b) => dnum(b) - dnum(a);
+
+/* ---------- saved progress ---------- */
+/* sp: each term's last answers [right 1/0, ms, kind, date]; best and hist: scores of each kind of round; last: the terms
+   each kind of round asked last time; day: what he did today; mastered: the arcade parts */
+function fresh() { return {v: 1, xp: 0, xq: {}, sp: {}, best: {}, hist: {}, last: {}, day: {}, mastered: {}, cf: {}, timer: 20, wps: 3}; }
+let S = fresh();
+const tidy = () => {
+  ["xq", "sp", "best", "hist", "last", "day", "mastered", "cf"].forEach(k => { if (!S[k] || typeof S[k] !== "object" || Array.isArray(S[k])) S[k] = {}; });
+  if (S.timer !== 10) S.timer = 20; if (![2, 3, 4].includes(S.wps)) S.wps = 3;
+};
+function load() { try { const raw = localStorage.getItem(KEY); S = raw ? Object.assign(fresh(), JSON.parse(raw)) : fresh(); } catch (e) { S = fresh(); } tidy(); }
+load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable */ } paintXp(); }
+/* the trainer's progress (boxes and focus list), read only */
+function mainS() { try { const m = JSON.parse(localStorage.getItem(MAIN) || "{}"); return m && typeof m === "object" ? m : {}; } catch (e) { return {}; } }
+function xpOnce(key, n) {
+  let hs = 5381; for (let i = 0; i < key.length; i++) hs = ((hs << 5) + hs + key.charCodeAt(i)) | 0;
+  const k = (hs >>> 0).toString(36);
+  if (S.xq[k]) return false;
+  S.xq[k] = 1; S.xp = (S.xp || 0) + n; return true;
+}
+function note(t, ok, ms, kind) {
+  let s = S.sp[t.id]; if (!s || !Array.isArray(s.a)) s = S.sp[t.id] = {a: [], r: 0, w: 0};
+  s.a.push([ok ? 1 : 0, Math.max(0, Math.min(60000, Math.round(ms))), kind, today()]);
+  if (s.a.length > 6) s.a.splice(0, s.a.length - 6);
+  if (ok) { s.r = (s.r || 0) + 1; xpOnce("speed|" + kind + "|" + t.id + "|" + today(), 10); } else s.w = (s.w || 0) + 1;
+}
+function recAvg(id) { const s = S.sp[id]; if (!s || !Array.isArray(s.a)) return null; const r = s.a.filter(x => x[0] && x[2] === "rec").slice(-2); return r.length ? r.reduce((a, x) => a + x[1], 0) / r.length : null; }
+function tier(id) {
+  const s = S.sp[id]; if (!s || !Array.isArray(s.a) || !s.a.length) return "new";
+  if (!s.a[s.a.length - 1][0]) return "miss";
+  const v = recAvg(id); return v == null ? "ok" : v <= limit(BY_ID[id]) ? "fast" : "slow";
+}
+const fine = tr => tr === "fast" || tr === "ok";
+const TIERN = {fast: "fast", ok: "right, but not timed yet", slow: "slow", miss: "missed last time", new: "not timed yet"};
+const untimed = tr => tr === "new" || tr === "ok";
+/* new counts every term without a timed answer yet (also the ones only answered right by typing or true or false) */
+function counts() { const c = {fast: 0, ok: 0, slow: 0, miss: 0, new: 0}; TERMS.forEach(t => { const tr = tier(t.id); c[tr]++; if (tr === "ok") c.new++; }); return c; }
+function did(k) { const d = today(); if (S.day.d !== d || !S.day.done || typeof S.day.done !== "object") S.day = {d, done: {}}; S.day.done[k] = (S.day.done[k] || 0) + 1; }
+const doneToday = k => (S.day.d === today() && S.day.done && S.day.done[k]) || 0;
+function logRun(mode, score, ok, n, avg, ids) {
+  const H = Array.isArray(S.hist[mode]) ? S.hist[mode] : (S.hist[mode] = []);
+  const prev = S.best[mode] || 0;
+  H.push({d: today(), s: Math.round(score), ok, n, avg: Math.round(avg || 0)}); if (H.length > 8) H.splice(0, H.length - 8);
+  if (score > prev) S.best[mode] = Math.round(score);
+  S.last[mode] = ids; did(mode);
+  if (counts().fast >= 120) S.mastered.map = 1;
+  save();
+  return {prev, last: H.length > 1 ? H[H.length - 2] : null, best: score > prev && prev > 0};
+}
+
+/* ---------- choosing the terms ---------- */
+/* missed and slow terms first, then the ones not timed, then the trainer's weak boxes and focus list; a term answered
+   fast today, or asked by the same kind of round last time, waits */
+function weight(t, M) {
+  const tr = tier(t.id); let w = {miss: 7, slow: 4.5, new: 3, ok: 1.8, fast: 1}[tr];
+  const mt = M.t && M.t[t.id]; if (!mt || (mt.b || 0) <= 2) w += .8;
+  if (M.focus && M.focus[t.id]) w += 1.5;
+  if (S.cf[t.id]) w += 1.5;
+  const s = S.sp[t.id]; if (fine(tr) && s && s.a.length && s.a[s.a.length - 1][3] === today()) w *= .5;
+  return w;
+}
+function choose(n, o) {
+  o = o || {}; const M = mainS(), avoid = new Set(o.avoid || []);
+  const keyed = (o.pool || TERMS).map(t => { let w = weight(t, M) + (o.w ? o.w(t) : 0); if (avoid.has(t.id) && fine(tier(t.id))) w *= .2; return {t, k: Math.pow(Math.random(), 1 / w)}; }).sort((a, b) => b.k - a.k);
+  const out = [];
+  if (o.spread && n >= TOPICS.length) TOPICS.forEach(tp => { const x = keyed.find(e => e.t.topic === tp); if (x) out.push(x.t); });
+  keyed.forEach(e => { if (out.length < n && !out.includes(e.t)) out.push(e.t); });
+  return shuffle(out.slice(0, n));
+}
+/* the terms he took this one for before, most often first */
+const cfOf = t => { const c = S.cf[t.id]; return c && typeof c === "object" ? Object.keys(c).sort((a, b) => c[b] - c[a]).map(id => BY_ID[id]).filter(Boolean) : []; };
+function confused(t, x) {
+  if (!x || x === t) return;
+  const c = S.cf[t.id] && typeof S.cf[t.id] === "object" ? S.cf[t.id] : (S.cf[t.id] = {});
+  c[x.id] = (c[x.id] || 0) + 1;
+  const ks = Object.keys(c); if (ks.length > 3) delete c[ks.sort((a, b) => c[a] - c[b])[0]];
+}
+/* wrong options, all fair: what he confused it with before, its look-alikes (two at most), close cousins, then the same topic */
+function wrongs(t, n, kind) {
+  const out = [], add = x => { if (out.length < n && !out.includes(x) && fair(t, x, kind)) out.push(x); };
+  cfOf(t).slice(0, 1).forEach(add);
+  shuffle(mates(t)).forEach(x => { if (out.length < 2) add(x); });
+  shuffle(t.sim.slice(0, 6)).forEach(x => { if (out.length < n - 1) add(x); });
+  shuffle(t.topic.list).forEach(add);
+  shuffle(TERMS).forEach(add);
+  return out;
+}
+const KN = {rec: "Definition → term", def: "Term → definition", tf: "True or false", type: "Type the term"};
+function makeQ(kind, t) {
+  if (kind === "tf") {
+    /* false: the definition of a look-alike or close cousin, never of "a kind of" it */
+    const x = Math.random() < .5 ? null : [].concat(cfOf(t), shuffle(mates(t)), shuffle(t.sim.slice(0, 5)), shuffle(t.topic.list)).find(y => fair(t, y, "tf"));
+    return {kind, t, x, truth: !x};
+  }
+  if (kind === "type") return {kind, t};
+  return {kind, t, opts: shuffle([t].concat(wrongs(t, 3, kind)))};
+}
+
+/* ---------- spelling ---------- */
+const sNorm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
+const sAlt = s => s.replace(/^oe/, "e").replace(/ae/g, "e").replace(/isation/g, "ization").replace(/colour/g, "color").replace(/sulph/g, "sulf");
+const spellOK = (g, t) => { const a = sNorm(g), b = sNorm(t); return !!a && (a === b || sAlt(a) === sAlt(b)); };
+/* the letters of the two words that line up (longest common subsequence), to show what went wrong */
+function lcsMarks(a, b) {
+  const A = a.toLowerCase(), B = b.toLowerCase(), m = A.length, n = B.length, L = Array.from({length: m + 1}, () => new Array(n + 1).fill(0));
+  for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const ia = new Array(m).fill(false), ib = new Array(n).fill(false); let i = 0, j = 0;
+  while (i < m && j < n) { if (A[i] === B[j]) { ia[i] = ib[j] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+  return [ia, ib];
+}
+function diffEl(text, marks, cls) { const s = h("span", {class: "diff"}); [...text].forEach((ch, i) => s.append(marks[i] || ch === " " ? ch : h("span", {class: cls}, ch))); return s; }
+
+/* ---------- clocks (they stop while the page is hidden) ---------- */
+const clocks = new Set();
+function clock(ms, tick, end) {
+  const c = {ms, t0: performance.now(), held: 0, at: 0, live: true};
+  c.used = () => (c.at || performance.now()) - c.t0 - c.held;
+  c.left = () => Math.max(0, c.ms - c.used());
+  c.stop = () => { c.live = false; clocks.delete(c); };
+  const step = () => { if (!c.live) return; if (!c.at) { const L = c.left(); if (tick) tick(L, c.ms); if (L <= 0) { c.stop(); end(); return; } } requestAnimationFrame(step); };
+  clocks.add(c); requestAnimationFrame(step); return c;
+}
+document.addEventListener("visibilitychange", () => clocks.forEach(c => { if (document.hidden) { if (!c.at) c.at = performance.now(); } else if (c.at) { c.held += performance.now() - c.at; c.at = 0; } }));
+const stopClocks = () => [...clocks].forEach(c => c.stop());
+
+/* ---------- reading aloud (the map) ---------- */
+function speak(text) {
+  try { if (window.MonmonVoice && MonmonVoice.can) { MonmonVoice.speak(text, {lang: "en"}); return; } } catch (e) {}
+  try { const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+}
+
+/* ---------- one question ---------- */
+/* o: {mode, T: ms on its own clock (0: none), reveal: words a second (Buzz In), after: ms on the clock once it is all shown,
+   label, done(result, feedbackBox)} */
+const SH = ["▲", "◆", "●", "■"];
+let KEYS = null;
+function showQ(box, q, o) {
+  const t = q.t; let over = false, clk = null, rvTimer = 0;
+  box.innerHTML = "";
+  const card = h("div", {class: "qcard"});
+  card.append(h("span", {class: "qsec"}, KN[q.kind] + (o.label ? " · " + o.label : "")));
+  let rv = null;
+  if (q.kind === "rec" || q.kind === "type") {
+    const text = masked(t);
+    if (o.reveal) {
+      const ws = text.split(/\s+/); rv = {ws, n: 0, spans: ws.map(w => h("span", {class: "w off"}, w))};
+      const p = h("p", {class: "qdef reveal"}); rv.spans.forEach((s, i) => { p.append(s); if (i < ws.length - 1) p.append(" "); }); card.append(p);
+    } else card.append(h("p", {class: "qdef"}, text));
+  } else if (q.kind === "def") card.append(h("p", {class: "term-big"}, t.t));
+  else card.append(h("p", {class: "term-big"}, t.t), h("p", {class: "qdef"}, masked(q.x || t)));
+  let barI = null, bar = null;
+  if (o.T || o.reveal) { barI = h("i"); bar = h("div", {class: "timer", role: "presentation"}, barI); card.append(bar); }
+  const tick = (L, M) => { barI.style.transform = "scaleX(" + (L / M).toFixed(4) + ")"; bar.classList.toggle("low", L < Math.min(3000, M * .3)); };
+  let tiles = null, inp = null;
+  if (q.kind === "rec" || q.kind === "def") {
+    tiles = h("div", {class: "tiles" + (q.kind === "def" ? " long" : "")});
+    q.opts.forEach((x, i) => tiles.append(h("button", {class: "tile c" + (i + 1), type: "button", onclick: () => answer(i)},
+      h("span", {class: "sh", "aria-hidden": "true"}, SH[i]), h("span", {class: "kb", "aria-hidden": "true"}, String(i + 1)), q.kind === "def" ? x.d : x.t)));
+    card.append(tiles);
+  } else if (q.kind === "tf") {
+    tiles = h("div", {class: "tiles"});
+    [["True", "cT", "✔"], ["False", "cF", "✖"]].forEach(([lab, c, s], i) => tiles.append(h("button", {class: "tile " + c, type: "button", onclick: () => answer(i)},
+      h("span", {class: "sh", "aria-hidden": "true"}, s), h("span", {class: "kb", "aria-hidden": "true"}, String(i + 1)), lab)));
+    card.append(tiles);
+  } else {
+    inp = h("input", {class: "typein", type: "text", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false", enterkeyhint: "done", "aria-label": "Type the term"});
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); answer(-1); } });
+    card.append(h("div", {class: "typerow"}, inp, h("button", {class: "btn btn-main", type: "button", onclick: () => answer(-1)}, "Enter ↵")));
+  }
+  const fbBox = h("div", {class: "qcard"}); card.append(fbBox);
+  box.append(card);
+  const t0 = performance.now(); let hidden = 0, hidAt = 0;
+  const vis = () => { if (document.hidden) hidAt = performance.now(); else if (hidAt) { hidden += performance.now() - hidAt; hidAt = 0; } };
+  document.addEventListener("visibilitychange", vis);
+  if (window.MonmonAnswers) MonmonAnswers.ask();
+  if (inp) setTimeout(() => { try { inp.focus({preventScroll: true}); } catch (e) {} }, 40);
+  KEYS = tiles ? {pick: i => answer(i), n: tiles.children.length} : null;
+  if (o.T) clk = clock(o.T, tick, () => answer(-2));
+  if (rv) {
+    const step = () => {
+      if (over) return;
+      if (rv.n < rv.ws.length) { rv.spans[rv.n].classList.remove("off"); rv.n++; }
+      if (rv.n >= rv.ws.length) { clearInterval(rvTimer); rvTimer = 0; clk = clock(o.after || 6000, tick, () => answer(-2)); }
+    };
+    step(); if (!over && rv.n < rv.ws.length) rvTimer = setInterval(step, Math.round(1000 / (o.reveal || 3)));
+  }
+  function answer(i) {
+    if (over) return;
+    if (i === -1 && !inp.value.trim()) { try { inp.focus(); } catch (e) {} return; }
+    over = true; KEYS = null;
+    const ms = Math.max(0, performance.now() - t0 - hidden);
+    document.removeEventListener("visibilitychange", vis); if (clk) clk.stop(); if (rvTimer) clearInterval(rvTimer);
+    let ok = false, given = "", right = "";
+    if (q.kind === "rec" || q.kind === "def") {
+      const x = i >= 0 ? q.opts[i] : null; q.picked = x; ok = x === t;
+      given = x ? (q.kind === "rec" ? x.t : x.d) : "(no answer)"; right = q.kind === "rec" ? t.t : t.d;
+      tiles.classList.add("done"); [...tiles.children].forEach((b, j) => { b.disabled = true; if (q.opts[j] === t) b.classList.add("ok"); else if (j === i) b.classList.add("no"); });
+    } else if (q.kind === "tf") {
+      const v = i === 0 ? true : i === 1 ? false : null; ok = v === q.truth;
+      given = v == null ? "(no answer)" : v ? "True" : "False"; right = q.truth ? "True" : "False";
+      tiles.classList.add("done"); [...tiles.children].forEach((b, j) => { b.disabled = true; if ((j === 0) === q.truth) b.classList.add("ok"); else if (j === i) b.classList.add("no"); });
+    } else {
+      given = inp.value.trim(); q.typed = given; inp.disabled = true; right = t.t;
+      ok = i !== -2 && spellOK(given, t.t);
+    }
+    if (!ok) { if (q.picked) confused(t, q.picked); else if (q.kind === "tf" && q.x && i === 0) confused(t, q.x); }
+    if (rv) rv.spans.forEach(s => s.classList.remove("off"));
+    const r = {ok, ms, given, right, q, timeUp: i === -2, shown: rv ? rv.n : 0, words: rv ? rv.ws.length : 0};
+    if (window.MonmonAnswers) MonmonAnswers.log({s: "science", tp: t.id, tn: "Science Whizz Speed: " + t.topic.name, k: q.kind,
+      q: q.kind === "def" ? t.t : q.kind === "tf" ? t.t + " · " + (q.x || t).d : masked(t), a: given || "(nothing typed)", r: right, ok, w: t.t + ": " + t.d, m: o.mode});
+    o.done(r, fbBox);
+  }
+  return {answer};
+}
+/* what to show after an answer: the term, its key words, the look-alike tip; extra: points or time */
+function feedback(box, r, extra, cls) {
+  const t = r.q.t, q = r.q;
+  const tip = !r.ok ? (q.picked ? mixTip(t, q.picked) : q.kind === "tf" && q.x ? mixTip(t, q.x) : null) : null;
+  const icon = cls === "mid" ? "🐢" : r.ok ? "✅" : r.timeUp ? "⏰" : "❌";
+  const body = h("div", null);
+  if (r.ok) put(body, h("b", {class: "t"}, extra && extra.head ? extra.head : "Right! " + sec(r.ms)));
+  else {
+    put(body, h("b", {class: "t"}, r.timeUp ? "Time's up! " : "Not this time. "),
+      q.kind === "tf" ? h("span", null, q.truth ? "It is true: that's the definition of " : "It's false: that's the definition of ", h("b", null, (q.x || t).t), q.truth ? "." : ". " + t.t + " means:") : h("span", null, "It's ", h("b", null, t.t), "."));
+    if (q.kind === "type" && q.typed) { const [ia, ib] = lcsMarks(q.typed, t.t); put(body, h("div", null, "You typed: ", diffEl(q.typed, ia, "x")), h("div", null, "Correct: ", diffEl(t.t, ib, "m"))); }
+  }
+  if (extra && extra.line) put(body, h("div", null, extra.line));
+  if (!r.ok || (extra && extra.def)) put(body, h("div", {class: "def", style: "--col:" + t.topic.col + ";--tint:" + t.topic.tint, html: markKeys(t)}));
+  if (extra && extra.key) put(body, h("div", null, extra.key));
+  if (tip) put(body, h("div", null, "💡 " + tip.tip), h("span", {class: "ar", lang: "ar"}, tip.ar));
+  box.append(h("div", {class: "fb " + (cls || (r.ok ? "ok" : "no"))}, h("span", {class: "fi", "aria-hidden": "true"}, icon), body));
+}
+
+/* ---------- the run panel ---------- */
+const RUN = $("#run");
+let Z = null, AUTO = 0;
+function openRun(title, ...pills) {
+  stopClocks(); clearTimeout(AUTO); KEYS = null;
+  RUN.hidden = false; RUN.innerHTML = "";
+  const body = h("div", {class: "qwrap"});
+  put(RUN, h("div", {class: "run-h"}, h("h2", null, title), h("button", {class: "icon-btn", type: "button", "aria-label": "Stop", title: "Stop", onclick: () => (Z && Z.stop ? Z.stop() : closeRun())}, "✕")),
+    pills.length ? h("div", {class: "hud"}, pills) : null, body);
+  RUN.scrollIntoView({behavior: still() ? "auto" : "smooth", block: "start"});
+  return body;
+}
+function closeRun() { stopClocks(); clearTimeout(AUTO); KEYS = null; Z = null; RUN.hidden = true; RUN.innerHTML = ""; paintAll(); }
+const keepInView = () => { const r = RUN.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .5) RUN.scrollIntoView({block: "start"}); };
+function nextBtn(box, label, go, main) {
+  const b = h("button", {class: "btn " + (main === false ? "" : "btn-main"), type: "button", onclick: go}, label);
+  box.append(h("div", {class: "qfoot"}, b)); KEYS = {next: go};
+  try { b.focus({preventScroll: true}); } catch (e) {}
+  return b;
+}
+const pill = (txt, cls) => h("span", {class: "pill" + (cls ? " " + cls : "")}, txt);
+const avgOf = rs => { const x = rs.filter(r => r.ok && r.q.kind === "rec"); return x.length ? x.reduce((a, r) => a + r.ms, 0) / x.length : 0; };
+
+/* the end of a round: score, what to fix, what's slow, and the next step */
+function results(o) {
+  stopClocks(); clearTimeout(AUTO); KEYS = null; Z = null;
+  const body = openRun(o.title);
+  const missed = [], seenIds = new Set();
+  o.res.filter(r => !r.ok).forEach(r => { if (!seenIds.has(r.q.t.id)) { seenIds.add(r.q.t.id); missed.push(r); } });
+  const slow = o.res.filter(r => r.ok && r.q.kind === "rec" && r.ms > limit(r.q.t) && !seenIds.has(r.q.t.id)).sort((a, b) => b.ms / limit(b.q.t) - a.ms / limit(a.q.t)).slice(0, 8);
+  const fixIds = missed.map(r => r.q.t).concat(slow.map(r => r.q.t));
+  const card = h("div", {class: "qcard"});
+  put(card,
+    h("div", null, h("span", {class: "score-big num"}, o.big), " ", h("b", {class: "muted"}, o.sub || "")),
+    o.badge ? h("span", {class: "pill big"}, o.badge) : null,
+    h("div", {class: "res-stats"}, o.stats.map(([v, l]) => h("div", null, h("b", {class: "num"}, v), h("small", null, l)))),
+    o.verdict ? h("div", {class: "verdict"}, o.verdict[0], h("span", {class: "ar", lang: "ar"}, o.verdict[1])) : null,
+    o.extra || null,
+    missed.length ? [h("h3", {class: "qsec"}, "To fix (" + missed.length + ")"), h("ul", {class: "res-list"}, missed.map(r => h("li", {class: "no"},
+      h("b", null, r.q.t.t), " · ", h("span", {class: "muted"}, keysShort(r.q.t)),
+      r.q.picked ? h("div", null, h("small", null, "You picked: " + (r.q.kind === "rec" ? r.q.picked.t : "the definition of " + r.q.picked.t))) : r.q.kind === "type" && r.given ? h("div", null, h("small", null, "You typed: " + r.given)) : null,
+      (() => { const g = mixTip(r.q.t, r.q.picked || r.q.x); return g ? h("span", {class: "tipl"}, "💡 " + g.tip) : null; })())))] : null,
+    slow.length ? [h("h3", {class: "qsec"}, "Right, but slow"), h("ul", {class: "res-list"}, slow.map(r => h("li", {class: "mid"}, h("span", {class: "tm"}, sec(r.ms)), h("b", null, r.q.t.t), " · ", h("span", {class: "muted"}, keysShort(r.q.t)))))] : null);
+  const row = h("div", {class: "btn-row"});
+  if (fixIds.length) row.append(h("button", {class: "btn btn-go", type: "button", onclick: () => startFix(fixIds)}, "🎯 Fix these " + fixIds.length + " now"));
+  if (o.again) row.append(h("button", {class: "btn " + (fixIds.length ? "" : "btn-main"), type: "button", onclick: o.again}, "↺ " + (o.againLabel || "Go again")));
+  row.append(h("button", {class: "btn", type: "button", onclick: closeRun}, "Back to the plan"));
+  card.append(row); body.append(card);
+  KEYS = {next: fixIds.length ? () => startFix(fixIds) : o.again || closeRun};
+  paintHero(); paintModes(); paintMap();
+}
+
+/* ---------- 🏁 Round 2 Simulator ---------- */
+function startSim() {
+  const T = (S.timer === 10 ? 10 : 20) * 1000;
+  const time = k => k === "rec" ? T : k === "tf" ? Math.max(7000, Math.round(T / 2)) : T + 10000;
+  const terms = choose(20, {spread: true, avoid: S.last.sim});
+  const kinds = shuffle([].concat(Array(12).fill("rec"), Array(3).fill("def"), Array(3).fill("tf"), Array(2).fill("type")));
+  const r0 = kinds.indexOf("rec"); [kinds[0], kinds[r0]] = [kinds[r0], kinds[0]];
+  const z = Z = {qs: terms.map((t, i) => makeQ(kinds[i], t)), i: 0, score: 0, streak: 0, res: [], T};
+  const pQ = pill(""), pS = pill("⭐ 0", "big"), pF = pill("🔥 0", "hot");
+  const box = openRun("Round 2 Simulator", pQ, pS, pF);
+  z.stop = () => { if (z.res.length >= 5 && confirm("Stop the simulator? This round won't count.")) closeRun(); else if (z.res.length < 5) closeRun(); };
+  const show = () => {
+    if (Z !== z) return;
+    const q = z.qs[z.i]; pQ.textContent = "Q " + (z.i + 1) + "/" + z.qs.length; keepInView();
+    showQ(box, q, {mode: "sim", T: time(q.kind), label: (time(q.kind) / 1000) + " s", done: (r, fb) => {
+      const Tq = time(q.kind); let pts = 0, bonus = 0;
+      if (r.ok) { z.streak++; pts = Math.round(1000 * (1 - Math.min(1, r.ms / Tq) / 2)); bonus = Math.min(500, 100 * (z.streak - 1)); }
+      else z.streak = 0;
+      r.pts = pts + bonus; z.score += r.pts; z.res.push(r);
+      note(q.t, r.ok, r.ms, q.kind); save();
+      pS.textContent = "⭐ " + fmt(z.score); pF.textContent = "🔥 " + z.streak;
+      feedback(fb, r, r.ok ? {head: "+" + fmt(r.pts) + (bonus ? " (streak +" + bonus + ")" : "") + " · " + sec(r.ms)} : null);
+      const go = () => { clearTimeout(AUTO); z.i++; z.i < z.qs.length ? show() : end(); };
+      if (r.ok) { AUTO = setTimeout(go, 1300); nextBtn(fb, z.i < z.qs.length - 1 ? "Next →" : "See my score", go, false); }
+      else nextBtn(fb, z.i < z.qs.length - 1 ? "Next →" : "See my score", go);
+    }});
+  };
+  const end = () => {
+    if (Z !== z) return;
+    const ok = z.res.filter(r => r.ok).length, n = z.res.length, acc = Math.round(ok / n * 100), avg = avgOf(z.res);
+    const L = logRun("sim", z.score, ok, n, avg, z.qs.map(q => q.t.id));
+    if (ok >= 17) S.mastered.sim = 1; save();
+    const v = acc >= 90 && avg && avg <= 5000 ? ["🏆 Grand Final pace: right and quick.", "مستوى النهائي: صح وسريع."]
+      : acc >= 85 ? ["🥇 A strong round. Fix the few you missed, then go again.", "جولة قوية. صحّح القليل اللي فاتك وأعد."]
+      : acc >= 70 ? ["👍 Good. Train the terms below, then beat this score.", "جيد. درّب المصطلحات بالأسفل ثم اكسر هذا الرقم."]
+      : ["💪 Keep going: fix the red terms first, then try again.", "كمّل: ابدأ بالمصطلحات الحمراء ثم أعد المحاولة."];
+    results({title: "Simulator score", big: fmt(z.score), sub: "points", badge: L.best ? "🏆 New best!" : null, res: z.res, verdict: v,
+      stats: [[ok + "/" + n, "right"], [acc + "%", "accuracy"], [avg ? sec(avg) : "–", "average to pick a term"], [L.last ? (z.score >= L.last.s ? "+" : "−") + fmt(Math.abs(z.score - L.last.s)) : "first try", "vs last time"]],
+      again: startSim, againLabel: "New simulator", extra: simExtra(z.res, ok, n, avg)});
+  };
+  countdown(box, show);
+}
+/* the simulator's goal for Round 2, and the topics where it went wrong */
+function simExtra(res, ok, n, avg) {
+  const need = Math.ceil(n * .9), met = ok >= need && avg && avg <= 5000;
+  const by = {}; res.forEach(r => { const tp = r.q.t.topic, b = by[tp.id] || (by[tp.id] = {tp, n: 0, ok: 0}); b.n++; if (r.ok) b.ok++; });
+  const weak = Object.values(by).filter(b => b.ok < b.n).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 3);
+  return [h("div", {class: "goal" + (met ? " met" : "")}, "🎯 Round 2 goal: " + need + "/" + n + " right, about 5 s a term. ", met ? "You hit it! ✓" : "This time: " + ok + "/" + n + (avg ? ", " + sec(avg) : "") + "."),
+    weak.length ? [h("h3", {class: "qsec"}, "Topics to work on"), h("div", {class: "tprows"}, weak.map(b => { const f = toFix(b.tp.list);
+      return h("div", {class: "tprow", style: "--col:" + b.tp.col + ";--tint:" + b.tp.tint}, h("b", null, b.tp.name), h("span", {class: "num"}, b.ok + "/" + b.n + " right"),
+        f.length ? h("button", {type: "button", onclick: () => startFix(f)}, "🎯 Fix " + f.length) : null, h("button", {type: "button", onclick: () => startScan(b.tp.list, b.tp.name)}, "🗺️ Scan")); }))] : null];
+}
+/* 3, 2, 1, go: a moment to get ready before the clock starts */
+function countdown(box, go) {
+  const z = Z; if (still()) return go();
+  const el = h("div", {class: "cd num", role: "status"}, "3"); box.innerHTML = ""; box.append(el);
+  let n = 3; const step = () => { if (Z !== z) return; n--; if (n > 0) { el.textContent = n; AUTO = setTimeout(step, 600); } else if (n === 0) { el.textContent = "Go!"; AUTO = setTimeout(step, 450); } else go(); };
+  AUTO = setTimeout(step, 600);
+}
+
+/* ---------- ⚡ Lightning 60 ---------- */
+function startBlitz(rev) {
+  const mode = rev ? "blitzR" : "blitz", kind = rev ? "def" : "rec";
+  const terms = choose(40, {avoid: S.last[mode]});
+  const z = Z = {i: 0, ok: 0, bad: 0, res: [], over: false};
+  const clk = h("span", {class: "clock num", "aria-label": "Seconds left"}, "60"), pR = pill("✔ 0"), pW = pill("✗ 0");
+  const box = openRun(rev ? "Lightning 60 · term → definition" : "Lightning 60", clk, pR, pW);
+  z.stop = () => { z.over = true; closeRun(); };
+  let c = null;
+  const show = () => {
+    if (Z !== z || z.over) return;
+    const t = terms[z.i % terms.length]; z.i++;
+    showQ(box, makeQ(kind, t), {mode, done: (r, fb) => {
+      z.res.push(r); note(t, r.ok, r.ms, kind); save();
+      if (r.ok) { z.ok++; feedback(fb, r, {head: "✓ " + sec(r.ms)}); }
+      else { z.bad++; c.ms -= 3000; feedback(fb, r, {line: h("span", {class: "minus"}, "−3 s")}); }
+      pR.textContent = "✔ " + z.ok; pW.textContent = "✗ " + z.bad;
+      AUTO = setTimeout(show, r.ok ? 260 : 1100);
+    }});
+  };
+  const end = () => {
+    if (Z !== z || z.over) return; z.over = true; clearTimeout(AUTO); KEYS = null;
+    const n = z.res.length, acc = n ? Math.round(z.ok / n * 100) : 0, avg = avgOf(z.res);
+    const L = logRun(mode, z.ok, z.ok, n, avg, terms.slice(0, z.i).map(t => t.id));
+    if (!rev && z.ok >= 18) S.mastered.blitz = 1; save();
+    const v = L.best ? ["🏆 A new best! Your eyes are getting faster.", "رقم قياسي جديد! سرعتك تزيد."]
+      : L.prev && z.ok >= L.prev - 1 ? ["Close to your best (" + L.prev + "). One more go?", "قريب من أفضل رقم لك. مرة ثانية؟"]
+      : ["Every round makes the terms faster to spot. Go again!", "كل جولة تخلّي المصطلحات أسرع. أعد!"];
+    results({title: "Lightning 60", big: String(z.ok), sub: "right in 60 s", badge: L.best ? "🏆 New best!" : null, res: z.res, verdict: v,
+      stats: [[String(z.ok), "right"], [String(z.bad), "wrong (−3 s each)"], [acc + "%", "accuracy"], [avg ? sec(avg) : "–", "average a term"]],
+      again: () => startBlitz(rev)});
+  };
+  countdown(box, () => { c = clock(60000, L => { clk.textContent = Math.ceil(L / 1000); clk.classList.toggle("low", L < 10000); }, () => end()); show(); });
+}
+
+/* ---------- 🔀 Look-alike sprint ---------- */
+function lookOpts(t) {
+  const out = [], add = x => { if (out.length < 3 && !out.includes(x) && fair(t, x, "rec")) out.push(x); };
+  cfOf(t).forEach(add); shuffle(mates(t)).forEach(add); shuffle(t.sim.slice(0, 5)).forEach(add); shuffle(t.topic.list).forEach(add);
+  return out;
+}
+function startLook() {
+  const pool = TERMS.filter(t => mates(t).some(x => fair(t, x, "rec")));
+  const terms = choose(15, {pool, avoid: S.last.look, w: t => (S.cf[t.id] ? 3 : 0)});
+  const z = Z = {i: 0, res: []};
+  const pQ = pill(""), pR = pill("✔ 0");
+  const box = openRun("Look-alike sprint", pQ, pR);
+  z.stop = closeRun;
+  const show = () => {
+    if (Z !== z) return;
+    const t = terms[z.i]; pQ.textContent = (z.i + 1) + "/" + terms.length; keepInView();
+    const q = {kind: "rec", t, opts: shuffle([t].concat(lookOpts(t)))};
+    showQ(box, q, {mode: "look", T: 8000, label: "8 s", done: (r, fb) => {
+      z.res.push(r); note(t, r.ok, r.ms, "rec"); save();
+      pR.textContent = "✔ " + z.res.filter(x => x.ok).length;
+      feedback(fb, r, r.ok ? {head: "Right! " + sec(r.ms)} : null);
+      const g = (MIXOF[t.id] || [])[0];
+      if (!r.ok && g && !mixTip(t, q.picked)) fb.append(h("div", {class: "fb mid"}, h("span", {class: "fi", "aria-hidden": "true"}, "💡"), h("div", null, g.g.tip, h("span", {class: "ar", lang: "ar"}, g.g.ar))));
+      const go = () => { clearTimeout(AUTO); z.i++; z.i < terms.length ? show() : end(); };
+      if (r.ok) { AUTO = setTimeout(go, 700); nextBtn(fb, "Next →", go, false); } else nextBtn(fb, "Next →", go);
+    }});
+  };
+  const end = () => {
+    if (Z !== z) return;
+    const ok = z.res.filter(r => r.ok).length, avg = avgOf(z.res);
+    const L = logRun("look", ok, ok, z.res.length, avg, terms.map(t => t.id));
+    results({title: "Look-alike sprint", big: ok + "/" + z.res.length, sub: "right", badge: L.best ? "🏆 New best!" : null, res: z.res,
+      verdict: ok >= 13 ? ["🔀 You tell the look-alikes apart, and fast.", "تفرّق بين المصطلحات المتشابهة وبسرعة."] : ["Read the tip under each one you missed, then go again.", "اقرأ حيلة التفريق تحت كل مصطلح أخطأت فيه ثم أعد."],
+      stats: [[ok + "/" + z.res.length, "right"], [avg ? sec(avg) : "–", "average"], [String(Object.keys(S.cf).length), "terms you've mixed up so far"], [L.prev ? L.prev + "/15" : "–", "your best before"]],
+      again: startLook, againLabel: "New sprint"});
+  };
+  countdown(box, show);
+}
+
+/* ---------- 🔔 Buzz In ---------- */
+function startBuzz(n) {
+  n = n || 12;
+  const terms = choose(n, {spread: n >= TOPICS.length, avoid: S.last.buzz});
+  const z = Z = {i: 0, score: 0, res: []};
+  const pQ = pill(""), pS = pill("⭐ 0", "big");
+  const seg = h("span", {class: "seg", role: "group", "aria-label": "Words a second"}, [[2, "Slow"], [3, "Normal"], [4, "Fast"]].map(([w, l]) =>
+    h("button", {type: "button", "aria-pressed": S.wps === w ? "true" : "false", onclick: e => { S.wps = w; save(); [...seg.children].forEach(b => b.setAttribute("aria-pressed", b === e.currentTarget ? "true" : "false")); }}, l)));
+  const box = openRun("Buzz In", pQ, pS, seg);
+  z.stop = closeRun;
+  const show = () => {
+    if (Z !== z) return;
+    const t = terms[z.i]; pQ.textContent = (z.i + 1) + "/" + terms.length; keepInView();
+    const q = makeQ("rec", t);
+    showQ(box, q, {mode: "buzz", reveal: S.wps, after: 6000, label: "answer as early as you can", done: (r, fb) => {
+      const hiddenPart = r.words ? 1 - r.shown / r.words : 0;
+      r.pts = r.ok ? 100 + Math.round(400 * hiddenPart) : 0; z.score += r.pts; z.res.push(r);
+      note(t, r.ok, r.ms, "buzz"); save(); pS.textContent = "⭐ " + fmt(z.score);
+      const ks = keysInOrder(t);
+      feedback(fb, r, {head: r.ok ? "+" + r.pts + " · after " + r.shown + " of " + r.words + " words" : null, def: true,
+        key: ks.length ? h("span", null, "🔑 Key words: ", ks.map((w, i) => [i ? " · " : "", h("mark", null, w)]), r.ok && r.shown >= r.words ? ". Next time, try to answer before the end." : "") : null});
+      nextBtn(fb, z.i < terms.length - 1 ? "Next →" : "See my score", () => { z.i++; z.i < terms.length ? show() : end(); });
+    }});
+  };
+  const end = () => {
+    const ok = z.res.filter(r => r.ok).length, early = z.res.filter(r => r.ok).reduce((a, r) => a + (1 - r.shown / r.words), 0) / Math.max(1, ok);
+    const L = logRun("buzz", z.score, ok, z.res.length, 0, terms.map(t => t.id));
+    if (terms.length >= 12 && ok >= 10) S.mastered.buzz = 1; save();
+    results({title: "Buzz In", big: fmt(z.score), sub: "points", badge: L.best ? "🏆 New best!" : null, res: z.res,
+      verdict: ok < z.res.length * .7 ? ["Right first: wait for a key word you're sure of, then answer.", "الصح أولًا: انتظر كلمة مفتاحية متأكد منها ثم جاوب."] : early >= .4 ? ["🔔 You spot the key word early. That's the speed skill.", "تلقط الكلمة المفتاحية بدري، وهذي مهارة السرعة."] : ["Look for the first key word and answer as soon as it appears.", "دوّر على أول كلمة مفتاحية وجاوب أول ما تظهر."],
+      stats: [[ok + "/" + z.res.length, "right"], [Math.round(early * 100) + "%", "of the definition still hidden, on average"], [fmt(z.score), "points"], [L.prev ? fmt(L.prev) : "–", "your best before"]],
+      again: () => startBuzz(n)});
+  };
+  show();
+}
+
+/* ---------- ⌨️ Speed Spelling ---------- */
+function lastTypeWrong(t) { const s = S.sp[t.id]; if (!s || !Array.isArray(s.a)) return false; const x = s.a.filter(a => a[2] === "type").pop(); return !!x && !x[0]; }
+function startSpell() {
+  const terms = choose(12, {avoid: S.last.spell, w: t => (t.t.length >= 11 ? 2.5 : t.t.length >= 8 ? 1.2 : 0) + (lastTypeWrong(t) ? 5 : 0) + (/ph|ch|y|zz|ss|ll|rr|ae|oe|eu|sis|tion|ous/i.test(t.t) ? .6 : 0)});
+  const z = Z = {i: 0, res: []};
+  const pQ = pill(""), pR = pill("✔ 0");
+  const box = openRun("Speed Spelling", pQ, pR);
+  z.stop = closeRun;
+  const show = () => {
+    if (Z !== z) return;
+    const t = terms[z.i]; pQ.textContent = (z.i + 1) + "/" + terms.length; keepInView();
+    showQ(box, makeQ("type", t), {mode: "spell", T: 30000, label: "30 s", done: (r, fb) => {
+      z.res.push(r); note(t, r.ok, r.ms, "type"); save();
+      pR.textContent = "✔ " + z.res.filter(x => x.ok).length;
+      feedback(fb, r, r.ok ? {head: "Spelled right! " + sec(r.ms)} : null);
+      const go = () => { clearTimeout(AUTO); z.i++; z.i < terms.length ? show() : end(); };
+      if (r.ok) { AUTO = setTimeout(go, 1200); nextBtn(fb, "Next →", go, false); return; }
+      /* type it right once, to lock it in */
+      const fix = h("input", {class: "typein", type: "text", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false", "aria-label": "Type " + t.t + " correctly once"});
+      const nb = h("button", {class: "btn", type: "button", onclick: go}, "Skip →");
+      fix.addEventListener("input", () => { if (spellOK(fix.value, t.t)) { fix.disabled = true; nb.className = "btn btn-main"; nb.textContent = "✓ Locked in · Next →"; try { nb.focus(); } catch (e) {} } });
+      fix.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); if (fix.disabled || spellOK(fix.value, t.t)) go(); } });
+      fb.append(h("div", {class: "fb mid"}, h("span", {class: "fi", "aria-hidden": "true"}, "✍️"), h("div", null, h("b", {class: "t"}, "Type it right once, to lock it in:"), fix)), h("div", {class: "qfoot"}, nb));
+      KEYS = null; setTimeout(() => { try { fix.focus({preventScroll: true}); } catch (e) {} }, 40);
+    }});
+  };
+  const end = () => {
+    const ok = z.res.filter(r => r.ok).length, typed = z.res.filter(r => r.ok), avg = typed.length ? typed.reduce((a, r) => a + r.ms, 0) / typed.length : 0;
+    const L = logRun("spell", ok, ok, z.res.length, avg, terms.map(t => t.id));
+    if (ok >= 10) S.mastered.spell = 1; save();
+    results({title: "Speed Spelling", big: ok + "/" + z.res.length, sub: "spelled right", badge: L.best ? "🏆 New best!" : null, res: z.res,
+      verdict: ok >= 11 ? ["✍️ Excellent spelling, and quick.", "تهجئة ممتازة وسريعة."] : ok >= 8 ? ["Good. The ones below are your spelling traps: write each one 3 times.", "جيد. المصطلحات بالأسفل فخاخ التهجئة: اكتب كل واحد 3 مرات."] : ["Spelling needs a bit more: go through the ones below slowly, then try again.", "التهجئة تحتاج شوية تدريب: راجع المصطلحات بالأسفل بهدوء ثم أعد."],
+      stats: [[ok + "/" + z.res.length, "right"], [avg ? sec(avg) : "–", "average to type"], [String(z.res.filter(r => r.timeUp).length), "ran out of time"], [L.prev ? L.prev + "/12" : "–", "your best before"]],
+      again: startSpell, againLabel: "12 new terms"});
+  };
+  show();
+}
+
+/* ---------- 🎯 Fix my slow terms ---------- */
+function toFix(pool) {
+  return (pool || TERMS).filter(t => { const tr = tier(t.id); return tr === "miss" || tr === "slow"; })
+    .sort((a, b) => (tier(a.id) === "miss" ? 0 : 1) - (tier(b.id) === "miss" ? 0 : 1) || (recAvg(b.id) || 0) / limit(b) - (recAvg(a.id) || 0) / limit(a));
+}
+function startFix(list) {
+  list = (list && list.length ? list : toFix()).filter((t, i, a) => a.indexOf(t) === i).slice(0, 12);
+  const z = Z = {res: []};
+  z.stop = closeRun;
+  if (!list.length) {
+    const box = openRun("Fix my slow terms");
+    const c = counts();
+    box.append(h("div", {class: "qcard"}, h("p", {class: "qdef"}, c.new ? "No red or orange terms yet: " + c.new + " terms are not timed. Scan them to find the slow ones." : "Nothing to fix: every term you answered was right and fast. 🎉"),
+      h("div", {class: "btn-row"}, c.new ? h("button", {class: "btn btn-main", type: "button", onclick: () => startScan()}, "🗺️ Speed scan") : null, h("button", {class: "btn btn-main", type: "button", onclick: startSim}, "🏁 Simulator"), h("button", {class: "btn", type: "button", onclick: closeRun}, "Back"))));
+    return;
+  }
+  /* a quick look first */
+  const box = openRun("Fix my slow terms", pill(list.length + " terms"));
+  const look = h("div", {class: "look"});
+  list.forEach(t => { const g = (MIXOF[t.id] || [])[0], tr = tier(t.id), avg = recAvg(t.id);
+    look.append(h("div", {class: "lcard", style: "--col:" + t.topic.col},
+      h("span", {class: "t"}, (tr === "miss" ? "✗ " : tr === "slow" ? "🐢 " : "") + t.t, " ", h("span", {class: "ar", lang: "ar"}, t.ar)),
+      h("div", {html: markKeys(t)}),
+      tr === "slow" && avg ? h("small", {class: "muted"}, "Your time: " + sec(avg) + " · aim for under " + sec(limit(t))) : null,
+      g ? h("span", {class: "tip"}, "💡 " + g.g.tip) : null));
+  });
+  box.append(h("div", {class: "qcard"}, h("p", {class: "qsec"}, "Look at the highlighted key words: they're what you spot."),
+    h("div", {class: "btn-row"}, h("button", {class: "btn", type: "button", onclick: () => drill()}, "Skip the look: go now →")), look));
+  nextBtn(box, "▶ Go: answer each one fast, twice", drill);
+  function drill() {
+    const need = Object.fromEntries(list.map(t => [t.id, 2]));
+    let queue = shuffle(list), asked = 0;
+    const pL = pill(""), body = openRun("Fix my slow terms", pL);
+    Z = z;
+    const left = () => Object.values(need).filter(v => v > 0).length;
+    const show = () => {
+      if (Z !== z) return;
+      if (!queue.length || asked >= list.length * 5) return end();
+      const t = queue.shift(); asked++; pL.textContent = (list.length - left()) + "/" + list.length + " fixed"; keepInView();
+      showQ(body, makeQ("rec", t), {mode: "fix", T: 10000, label: "fast = under " + sec(limit(t)), done: (r, fb) => {
+        z.res.push(r); note(t, r.ok, r.ms, "rec"); save();
+        const fast = r.ok && r.ms <= limit(t);
+        if (fast) need[t.id]--; else need[t.id] = 2;   /* fast twice in a row */
+        if (need[t.id] > 0) queue.splice(Math.min(queue.length, 2 + Math.floor(Math.random() * 2)), 0, t);
+        const dots = h("span", {class: "need", "aria-label": (2 - need[t.id]) + " of 2"}, [0, 1].map(i => h("i", {class: i < 2 - need[t.id] ? "on" : null})));
+        if (fast) feedback(fb, r, {head: (need[t.id] ? "⚡ Fast! " : "⚡ Fixed! ") + sec(r.ms) + " ", line: dots});
+        else if (r.ok) feedback(fb, r, {head: "Right, but take it faster: " + sec(r.ms) + " (aim for under " + sec(limit(t)) + ")", line: dots, def: true}, "mid");
+        else feedback(fb, r);
+        pL.textContent = (list.length - left()) + "/" + list.length + " fixed";
+        const go = () => { clearTimeout(AUTO); show(); };
+        if (fast) { AUTO = setTimeout(go, 800); nextBtn(fb, "Next →", go, false); } else nextBtn(fb, "Next →", go);
+      }});
+    };
+    const end = () => {
+      if (Z !== z) return;
+      const fixed = list.filter(t => need[t.id] <= 0);
+      did("fix"); save();
+      results({title: "Fix my slow terms", big: fixed.length + "/" + list.length, sub: "fixed", res: z.res.filter(r => need[r.q.t.id] > 0),
+        verdict: fixed.length === list.length ? ["🎯 All fixed. They're green on your map now.", "كلها انصلحت، وصارت خضراء في الخريطة."] : ["Some still need work: they stay red or orange on the map for next time.", "بعضها يحتاج تدريب: يبقى أحمر أو برتقالي للمرة الجاية."],
+        stats: [[fixed.length + "/" + list.length, "fixed"], [String(asked), "questions"], [String(z.res.filter(r => r.ok).length), "right answers"], [String(toFix().length), "red or orange left"]],
+        again: () => startFix(), againLabel: "Fix the next ones"});
+    };
+    show();
+  }
+}
+
+/* ---------- 🗺️ Speed scan ---------- */
+function startScan(pool, name) {
+  pool = pool || TERMS;
+  const fresh = pool.filter(t => untimed(tier(t.id))), rest = pool.filter(t => !untimed(tier(t.id)));
+  const terms = shuffle(fresh).concat(name || !fresh.length ? shuffle(rest) : []);
+  const z = Z = {i: 0, res: []};
+  const pQ = pill(""), pR = pill("✔ 0");
+  const box = openRun("Speed scan" + (name ? ": " + name : ""), pQ, pR);
+  const end = () => {
+    if (Z !== z) return;
+    if (!z.res.length) return closeRun();
+    const ok = z.res.filter(r => r.ok).length, avg = avgOf(z.res);
+    if (z.res.length >= 10 || !name && z.i >= terms.length) did("scan");
+    const c = counts(); if (c.fast >= 120) S.mastered.map = 1;
+    save();
+    results({title: "Speed scan", big: ok + "/" + z.res.length, sub: "right", res: z.res,
+      verdict: c.new ? [c.new + " terms are still not timed: scan again later to finish the map.", "باقي " + c.new + " مصطلح ما اختُبر: كمّل المسح بعدين."] : ["Your map is complete. Now turn the red and orange terms green.", "الخريطة اكتملت. الحين حوّل الأحمر والبرتقالي إلى أخضر."],
+      stats: [[ok + "/" + z.res.length, "right"], [avg ? sec(avg) : "–", "average"], [String(c.fast), "fast on the map"], [String(c.miss + c.slow), "red or orange"]],
+      again: c.new ? () => startScan() : null, againLabel: "Carry on scanning"});
+  };
+  z.stop = end;
+  const show = () => {
+    if (Z !== z) return;
+    if (z.i >= terms.length) return end();
+    const t = terms[z.i]; pQ.textContent = (z.i + 1) + "/" + terms.length; keepInView();
+    showQ(box, makeQ("rec", t), {mode: "scan", T: 10000, label: "10 s", done: (r, fb) => {
+      z.res.push(r); note(t, r.ok, r.ms, "rec"); save(); z.i++;
+      pR.textContent = "✔ " + z.res.filter(x => x.ok).length;
+      const slow = r.ok && r.ms > limit(t);
+      feedback(fb, r, r.ok ? {head: (slow ? "Right · " : "⚡ ") + sec(r.ms) + (slow ? " (slow: aim for under " + sec(limit(t)) + ")" : "")} : null, slow ? "mid" : null);
+      const go = () => { clearTimeout(AUTO); show(); };
+      if (r.ok) { AUTO = setTimeout(go, slow ? 900 : 450); nextBtn(fb, "Next →", go, false); } else nextBtn(fb, "Next →", go);
+      fb.append(h("div", {class: "qfoot"}, h("button", {class: "btn", type: "button", onclick: () => { clearTimeout(AUTO); end(); }}, "⏸ Stop and save")));
+    }});
+  };
+  show();
+}
+
+/* ---------- the plan for the days before Round 2 ---------- */
+function planFor(d) {
+  const c = counts(), r2 = daysBetween(d, ROUND2), N = doneToday, nFix = toFix().length;
+  const S_SCAN = {k: "scan", em: "🗺️", t: "Speed scan", s: c.new ? c.new + " terms not timed yet, 10 s each (about " + Math.max(1, Math.round(c.new * 4.5 / 60)) + " min). Stop and carry on whenever you like." : "Every term is timed ✓", done: !c.new, go: () => startScan()};
+  const S_FIX = {k: "fix", em: "🎯", t: "Fix my slow terms", s: nFix ? nFix + " red or orange term" + (nFix === 1 ? "" : "s") + ": each until it's fast twice." : c.new ? "It fills up after the scan." : "Nothing to fix ✓", done: N("fix") >= 1 || (!nFix && !c.new), go: () => startFix()};
+  const S_SIM = (s) => ({k: "sim", em: "🏁", t: "Round 2 Simulator", s, done: N("sim") >= 1, go: startSim});
+  const S_BLITZ = n => ({k: "blitz", em: "⚡", t: "Lightning 60" + (n > 1 ? " ×" + n : ""), s: n > 1 ? "Done " + Math.min(n, N("blitz")) + " of " + n + ". Try to beat your best" + (S.best.blitz ? " (" + S.best.blitz + ")" : "") + "." : "One round to wake your eyes up.", done: N("blitz") >= n, go: () => startBlitz(false)});
+  if (r2 >= 2) return {h: r2 === 2 ? "Today: find your slow terms" : "Get ready for Round 2", steps: [S_SCAN, S_FIX, S_SIM("20 questions on the clock, like the real round."), S_BLITZ(2)]};
+  const S_LOOK = {k: "look", em: "🔀", t: "Look-alike sprint", s: "The pairs that trip people up.", done: N("look") >= 1, go: startLook};
+  if (r2 === 1) return {h: "Round 2 is tomorrow: tonight's plan", steps: [S_SIM(S.best.sim ? "Beat your best: " + fmt(S.best.sim) + " points." : "20 questions on the clock."), S_FIX,
+    {k: "buzz", em: "🔔", t: "Buzz In", s: "Answer from the first key word.", done: N("buzz") >= 1, go: () => startBuzz(12)},
+    {k: "look", em: "🔀", t: "Look-alike sprint", s: "The pairs that trip people up, 8 s each.", done: N("look") >= 1, go: startLook},
+    {k: "spell", em: "⌨️", t: "Speed Spelling", s: "In case you have to type the term.", done: N("spell") >= 1, go: startSpell},
+    S_BLITZ(2),
+    {k: "sleep", em: "😴", t: "Charge the device, sleep early", s: "A rested brain is a fast brain.", manual: true}]};
+  if (r2 === 0) return {h: "Round 2 is today! A 5-minute warm-up", steps: [S_BLITZ(1),
+    {k: "buzz", em: "🔔", t: "Buzz In ×6", s: "Six definitions, word by word.", done: N("buzz") >= 1, go: () => startBuzz(6)},
+    {k: "tips", em: "💡", t: "Read the 7 tips below", s: "Then stay calm: you know these terms.", manual: true, go: () => document.querySelector(".tips").scrollIntoView({behavior: still() ? "auto" : "smooth"})}]};
+  return {h: "Keep your speed for the Grand Final", steps: [S_FIX, S_SIM("Keep your score up."), S_LOOK, S_BLITZ(1)]};
+}
+
+/* ---------- painting ---------- */
+function paintXp() { $("#xp").textContent = fmt(S.xp || 0); }
+function paintHero() {
+  const d = today(), r2 = daysBetween(d, ROUND2), c = counts();
+  $("#daysLeft").textContent = Math.max(0, r2);
+  $("#daysWord").textContent = r2 === 1 ? "day" : "days";
+  $("#countText").textContent = r2 > 1 ? "until Round 2 on Wednesday 9 December, during the school day. Train a little each evening: speed comes from repeats."
+    : r2 === 1 ? "Round 2 is tomorrow, Wednesday 9 December. Tonight: the plan below, then charge the device and sleep early."
+    : r2 === 0 ? "Round 2 is today! A short warm-up, then do your best. You've trained for this. بالتوفيق!"
+    : "Round 2 is done. If you made the grade's top 4, the Grand Final is next: keep your map green.";
+  const F = c.fast;
+  $("#nFast").textContent = F; $("#nSlow").textContent = c.slow; $("#nMiss").textContent = c.miss; $("#nNew").textContent = c.new;
+  requestAnimationFrame(() => { $("#bFast").style.width = (F / 1.45) + "%"; $("#bSlow").style.width = (c.slow / 1.45) + "%"; $("#bMiss").style.width = (c.miss / 1.45) + "%"; });
+  const P = planFor(d), T = $("#today"); T.innerHTML = "";
+  const nDone = P.steps.filter(s => s.done || (s.manual && doneToday(s.k))).length;
+  put(T, h("h2", null, P.h), h("p", {class: "muted"}, nDone === P.steps.length ? "All done for today. Brilliant! 🎉" : nDone + " of " + P.steps.length + " done. Each step ticks itself when you finish it."),
+    h("ol", {class: "steps"}, P.steps.map(s => {
+      const done = s.done || (s.manual && doneToday(s.k));
+      return h("li", {class: done ? "done" : null}, h("span", {class: "em", "aria-hidden": "true"}, done ? "✅" : s.em), h("span", null, h("b", null, s.t), h("small", null, s.s)),
+        s.manual ? h("button", {class: "btn" + (done ? "" : " btn-main"), type: "button", onclick: () => { if (s.go && !done) s.go(); if (S.day.d !== today()) S.day = {d: today(), done: {}}; if (!S.day.done) S.day.done = {}; S.day.done[s.k] = done ? 0 : 1; save(); paintHero(); }}, done ? "↺ Undo" : s.go ? "Open ✓" : "Done ✓")
+        : h("button", {class: "btn" + (done ? "" : " btn-main"), type: "button", onclick: s.go}, done ? "↺ Again" : "▶ Start"));
+    })));
+}
+function paintHist(el, mode) {
+  el.innerHTML = ""; const H = Array.isArray(S.hist[mode]) ? S.hist[mode] : []; if (H.length < 2) return;
+  const max = Math.max(...H.map(x => x.s), 1), top = Math.max(...H.map(x => x.s));
+  H.forEach(x => el.append(h("i", {class: x.s === top ? "top" : null, style: "height:" + Math.max(8, Math.round(x.s / max * 34)) + "px", title: x.d + ": " + fmt(x.s)})));
+}
+function paintModes() {
+  const H = m => Array.isArray(S.hist[m]) && S.hist[m].length ? S.hist[m][S.hist[m].length - 1] : null;
+  const sim = H("sim"), bl = H("blitz"), blr = H("blitzR"), bz = H("buzz"), sp = H("spell");
+  $("#bestSim").textContent = sim ? "Best: " + fmt(S.best.sim) + " · last: " + fmt(sim.s) + " (" + sim.ok + "/" + sim.n + ")" + (S.mastered.sim ? " ✓" : "") : "";
+  $("#bestBlitz").textContent = [bl ? "Best: " + S.best.blitz + " · last: " + bl.s : "", blr ? "Reverse best: " + S.best.blitzR : ""].filter(Boolean).join(" · ");
+  $("#bestBuzz").textContent = bz ? "Best: " + fmt(S.best.buzz) + " · last: " + fmt(bz.s) : "";
+  $("#bestSpell").textContent = sp ? "Best: " + S.best.spell + "/12 · last: " + sp.s + "/" + sp.n : "";
+  const lk = H("look"); $("#bestLook").textContent = lk ? "Best: " + S.best.look + "/15 · last: " + lk.s + "/" + lk.n : "";
+  const c = counts(), nF = c.miss + c.slow;
+  $("#fixNote").textContent = nF ? nF + " to fix: " + c.miss + " red, " + c.slow + " orange" : c.new ? "Scan first to find them." : "Nothing to fix ✓";
+  $("#scanNote").textContent = c.new ? c.new + " of 145 not timed yet" : "All 145 timed ✓";
+  $('[data-act="scan"]').textContent = c.new ? "▶ Scan " + c.new + " terms" : "▶ Scan all 145 again";
+  document.querySelectorAll("[data-timer]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.timer === S.timer ? "true" : "false"));
+  paintHist($("#histSim"), "sim"); paintHist($("#histBlitz"), "blitz");
+}
+let FILTER = "all", OPEN = null;
+function paintMap() {
+  const M = $("#maps"); M.innerHTML = "";
+  const show = t => { const tr = tier(t.id); return FILTER === "all" || tr === FILTER; };
+  TOPICS.forEach(tp => {
+    const list = tp.list.filter(show); if (!list.length && FILTER !== "all") return;
+    const nf = tp.list.filter(t => fine(tier(t.id))).length, nfix = toFix(tp.list);
+    const art = h("article", {class: "mtp", style: "--col:" + tp.col + ";--tint:" + tp.tint},
+      h("div", {class: "mtp-h"}, h("h3", null, tp.name), h("small", null, nf + "/" + tp.list.length + " fast"),
+        h("button", {type: "button", onclick: () => startScan(tp.list, tp.name)}, "🗺️ Scan"),
+        nfix.length ? h("button", {type: "button", onclick: () => startFix(nfix)}, "🎯 Fix " + nfix.length) : null),
+      h("div", {class: "chips"}, list.map(t => h("button", {class: "tchip " + tier(t.id), type: "button", "data-id": t.id, "aria-expanded": OPEN === t.id ? "true" : "false", title: TIERN[tier(t.id)],
+        onclick: () => { OPEN = OPEN === t.id ? null : t.id; paintMap(); const b = document.querySelector('.tchip[data-id="' + t.id + '"]'); if (b) b.focus({preventScroll: true}); }}, t.t))));
+    const o = OPEN && BY_ID[OPEN];
+    if (o && o.topic === tp && show(o)) {
+      const s = S.sp[o.id], times = s && Array.isArray(s.a) ? s.a.slice(-4).reverse().map(a => (a[0] ? "✓ " : "✗ ") + (a[2] === "rec" || a[2] === "buzz" ? sec(a[1]) : a[2] === "type" ? "typed" : a[2] === "tf" ? "true/false" : "term → def")).join(" · ") : "";
+      art.append(h("div", {class: "minfo"},
+        h("div", {class: "top"}, h("span", {class: "t"}, o.t), h("span", {class: "ar", lang: "ar"}, o.ar), h("button", {class: "icon-btn", type: "button", "aria-label": "Hear it", onclick: () => speak(o.t + ". " + o.d)}, "🔊")),
+        h("div", {class: "def", style: "--col:" + tp.col + ";--tint:#fff", html: markKeys(o)}),
+        h("span", {class: "times"}, TIERN[tier(o.id)] + (recAvg(o.id) ? " · average " + sec(recAvg(o.id)) + " (fast = under " + sec(limit(o)) + ")" : "") + (times ? " · last answers, newest first: " + times : "")),
+        h("div", {class: "btn-row"}, h("button", {class: "btn", type: "button", onclick: () => startFix([o])}, "🎯 Drill this term"))));
+    }
+    M.append(art);
+  });
+  if (!M.children.length) M.append(h("p", {class: "muted"}, FILTER === "miss" ? "No red terms. 🎉" : FILTER === "slow" ? "No slow terms. 🎉" : "Every term is timed."));
+}
+function paintAll() { paintXp(); paintHero(); paintModes(); paintMap(); }
+
+/* ---------- wiring ---------- */
+document.addEventListener("keydown", e => {
+  if (!KEYS || e.altKey || e.ctrlKey || e.metaKey) return;
+  const tag = e.target && e.target.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  if (KEYS.pick && /^[1-4]$/.test(e.key) && +e.key <= KEYS.n) { e.preventDefault(); KEYS.pick(+e.key - 1); }
+  else if (KEYS.next && e.key === "Enter" && !(tag === "BUTTON" || tag === "A")) { e.preventDefault(); KEYS.next(); }
+});
+window.addEventListener("monmon-sync", e => {
+  if (!RUN.hidden) return;
+  load(); paintAll(); e.preventDefault();
+});
+document.querySelector('[data-act="sim"]').addEventListener("click", startSim);
+document.querySelector('[data-act="blitz"]').addEventListener("click", () => startBlitz(false));
+document.querySelector('[data-act="blitzR"]').addEventListener("click", () => startBlitz(true));
+document.querySelector('[data-act="buzz"]').addEventListener("click", () => startBuzz(12));
+document.querySelector('[data-act="spell"]').addEventListener("click", startSpell);
+document.querySelector('[data-act="look"]').addEventListener("click", startLook);
+document.querySelector('[data-act="fix"]').addEventListener("click", () => startFix());
+document.querySelector('[data-act="scan"]').addEventListener("click", () => startScan());
+document.querySelectorAll("[data-timer]").forEach(b => b.addEventListener("click", () => { S.timer = +b.dataset.timer; save(); paintModes(); }));
+document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { FILTER = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); paintMap(); }));
+paintAll();
+</script>
+</body></html>
