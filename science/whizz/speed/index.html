@@ -201,6 +201,21 @@ ul,ol{margin:0;padding:0}
 .lcard .t{font-size:19px;font-weight:800}
 .lcard .ar{font-size:15px;color:var(--ink-2);font-weight:700}
 .lcard .tip{font-size:14.5px;color:var(--ink-2)}
+.sec-h .ar{display:block;margin-top:2px}
+.wrongs{padding:14px;display:grid;gap:12px}
+.w-sum{font-size:17px}
+.wlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.wcard{padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;display:grid;gap:7px;border-left:8px solid var(--col);min-width:0}
+.wcard .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wcard .t{font-size:20px;font-weight:800}
+.wcard .top .ar{flex:1;min-width:90px;color:var(--ink-2);font-weight:700;font-size:15.5px}
+.wst{justify-self:start;font-size:13.5px;font-weight:800;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:#BDF0D5}
+.wst.n2{background:#FFB3B7}.wst.n1{background:#FFD48A}
+.w-mix,.w-ty{font-size:15px;line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere}
+.w-mix .ar{display:block}
+.w-ty .diff{font-size:17px}
+.w-back summary{cursor:pointer;font-weight:800;padding:6px 0;min-height:44px;display:flex;align-items:center}
+.w-back .chips{margin:6px 0 10px}
 .lcard mark{background:var(--sun);padding:0 3px;border-radius:4px;color:inherit;font-weight:700}
 .cd{display:grid;place-items:center;min-height:240px;font-family:var(--display);font-size:120px;line-height:1;letter-spacing:.04em;text-shadow:5px 5px 0 var(--sun)}
 .goal{padding:10px 12px;border:2px dashed var(--ink);border-radius:10px;background:#fff;font-weight:700}
@@ -350,6 +365,9 @@ ul,ol{margin:0;padding:0}
 
   <section class="run panel" id="run" hidden aria-live="polite"></section>
 
+  <div class="sec-h" id="wrongsH" hidden><h2>Terms you got wrong</h2><p>Read each one: what it means, and the term you mixed it up with. A term leaves the list after two right answers in a row.<span class="ar" lang="ar">اقرأ كل مصطلح: معناه، والمصطلح اللي خلطت بينه وبينه. يطلع من القائمة إذا جاوبته صح مرتين ورا بعض.</span></p></div>
+  <section class="wrongs panel" id="wrongs" hidden aria-label="Terms you got wrong"></section>
+
   <div class="sec-h"><h2>Your speed map</h2><p>Each term's colour comes from your answers here. Tap a term to see it.</p></div>
   <div class="legend"><span><i style="background:#BDF0D5"></i>fast</span><span><i style="background:#FFD48A"></i>slow</span><span><i style="background:#FFB3B7"></i>missed last time</span><span><i style="background:#fff;border-style:dashed"></i>not timed yet</span></div>
   <div class="filters" role="group" aria-label="Show">
@@ -378,6 +396,7 @@ ul,ol{margin:0;padding:0}
       <li><b>خريطة السرعة</b>: كل مصطلح لونه حسب سرعته هنا: أخضر سريع، برتقالي بطيء، أحمر أخطأ فيه آخر مرة، ومتقطّع ما اختُبر بعد. كل تدريب يبدأ بالأحمر والبرتقالي.</li>
       <li><b>الخطة</b>: الاثنين مسح كامل للمصطلحات (حوالي 10 دقائق) ثم تدريب البطيء ثم المحاكي ثم <span class="en">Lightning 60</span> مرتين. الثلاثاء المحاكي وBuzz In والتهجئة، ثم نوم مبكر. الأربعاء صباحًا إحماء 5 دقائق فقط.</li>
       <li><b>جودة الأسئلة</b>: الخيارات الخاطئة مصطلحات قريبة فعلًا (المتشابهات وما يشاركه في الكلمات)، وما يجتمع في سؤال واحد مصطلح مع «نوع منه» (مثل التبرعم والتكاثر اللاجنسي) عشان ما يصير فيه جوابين صح. وأي مصطلح خلط بينه وبين غيره يرجع له كخيار في الأسئلة الجاية، وفي <span class="en">Look-alike sprint</span>.</li>
+      <li><b>المصطلحات اللي غلط فيها</b>: قائمة تحت أوضاع التدريب فيها كل مصطلح أخطأ فيه، مع معناه بالكلمات المهمة، والمصطلح اللي خلط بينه وبينه، واللي كتبه مقابل التهجئة الصحيحة. فيها زر يدرّبه عليها، وزر للتهجئة. والمصطلح يطلع من القائمة إذا جاوبه صح مرتين ورا بعض.</li>
       <li>شجّعه على <b>الدقة قبل السرعة</b>: الإجابة السريعة الخطأ تخسر النقاط كلها، والسرعة تجي مع التكرار.</li>
       <li>ليلة الثلاثاء: الجهاز مشحون، والنوم مبكر. كل إجاباته تصلك في تقرير المذاكرة كالعادة.</li>
     </ul>
@@ -461,7 +480,7 @@ const dnum = s => Math.round(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.sli
 const daysBetween = (a, b) => dnum(b) - dnum(a);
 
 /* ---------- saved progress ---------- */
-/* sp: each term's last answers [right 1/0, ms, kind, date, 1 when a typed answer had slipped letters]; best and hist: scores of each kind of round; last: the terms
+/* sp: each term's last answers [right 1/0, ms, kind, date, 1 when a typed answer had slipped letters] and ty, the last typed answer that was wrong or slipped; best and hist: scores of each kind of round; last: the terms
    each kind of round asked last time; day: what he did today; mastered: the arcade parts */
 function fresh() { return {v: 1, xp: 0, xq: {}, sp: {}, best: {}, hist: {}, last: {}, day: {}, mastered: {}, cf: {}, timer: 30, wps: 3}; }
 let S = fresh();
@@ -693,6 +712,9 @@ function showQ(box, q, o) {
     } else {
       given = inp.value.trim(); q.typed = given; inp.disabled = true; right = t.t;
       const sl = i === -2 ? -1 : spellCheck(given, t.t); ok = sl >= 0; q.slip = sl > 0 ? sl : 0;
+      const sp = S.sp[t.id] && Array.isArray(S.sp[t.id].a) ? S.sp[t.id] : null;
+      if (given && (!ok || q.slip)) (sp || (S.sp[t.id] = {a: [], r: 0, w: 0})).ty = given.slice(0, 40);   /* shown in the list of terms he got wrong */
+      else if (ok && sp) delete sp.ty;
     }
     if (!ok) { if (q.picked) confused(t, q.picked); else if (q.kind === "tf" && q.x && i === 0) confused(t, q.x); }
     if (rv) rv.spans.forEach(s => s.classList.remove("off"));
@@ -953,11 +975,12 @@ function startBuzz(n) {
 
 /* ---------- ⌨️ Speed Spelling ---------- */
 function lastTypeWrong(t) { const s = S.sp[t.id]; if (!s || !Array.isArray(s.a)) return false; const x = s.a.filter(a => a[2] === "type").pop(); return !!x && (!x[0] || x[4] === 1); }
-function startSpell() {
-  const terms = choose(12, {avoid: S.last.spell, w: t => (t.t.length >= 11 ? 2.5 : t.t.length >= 8 ? 1.2 : 0) + (lastTypeWrong(t) ? 5 : 0) + (/ph|ch|y|zz|ss|ll|rr|ae|oe|eu|sis|tion|ous/i.test(t.t) ? .6 : 0)});
+function startSpell(list) {
+  const own = Array.isArray(list) && list.length > 0;   /* the typed ones from the list of terms he got wrong */
+  const terms = own ? shuffle(list).slice(0, 12) : choose(12, {avoid: S.last.spell, w: t => (t.t.length >= 11 ? 2.5 : t.t.length >= 8 ? 1.2 : 0) + (lastTypeWrong(t) ? 5 : 0) + (/ph|ch|y|zz|ss|ll|rr|ae|oe|eu|sis|tion|ous/i.test(t.t) ? .6 : 0)});
   const z = Z = {i: 0, res: []};
   const pQ = pill(""), pR = pill("✔ 0");
-  const box = openRun("Speed Spelling", pQ, pR);
+  const box = openRun(own ? "Spell your typed misses" : "Speed Spelling", pQ, pR);
   z.stop = closeRun;
   const show = () => {
     if (Z !== z) return;
@@ -979,12 +1002,12 @@ function startSpell() {
   };
   const end = () => {
     const ok = z.res.filter(r => r.ok).length, typed = z.res.filter(r => r.ok), avg = typed.length ? typed.reduce((a, r) => a + r.ms, 0) / typed.length : 0;
-    const L = logRun("spell", ok, ok, z.res.length, avg, terms.map(t => t.id));
-    if (ok >= 10) S.mastered.spell = 1; save();
+    const L = own ? {prev: 0, best: false} : logRun("spell", ok, ok, z.res.length, avg, terms.map(t => t.id));
+    if (!own && ok >= 10) S.mastered.spell = 1; save();
     results({title: "Speed Spelling", big: ok + "/" + z.res.length, sub: "right", badge: L.best ? "🏆 New best!" : null, res: z.res,
-      verdict: ok >= 11 ? ["✍️ Excellent spelling, and quick.", "تهجئة ممتازة وسريعة."] : ok >= 8 ? ["Good. The ones below are your spelling traps: write each one 3 times.", "جيد. المصطلحات بالأسفل فخاخ التهجئة: اكتب كل واحد 3 مرات."] : ["Spelling needs a bit more: go through the ones below slowly, then try again.", "التهجئة تحتاج شوية تدريب: راجع المصطلحات بالأسفل بهدوء ثم أعد."],
-      stats: [[ok + "/" + z.res.length, "right"], [avg ? sec(avg) : "–", "average to type"], [String(z.res.filter(r => r.timeUp).length), "ran out of time"], [L.prev ? L.prev + "/12" : "–", "your best before"]],
-      again: startSpell, againLabel: "12 new terms"});
+      verdict: (own ? ok === z.res.length : ok >= 11) ? ["✍️ Excellent spelling, and quick.", "تهجئة ممتازة وسريعة."] : (own ? ok >= z.res.length * .65 : ok >= 8) ? ["Good. The ones below are your spelling traps: write each one 3 times.", "جيد. المصطلحات بالأسفل فخاخ التهجئة: اكتب كل واحد 3 مرات."] : ["Spelling needs a bit more: go through the ones below slowly, then try again.", "التهجئة تحتاج شوية تدريب: راجع المصطلحات بالأسفل بهدوء ثم أعد."],
+      stats: [[ok + "/" + z.res.length, "right"], [avg ? sec(avg) : "–", "average to type"], [String(z.res.filter(r => r.timeUp).length), "ran out of time"], own ? null : [L.prev ? L.prev + "/12" : "–", "your best before"]].filter(Boolean),
+      again: own ? () => startSpell(terms) : startSpell, againLabel: own ? "The same terms again" : "12 new terms"});
   };
   show();
 }
@@ -1157,6 +1180,56 @@ function paintModes() {
   paintHist($("#histSim"), "sim"); paintHist($("#histBlitz"), "blitz");
 }
 let FILTER = "all", OPEN = null;
+/* ---------- the terms he got wrong ---------- */
+/* a term answered wrong, or typed with slipped letters, in its last answers; it leaves once its last two answers are right and spelled right.
+   now: 2 wrong last time, 1 a spelling slip last time, 0 right last time */
+function wrongList() {
+  const out = [], bad = a => !a[0] || a[4] === 1;
+  TERMS.forEach(t => {
+    const s = S.sp[t.id]; if (!s || !Array.isArray(s.a) || !s.a.length) return;
+    const n = s.a.filter(bad).length; if (!n) return;
+    const L = s.a.slice(-2); if (L.length === 2 && !L.some(bad)) return;
+    const last = s.a[s.a.length - 1];
+    out.push({t, n, now: !last[0] ? 2 : last[4] === 1 ? 1 : 0});
+  });
+  return out.sort((a, b) => b.now - a.now || b.n - a.n || TOPICS.indexOf(a.t.topic) - TOPICS.indexOf(b.t.topic));
+}
+/* the cards: wrong or slipped last time, the most missed first; the ones right last time are only named, under them */
+const WST = ["✓ Right last time: one more right answer clears it", "✎ Counted last time, but spelled with a slip", "✗ Wrong last time"];
+let WALL = false;
+function paintWrongs() {
+  const W = $("#wrongs"), all = wrongList(), list = all.filter(x => x.now), back = all.filter(x => !x.now).map(x => x.t); W.innerHTML = "";
+  W.hidden = $("#wrongsH").hidden = !all.length;
+  if (!all.length) return;
+  const typed = list.filter(x => lastTypeWrong(x.t)).map(x => x.t);
+  put(W, h("p", {class: "w-sum"}, list.length ? h("b", null, list.length + (list.length === 1 ? " term" : " terms") + " to learn") : h("b", null, "Nothing wrong last time 🎉"),
+      back.length ? " · " + back.length + " more " + (back.length === 1 ? "was" : "were") + " right last time" : null),
+    list.length ? h("div", {class: "btn-row"},
+      h("button", {class: "btn btn-main", type: "button", onclick: () => startFix(list.map(x => x.t))}, "🎯 Practise them" + (list.length > 12 ? " (12 at a time, the most missed first)" : "")),
+      typed.length ? h("button", {class: "btn", type: "button", onclick: () => startSpell(typed)}, "✍️ Spell the " + (typed.length === 1 ? "typed one" : typed.length + " typed ones")) : null) : null);
+  const ol = h("ol", {class: "wlist"});
+  (WALL ? list : list.slice(0, 8)).forEach(({t, now}) => {
+    const s = S.sp[t.id], x = cfOf(t)[0], tip = x ? mixTip(t, x) : null;
+    let ty = null;
+    if (typeof s.ty === "string" && s.ty && lastTypeWrong(t)) { const [ia, ib] = lcsMarks(s.ty, t.t); ty = h("div", {class: "w-ty"}, "You typed: ", diffEl(s.ty, ia, "x"), " · Correct: ", h("b", null, diffEl(t.t, ib, "m"))); }
+    ol.append(h("li", {class: "wcard", style: "--col:" + t.topic.col + ";--tint:" + t.topic.tint, "data-id": t.id},
+      h("div", {class: "top"}, h("span", {class: "t"}, t.t), h("span", {class: "ar", lang: "ar"}, t.ar), h("button", {class: "icon-btn", type: "button", "aria-label": "Hear " + t.t, onclick: () => speak(t.t + ". " + t.d)}, "🔊")),
+      h("span", {class: "wst n" + now}, WST[now]),
+      h("div", {class: "def", html: markKeys(t)}),
+      ty,
+      x ? h("div", {class: "w-mix"}, "Don't mix it up with ", h("b", null, x.t), ": " + x.d) : null,
+      tip ? h("div", {class: "w-mix"}, "💡 " + tip.tip, h("span", {class: "ar", lang: "ar"}, tip.ar)) : null));
+  });
+  if (list.length) W.append(ol);
+  if (list.length > 8) W.append(h("div", {class: "btn-row"}, h("button", {class: "btn", type: "button", "aria-expanded": WALL ? "true" : "false", onclick: () => { WALL = !WALL; paintWrongs(); }}, WALL ? "Show fewer" : "Show all " + list.length)));
+  if (back.length) {
+    const d = h("details", {class: "w-back"}, h("summary", null, "✓ Right last time, after a miss (" + back.length + "): one more right answer clears each"),
+      h("div", {class: "chips"}, back.map(t => h("span", {class: "tchip fast"}, t.t))),
+      h("div", {class: "btn-row"}, h("button", {class: "btn", type: "button", onclick: () => startFix(back)}, "🎯 Practise these" + (back.length > 12 ? " (12 at a time)" : ""))));
+    W.append(d);
+  }
+}
+
 function paintMap() {
   const M = $("#maps"); M.innerHTML = "";
   const show = t => { const tr = tier(t.id); return FILTER === "all" || tr === FILTER; };
@@ -1182,7 +1255,7 @@ function paintMap() {
   });
   if (!M.children.length) M.append(h("p", {class: "muted"}, FILTER === "miss" ? "No red terms. 🎉" : FILTER === "slow" ? "No slow terms. 🎉" : "Every term is timed."));
 }
-function paintAll() { paintXp(); paintHero(); paintModes(); paintMap(); }
+function paintAll() { paintXp(); paintHero(); paintModes(); paintWrongs(); paintMap(); }
 
 /* ---------- wiring ---------- */
 document.addEventListener("keydown", e => {
