@@ -15,10 +15,15 @@
      time that grows with the definition's length: 2.8 s + 0.12 s a word, 3.5–7 s), slow, missed (the last answer was
      wrong) or not timed yet. The rounds ask the missed and slow terms most, then the terms not timed, then the weak terms
      of the trainer (its boxes and focus list in science-g6-whizz-v1, read only), and spread the questions over the topics.
-   - Round 2 Simulator (20 questions, a timer on each, points for speed: 1000 at once down to 500 at the buzzer, plus a
-     streak bonus), Lightning 60 (as many as he can in 60 s, a wrong answer costs 3 s), Buzz In (the definition appears
-     word by word: answer as early as you can), Speed Spelling (type the term) and Fix my slow terms (each red or orange
-     term until it is answered fast twice in a row); a Speed scan times every term once to colour the map.
+   - Round 2 Simulator (20 questions, 15 s on each like the real round, or a tough 10 s; points for speed: 1000 at once
+     down to 500 at the buzzer, plus a streak bonus), Lightning 60 (as many as he can in 60 s, a wrong answer costs 3 s),
+     Buzz In (the definition appears word by word: answer as early as you can), Speed Spelling (type the term, 15 s) and
+     Fix my slow terms (each red or orange term until it is answered fast twice in a row); a Speed scan times every term
+     once to colour the map.
+   - Typed answers: one or two slipped letters (a wrong, missing, extra or swapped letter; one for terms of 5 letters or
+     fewer) still count as right, and the feedback shows the right spelling with the slipped letters marked. Never when
+     the answer is another term on the list, or as close to one (Conduction for Convection is wrong). A slipped term comes
+     back in Speed Spelling, and "lock it in" asks for the exact spelling.
    - Fair, close wrong options: what he confused the term with before, its look-alikes, then "close cousins" (the terms whose
      definitions share the most words), never "a kind of" the answer (NEST: budding and asexual reproduction, evaporation
      and vaporization…) and never a term whose name is written in the question, unless the two are look-alikes. True or
@@ -298,9 +303,9 @@ ul,ol{margin:0;padding:0}
   <section class="modes" aria-label="Speed training">
     <div class="mode wide">
       <span class="em" aria-hidden="true">🏁</span><b>Round 2 Simulator</b>
-      <small>20 questions on the clock, like a live quiz: pick the term, pick the definition, true or false, and type the term. Points for being right <i>and</i> quick (up to 1000 each), plus a streak bonus.</small>
+      <small>20 questions, 15 seconds each, like a live quiz: pick the term, pick the definition, true or false, and type the term. Points for being right <i>and</i> quick (up to 1000 each), plus a streak bonus.</small>
       <div class="btn-row"><button class="btn btn-main" type="button" data-act="sim">▶ Start</button>
-        <span class="seg" role="group" aria-label="Time for each question"><button type="button" data-timer="20" aria-pressed="true">20 s</button><button type="button" data-timer="10" aria-pressed="false">Tough 10 s</button></span></div>
+        <span class="seg" role="group" aria-label="Time for each question"><button type="button" data-timer="15" aria-pressed="true">15 s</button><button type="button" data-timer="10" aria-pressed="false">Tough 10 s</button></span></div>
       <span class="best" id="bestSim"></span><span class="hist" id="histSim" aria-hidden="true"></span>
     </div>
     <div class="mode">
@@ -317,7 +322,7 @@ ul,ol{margin:0;padding:0}
     </div>
     <div class="mode">
       <span class="em" aria-hidden="true">⌨️</span><b>Speed Spelling</b>
-      <small>Read the definition and type the term, spelled exactly. The long and tricky ones come up most.</small>
+      <small>Read the definition and type the term, 15 seconds each. One or two slipped letters still count, and you see the right spelling. The long and tricky ones come up most.</small>
       <div class="btn-row"><button class="btn btn-main" type="button" data-act="spell">▶ 12 terms</button></div>
       <span class="best" id="bestSpell"></span>
     </div>
@@ -454,13 +459,13 @@ const dnum = s => Math.round(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.sli
 const daysBetween = (a, b) => dnum(b) - dnum(a);
 
 /* ---------- saved progress ---------- */
-/* sp: each term's last answers [right 1/0, ms, kind, date]; best and hist: scores of each kind of round; last: the terms
+/* sp: each term's last answers [right 1/0, ms, kind, date, 1 when a typed answer had slipped letters]; best and hist: scores of each kind of round; last: the terms
    each kind of round asked last time; day: what he did today; mastered: the arcade parts */
-function fresh() { return {v: 1, xp: 0, xq: {}, sp: {}, best: {}, hist: {}, last: {}, day: {}, mastered: {}, cf: {}, timer: 20, wps: 3}; }
+function fresh() { return {v: 1, xp: 0, xq: {}, sp: {}, best: {}, hist: {}, last: {}, day: {}, mastered: {}, cf: {}, timer: 15, wps: 3}; }
 let S = fresh();
 const tidy = () => {
   ["xq", "sp", "best", "hist", "last", "day", "mastered", "cf"].forEach(k => { if (!S[k] || typeof S[k] !== "object" || Array.isArray(S[k])) S[k] = {}; });
-  if (S.timer !== 10) S.timer = 20; if (![2, 3, 4].includes(S.wps)) S.wps = 3;
+  if (S.timer !== 10) S.timer = 15; if (![2, 3, 4].includes(S.wps)) S.wps = 3;
 };
 function load() { try { const raw = localStorage.getItem(KEY); S = raw ? Object.assign(fresh(), JSON.parse(raw)) : fresh(); } catch (e) { S = fresh(); } tidy(); }
 load();
@@ -473,9 +478,9 @@ function xpOnce(key, n) {
   if (S.xq[k]) return false;
   S.xq[k] = 1; S.xp = (S.xp || 0) + n; return true;
 }
-function note(t, ok, ms, kind) {
+function note(t, ok, ms, kind, slip) {
   let s = S.sp[t.id]; if (!s || !Array.isArray(s.a)) s = S.sp[t.id] = {a: [], r: 0, w: 0};
-  s.a.push([ok ? 1 : 0, Math.max(0, Math.min(60000, Math.round(ms))), kind, today()]);
+  s.a.push([ok ? 1 : 0, Math.max(0, Math.min(60000, Math.round(ms))), kind, today()].concat(slip ? [1] : []));
   if (s.a.length > 6) s.a.splice(0, s.a.length - 6);
   if (ok) { s.r = (s.r || 0) + 1; xpOnce("speed|" + kind + "|" + t.id + "|" + today(), 10); } else s.w = (s.w || 0) + 1;
 }
@@ -554,7 +559,32 @@ function makeQ(kind, t) {
 /* ---------- spelling ---------- */
 const sNorm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
 const sAlt = s => s.replace(/^oe/, "e").replace(/ae/g, "e").replace(/isation/g, "ization").replace(/colour/g, "color").replace(/sulph/g, "sulf");
-const spellOK = (g, t) => { const a = sNorm(g), b = sNorm(t); return !!a && (a === b || sAlt(a) === sAlt(b)); };
+const sSame = (a, b) => a === b || sAlt(a) === sAlt(b);
+const spelledExactly = (g, t) => { const a = sNorm(g); return !!a && sSame(a, sNorm(t)); };
+/* slipped letters: a wrong, missing or extra letter, or two letters next to each other swapped, is one slip each */
+function slips(a, b) {
+  const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9;
+  let p2 = null, p1 = Array.from({length: n + 1}, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const c = [i];
+    for (let j = 1; j <= n; j++) {
+      let v = Math.min(p1[j] + 1, c[j - 1] + 1, p1[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+      c.push(v);
+    }
+    p2 = p1; p1 = c;
+  }
+  return p1[n];
+}
+/* the smaller count, with and without the British spellings folded in (sAlt turns "ae" into "e") */
+const sDist = (a, b) => Math.min(slips(a, b), slips(sAlt(a), sAlt(b)));
+/* 0: spelled right; 1 or 2: slipped letters, still counted (only 1 for terms of 5 letters or fewer); -1: wrong, and so is
+   another term on the list, or an answer as close to another term as to this one */
+function spellCheck(g, t) {
+  const a = sNorm(g), b = sNorm(t); if (!a) return -1; if (sSame(a, b)) return 0;
+  const d = sDist(a, b); if (d > (b.length <= 5 ? 1 : 2)) return -1;
+  return TERMS.some(x => { const k = sNorm(x.t); return k !== b && sDist(a, k) <= d; }) ? -1 : d;
+}
 /* the letters of the two words that line up (longest common subsequence), to show what went wrong */
 function lcsMarks(a, b) {
   const A = a.toLowerCase(), B = b.toLowerCase(), m = A.length, n = B.length, L = Array.from({length: m + 1}, () => new Array(n + 1).fill(0));
@@ -656,11 +686,11 @@ function showQ(box, q, o) {
       tiles.classList.add("done"); [...tiles.children].forEach((b, j) => { b.disabled = true; if ((j === 0) === q.truth) b.classList.add("ok"); else if (j === i) b.classList.add("no"); });
     } else {
       given = inp.value.trim(); q.typed = given; inp.disabled = true; right = t.t;
-      ok = i !== -2 && spellOK(given, t.t);
+      const sl = i === -2 ? -1 : spellCheck(given, t.t); ok = sl >= 0; q.slip = sl > 0 ? sl : 0;
     }
     if (!ok) { if (q.picked) confused(t, q.picked); else if (q.kind === "tf" && q.x && i === 0) confused(t, q.x); }
     if (rv) rv.spans.forEach(s => s.classList.remove("off"));
-    const r = {ok, ms, given, right, q, timeUp: i === -2, shown: rv ? rv.n : 0, words: rv ? rv.ws.length : 0};
+    const r = {ok, ms, given, right, q, timeUp: i === -2, shown: rv ? rv.n : 0, words: rv ? rv.ws.length : 0, slip: ok && q.slip ? q.slip : 0};
     if (window.MonmonAnswers) MonmonAnswers.log({s: "science", tp: t.id, tn: "Science Whizz Speed: " + t.topic.name, k: q.kind,
       q: q.kind === "def" ? t.t : q.kind === "tf" ? t.t + " · " + (q.x || t).d : masked(t), a: given || "(nothing typed)", r: right, ok, w: t.t + ": " + t.d, m: o.mode});
     o.done(r, fbBox);
@@ -673,8 +703,12 @@ function feedback(box, r, extra, cls) {
   const tip = !r.ok ? (q.picked ? mixTip(t, q.picked) : q.kind === "tf" && q.x ? mixTip(t, q.x) : null) : null;
   const icon = cls === "mid" ? "🐢" : r.ok ? "✅" : r.timeUp ? "⏰" : "❌";
   const body = h("div", null);
-  if (r.ok) put(body, h("b", {class: "t"}, extra && extra.head ? extra.head : "Right! " + sec(r.ms)));
-  else {
+  if (r.ok) {
+    put(body, h("b", {class: "t"}, extra && extra.head ? extra.head : "Right! " + sec(r.ms)));
+    if (r.slip) { const [ia, ib] = lcsMarks(q.typed, t.t); put(body, h("div", null, (r.slip === 1 ? "One letter" : "Two letters") + " off, so it counts. Learn the right spelling:"),
+      h("div", null, "You typed: ", diffEl(q.typed, ia, "x")), h("div", null, "Correct: ", h("b", null, diffEl(t.t, ib, "m"))),
+      h("span", {class: "ar", lang: "ar"}, "خطأ بسيط في التهجئة فاحتسبناها صح، وهذه الكتابة الصحيحة.")); }
+  } else {
     put(body, h("b", {class: "t"}, r.timeUp ? "Time's up! " : "Not this time. "),
       q.kind === "tf" ? h("span", null, q.truth ? "It is true: that's the definition of " : "It's false: that's the definition of ", h("b", null, (q.x || t).t), q.truth ? "." : ". " + t.t + " means:") : h("span", null, "It's ", h("b", null, t.t), "."));
     if (q.kind === "type" && q.typed) { const [ia, ib] = lcsMarks(q.typed, t.t); put(body, h("div", null, "You typed: ", diffEl(q.typed, ia, "x")), h("div", null, "Correct: ", diffEl(t.t, ib, "m"))); }
@@ -717,6 +751,7 @@ function results(o) {
   o.res.filter(r => !r.ok).forEach(r => { if (!seenIds.has(r.q.t.id)) { seenIds.add(r.q.t.id); missed.push(r); } });
   const slow = o.res.filter(r => r.ok && r.q.kind === "rec" && r.ms > limit(r.q.t) && !seenIds.has(r.q.t.id)).sort((a, b) => b.ms / limit(b.q.t) - a.ms / limit(a.q.t)).slice(0, 8);
   const fixIds = missed.map(r => r.q.t).concat(slow.map(r => r.q.t));
+  const slipped = o.res.filter(r => r.ok && r.slip && r.given);
   const card = h("div", {class: "qcard"});
   put(card,
     h("div", null, h("span", {class: "score-big num"}, o.big), " ", h("b", {class: "muted"}, o.sub || "")),
@@ -728,6 +763,8 @@ function results(o) {
       h("b", null, r.q.t.t), " · ", h("span", {class: "muted"}, keysShort(r.q.t)),
       r.q.picked ? h("div", null, h("small", null, "You picked: " + (r.q.kind === "rec" ? r.q.picked.t : "the definition of " + r.q.picked.t))) : r.q.kind === "type" && r.given ? h("div", null, h("small", null, "You typed: " + r.given)) : null,
       (() => { const g = mixTip(r.q.t, r.q.picked || r.q.x); return g ? h("span", {class: "tipl"}, "💡 " + g.tip) : null; })())))] : null,
+    slipped.length ? [h("h3", {class: "qsec"}, "Counted, but check the spelling (" + slipped.length + ")"), h("ul", {class: "res-list"}, slipped.map(r => { const [ia, ib] = lcsMarks(r.given, r.q.t.t);
+      return h("li", {class: "mid"}, h("b", null, diffEl(r.q.t.t, ib, "m")), h("div", null, h("small", null, "You typed: ", diffEl(r.given, ia, "x")))); }))] : null,
     slow.length ? [h("h3", {class: "qsec"}, "Right, but slow"), h("ul", {class: "res-list"}, slow.map(r => h("li", {class: "mid"}, h("span", {class: "tm"}, sec(r.ms)), h("b", null, r.q.t.t), " · ", h("span", {class: "muted"}, keysShort(r.q.t)))))] : null);
   const row = h("div", {class: "btn-row"});
   if (fixIds.length) row.append(h("button", {class: "btn btn-go", type: "button", onclick: () => startFix(fixIds)}, "🎯 Fix these " + fixIds.length + " now"));
@@ -740,8 +777,8 @@ function results(o) {
 
 /* ---------- 🏁 Round 2 Simulator ---------- */
 function startSim() {
-  const T = (S.timer === 10 ? 10 : 20) * 1000;
-  const time = k => k === "rec" ? T : k === "tf" ? Math.max(7000, Math.round(T / 2)) : T + 10000;
+  const T = (S.timer === 10 ? 10 : 15) * 1000;
+  const time = () => T;   /* the same clock on every question, like the real round */
   const terms = choose(20, {spread: true, avoid: S.last.sim});
   const kinds = shuffle([].concat(Array(12).fill("rec"), Array(3).fill("def"), Array(3).fill("tf"), Array(2).fill("type")));
   const r0 = kinds.indexOf("rec"); [kinds[0], kinds[r0]] = [kinds[r0], kinds[0]];
@@ -757,11 +794,11 @@ function startSim() {
       if (r.ok) { z.streak++; pts = Math.round(1000 * (1 - Math.min(1, r.ms / Tq) / 2)); bonus = Math.min(500, 100 * (z.streak - 1)); }
       else z.streak = 0;
       r.pts = pts + bonus; z.score += r.pts; z.res.push(r);
-      note(q.t, r.ok, r.ms, q.kind); save();
+      note(q.t, r.ok, r.ms, q.kind, r.slip); save();
       pS.textContent = "⭐ " + fmt(z.score); pF.textContent = "🔥 " + z.streak;
       feedback(fb, r, r.ok ? {head: "+" + fmt(r.pts) + (bonus ? " (streak +" + bonus + ")" : "") + " · " + sec(r.ms)} : null);
       const go = () => { clearTimeout(AUTO); z.i++; z.i < z.qs.length ? show() : end(); };
-      if (r.ok) { AUTO = setTimeout(go, 1300); nextBtn(fb, z.i < z.qs.length - 1 ? "Next →" : "See my score", go, false); }
+      if (r.ok && !r.slip) { AUTO = setTimeout(go, 1300); nextBtn(fb, z.i < z.qs.length - 1 ? "Next →" : "See my score", go, false); }
       else nextBtn(fb, z.i < z.qs.length - 1 ? "Next →" : "See my score", go);
     }});
   };
@@ -909,7 +946,7 @@ function startBuzz(n) {
 }
 
 /* ---------- ⌨️ Speed Spelling ---------- */
-function lastTypeWrong(t) { const s = S.sp[t.id]; if (!s || !Array.isArray(s.a)) return false; const x = s.a.filter(a => a[2] === "type").pop(); return !!x && !x[0]; }
+function lastTypeWrong(t) { const s = S.sp[t.id]; if (!s || !Array.isArray(s.a)) return false; const x = s.a.filter(a => a[2] === "type").pop(); return !!x && (!x[0] || x[4] === 1); }
 function startSpell() {
   const terms = choose(12, {avoid: S.last.spell, w: t => (t.t.length >= 11 ? 2.5 : t.t.length >= 8 ? 1.2 : 0) + (lastTypeWrong(t) ? 5 : 0) + (/ph|ch|y|zz|ss|ll|rr|ae|oe|eu|sis|tion|ous/i.test(t.t) ? .6 : 0)});
   const z = Z = {i: 0, res: []};
@@ -919,17 +956,17 @@ function startSpell() {
   const show = () => {
     if (Z !== z) return;
     const t = terms[z.i]; pQ.textContent = (z.i + 1) + "/" + terms.length; keepInView();
-    showQ(box, makeQ("type", t), {mode: "spell", T: 30000, label: "30 s", done: (r, fb) => {
-      z.res.push(r); note(t, r.ok, r.ms, "type"); save();
+    showQ(box, makeQ("type", t), {mode: "spell", T: 15000, label: "15 s", done: (r, fb) => {
+      z.res.push(r); note(t, r.ok, r.ms, "type", r.slip); save();
       pR.textContent = "✔ " + z.res.filter(x => x.ok).length;
-      feedback(fb, r, r.ok ? {head: "Spelled right! " + sec(r.ms)} : null);
+      feedback(fb, r, r.ok ? {head: (r.slip ? "Counted! " : "Spelled right! ") + sec(r.ms)} : null);
       const go = () => { clearTimeout(AUTO); z.i++; z.i < terms.length ? show() : end(); };
-      if (r.ok) { AUTO = setTimeout(go, 1200); nextBtn(fb, "Next →", go, false); return; }
+      if (r.ok && !r.slip) { AUTO = setTimeout(go, 1200); nextBtn(fb, "Next →", go, false); return; }
       /* type it right once, to lock it in */
       const fix = h("input", {class: "typein", type: "text", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false", "aria-label": "Type " + t.t + " correctly once"});
       const nb = h("button", {class: "btn", type: "button", onclick: go}, "Skip →");
-      fix.addEventListener("input", () => { if (spellOK(fix.value, t.t)) { fix.disabled = true; nb.className = "btn btn-main"; nb.textContent = "✓ Locked in · Next →"; try { nb.focus(); } catch (e) {} } });
-      fix.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); if (fix.disabled || spellOK(fix.value, t.t)) go(); } });
+      fix.addEventListener("input", () => { if (spelledExactly(fix.value, t.t)) { fix.disabled = true; nb.className = "btn btn-main"; nb.textContent = "✓ Locked in · Next →"; try { nb.focus(); } catch (e) {} } });
+      fix.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); if (fix.disabled || spelledExactly(fix.value, t.t)) go(); } });
       fb.append(h("div", {class: "fb mid"}, h("span", {class: "fi", "aria-hidden": "true"}, "✍️"), h("div", null, h("b", {class: "t"}, "Type it right once, to lock it in:"), fix)), h("div", {class: "qfoot"}, nb));
       KEYS = null; setTimeout(() => { try { fix.focus({preventScroll: true}); } catch (e) {} }, 40);
     }});
@@ -938,7 +975,7 @@ function startSpell() {
     const ok = z.res.filter(r => r.ok).length, typed = z.res.filter(r => r.ok), avg = typed.length ? typed.reduce((a, r) => a + r.ms, 0) / typed.length : 0;
     const L = logRun("spell", ok, ok, z.res.length, avg, terms.map(t => t.id));
     if (ok >= 10) S.mastered.spell = 1; save();
-    results({title: "Speed Spelling", big: ok + "/" + z.res.length, sub: "spelled right", badge: L.best ? "🏆 New best!" : null, res: z.res,
+    results({title: "Speed Spelling", big: ok + "/" + z.res.length, sub: "right", badge: L.best ? "🏆 New best!" : null, res: z.res,
       verdict: ok >= 11 ? ["✍️ Excellent spelling, and quick.", "تهجئة ممتازة وسريعة."] : ok >= 8 ? ["Good. The ones below are your spelling traps: write each one 3 times.", "جيد. المصطلحات بالأسفل فخاخ التهجئة: اكتب كل واحد 3 مرات."] : ["Spelling needs a bit more: go through the ones below slowly, then try again.", "التهجئة تحتاج شوية تدريب: راجع المصطلحات بالأسفل بهدوء ثم أعد."],
       stats: [[ok + "/" + z.res.length, "right"], [avg ? sec(avg) : "–", "average to type"], [String(z.res.filter(r => r.timeUp).length), "ran out of time"], [L.prev ? L.prev + "/12" : "–", "your best before"]],
       again: startSpell, againLabel: "12 new terms"});
