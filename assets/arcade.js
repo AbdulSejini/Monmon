@@ -38,6 +38,7 @@
   }
   var ISL = {mc: "اختيار من متعدد", tf: "صح أو خطأ", match: "صِل", fill: "أكمل", mock: "الاختبار التجريبي"};
   var ENG = {read: "Reading", idea: "Main idea", vocab: "Vocabulary", gram: "Grammar", write: "Letter", test: "Practice test"};
+  var ENF = {vocab: "Vocabulary, Unit 6", jump: "Everybody Jump", pyr: "The Puzzle of the Pyramids", struct: "Text structure", verb: "Verbs 8.2–8.4", test: "Practice test"};   /* english/finals-t1 */
   var AR = {a1: "همزتا الوصل والقطع", a2: "الهمزة المتوسطة", a3: "الهمزة المتطرفة", a4: "كان وأخواتها", dict: "قطعة الإملاء", mock: "الاختبار التجريبي"};
   var SCI = {l2: "Structure and Support", l3: "Energy and Waste", l4: "Moving Materials", l5: "Control and Information", test: "Practice test"};
   var SCF = {c2: "Cell Structure", r1: "Inheritance", r2: "Types of Reproduction", r3: "Animals", r4: "Plants", test: "Practice test"};   /* science/finals-t1 */
@@ -86,6 +87,9 @@
     {key: "english-g6-quiz2-v1", page: "english/quiz-2/index.html", title: "الإنجليزي: الاختبار القصير 2", rule: "80% أو أكثر في جولة كاملة، أو 24 من 30 في الاختبار التجريبي",
      all: Object.keys(ENG).map(function (m) { return ["eng-" + m, "الإنجليزي: " + ENG[m]]; }),
      parts: function (v) { return keys(v && v.mastered).filter(function (m) { return ENG[m]; }).map(function (m) { return ["eng-" + m, "الإنجليزي: " + ENG[m]]; }); }},
+    {key: "english-g6-finals-t1-v1", page: "english/finals-t1/index.html", title: "الإنجليزي: مراجعة الاختبار النهائي", rule: "80% أو أكثر في جولة كاملة، أو 24 من 30 في الاختبار التجريبي",
+     all: Object.keys(ENF).map(function (m) { return ["enf-" + m, "نهائي الإنجليزي: " + ENF[m]]; }),
+     parts: function (v) { return keys(v && v.mastered).filter(function (m) { return ENF[m]; }).map(function (m) { return ["enf-" + m, "نهائي الإنجليزي: " + ENF[m]]; }); }},
     {key: "english-g6-tutor-v1", page: "english/tutor/index.html", title: "معلّم الإنجليزي", rule: "كل مهارات الجزء مفهومة (5 صح ورا بعض)، أو 80% في الاختبار التجريبي",
      all: Object.keys(TUT).map(function (m) { return ["tut-" + m, "معلّم الإنجليزي: " + TUT[m]]; }),
      parts: function (v) { return keys(v && v.mastered).filter(function (m) { return TUT[m]; }).map(function (m) { return ["tut-" + m, "معلّم الإنجليزي: " + TUT[m]]; }); }},
