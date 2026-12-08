@@ -15,9 +15,9 @@
      time that grows with the definition's length: 2.8 s + 0.12 s a word, 3.5–7 s), slow, missed (the last answer was
      wrong) or not timed yet. The rounds ask the missed and slow terms most, then the terms not timed, then the weak terms
      of the trainer (its boxes and focus list in science-g6-whizz-v1, read only), and spread the questions over the topics.
-   - Round 2 Simulator (20 questions, 15 s on each like the real round, or a tough 10 s; points for speed: 1000 at once
+   - Round 2 Simulator (20 questions, 20 s on each, or a tough 10 s; points for speed: 1000 at once
      down to 500 at the buzzer, plus a streak bonus), Lightning 60 (as many as he can in 60 s, a wrong answer costs 3 s),
-     Buzz In (the definition appears word by word: answer as early as you can), Speed Spelling (type the term, 15 s) and
+     Buzz In (the definition appears word by word: answer as early as you can), Speed Spelling (type the term, 20 s) and
      Fix my slow terms (each red or orange term until it is answered fast twice in a row); a Speed scan times every term
      once to colour the map.
    - Typed answers: one or two slipped letters (a wrong, missing, extra or swapped letter; one for terms of 5 letters or
@@ -303,9 +303,9 @@ ul,ol{margin:0;padding:0}
   <section class="modes" aria-label="Speed training">
     <div class="mode wide">
       <span class="em" aria-hidden="true">🏁</span><b>Round 2 Simulator</b>
-      <small>20 questions, 15 seconds each, like a live quiz: pick the term, pick the definition, true or false, and type the term. Points for being right <i>and</i> quick (up to 1000 each), plus a streak bonus.</small>
+      <small>20 questions, 20 seconds each, like a live quiz: pick the term, pick the definition, true or false, and type the term. Points for being right <i>and</i> quick (up to 1000 each), plus a streak bonus.</small>
       <div class="btn-row"><button class="btn btn-main" type="button" data-act="sim">▶ Start</button>
-        <span class="seg" role="group" aria-label="Time for each question"><button type="button" data-timer="15" aria-pressed="true">15 s</button><button type="button" data-timer="10" aria-pressed="false">Tough 10 s</button></span></div>
+        <span class="seg" role="group" aria-label="Time for each question"><button type="button" data-timer="20" aria-pressed="true">20 s</button><button type="button" data-timer="10" aria-pressed="false">Tough 10 s</button></span></div>
       <span class="best" id="bestSim"></span><span class="hist" id="histSim" aria-hidden="true"></span>
     </div>
     <div class="mode">
@@ -322,7 +322,7 @@ ul,ol{margin:0;padding:0}
     </div>
     <div class="mode">
       <span class="em" aria-hidden="true">⌨️</span><b>Speed Spelling</b>
-      <small>Read the definition and type the term, 15 seconds each. One or two slipped letters still count, and you see the right spelling. The long and tricky ones come up most.</small>
+      <small>Read the definition and type the term, 20 seconds each. One or two slipped letters still count, and you see the right spelling. The long and tricky ones come up most.</small>
       <div class="btn-row"><button class="btn btn-main" type="button" data-act="spell">▶ 12 terms</button></div>
       <span class="best" id="bestSpell"></span>
     </div>
@@ -461,11 +461,11 @@ const daysBetween = (a, b) => dnum(b) - dnum(a);
 /* ---------- saved progress ---------- */
 /* sp: each term's last answers [right 1/0, ms, kind, date, 1 when a typed answer had slipped letters]; best and hist: scores of each kind of round; last: the terms
    each kind of round asked last time; day: what he did today; mastered: the arcade parts */
-function fresh() { return {v: 1, xp: 0, xq: {}, sp: {}, best: {}, hist: {}, last: {}, day: {}, mastered: {}, cf: {}, timer: 15, wps: 3}; }
+function fresh() { return {v: 1, xp: 0, xq: {}, sp: {}, best: {}, hist: {}, last: {}, day: {}, mastered: {}, cf: {}, timer: 20, wps: 3}; }
 let S = fresh();
 const tidy = () => {
   ["xq", "sp", "best", "hist", "last", "day", "mastered", "cf"].forEach(k => { if (!S[k] || typeof S[k] !== "object" || Array.isArray(S[k])) S[k] = {}; });
-  if (S.timer !== 10) S.timer = 15; if (![2, 3, 4].includes(S.wps)) S.wps = 3;
+  if (S.timer !== 10) S.timer = 20; if (![2, 3, 4].includes(S.wps)) S.wps = 3;
 };
 function load() { try { const raw = localStorage.getItem(KEY); S = raw ? Object.assign(fresh(), JSON.parse(raw)) : fresh(); } catch (e) { S = fresh(); } tidy(); }
 load();
@@ -777,8 +777,8 @@ function results(o) {
 
 /* ---------- 🏁 Round 2 Simulator ---------- */
 function startSim() {
-  const T = (S.timer === 10 ? 10 : 15) * 1000;
-  const time = () => T;   /* the same clock on every question, like the real round */
+  const T = (S.timer === 10 ? 10 : 20) * 1000;
+  const time = () => T;   /* the same clock on every question */
   const terms = choose(20, {spread: true, avoid: S.last.sim});
   const kinds = shuffle([].concat(Array(12).fill("rec"), Array(3).fill("def"), Array(3).fill("tf"), Array(2).fill("type")));
   const r0 = kinds.indexOf("rec"); [kinds[0], kinds[r0]] = [kinds[r0], kinds[0]];
@@ -956,7 +956,7 @@ function startSpell() {
   const show = () => {
     if (Z !== z) return;
     const t = terms[z.i]; pQ.textContent = (z.i + 1) + "/" + terms.length; keepInView();
-    showQ(box, makeQ("type", t), {mode: "spell", T: 15000, label: "15 s", done: (r, fb) => {
+    showQ(box, makeQ("type", t), {mode: "spell", T: 20000, label: "20 s", done: (r, fb) => {
       z.res.push(r); note(t, r.ok, r.ms, "type", r.slip); save();
       pR.textContent = "✔ " + z.res.filter(x => x.ok).length;
       feedback(fb, r, r.ok ? {head: (r.slip ? "Counted! " : "Spelled right! ") + sec(r.ms)} : null);
