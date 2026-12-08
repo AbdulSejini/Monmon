@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>English Final Exam Review</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%23FFDDE6%22 stroke=%22%2314163A%22 stroke-width=%225%22/%3E%3Cpath d=%22M18 46V18h10a8 8 0 0 1 0 16h-10M34 46l12-28 12 28M38 37h16%22 fill=%22none%22 stroke=%22%23E23F66%22 stroke-width=%225%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Lexend:wght@400;500;700;800&family=Tajawal:wght@500;700&display=swap">
+<style>
+:root{
+  --ink:#14163A; --ink-2:#4A4D78; --ink-3:#8A8DB0;
+  --paper:#FFFFFF; --page:#E4F2FF; --dot:rgba(20,22,58,.07);
+  --sun:#FFD23F; --sun-2:#FFF3C4;
+  --good:#12A15E; --good-bg:#DCF7E9;
+  --bad:#E23D45; --bad-bg:#FFE1E2;
+  --tip:#C77700; --tip-bg:#FFF0D1;
+  --col:#E23F66; --tint:#FFDDE6;
+  --shadow:4px 4px 0 var(--ink); --shadow-sm:3px 3px 0 var(--ink);
+  --r:14px; --r-sm:10px;
+  --display:"Bangers","Impact","Arial Black",sans-serif;
+  --body:"Lexend","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--page);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.7px);background-size:18px 18px;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.03em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0}
+:focus-visible{outline:3px solid #2F7DE1;outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow)}
+.p-vocab{--col:#9A4FE0;--tint:#EEE0FF} .p-jump{--col:#E23F66;--tint:#FFDDE6} .p-pyr{--col:#F39200;--tint:#FFE8C2} .p-struct{--col:#0E8C9E;--tint:#D3F2F6}
+.p-verb{--col:#2F7DE1;--tint:#DCEBFF} .p-noun{--col:#119C77;--tint:#D2F4E8} .p-write{--col:#B8559A;--tint:#F6E0F0} .p-test{--col:#E23D45;--tint:#FFE1E2}
+
+.topbar{background:var(--paper);border-bottom:3px solid var(--ink)}
+.topbar-in{max-width:900px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-family:var(--display);font-size:28px;letter-spacing:.05em;color:#FF8FB0;-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg);white-space:nowrap;line-height:1.2}
+.chip{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:#fff;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.xp{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--sun-2);border:2px solid var(--ink);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.spacer{flex:1}
+.icon-btn{flex:none;width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px;background:var(--sun-2);box-shadow:2px 2px 0 var(--ink);text-decoration:none;padding:0}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 16px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);font-weight:800;text-decoration:none;box-shadow:var(--shadow-sm);text-align:center;line-height:1.25}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn.go{background:var(--sun)}
+.tutor-cta{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.tutor-cta span{font-size:14px;color:var(--ink-2)}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.sm{min-height:40px;padding:5px 12px;font-size:15px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.hero{margin-top:20px;padding:18px;display:grid;gap:12px;border-inline-start:12px solid var(--col)}
+.hero h1{font-size:clamp(34px,7vw,52px)}
+.hero .sub{color:var(--ink-2);font-weight:700}
+.badge{font-size:13px;font-weight:800;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--sun-2);white-space:nowrap}
+.badge.hot{background:var(--bad);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border:2px solid var(--ink);border-radius:var(--r-sm);padding:8px;background:var(--page);text-align:center;display:grid}
+.stat b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:13px;font-weight:700;color:var(--ink-2)}
+.sec{margin-top:30px}
+.sec-head{margin-bottom:12px;display:grid;gap:2px}
+.sec-head h2{font-size:36px}
+.sec-head p{color:var(--ink-2);font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tile{padding:14px;display:grid;gap:8px;border:3px solid var(--ink);border-radius:var(--r);background:var(--paper);box-shadow:var(--shadow-sm);border-inline-start:10px solid var(--col)}
+.tile b{font-size:18px;line-height:1.3}
+.tile span{font-size:14px;color:var(--ink-2);font-weight:600}
+.test-cta{margin-top:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--sun-2)}
+.test-cta p{flex:1 1 260px;font-weight:600}
+
+/* lessons */
+.part{scroll-margin-top:12px}
+.part-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.part-head h2{font-size:36px;color:var(--col);-webkit-text-stroke:.6px var(--ink)}
+.part-head span{font-size:14px;font-weight:700;color:var(--ink-2)}
+.card{padding:16px;display:grid;gap:10px;border-inline-start:10px solid var(--col);scroll-margin-top:12px}
+.card + .card{margin-top:12px}
+.card h3{font-size:26px}
+.card h4{margin:0;font-size:16px;font-weight:800}
+.card ul,.card ol{padding-inline-start:22px;display:grid;gap:4px}
+.card ul.ixl-list{list-style:none;padding-inline-start:0;gap:12px}
+.ixl-list li{display:grid;gap:6px}
+.ixl-links{display:flex;flex-wrap:wrap;gap:8px}
+.big-idea{border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--tint);padding:8px 12px;font-weight:700}
+.facts{display:grid;gap:6px}
+.facts div{display:grid;grid-template-columns:150px 1fr;gap:10px;padding-bottom:6px;border-bottom:1px dashed var(--ink-3)}
+.facts div:last-child{border-bottom:0}
+.facts dt,.facts b.k{font-weight:800;color:var(--col)}
+.words-mini{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.words-mini p{border:2px solid var(--ink);border-radius:var(--r-sm);padding:6px 10px;background:var(--page);font-size:15px}
+details.think{border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--paper);padding:4px 12px}
+details.think summary{font-weight:700;cursor:pointer;min-height:40px;padding-block:6px}
+details.think p{padding:2px 0 10px;color:var(--ink-2)}
+.passage{border-inline-start:5px solid var(--col);background:var(--tint);border-radius:0 10px 10px 0;padding:10px 14px;font-size:16px;line-height:1.7}
+.gtable{width:100%;border-collapse:collapse;font-size:15px}
+.gtable th,.gtable td{border:2px solid var(--ink);padding:6px 8px;text-align:start;vertical-align:top}
+.gtable th{background:var(--tint)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.word{padding:12px 14px;display:grid;gap:6px;align-content:start;scroll-margin-top:12px;border-inline-start:8px solid var(--col)}
+.word h3{font-size:28px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.word h3 small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:0}
+.word .say{margin-inline-start:auto;width:42px;height:42px;border:2px solid var(--ink);border-radius:8px;background:var(--tint);display:grid;place-items:center;padding:0}
+.word .say svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.word .m{font-weight:700}
+.word .sa{font-size:14px;color:var(--ink-2)}
+.word .ex{font-size:14.5px;font-style:italic}
+/* this page: the Arabic meaning, the text structures, the irregular verbs */
+.intro{margin-bottom:12px;color:var(--ink-2)}
+.word .ar{font-family:"Tajawal",var(--body);font-size:16px;font-weight:700;color:var(--col);text-align:right}
+.card h3 small.pg{font-family:var(--body);font-size:14px;color:var(--ink-2);letter-spacing:0}
+.card h3 .badge{font-family:var(--body);font-size:13px;letter-spacing:0;vertical-align:middle}
+.stlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.st{border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--tint);padding:8px 12px;display:grid;gap:3px;font-size:15px}
+.st b{font-size:16.5px;color:var(--ink)}
+.st i{font-style:normal;font-weight:800}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 12px}
+.vgrid p{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-bottom:1px dashed var(--ink-3);padding:3px 0;font-size:15.5px}
+.vgrid b{color:var(--col)}
+.gtable-w{overflow-x:auto}
+.run-top .btn,.counter{white-space:nowrap}
+
+/* practice */
+.run{margin-top:20px;padding:16px;display:grid;gap:14px;border-inline-start:10px solid var(--col)}
+.run-top{display:flex;align-items:center;gap:10px}
+.run-top b{font-size:17px}
+.counter{margin-inline-start:auto;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.progress{height:12px;border:2px solid var(--ink);border-radius:999px;background:var(--page);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--col);transition:width .3s}
+.q-part{font-size:13px;font-weight:800;color:var(--col);text-transform:uppercase;letter-spacing:.06em}
+.q-text{font-size:20px;font-weight:600;line-height:1.6}
+.q-text i{font-weight:500}
+.q-text .blank{display:inline-block;min-width:70px;border-bottom:3px solid var(--ink)}
+.q-text small{display:block;margin-top:4px;font-size:15px;color:var(--ink-2);font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:var(--shadow-sm);font-weight:600;text-align:start;font-size:17px;line-height:1.35}
+.opt .k{display:grid;place-items:center;width:30px;height:30px;flex:none;border:2px solid var(--ink);border-radius:8px;background:var(--tint);font-weight:800}
+.opt.right{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf .opt{justify-content:center;font-size:20px;min-height:60px}
+.match{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 12px;align-items:center;padding:8px 10px;border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--paper)}
+.mrow.right{background:var(--good-bg);border-color:var(--good)}
+.mrow.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.mrow b{font-weight:700}
+.mrow select{width:100%;min-height:46px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:4px 8px;font-weight:600;font-size:16px}
+.mrow .fix{grid-column:1 / -1;font-size:14px;font-weight:700;color:var(--good)}
+.typein input{width:100%;min-height:50px;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;font-size:19px;font-weight:600;background:#fff}
+.fb{border:3px solid var(--ink);border-radius:var(--r-sm);padding:10px 14px;display:grid;gap:6px}
+.fb.ok{background:var(--good-bg)}
+.fb.no{background:var(--bad-bg)}
+.fb .burst{font-family:var(--display);font-size:26px;letter-spacing:.04em}
+.fb .why{font-size:16px}
+.peek{border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--paper);padding:4px 12px}
+.peek summary{font-weight:800;color:#1F5FB8;cursor:pointer;min-height:40px;padding-block:6px}
+.peek-in{display:grid;gap:8px;padding:2px 0 10px;font-size:15px}
+.peek-in ul{padding-inline-start:20px;display:grid;gap:4px}
+.peek-in .gtable{font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.result{margin-top:20px;padding:18px;display:grid;gap:12px;text-align:center}
+.result .big{font-family:var(--display);font-size:56px;letter-spacing:.03em;line-height:1.1}
+.result .big small{font-family:var(--body);font-size:20px;color:var(--ink-2)}
+.parts6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.parts6 .stat{border-inline-start:6px solid var(--col)}
+.miss-list{display:grid;gap:10px;margin-top:12px}
+.miss{padding:10px 14px;display:grid;gap:4px;text-align:start}
+.miss .q{font-weight:600}
+.miss .a{font-size:15px;color:var(--ink-2);font-weight:700}
+.miss a{font-weight:800;color:#1F5FB8}
+.foot{margin-top:28px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:620px){.parts6{grid-template-columns:repeat(3,1fr)}.words-mini{grid-template-columns:1fr}.facts div{grid-template-columns:1fr;gap:2px}}
+@media (max-width:520px){.chip{display:none}.logo{font-size:24px}.mrow{grid-template-columns:1fr}.q-text{font-size:18px}.stat b{font-size:21px}.gtable{font-size:14px}.gtable th,.gtable td{padding:5px 6px}.sec-head h2,.part-head h2{font-size:32px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* print, 3 pages: a study sheet, the word list, then a practice test with its answer key */
+.print-sheet{display:none}
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important}
+  body{background-image:none!important;color:#000;font-size:9.3pt;line-height:1.4}
+  .topbar,main{display:none!important}
+  .print-sheet{display:block}
+  .print-sheet h1,.print-sheet h2,.print-sheet h3{font-family:var(--body);font-weight:800;letter-spacing:0}
+  .ps-head{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;border-bottom:1.5pt solid #000;padding-bottom:3pt;margin-bottom:5pt}
+  .ps-head h1{font-size:14pt}
+  .ps-head p{font-size:9pt;font-weight:700}
+  .ps-cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:start}
+  .ps-b{break-inside:avoid;margin-bottom:5pt}
+  .ps-b h3{font-size:10.5pt;border-bottom:.75pt solid #999;margin-bottom:2pt}
+  .ps-b ul,.ps-b ol{padding-inline-start:12pt}
+  .ps-b li{margin-bottom:1pt}
+  .ps-page{break-before:page}
+  .ps-words{width:100%;border-collapse:collapse;font-size:8.8pt}
+  .ps-words th,.ps-words td{border:.75pt solid #888;padding:2.5pt 4pt;text-align:start;vertical-align:top}
+  .ps-words th{background:#eee}
+  .ps-s1{font-size:8.6pt;line-height:1.36}
+  .ps-s1 .ps-b{margin-bottom:4pt}
+  .ps-words{font-size:8.2pt!important}
+  .ps-words th,.ps-words td{padding:1.2pt 4pt!important;line-height:1.3}
+  .ps-words .ps-ar{font-family:"Tajawal",sans-serif;text-align:right;font-size:8.6pt;line-height:1.3}
+  .ps-irr-h{font-size:10pt;margin:6pt 0 2pt}
+  .ps-irr{width:100%;border-collapse:collapse;font-size:8.2pt}
+  .ps-irr td{border:.5pt solid #999;padding:.8pt 4pt;text-align:start}
+  .ps-irr td:nth-child(3n+1){border-inline-start:1.5pt solid #000}
+  .ps-two{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm}
+  .ps-line{border-bottom:.75pt solid #999;height:6mm}
+  .ps-q{margin-bottom:6pt;break-inside:avoid}
+  .ps-q h2{font-size:10.5pt;margin-bottom:3pt}
+  .ps-q ol{padding-inline-start:16pt}
+  .ps-q li{margin-bottom:3pt}
+  .ps-bank{border:.75pt solid #000;padding:3pt 6pt;margin-bottom:4pt;font-weight:700;word-spacing:6pt}
+  .ps-pass{border-inline-start:2pt solid #000;padding-inline-start:6pt;margin-bottom:4pt;font-style:italic}
+  .ps-q .o{display:inline-block;margin-inline-end:12pt}
+  .ps-key{border-top:1pt solid #000;margin-top:6pt;padding-top:3pt;font-size:8.5pt}
+  .ps-key h3{font-size:10pt}
+}
+/* narrow phones: the top bar keeps its three buttons on one line */
+@media (max-width:374px){.topbar-in{padding:8px 10px;gap:6px}.logo{font-size:20px}.xp{padding:2px 8px}.icon-btn{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<script src="../../assets/sync.js"></script>
+<script src="../../assets/answers.js"></script>
+<script src="../../assets/site-nav.js" data-root="../../"></script>
+<script src="../../assets/rewards.js" data-root="../../"></script>
+<script src="../../assets/arcade.js" data-root="../../"></script>
+<script src="../../assets/fx.js" data-sound="1" data-enter=".run"></script>
+<script src="../../assets/voice.js"></script>
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="logo">English</span>
+    <span class="chip">Final Exam Review</span>
+    <span class="spacer"></span>
+    <span class="xp" title="Your points on this page">⭐ <b id="xpVal">0</b></span>
+    <button class="icon-btn" type="button" data-voice-panel="en" aria-label="Reading voice" title="Reading voice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 20c.9-3.4 3.3-5.3 6.2-5.3s5.3 1.9 6.2 5.3"/><path d="M17 6.8q2 2.7 0 5.4M19.6 4.6q3.8 4.9 0 9.8"/></svg></button>
+    <button class="icon-btn" id="printBtn" type="button" aria-label="Print the study sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></button>
+    <a class="icon-btn" href="../../index.html" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<section class="print-sheet" id="printSheet" aria-hidden="true"></section>
+
+<script>
+"use strict";
+/* English, the Term 1 final exam (Tuesday 5 January 2027), from the school's final exam outline: Vocabulary Workshop Level A
+   Unit 6 (pp. 72–78), StudySync "Everybody Jump" (pp. 62–65) and "The Puzzle of the Pyramids" (pp. 71–74), Informational
+   Text Structure (pp. 67–68), and Grammar for Writing Chapter 8, Lessons 8.2–8.4 on verbs (pp. 163–168). Lesson 7.1 (Nouns)
+   is taught in english/quiz-2; here it is a tile that links there, and two of its questions join the practice test. Each part
+   has a lesson and a practice round, and a 30-question practice test covers them all. The word meanings, summaries,
+   passages and questions are written for this page; the books' texts are not copied. "The Puzzle of the Pyramids" is
+   summed up from what is widely known about how the pyramids were built, with a short passage written for practice.
+   Progress is saved in english-g6-finals-t1-v1 (synced by assets/sync.js; its xp counts towards the rewards, and mastered
+   parts open the arcade). review/finals-t1 links each part here (#p-vocab, #p-jump, #p-pyr, #p-struct, #p-verb). */
+const KEY = "english-g6-finals-t1-v1", TZ = "Asia/Riyadh", EXAM_DAY = "2027-01-05", WRITE_DAY = "2026-12-30";
+
+const PARTS = [
+  {id:"vocab", name:"Vocabulary, Unit 6", short:"Vocabulary", src:"Vocabulary Workshop, Level A · Unit 6", pg:"72–78"},
+  {id:"jump", name:"Reading: “Everybody Jump”", short:"Everybody Jump", src:"StudySync · Randall Munroe", pg:"62–65"},
+  {id:"pyr", name:"Reading: “The Puzzle of the Pyramids”", short:"Pyramids", src:"StudySync · Ali Swenson and Pam Bliss", pg:"71–74"},
+  {id:"struct", name:"Informational text structure", short:"Text structure", src:"StudySync reading skill", pg:"67–68"},
+  {id:"verb", name:"Grammar: verbs, 8.2–8.4", short:"Verbs", src:"Grammar for Writing, Chapter 8", pg:"163–168"},
+  {id:"noun", name:"Grammar: nouns, 7.1", short:"Nouns", src:"Grammar for Writing, Lesson 7.1", pg:"141–142"}
+];
+const PART = Object.fromEntries(PARTS.map(p => [p.id, p]));
+
+/* ---------- VOCABULARY: Level A, Unit 6 ----------
+   s: sentences for the word, with the part of speech of the blank and the words that must not be offered as wrong choices
+   there (they would fit too). ar: the meaning in Arabic. */
+const WORDS = [
+  {w:"agenda", say:"uh-JEN-duh", pos:"noun", m:"a list of things to be done or talked about, as at a meeting; a plan", ar:"جدول أعمال: قائمة بما سيُناقش أو يُنجز",
+   syn:["schedule", "program", "plan"],
+   s:[["The first item on the club’s ___ was choosing a team captain.", "n"], ["Before the meeting, the principal handed out the ___ so everyone knew what would be discussed.", "n"]]},
+  {w:"amiable", say:"AY-mee-uh-bul", pos:"adjective", m:"friendly and good-natured; pleasant to be with", ar:"ودود، لطيف المعشر",
+   syn:["friendly", "good-natured", "likable"], ant:["unfriendly", "hostile", "grumpy"],
+   s:[["Our ___ new neighbor waved and brought us a plate of dates.", "adj", ["compliant"]], ["The ___ shopkeeper always greets customers with a smile.", "adj", ["compliant", "boisterous"]]]},
+  {w:"befuddle", say:"bih-FUD-ul", pos:"verb", m:"to confuse; to make someone unable to think clearly", ar:"يُربك ويُحيّر",
+   syn:["confuse", "puzzle", "bewilder"], ant:["explain", "clarify"],
+   s:[["Long, tricky directions can ___ even a careful reader.", "v", ["induce"]], ["The magician’s trick was meant to ___ the audience.", "v", ["induce", "reimburse"]]]},
+  {w:"blight", say:"BLITE", pos:"noun / verb", m:"a disease that makes plants wither and die; something that ruins or spoils; (verb) to ruin", ar:"آفة تُتلف النبات؛ شيء يُفسد ويُخرّب",
+   syn:["plant disease", "ruin", "eyesore"], ant:["blessing", "benefit"],
+   s:[["A ___ spread through the potato fields and killed the crops.", "n"], ["Piles of trash were a ___ on the beautiful beach.", "n"]]},
+  {w:"boisterous", say:"BOY-stur-us", pos:"adjective", m:"loud, rough and full of energy; hard to keep calm", ar:"صاخب، كثير الضجيج والحركة",
+   syn:["rowdy", "noisy", "wild"], ant:["quiet", "calm", "restrained"],
+   s:[["The ___ fans cheered and stamped their feet after every goal.", "adj", ["partisan", "amiable"]], ["The teacher asked the ___ group to lower their voices in the library.", "adj", ["partisan"]]]},
+  {w:"clarity", say:"KLAIR-ih-tee", pos:"noun", m:"clearness; being easy to see or understand", ar:"الوضوح",
+   syn:["clearness", "plainness"], ant:["vagueness", "confusion"],
+   s:[["The ___ of her explanation helped everyone understand the math problem.", "n"], ["The lake water had such ___ that we could see fish on the bottom.", "n"]]},
+  {w:"compliant", say:"kum-PLY-unt", pos:"adjective", m:"willing to do what is asked or to follow the rules; obedient", ar:"مُمتثل ومطيع، يلتزم بالقواعد",
+   syn:["obedient", "cooperative", "willing"], ant:["stubborn", "disobedient", "rebellious"],
+   s:[["The puppy became more ___ after a few weeks of training.", "adj", ["amiable", "limber"]], ["Every bike helmet sold here is ___ with the safety rules.", "adj"]]},
+  {w:"conserve", say:"kun-SURV", pos:"verb", m:"to keep from being wasted or lost; to use carefully; to protect", ar:"يحافظ على الشيء ويقتصد في استعماله",
+   syn:["save", "preserve", "protect"], ant:["waste", "squander", "use up"],
+   s:[["Turn off the tap while you brush your teeth to ___ water.", "v"], ["Hikers ___ their energy on the way up so they can make it back down.", "v"]]},
+  {w:"debut", say:"day-BYOO", pos:"noun / verb", m:"a first public appearance; (verb) to appear or be shown for the first time", ar:"الظهور الأول أمام الجمهور",
+   syn:["first appearance", "premiere", "launch"], ant:["farewell", "final appearance"],
+   s:[["The young player scored a goal in his ___ for the national team.", "n"], ["The museum will ___ its new dinosaur exhibit next month.", "v", ["conserve", "vacate"]]]},
+  {w:"gory", say:"GOR-ee", pos:"adjective", m:"full of blood or violence; bloody", ar:"دموي، مليء بالدماء والعنف",
+   syn:["bloody", "violent", "grisly"],
+   s:[["My little brother covered his eyes during the ___ battle scene in the movie.", "adj", ["gross", "boisterous"]], ["The news report left out the ___ details of the accident.", "adj", ["gross"]]]},
+  {w:"gross", say:"GROHS", pos:"adjective / noun / verb", m:"very easy to notice (a gross mistake); total, before anything is taken away; disgusting", ar:"فادح وواضح؛ إجمالي قبل أي خصم؛ مقزّز",
+   syn:["obvious", "total", "disgusting"], ant:["net", "minor"],
+   s:[["Calling a whale a fish is a ___ error, since whales are mammals.", "adj", ["gory"]], ["The bake sale’s ___ income was 900 riyals before we paid for the flour and sugar.", "adj"]]},
+  {w:"induce", say:"in-DOOS", pos:"verb", m:"to persuade someone to do something; to cause or bring about", ar:"يُقنع ويحثّ؛ يُسبّب",
+   syn:["persuade", "convince", "cause"], ant:["discourage", "prevent"],
+   s:[["Nothing could ___ my cat to take a bath.", "v"], ["A warm glass of milk may help ___ sleep.", "v", ["conserve"]]]},
+  {w:"leeway", say:"LEE-way", pos:"noun", m:"extra room, time or freedom to act as you choose", ar:"هامش من الحرية أو الوقت أو المساحة",
+   syn:["freedom", "room", "margin"], ant:["limit", "restriction"],
+   s:[["The teacher gave us some ___ in choosing a topic for the report.", "n"], ["Leave home early so you have some ___ if the traffic is heavy.", "n"]]},
+  {w:"limber", say:"LIM-bur", pos:"adjective / verb", m:"able to bend and move easily; (verb) to loosen up, to make flexible", ar:"مرن، لَيِّن الجسم",
+   syn:["flexible", "agile", "supple"], ant:["stiff", "rigid"],
+   s:[["Gymnasts stretch every day to stay ___.", "adj", ["compliant", "amiable"]], ["Runners ___ up before a race so they don’t hurt their muscles.", "v"]]},
+  {w:"maze", say:"MAYZ", pos:"noun", m:"a confusing set of paths in which it is easy to get lost; a confusing tangle", ar:"متاهة",
+   syn:["labyrinth", "tangle"],
+   s:[["We got lost in the ___ of narrow streets in the old part of the city.", "n"], ["The mouse found the cheese at the center of the ___.", "n"]]},
+  {w:"oracle", say:"OR-uh-kul", pos:"noun", m:"a person thought to be very wise, who gives advice; in ancient Greece, a priest or priestess said to tell the future", ar:"حكيم يُستشار؛ وعند الإغريق القدماء: كاهن يُقال إنه يتنبأ بالمستقبل",
+   syn:["wise adviser", "prophet", "seer"],
+   s:[["In the old Greek story, the king traveled far to ask the ___ about his future.", "n"], ["Grandpa is our family ___: everyone asks him for advice.", "n", ["partisan"]]]},
+  {w:"partisan", say:"PAR-tih-zun", pos:"noun / adjective", m:"a strong supporter of a person, group or cause; (adjective) taking one side strongly", ar:"مناصر متحمّس لطرف أو جهة؛ متحيّز",
+   syn:["supporter", "follower", "one-sided"], ant:["neutral", "impartial"],
+   s:[["A judge should be fair, not ___.", "adj", ["boisterous", "compliant"]], ["Every ___ of the home team wore green to the final.", "n"]]},
+  {w:"reimburse", say:"ree-im-BURS", pos:"verb", m:"to pay back money that someone spent", ar:"يُعيد إلى الشخص المال الذي دفعه، يعوّضه",
+   syn:["repay", "pay back", "refund"],
+   s:[["The school will ___ parents who paid for the canceled trip.", "v"], ["If you buy the snacks, I will ___ you for half the cost.", "v"]]},
+  {w:"vacate", say:"VAY-kayt", pos:"verb", m:"to leave a place empty; to move out of", ar:"يُخلي المكان ويغادره",
+   syn:["leave", "empty", "evacuate"], ant:["occupy", "fill", "move into"],
+   s:[["Guests must ___ their hotel rooms by noon.", "v"], ["The firefighters asked everyone to ___ the building at once.", "v"]]},
+  {w:"vagabond", say:"VAG-uh-bond", pos:"noun / adjective", m:"a person who wanders from place to place with no fixed home; (adjective) wandering", ar:"رحّال بلا مسكن ثابت، متشرّد",
+   syn:["wanderer", "drifter", "nomad"], ant:["homebody", "settler"],
+   s:[["In the story, the ___ slept under a different tree every night.", "n"], ["After he retired, my uncle lived a ___ life, driving his van from country to country.", "adj", ["boisterous"]]]}
+];
+/* words close in meaning are never offered as wrong choices for each other */
+const GROUPS = [["befuddle", "maze"], ["gory", "gross"], ["amiable", "compliant"], ["vacate", "vagabond"]];
+const WORD = Object.fromEntries(WORDS.map(x => [x.w, x]));
+const POS = {v:["befuddle", "conserve", "induce", "reimburse", "vacate", "limber", "blight", "debut"],
+  n:["agenda", "blight", "clarity", "debut", "leeway", "maze", "oracle", "partisan", "vagabond"],
+  adj:["amiable", "boisterous", "compliant", "gory", "gross", "limber", "partisan", "vagabond"]};
+const VW_PASSAGE = "The unit opens with a reading passage about the posters governments made during World War I. Posters had a clear agenda: to induce people to join the army, to lend money for the war and to conserve food and fuel at home. Several Unit 6 words appear in it, so reading it again is good practice.";
+
+/* ---------- READING 1: "Everybody Jump" ---------- */
+const JUMP = {
+  facts:[["The question", "What would happen if every person on Earth stood close together and jumped at the same moment?"],
+    ["The jump", "Almost nothing happens to the planet. Earth is more than ten trillion times heavier than all the people on it, and people jump only about half a meter, so Earth is pushed by less than the width of an atom."],
+    ["The landing", "A long, loud roar, a small pressure wave that spreads through the ground and fades away, and a lot of footprints. That’s all."],
+    ["After the jump", "The real trouble: billions of people are packed into one small place (the author picks Rhode Island, the smallest US state). Phones lose signal, roads jam, the airport and ships can carry only a few, and food and water run out."],
+    ["The ending", "Earth’s path around the Sun does not change at all. The jump was harmless; crowding the whole world into one spot was the disaster."]],
+  central:"A jump by everyone on Earth would barely move the planet, because Earth is far more massive than all of us; the real danger is the chaos of putting billions of people in one place.",
+  purpose:"To answer an absurd “what if?” question with real science, and to entertain the reader with humor while informing.",
+  structure:"It starts with a question and then answers it. The answer is told in time order: before the jump, the jump, the landing, then the hours and weeks after. Inside that there is cause and effect: tiny people + huge planet → a tiny effect; a huge crowd in one place → no signal, traffic jams, hunger.",
+  style:"Most of it is in the present tense (everyone jumps, the phones show “no signal”), as if it is happening now. The humor comes from serious science about a silly idea, and from short, dramatic sentences.",
+  author:"Randall Munroe, a scientist and cartoonist who once built robots for NASA. The text comes from his book <i>What If?</i>, which answers strange questions with real science.",
+  words:[["unprecedented", "never seen or done before"], ["dissipate", "to spread out and fade away"], ["commandeer", "to take over something for your own use"], ["pristine", "clean and untouched, like new"]],
+  think:[["Why does the jump hardly affect Earth? Give a detail.", "Because Earth is much more massive than all the people together: more than ten trillion times heavier. So the jump moves it less than an atom’s width."],
+    ["Why does the author put everybody in one small place?", "The question says everyone stands as close together as possible. Packing the whole world into one small state makes the jump possible, and it also creates the real problem of the text: getting everyone home."],
+    ["Which is the bigger problem, the jump or what comes after? Use evidence.", "What comes after. The landing only makes a roar and footprints, but afterwards the phone networks fail, the roads jam, the airport can carry only a few thousand people a day, and food and water run out."],
+    ["How does the author make the science fun to read?", "He answers a silly question very seriously, with real numbers, and adds funny, dramatic moments: everyone looks around, someone coughs, then the phones come out."]]
+};
+
+/* ---------- READING 2: "The Puzzle of the Pyramids" ---------- */
+const PYR = {
+  big:"How did the ancient Egyptians build the pyramids thousands of years ago, without machines? It is a puzzle because the builders left no step-by-step record, so experts put clues together, like the pieces of a puzzle.",
+  facts:[["When and who", "The Great Pyramid at Giza was built about 4,500 years ago as a tomb for the pharaoh (king) Khufu."],
+    ["How big", "About 2.3 million stone blocks, many heavier than two tons. It took about 20 years to build, and for almost 4,000 years it was the tallest building made by people."],
+    ["The builders", "Most experts now think they were paid workers, not slaves: archaeologists found their town nearby, with bakeries, and the workers’ own tombs close to the pyramids."],
+    ["Moving the stone", "Blocks came from quarries, some by boat on the Nile. Workers pulled them on wooden sledges; wetting the sand in front of a sledge makes it slide much more easily."],
+    ["Lifting the stone", "Most experts think workers built ramps of mud brick and rubble. They still disagree about the shape: one straight ramp, a zigzag, or a ramp wrapping around the pyramid."]],
+  terms:[["theory", "an idea that explains something and is supported by evidence, but is not proven"], ["evidence", "facts or clues that show something is true"], ["archaeologist", "a scientist who studies the past by digging up and studying old objects"], ["quarry", "a place where stone is cut out of the ground"], ["sledge", "a heavy wooden sled for dragging loads"]],
+  structure:"Problem and solution: the problem is how such huge blocks were moved and lifted; the solutions are the theories, each with its evidence. Authors of this kind of text also compare the theories.",
+  read:["Find the problem (the puzzle) in the first paragraphs.", "List each idea or theory the authors give, and the evidence for it.", "Notice what experts agree on and what they still argue about.", "Find the authors’ conclusion: what do we know, and what is still a puzzle?"]
+};
+
+/* short passages written for this page */
+const PASSAGES = {
+  pyr:"Imagine dragging a stone as heavy as two cars across the desert. Egyptian builders had to move more than two million blocks like this to build the Great Pyramid, and they had no trucks or cranes. How did they do it? The first problem was friction: a sledge loaded with stone digs into dry sand. A team of scientists tested a simple solution. They found that when sand is wet, but not too wet, it becomes firmer, and a sledge slides over it with about half the effort. An old Egyptian wall painting may show the same trick: a worker pours water on the sand in front of a giant statue on a sledge. The second problem was lifting the blocks. Most experts think workers pulled them up ramps, but they still argue about the ramps’ shape.",
+  camel:"Camels are built for the desert. Long eyelashes keep sand out of their eyes, wide feet stop them from sinking, and their humps store fat they can use for energy when food is scarce.",
+  quarry:"First, workers cut a block out of the quarry. Next, they loaded it onto a sledge. Then a team dragged it to the river, and finally a boat carried it to Giza.",
+  towers:"Both the Great Pyramid and the Eiffel Tower were the tallest buildings in the world in their time. However, the pyramid is solid stone, while the tower is an open frame of iron.",
+  phones:"Because billions of people tried to call home at the same moment, the phone networks stopped working. As a result, no one could tell their family where they were.",
+  bottles:"Plastic bottles pile up on our beaches every summer. One solution is a refill station at every school, so students can bring their own bottles and fill them for free."
+};
+
+/* ---------- TEXT STRUCTURE ---------- */
+const STRUCTS = [
+  {n:"Description", what:"describes a topic by giving its features, details and examples", sig:"for example, such as, also, in addition, one feature is", org:"a web: the topic in the middle, details around it"},
+  {n:"Sequence (chronological order)", what:"tells events or steps in the order they happen", sig:"first, next, then, after, finally, before, later, in 2014, within weeks", org:"a timeline or a flow chart"},
+  {n:"Compare and contrast", what:"shows how two or more things are alike and different", sig:"both, alike, similarly, however, but, unlike, while, on the other hand", org:"a Venn diagram or a T-chart"},
+  {n:"Cause and effect", what:"explains why something happens (the cause) and what happens because of it (the effect)", sig:"because, so, since, as a result, therefore, due to, if… then, led to", org:"boxes joined by arrows: cause → effect"},
+  {n:"Problem and solution", what:"presents a problem and one or more ways to solve it", sig:"problem, challenge, puzzle, solution, solve, one answer is, to fix this", org:"a problem box with arrows to solution boxes"}
+];
+const STRUCT_TIPS = ["<b>Text structure</b> is the way an author organizes information. It shows how the ideas connect.",
+  "To find it: read the title and the first paragraph, look for signal words, and ask what the author is doing: describing? telling steps in order? comparing? explaining why? solving a problem?",
+  "Look at the whole text, not one sentence. A text often has one main structure with others inside it: “Everybody Jump” is a question and its answer, told in time order, with causes and effects inside.",
+  "Each part has a job: the introduction hooks the reader or asks the question, the body paragraphs give the details and evidence, and the conclusion sums up or gives a final thought."];
+
+/* ---------- GRAMMAR: Chapter 8, verbs ---------- */
+const GRAM = [
+  {id:"v1", t:"8.2 Verb Forms and Regular Verbs", pg:"163–164", html:
+    '<p>Every verb has four <b>principal parts</b>: the <b>base form</b>, the <b>present participle</b>, the <b>past</b> and the <b>past participle</b>.</p>'
+    + '<table class="gtable"><tr><th>Base</th><th>Present participle (am, is, are + -ing)</th><th>Past</th><th>Past participle (has, have, had + -ed)</th></tr>'
+    + '<tr><td>walk</td><td>is walking</td><td>walked</td><td>has walked</td></tr><tr><td>plan</td><td>is planning</td><td>planned</td><td>has planned</td></tr>'
+    + '<tr><td>hope</td><td>is hoping</td><td>hoped</td><td>has hoped</td></tr><tr><td>carry</td><td>is carrying</td><td>carried</td><td>has carried</td></tr></table>'
+    + '<ul><li>A <b>regular verb</b> makes its past and past participle by adding <b>-d</b> or <b>-ed</b>.</li>'
+    + '<li>The present participle and the past participle need a <b>helping verb</b>: <i>is walking</i>, <i>has walked</i>.</li></ul>'
+    + '<h4>Spelling rules</h4><ul><li>Silent <b>e</b>: drop it: <i>hope → hoped, hoping</i> · <i>bake → baked, baking</i>.</li>'
+    + '<li>Consonant + <b>y</b>: change y to <b>i</b> before -ed: <i>carry → carried</i>, but keep the y before -ing: <i>carrying</i>.</li>'
+    + '<li>Vowel + <b>y</b>: keep the y: <i>play → played</i> · <i>enjoy → enjoyed</i>.</li>'
+    + '<li>One vowel + one consonant at the end of a one-syllable verb: <b>double</b> the consonant: <i>stop → stopped, stopping</i> · <i>plan → planned</i>.</li></ul>'},
+  {id:"v2", t:"8.3 Irregular Verbs", pg:"165–166", html:
+    '<p>An <b>irregular verb</b> does not add -ed. Its past and past participle are made in other ways, so they have to be learned.</p>'
+    + '<table class="gtable"><tr><th>Pattern</th><th>Examples: base, past, past participle</th></tr>'
+    + '<tr><td>Past and past participle the same</td><td>bring, brought, brought · catch, caught, caught · teach, taught, taught · buy, bought, bought · keep, kept, kept · win, won, won</td></tr>'
+    + '<tr><td>All three the same</td><td>cut, cut, cut · put, put, put · hit, hit, hit · let, let, let</td></tr>'
+    + '<tr><td>Past participle ends in -n or -en</td><td>eat, ate, eaten · write, wrote, written · take, took, taken · see, saw, seen · break, broke, broken · freeze, froze, frozen · know, knew, known · fly, flew, flown</td></tr>'
+    + '<tr><td>i → a → u</td><td>begin, began, begun · drink, drank, drunk · swim, swam, swum · sing, sang, sung · ring, rang, rung</td></tr>'
+    + '<tr><td>Others</td><td>go, went, gone · do, did, done · come, came, come · run, ran, run · be, was / were, been</td></tr></table>'
+    + '<ul><li>Use the <b>past</b> on its own: <i>I <u>saw</u> it</i>. Use the <b>past participle</b> only after has, have or had: <i>I <u>have seen</u> it</i>.</li>'
+    + '<li>Common mistakes: <i>I seen</i> → <i>I saw</i> · <i>she has went</i> → <i>she has gone</i> · <i>we have ate</i> → <i>we have eaten</i> · <i>he brang</i> → <i>he brought</i>.</li></ul>'},
+  {id:"v3", t:"8.4 Verb Tense", pg:"167–168", html:
+    '<p>A verb’s <b>tense</b> shows <b>when</b> the action happens. The tenses are made from the principal parts.</p>'
+    + '<table class="gtable"><tr><th>Tense</th><th>How</th><th>Example</th></tr>'
+    + '<tr><td>Present</td><td>base form (+ s)</td><td>She <u>writes</u> every day.</td></tr><tr><td>Past</td><td>past form</td><td>She <u>wrote</u> a letter yesterday.</td></tr>'
+    + '<tr><td>Future</td><td>will + base form</td><td>She <u>will write</u> tomorrow.</td></tr>'
+    + '<tr><td>Present perfect</td><td>has / have + past participle</td><td>She <u>has written</u> three letters this week.</td></tr>'
+    + '<tr><td>Past perfect</td><td>had + past participle</td><td>She <u>had written</u> the letter before the bus came.</td></tr>'
+    + '<tr><td>Future perfect</td><td>will have + past participle</td><td>By Friday, she <u>will have written</u> ten letters.</td></tr></table>'
+    + '<ul><li><b>Present perfect:</b> something that happened at a time not stated, or that started in the past and is still going on: <i>I have lived in Jeddah since 2020.</i></li>'
+    + '<li><b>Past perfect:</b> the earlier of two past actions: <i>The film <u>had started</u> when we <u>arrived</u>.</i></li>'
+    + '<li><b>Future perfect:</b> finished before a time in the future: <i>By June, I <u>will have read</u> five books.</i></li>'
+    + '<li>Don’t switch tenses for no reason: <i>He opened the door and <u>walked</u> in</i>, not <i>walks</i> in.</li></ul>'}
+];
+const NOUN_HTML = '<p>A <b>noun</b> names a person, place, thing or idea: <i>pilot, city, book, honesty</i>. It can be one word (<i>river</i>) or several words together (<i>Golden Gate Bridge</i>).</p>'
+  + '<table class="gtable"><tr><th>Common noun: any one, lowercase</th><th>Proper noun: a specific one, Capital Letters</th></tr>'
+  + '<tr><td>city · river · holiday</td><td>Jeddah · Nile River · Eid al-Fitr</td></tr></table>'
+  + '<ul><li>Capitalize <b>each important word</b> of a proper noun: <i>Red Sea</i>, not <i>Red sea</i>.</li><li>The same word can be a noun or a verb: <i>Grandpa gave me a <u>watch</u></i> (noun) · <i>We <u>watch</u> the stars</i> (verb).</li></ul>';
+
+/* principal parts, for the typed questions: base, past, past participle, present participle, an object, and the spelling
+   rule for the regular ones (dbl: double the consonant, e: drop the e, y: y → i, vy: keep the y, add: just add -ed) */
+const VERBS = [
+  ["stop", "stopped", "stopped", "stopping", "the car", "dbl"], ["plan", "planned", "planned", "planning", "a trip", "dbl"], ["drop", "dropped", "dropped", "dropping", "my pencil", "dbl"],
+  ["hope", "hoped", "hoped", "hoping", "for rain", "e"], ["bake", "baked", "baked", "baking", "bread", "e"], ["carry", "carried", "carried", "carrying", "the bags", "y"],
+  ["study", "studied", "studied", "studying", "for tests", "y"], ["try", "tried", "tried", "trying", "new food", "y"], ["play", "played", "played", "playing", "football", "vy"],
+  ["enjoy", "enjoyed", "enjoyed", "enjoying", "the show", "vy"],
+  ["bring", "brought", "brought", "bringing", "my lunch"], ["catch", "caught", "caught", "catching", "the bus"], ["teach", "taught", "taught", "teaching", "my little brother"],
+  ["buy", "bought", "bought", "buying", "dates"], ["keep", "kept", "kept", "keeping", "a diary"], ["make", "made", "made", "making", "my bed"], ["win", "won", "won", "winning", "the game"],
+  ["tell", "told", "told", "telling", "a story"], ["build", "built", "built", "building", "sandcastles"], ["think", "thought", "thought", "thinking", "about it"],
+  ["put", "put", "put", "putting", "my books away"], ["cut", "cut", "cut", "cutting", "the paper"],
+  ["begin", "began", "begun", "beginning", "my homework early"], ["drink", "drank", "drunk", "drinking", "milk"], ["swim", "swam", "swum", "swimming", "in the sea"],
+  ["sing", "sang", "sung", "singing", "a song"], ["ring", "rang", "rung", "ringing", "the bell"], ["eat", "ate", "eaten", "eating", "dates"], ["write", "wrote", "written", "writing", "a letter"],
+  ["take", "took", "taken", "taking", "the bus"], ["see", "saw", "seen", "seeing", "the stars"], ["go", "went", "gone", "going", "to the park"], ["give", "gave", "given", "giving", "advice"],
+  ["speak", "spoke", "spoken", "speaking", "English"], ["break", "broke", "broken", "breaking", "a cookie in half"], ["choose", "chose", "chosen", "choosing", "a book"],
+  ["fly", "flew", "flown", "flying", "a kite"], ["throw", "threw", "thrown", "throwing", "the ball"], ["ride", "rode", "ridden", "riding", "my bike"], ["know", "knew", "known", "knowing", "the answer"],
+  ["grow", "grew", "grown", "growing", "tomatoes"], ["draw", "drew", "drawn", "drawing", "a map"], ["wear", "wore", "worn", "wearing", "a cap"], ["freeze", "froze", "frozen", "freezing", "the juice"],
+  ["do", "did", "done", "doing", "my homework"], ["come", "came", "come", "coming", "home early"], ["run", "ran", "run", "running", "a race"], ["forget", "forgot", "forgotten", "forgetting", "my keys"],
+  ["hide", "hid", "hidden", "hiding", "the gift"]
+];
+const RULE = {dbl:"one vowel + one consonant: double the consonant", e:"drop the silent e", y:"consonant + y: change y to i before -ed, keep it before -ing", vy:"vowel + y: keep the y", add:"just add -ed"};
+
+/* ---------- QUESTIONS ---------- */
+const JUMP_MC = [
+  {q:"What question does “Everybody Jump” answer?", o:["What would happen if everyone on Earth jumped at the same moment?", "How high can a person jump?", "Why does Earth travel around the Sun?"], w:"The whole text answers one “what if?” question: everyone on Earth jumps at once."},
+  {q:"What happens to Earth when everyone jumps?", o:["It is pushed by less than the width of an atom.", "It is knocked out of its path around the Sun.", "A huge earthquake shakes the whole planet."], w:"Earth is so heavy that the jump moves it by less than an atom’s width."},
+  {q:"Why does the jump hardly affect Earth?", o:["Earth is far more massive than all the people put together.", "People can’t jump at exactly the same time.", "Most people land on soft grass."], w:"Earth is more than ten trillion times heavier than all the people on it."},
+  {q:"What happens when everyone lands?", o:["A long, loud roar and a lot of footprints", "The sea floods the land.", "The ground cracks open."], w:"The landing makes a roar, a small pressure wave that fades away, and footprints."},
+  {q:"Where does the author gather all the people?", o:["Rhode Island, the smallest US state", "The Sahara Desert", "Antarctica"], w:"Everyone has to stand close together, so the author packs the whole world into Rhode Island."},
+  {q:"According to the author, what is the REAL problem?", o:["Getting billions of people home after the jump", "Choosing who jumps first", "Teaching everyone how to jump"], w:"The jump is harmless; the crowd afterwards is the disaster."},
+  {q:"Why don’t the phones work after the jump?", o:["The networks can’t handle billions of people at once.", "The jump broke all the phones.", "Phones were not allowed at the jump."], w:"The networks collapse under a load they had never carried before."},
+  {q:"Why can’t the airport solve the problem?", o:["It can carry only a few thousand people a day, far too few for the crowd.", "Planes can’t fly after the jump.", "The airport is closed for repairs."], w:"Even working at five times its normal speed for years, the airport would barely make a dent in the crowd."},
+  {q:"Which sentence best states the central idea?", o:["Everyone jumping at once would barely move Earth; the danger is the crowd afterwards.", "Jumping together is a fun way for people to make friends.", "A jump by everyone would knock Earth out of its orbit."], w:"The central idea covers the whole text: a tiny effect on Earth, a huge problem for people."},
+  {q:"What is the author’s main purpose?", o:["To answer a “what if?” question with science, in a funny way", "To persuade readers to visit Rhode Island", "To tell the true story of a real event"], w:"He informs with real science and entertains with humor. It never really happened."},
+  {q:"Which detail best supports the idea that the jump would not harm the planet?", o:["Earth’s orbit is not affected at all; it turns just as before.", "The landing makes a loud roar.", "Everyone looks around after the landing."], w:"The unchanged orbit shows the planet is not harmed."},
+  {q:"How is most of the text organized?", o:["In time order: the jump, the landing, then the days and weeks after", "By comparing Earth with the Moon", "As a list of tips for jumping higher"], w:"After the question, the events are told in the order they would happen."},
+  {q:"In which tense is most of the text written?", o:["The present tense, as if it is happening now", "The future perfect tense", "The past perfect tense"], w:"Everyone jumps, the phones show “no signal”: present tense makes the imagined events feel real."},
+  {q:"“The pressure wave spreads through the ground and dissipates.” What does <b>dissipates</b> mean?", o:["spreads out and fades away", "grows much stronger", "breaks into pieces"], w:"The wave spreads and then is gone: it dissipates. Context clue: it has “little effect”."},
+  {q:"“The networks fail under an unprecedented load.” What does <b>unprecedented</b> mean?", o:["never seen before", "very light", "planned ahead"], w:"Billions of calls at once had never happened before: unprecedented."},
+  {q:"“All the cars are commandeered.” This means people…", o:["take the cars over for their own use", "wash and repair the cars", "sell the cars"], w:"To commandeer is to take something over for your own use."},
+  {q:"What makes the text funny?", o:["Serious science is used to answer a silly question.", "It is full of jokes about the author’s family.", "It is written in rhyme."], w:"The humor comes from treating an absurd idea with real numbers and a serious tone."},
+  {q:"What kind of text is “Everybody Jump”?", o:["Informational: a science explanation", "A poem", "A fairy tale"], w:"It explains real science, so it is informational, even though the event is imagined."}
+].map(q => Object.assign({l:"jump"}, q));
+const JUMP_TF = [
+  {q:"When everyone lands, a giant earthquake destroys cities.", a:false, w:"False. The pressure wave is small and fades away; the landing only makes a roar and footprints."},
+  {q:"Earth is much heavier than all the people on it put together.", a:true, w:"True: more than ten trillion times heavier."},
+  {q:"After the jump, Earth’s path around the Sun changes.", a:false, w:"False. The orbit is not affected at all."},
+  {q:"The author thinks the hardest part is getting everyone home.", a:true, w:"True. Phones, roads, the airport and food all fail for the giant crowd."},
+  {q:"The jump pushes Earth down by about half a meter.", a:false, w:"False. Half a meter is how high people jump; Earth moves by less than an atom’s width."},
+  {q:"The author uses humor to make the science fun to read.", a:true, w:"True: serious science about a silly question, with funny, dramatic moments."}
+].map(q => Object.assign({l:"jump"}, q));
+
+const PYR_MC = [
+  {q:"What is the “puzzle” of the pyramids?", o:["How people built them thousands of years ago without machines", "Why they were built in Egypt and not in Greece", "How many tourists visit them each year"], w:"The big question is how the builders did it with simple tools and their own muscles."},
+  {q:"Why is it still a puzzle today?", o:["The builders left no step-by-step record of how they did it.", "The pyramids are buried under the sand.", "No one has ever measured them."], w:"With no written instructions, experts must put clues together."},
+  {q:"About how long ago was the Great Pyramid built?", o:["about 4,500 years ago", "about 450 years ago", "about 45,000 years ago"], w:"It was built about 4,500 years ago, for the pharaoh Khufu."},
+  {q:"Why was the Great Pyramid built?", o:["As a tomb for a pharaoh, an Egyptian king", "As a home for the workers", "As a lighthouse for ships on the Nile"], w:"The pyramids were tombs for Egypt’s kings."},
+  {q:"What evidence makes most experts think the builders were paid workers, not slaves?", o:["Their town, with bakeries, and their own tombs were found near the pyramids.", "The blocks are very heavy.", "The pyramids are very tall."], w:"Workers buried with honor beside the pyramids, in a town with bakeries, were not treated as slaves."},
+  {q:"Which idea explains how the blocks reached the top?", o:["Ramps of mud brick and rubble", "Cranes powered by engines", "Balloons that lifted the blocks"], w:"Most experts think the workers built ramps and pulled the blocks up."},
+  {q:"What do experts still disagree about?", o:["The shape of the ramps", "Whether the pyramids exist", "Whether the blocks are made of stone"], w:"Straight, zigzag or wrapping around the pyramid: the ramps’ shape is still argued about."},
+  {q:"Which is a FACT, not a theory?", o:["The Great Pyramid is made of millions of stone blocks.", "The workers used one ramp that wrapped around the pyramid.", "Every block was pulled by exactly twenty men."], w:"A fact can be checked; a theory is an idea that explains something but is not proven."},
+  {q:"What is a <b>theory</b>?", o:["an idea that explains something and is supported by evidence, but is not proven", "a fact that everyone agrees on", "a story that is made up"], w:"Scientists test theories against evidence."},
+  {q:"Why do the authors call it a “puzzle” in the title?", o:["Experts fit clues together, like puzzle pieces, to find the answer.", "The pyramids are made of puzzle pieces.", "It is a game for tourists."], w:"Each clue (a painting, a tomb, a test) is a piece of the picture."},
+  {pass:"pyr", q:"According to the passage, why did workers pour water on the sand?", o:["Wet sand is firmer, so a sledge slides over it more easily.", "To cool the hot stones", "To wash the dust off the blocks"], w:"Wet sand becomes firmer, so pulling a sledge takes about half the effort."},
+  {pass:"pyr", q:"What evidence from ancient Egypt supports the wet-sand idea?", o:["A wall painting of a worker pouring water in front of a sledge", "A letter from the pharaoh", "A modern photograph of the pyramid"], w:"The painting may show the same trick the scientists tested."},
+  {pass:"pyr", q:"How is the passage organized?", o:["Problem and solution: two problems, and the ideas that solve them", "Time order, from today back to the past", "Description of a single statue"], w:"Signal words: problem, solution. First problem: friction. Second problem: lifting."},
+  {pass:"pyr", q:"What does <b>friction</b> mean in the passage?", o:["the force that makes it hard for one thing to slide over another", "a kind of wet sand", "the weight of a stone"], w:"Context clue: a sledge “digs into dry sand”, so it is hard to drag."}
+].map(q => Object.assign({l:"pyr"}, q));
+const PYR_TF = [
+  {q:"Experts agree on exactly how every block was lifted into place.", a:false, w:"False. They still argue, for example about the shape of the ramps."},
+  {q:"The Great Pyramid was built as a tomb for a pharaoh.", a:true, w:"True: for the pharaoh Khufu."},
+  {q:"The builders used modern machines.", a:false, w:"False. They had simple tools, sledges, ramps, boats and their own muscles."},
+  {q:"A theory is an idea supported by evidence that is not yet proven.", a:true, w:"True. That is why experts keep looking for new evidence."},
+  {q:"An archaeologist studies the past by finding and studying old objects.", a:true, w:"True. Archaeologists found the workers’ town and tombs."}
+].map(q => Object.assign({l:"pyr"}, q));
+
+const STRUCT_MC = [
+  {q:"What is <b>text structure</b>?", o:["the way an author organizes information", "the number of pages in a text", "the font and the pictures"], w:"Structure shows how the ideas are connected."},
+  {pass:"camel", q:"What is the structure of this paragraph?", o:["Description", "Sequence", "Problem and solution"], w:"It gives features of camels: eyelashes, feet, humps. That is description."},
+  {pass:"quarry", q:"What is the structure of this paragraph?", o:["Sequence", "Compare and contrast", "Cause and effect"], w:"First, next, then, finally: steps in order."},
+  {pass:"towers", q:"What is the structure of this paragraph?", o:["Compare and contrast", "Sequence", "Description"], w:"Both … however … while: how the two buildings are alike and different."},
+  {pass:"phones", q:"What is the structure of this paragraph?", o:["Cause and effect", "Compare and contrast", "Description"], w:"Because … as a result: why the phones failed, and what happened next."},
+  {pass:"bottles", q:"What is the structure of this paragraph?", o:["Problem and solution", "Sequence", "Compare and contrast"], w:"A problem (bottles on the beach) and a solution (refill stations)."},
+  {q:"Which signal word shows <b>cause and effect</b>?", o:["as a result", "finally", "similarly"], w:"As a result, because, so, therefore: cause and effect."},
+  {q:"Which signal word shows <b>compare and contrast</b>?", o:["however", "first", "because"], w:"However, both, unlike, while: compare and contrast."},
+  {q:"Which signal words show <b>sequence</b>?", o:["first, next, finally", "both, unlike", "because, so"], w:"Time-order words show a sequence."},
+  {q:"Which graphic organizer fits <b>compare and contrast</b>?", o:["a Venn diagram", "a timeline", "a web"], w:"A Venn diagram shows what is the same (the middle) and what is different (the sides)."},
+  {q:"Which graphic organizer fits <b>sequence</b>?", o:["a timeline", "a Venn diagram", "a T-chart of pros and cons"], w:"A timeline or a flow chart shows order."},
+  {q:"An article explains that a drought made crops fail, so food prices went up. Which structure is it?", o:["Cause and effect", "Description", "Compare and contrast"], w:"Drought → crops fail → prices rise: causes and effects."},
+  {q:"A text tells how the first car, the first airplane and the first rocket were invented, in the order of their dates. Which structure is it?", o:["Sequence", "Problem and solution", "Compare and contrast"], w:"Events in the order of their dates: chronological order."},
+  {q:"In “Everybody Jump”, the first paragraph asks a question. How does it fit into the whole text?", o:["It sets up the question that the rest of the text answers.", "It is the conclusion.", "It compares two kinds of jumps."], w:"The introduction asks; the body answers."},
+  {q:"What does the conclusion of an informational text usually do?", o:["sums up the main point or gives a final thought", "starts a brand-new topic", "lists the page numbers"], w:"The last paragraph wraps up the ideas."},
+  {q:"Why do authors choose a text structure?", o:["to help readers see how the ideas are connected", "to make the text longer", "to use more pictures"], w:"The right structure makes the ideas easier to follow."}
+].map(q => Object.assign({l:"struct"}, q));
+const STRUCT_TF = [
+  {q:"A text can have one main structure with other structures inside it.", a:true, w:"True: “Everybody Jump” is question-and-answer, told in time order, with causes and effects inside."},
+  {q:"“However” and “on the other hand” signal sequence.", a:false, w:"False. They signal compare and contrast."},
+  {q:"A timeline is a good organizer for chronological order.", a:true, w:"True: it shows events in the order they happen."},
+  {q:"Cause-and-effect texts explain why something happens.", a:true, w:"True: the cause is why, the effect is what happens."},
+  {q:"A problem-and-solution text never mentions a problem.", a:false, w:"False. It always presents a problem, then one or more solutions."}
+].map(q => Object.assign({l:"struct"}, q));
+const STRUCT_MATCH = STRUCTS.map(s => ({a:s.n.replace(/ \(.*\)/, ""), b:s.sig.split(", ").slice(0, 3).join(", "), l:"struct"}));
+
+const VERB_MC = [
+  {l:"v1", q:"What are the four <b>principal parts</b> of a verb?", o:["base, present participle, past, past participle", "subject, verb, object, period", "past, present, future, perfect"], w:"Base (walk), present participle (is walking), past (walked), past participle (has walked)."},
+  {l:"v1", q:"Which principal part is <i>is jumping</i>?", o:["the present participle", "the past", "the base form"], w:"-ing with a helping verb (am, is, are, was, were) is the present participle."},
+  {l:"v1", q:"Which principal part is <i>have jumped</i>?", o:["the past participle", "the present participle", "the base form"], w:"The past participle follows has, have or had."},
+  {l:"v1", q:"How does a <b>regular</b> verb make its past?", o:["It adds -d or -ed.", "It changes a vowel.", "It adds -s."], w:"walk → walked, hope → hoped."},
+  {l:"v1", q:"Which spelling is correct?", o:["stopped", "stoped", "stopt"], w:"One vowel + one consonant: double it. stop → stopped."},
+  {l:"v1", q:"Which spelling is correct?", o:["hoping", "hopeing", "hopping"], w:"Drop the silent e: hope → hoping. (Hopping comes from hop.)"},
+  {l:"v1", q:"Which spelling is correct?", o:["carried", "carryed", "caried"], w:"Consonant + y: change y to i before -ed."},
+  {l:"v1", q:"Which spelling is correct?", o:["played", "plaied", "playd"], w:"Vowel + y: keep the y."},
+  {l:"v1", q:"Which spelling is correct?", o:["studying", "studing", "studiing"], w:"Keep the y before -ing: studying."},
+  {l:"v1", q:"Which spelling is correct?", o:["planned", "planed", "planded"], w:"plan → planned: double the n."},
+  {l:"v1", q:"Choose the verb form: <i>Look! The baby is ___.</i>", o:["smiling", "smiled", "smile"], w:"After is, use the present participle: smiling."},
+  {l:"v1", q:"Which sentence uses the past participle correctly?", o:["We have finished our project.", "We have finish our project.", "We finished have our project."], w:"has / have / had + past participle: have finished."},
+  {l:"v2", q:"Choose: <i>Yesterday Ali ___ his lunch to school.</i>", o:["brought", "bringed", "brang"], w:"bring → brought → brought."},
+  {l:"v2", q:"Choose: <i>I have ___ that movie twice.</i>", o:["seen", "saw", "seed"], w:"After have, use the past participle: seen."},
+  {l:"v2", q:"Choose: <i>She has ___ to the library.</i>", o:["gone", "went", "goed"], w:"go → went → gone. After has: gone."},
+  {l:"v2", q:"Choose: <i>We ___ in the pool for an hour yesterday.</i>", o:["swam", "swum", "swimmed"], w:"Past on its own: swam. (Swum needs has / have / had.)"},
+  {l:"v2", q:"Choose: <i>The class had ___ the test before the bell rang.</i>", o:["begun", "began", "beginned"], w:"After had: the past participle begun."},
+  {l:"v2", q:"Choose: <i>My sister has ___ three poems.</i>", o:["written", "wrote", "writed"], w:"write → wrote → written."},
+  {l:"v2", q:"Choose: <i>Our team ___ the final last week.</i>", o:["won", "winned", "wonned"], w:"win → won → won."},
+  {l:"v2", q:"Which sentence is correct?", o:["I saw the eclipse last night.", "I seen the eclipse last night.", "I have saw the eclipse."], w:"Saw on its own; seen only after has / have / had."},
+  {l:"v2", q:"Which sentence is correct?", o:["They have eaten all the dates.", "They have ate all the dates.", "They eated all the dates."], w:"eat → ate → eaten."},
+  {l:"v2", q:"Which verb has the same past and past participle?", o:["teach: taught, taught", "write: wrote, written", "sing: sang, sung"], w:"Teach, bring, catch, buy, keep, win: the last two forms are the same."},
+  {l:"v2", q:"Which verb has the same form in all three parts?", o:["put", "take", "give"], w:"put → put → put. So do cut, hit and let."},
+  {l:"v2", q:"What is the past participle of <b>drink</b>?", o:["drunk", "drank", "drinked"], w:"drink → drank → drunk (i → a → u)."},
+  {l:"v2", q:"What is the past of <b>catch</b>?", o:["caught", "catched", "cought"], w:"catch → caught → caught."},
+  {l:"v2", q:"Choose: <i>The water has ___ into ice.</i>", o:["frozen", "froze", "freezed"], w:"freeze → froze → frozen."},
+  {l:"v2", q:"Choose: <i>Have you ___ your homework?</i>", o:["done", "did", "doed"], w:"do → did → done."},
+  {l:"v3", q:"What does a verb’s <b>tense</b> show?", o:["when the action happens", "who does the action", "how many people act"], w:"Tense = time: present, past, future and the perfect tenses."},
+  {l:"v3", q:"Which sentence is in the <b>future</b> tense?", o:["We will visit Grandma on Friday.", "We visited Grandma on Friday.", "We have visited Grandma."], w:"will + base form = future."},
+  {l:"v3", q:"Name the tense: <i>She has finished her book.</i>", o:["present perfect", "past perfect", "simple past"], w:"has / have + past participle = present perfect."},
+  {l:"v3", q:"Name the tense: <i>The train had left before we arrived.</i>", o:["past perfect", "present perfect", "future perfect"], w:"had + past participle = past perfect: the earlier of two past actions."},
+  {l:"v3", q:"Name the tense: <i>By June, I will have learned 100 new words.</i>", o:["future perfect", "simple future", "present perfect"], w:"will have + past participle = future perfect."},
+  {l:"v3", q:"How is the <b>present perfect</b> formed?", o:["has or have + past participle", "had + past participle", "will + base form"], w:"I have seen · she has gone."},
+  {l:"v3", q:"Choose: <i>By the time the guests came, we ___ the table.</i>", o:["had set", "will have set", "have set"], w:"The setting happened before the guests came (both past): past perfect."},
+  {l:"v3", q:"Choose: <i>Next month, my parents ___ married for twenty years.</i>", o:["will have been", "had been", "have been"], w:"Finished by a time in the future: future perfect."},
+  {l:"v3", q:"Choose: <i>I ___ in Jeddah since 2020.</i>", o:["have lived", "had lived", "will live"], w:"Started in the past and still going on: present perfect."},
+  {l:"v3", q:"Which sentence keeps the tense the same?", o:["He opened the door and walked in.", "He opened the door and walks in.", "He opens the door and walked in."], w:"Both actions are in the past: opened, walked."},
+  {l:"v3", q:"Choose: <i>Tomorrow the team ___ its new coach.</i>", o:["will meet", "met", "had met"], w:"Tomorrow → future: will meet."}
+].map(q => Object.assign({p:"verb"}, q));
+const VERB_TF = [
+  {l:"v1", q:"Regular verbs add -d or -ed to make the past.", a:true, w:"True: walk → walked, hope → hoped."},
+  {l:"v1", q:"“Carryed” is the right spelling of the past of carry.", a:false, w:"False. Consonant + y → i: carried."},
+  {l:"v1", q:"The past participle needs a helping verb such as has, have or had.", a:true, w:"True: has walked, have seen, had gone."},
+  {l:"v2", q:"“She has went home” is correct.", a:false, w:"False. After has, use the past participle: she has gone home."},
+  {l:"v2", q:"“Swum” is the past participle of swim.", a:true, w:"True: swim → swam → swum."},
+  {l:"v2", q:"“Put” is the same in the base, the past and the past participle.", a:true, w:"True: put → put → put."},
+  {l:"v3", q:"The past perfect is made with will have + past participle.", a:false, w:"False. Past perfect = had + past participle. Will have is the future perfect."},
+  {l:"v3", q:"The present perfect can show an action that started in the past and is still going on.", a:true, w:"True: I have lived here since 2020."}
+].map(q => Object.assign({p:"verb"}, q));
+
+const NOUN_MC = [
+  {q:"Which word is a <b>proper noun</b>? <i>My cousin visited Jeddah last summer.</i>", o:["Jeddah", "cousin", "summer"], w:"Jeddah names a specific place, so it is capitalized. Cousin and summer are common nouns."},
+  {q:"Which word is a <b>common noun</b>? <i>Captain Ali flew the plane over the Red Sea.</i>", o:["plane", "Captain Ali", "Red Sea"], w:"Plane names any plane. Captain Ali and Red Sea are specific (proper) nouns."},
+  {q:"Which noun names an <b>idea</b>?", o:["honesty", "teacher", "library"], w:"An idea is something you cannot touch: honesty, courage, freedom, history."},
+  {q:"Which sentence is capitalized correctly?", o:["We sailed on the Red Sea near Jeddah.", "We sailed on the red sea near jeddah.", "We sailed on the Red sea near Jeddah."], w:"Capitalize every important word of a proper noun: Red Sea, Jeddah."},
+  {q:"In which sentence is “watch” a <b>noun</b>?", o:["Grandpa gave me a silver watch.", "Let’s watch the match tonight.", "We watch the stars from the roof."], w:"In the first sentence, watch names a thing. In the others it is an action (a verb)."},
+  {q:"Which pair shows a common noun and a matching proper noun?", o:["holiday — Eid al-Fitr", "city — country", "Jeddah — Riyadh"], w:"Holiday is general; Eid al-Fitr is a specific holiday. The other pairs are both common or both proper."}
+].map(q => Object.assign({l:"noun"}, q));
+
+/* ---------- HELPERS ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip = s => String(s).replace(/<[^>]+>/g, "");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const rand = a => a[Math.floor(Math.random() * a.length)];
+function todayISO(){ try { return new Intl.DateTimeFormat("en-CA", {timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+const dayDiff = (a, b) => Math.round((Date.UTC(...b.split("-").map((x, i) => i === 1 ? x - 1 : +x)) - Date.UTC(...a.split("-").map((x, i) => i === 1 ? x - 1 : +x))) / 864e5);
+const when = (n, over) => n < 0 ? over : n === 0 ? "Today" : n === 1 ? "Tomorrow" : "In " + n + " days";
+function announce(t){ const l = $("#live"); if (l){ l.textContent = ""; setTimeout(() => { l.textContent = t; }, 40); } }
+const ICON_SAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+/* the reading voice (assets/voice.js): the clearest English voice on this device */
+function speak(w){ if (window.MonmonVoice) { MonmonVoice.speak(w, {lang: "en", rate: .85}); return; } try { const u = new SpeechSynthesisUtterance(w); u.lang = "en-US"; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+
+/* ---------- SAVED PROGRESS ---------- */
+const fresh = () => ({xp:0, xq:{}, best:null, tests:0, rounds:0, mastered:{}});
+let S = (() => { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && typeof v === "object") return Object.assign(fresh(), v); } catch (e) {} return fresh(); })();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function addXP(n){ S.xp += n; save(); $("#xpVal").textContent = S.xp; }
+/* points once per question: a right answer to a question already rewarded (same kind, text and answer) gives no new xp */
+function xqKey(){ const s = Array.prototype.join.call(arguments, "|"); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+/* a part mastered (80% of a full round, or 24 of 30 in the test): the arcade (assets/arcade.js) gives play time for it, once */
+function master(m){ if (!S.mastered || typeof S.mastered !== "object") S.mastered = {}; if (!S.mastered[m]) S.mastered[m] = Date.now(); }
+const PRACTICE = ["vocab", "jump", "pyr", "struct", "verb"];
+const masteredCount = () => PRACTICE.filter(id => S.mastered && S.mastered[id]).length;
+
+/* ---------- VOCABULARY QUESTIONS (made at random from WORDS) ---------- */
+function apart(x){ const g = GROUPS.find(g => g.includes(x.w)) || []; return WORDS.filter(y => y !== x && !g.includes(y.w)); }
+function vocabQ(kind, x){
+  const pool = apart(x), l = "w:" + x.w, card = x.w + " (" + x.pos + "): " + x.m + ".";
+  if (kind === "meaning") return {p:"vocab", l, q:"What does <b>" + x.w + "</b> mean?", o:[x.m].concat(pick(pool, 2).map(y => y.m)), w:card};
+  if (kind === "word") return {p:"vocab", l, q:"Which word means “" + esc(x.m) + "”?", o:[x.w].concat(pick(pool, 2).map(y => y.w)), w:card};
+  if (kind === "syn"){ const r = rand(x.syn); return {p:"vocab", l, q:"Which word or phrase is a <b>synonym</b> of <b>" + x.w + "</b> (nearly the same meaning)?", o:[r].concat(pick(pool, 2).map(y => rand(y.syn))), w:card + " Synonyms: " + x.syn.join(", ") + "."}; }
+  if (kind === "ant"){ const r = rand(x.ant); return {p:"vocab", l, q:"Which word or phrase is most nearly the <b>opposite</b> of <b>" + x.w + "</b>?", o:[r].concat(pick(pool.filter(y => y.ant), 2).map(y => rand(y.ant))), w:card + " Antonyms: " + x.ant.join(", ") + "."}; }
+  const s = rand(x.s), blank = esc(s[0]).replace("___", '<span class="blank" aria-label="blank"></span>'), full = s[0].replace("___", x.w);
+  if (kind === "type") return {p:"vocab", l, type:"type", q:"Type the Unit 6 word that completes the sentence:<br>" + blank + "<small>Hint: it means “" + esc(x.m) + "”.</small>", a:x.w, w:full};
+  const same = pool.filter(y => (POS[s[1]] || []).includes(y.w) && !(s[2] || []).includes(y.w));
+  return {p:"vocab", l, q:"Choose the word that best completes the sentence:<br>" + blank, o:[x.w].concat(pick(same, 2).map(y => y.w)), w:full + " (" + x.w + ": " + x.m + ")"};
+}
+function vocabSet(n, withType){
+  const kinds = ["meaning", "word", "sentence", "sentence", "syn", "ant", "meaning", "sentence", "word", "syn"];
+  return pick(WORDS, n).map((x, i) => { let k = kinds[i % kinds.length]; if (k === "ant" && !x.ant) k = "sentence"; if (withType && i === n - 1) k = "type"; return vocabQ(k, x); });
+}
+const vocabMatch = () => pick(WORDS, 4).map(x => ({a:x.w, b:x.m, l:"w:" + x.w}));
+
+/* ---------- VERB QUESTIONS: type a principal part ---------- */
+function verbType(kind){
+  const v = rand(kind === "reg" ? VERBS.filter(v => v[5]) : kind === "irr" ? VERBS.filter(v => !v[5]) : VERBS), [b, past, pp, ing, obj, rule] = v;
+  const form = rule ? rand(["past", "ing"]) : past === pp ? "past" : rand(["past", "pp", "pp"]);
+  const blank = '<span class="blank" aria-label="blank"></span>';
+  const q = form === "past" ? "Type the <b>past</b> of <b>" + b + "</b>:<br><i>Yesterday I " + blank + " " + obj + ".</i>"
+    : form === "pp" ? "Type the <b>past participle</b> of <b>" + b + "</b>:<br><i>I have " + blank + " " + obj + " before.</i>"
+    : "Type the <b>present participle</b> of <b>" + b + "</b>:<br><i>Right now I am " + blank + " " + obj + ".</i>";
+  return {p:"verb", l:rule ? "v1" : "v2", type:"type", q, a:form === "past" ? past : form === "pp" ? pp : ing, v, form,
+    w:b + " → " + ing + " → " + past + " → " + pp + (rule ? " (" + RULE[rule] + ")." : " (irregular).")};
+}
+/* a hint for a near miss: -ed on an irregular verb, the past for the past participle, or the other way round */
+function verbHint(q, given){
+  const [b, past, pp, ing, , rule] = q.v;
+  if (!rule && /ed$/.test(given)) return "“" + b + "” is irregular: it doesn’t take -ed.";
+  if (q.form === "pp" && given === past) return "That is the past. After have, use the past participle: " + pp + ".";
+  if (q.form === "past" && given === pp && pp !== past) return "“" + pp + "” needs has, have or had. On its own, the past is " + past + ".";
+  if (rule) return "Spelling rule: " + RULE[rule] + ".";
+  return "";
+}
+
+/* ---------- ROUNDS ----------
+   A round is a list of steps: {type:"mc"|"tf"|"type"|"match", …}. Every step remembers its part, for the test's breakdown. */
+const tag = (a, p) => a.map(q => Object.assign({p}, q, {l:q.l || p}));
+const mcStep = q => ({type:"mc", q, order:shuffle(q.o.map((o, i) => i))});
+const tfStep = q => ({type:"tf", q});
+const qStep = q => q.type === "type" ? {type:"type", q} : q.a === true || q.a === false ? tfStep(q) : mcStep(q);
+const matchStep = (ps, p) => ({type:"match", ps, p, right:shuffle(ps.map((x, i) => i))});
+const B = {jump:{mc:tag(JUMP_MC, "jump"), tf:tag(JUMP_TF, "jump")}, pyr:{mc:tag(PYR_MC, "pyr"), tf:tag(PYR_TF, "pyr")},
+  struct:{mc:tag(STRUCT_MC, "struct"), tf:tag(STRUCT_TF, "struct")}, verb:{mc:tag(VERB_MC, "verb"), tf:tag(VERB_TF, "verb")}, noun:{mc:tag(NOUN_MC, "noun"), tf:[]}};
+const draw = (part, mc, tf) => shuffle(pick(B[part].mc, mc).concat(pick(B[part].tf, tf))).map(qStep);
+/* the pyramid rounds always include questions on the practice passage */
+const pyrDraw = (pass, other, tf) => shuffle(pick(B.pyr.mc.filter(q => q.pass), pass).concat(pick(B.pyr.mc.filter(q => !q.pass), other), pick(B.pyr.tf, tf))).map(qStep);
+/* the verb rounds take questions from each lesson: forms and spelling, irregular verbs, tenses */
+const verbDraw = (n1, n2, n3, tf) => shuffle(["v1", "v2", "v3"].flatMap((l, i) => pick(B.verb.mc.filter(q => q.l === l), [n1, n2, n3][i])).concat(pick(B.verb.tf, tf))).map(qStep);
+const MODES = {
+  vocab:{name:"Vocabulary, Unit 6", p:"vocab", steps:() => vocabSet(10, true).map(qStep).concat([matchStep(vocabMatch(), "vocab")])},
+  jump:{name:"Reading: “Everybody Jump”", p:"jump", steps:() => draw("jump", 6, 2)},
+  pyr:{name:"Reading: “The Puzzle of the Pyramids”", p:"pyr", steps:() => pyrDraw(2, 4, 2)},
+  struct:{name:"Text structure", p:"struct", steps:() => draw("struct", 6, 2).concat([matchStep(pick(STRUCT_MATCH, 4), "struct")])},
+  verb:{name:"Verbs 8.2–8.4", p:"verb", steps:() => verbDraw(2, 3, 2, 1).concat([qStep(verbType("reg")), qStep(verbType("irr"))])},
+  test:{name:"Practice test", p:"test", steps:() => vocabSet(8, true).map(qStep).concat(draw("jump", 4, 1), pyrDraw(1, 2, 1), draw("struct", 4, 0), verbDraw(2, 2, 2, 0), [qStep(verbType("irr"))], draw("noun", 2, 0))}
+};
+const TEST_N = 30, TEST_PASS = 24;
+const PART_LABEL = {mc:"Choose the best answer", tf:"True or false?", type:"Type the answer", match:"Match each one"};
+let R = null;
+function start(mode){ R = {mode, steps:MODES[mode].steps(), i:0, res:[], locked:false}; renderStep(); window.scrollTo(0, 0); }
+const stepPart = st => st.type === "match" ? st.p : st.q.p;
+
+function renderStep(){
+  const st = R.steps[R.i], n = R.steps.length, p = stepPart(st);
+  R.locked = false;
+  let body = "";
+  if (st.type === "mc") body = (st.q.pass ? '<p class="passage">' + esc(PASSAGES[st.q.pass]) + '</p>' : "") + '<p class="q-text" id="qtext">' + st.q.q + '</p><div class="opts" role="group" aria-labelledby="qtext">'
+    + st.order.map((k, i) => '<button class="opt" type="button" data-act="mc" data-k="' + k + '"><span class="k" aria-hidden="true">' + "ABCD"[i] + '</span><span>' + esc(st.q.o[k]) + '</span></button>').join("") + '</div>';
+  else if (st.type === "tf") body = '<p class="q-text" id="qtext">' + esc(st.q.q) + '</p><div class="tf" role="group" aria-labelledby="qtext">'
+    + '<button class="opt" type="button" data-act="tf" data-v="1">✔ True</button><button class="opt" type="button" data-act="tf" data-v="0">✖ False</button></div>';
+  else if (st.type === "match") body = '<p class="q-text" id="qtext">' + (p === "vocab" ? "Match each word with its meaning." : "Match each text structure with its signal words.") + '</p><div class="match">'
+    + st.ps.map((x, i) => '<div class="mrow" data-i="' + i + '"><b id="ma' + i + '">' + esc(x.a) + '</b><select data-i="' + i + '" aria-labelledby="ma' + i + '"><option value="">Choose…</option>'
+      + st.right.map(j => '<option value="' + j + '">' + esc(st.ps[j].b) + '</option>').join("") + '</select></div>').join("") + '</div>'
+    + '<div class="actions"><button class="btn go" type="button" data-act="checkmatch">Check</button></div>';
+  else body = '<p class="q-text" id="qtext">' + st.q.q + '</p><div class="typein"><input id="typeIn" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-labelledby="qtext" placeholder="Type the word"></div>'
+    + '<div class="actions"><button class="btn go" type="button" data-act="checktype">Check</button></div>';
+  $("#main").innerHTML = '<section class="run panel p-' + p + '">'
+    + '<div class="run-top"><button class="btn sm" type="button" data-act="home">← Page</button><b>' + esc(MODES[R.mode].name) + '</b><span class="counter">' + (R.i + 1) + ' / ' + n + '</span></div>'
+    + '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + R.i + '" aria-label="Questions done"><i style="width:' + Math.round(R.i / n * 100) + '%"></i></div>'
+    + '<p class="q-part">' + esc(PART[p].short) + ' · ' + PART_LABEL[st.type] + '</p>' + body + '<div id="fbBox"></div></section>';
+  if (window.MonmonAnswers) MonmonAnswers.ask();
+  const f = $(".opt") || $("select") || $("#typeIn");
+  if (f && window.matchMedia && matchMedia("(pointer: fine)").matches) f.focus({preventScroll:true});
+}
+
+/* ---------- LESSON CARDS, shown in place during a round and on the page ---------- */
+function wordCard(x){
+  return '<h3>' + x.w + ' <small>' + x.pos + ' · /' + x.say + '/</small></h3><p class="m">' + esc(x.m) + '</p><p class="ar" lang="ar" dir="rtl">' + esc(x.ar) + '</p>'
+    + '<p class="sa"><b>Synonyms:</b> ' + x.syn.join(", ") + (x.ant ? ' · <b>Antonyms:</b> ' + x.ant.join(", ") : "") + '</p>'
+    + '<p class="ex">' + esc(x.s[0][0]).replace("___", "<b>" + x.w + "</b>") + '</p>';
+}
+const facts = a => '<div class="facts">' + a.map(f => '<div><b class="k">' + f[0] + '</b><span>' + f[1] + '</span></div>').join("") + '</div>';
+const wordsMini = a => '<div class="words-mini">' + a.map(w => '<p><b>' + w[0] + ':</b> ' + esc(w[1]) + '</p>').join("") + '</div>';
+const jumpBody = () => facts(JUMP.facts) + '<p class="big-idea">Central idea: ' + JUMP.central + '</p>';
+const pyrBody = () => '<p class="big-idea">' + PYR.big + '</p>' + facts(PYR.facts);
+const structList = () => '<div class="stlist">' + STRUCTS.map(s => '<div class="st"><b>' + s.n + '</b><span>It ' + s.what + '.</span><span><i>Signal words:</i> ' + s.sig + '</span><span><i>Organizer:</i> ' + s.org + '</span></div>').join("") + '</div>';
+const structBody = () => '<ul>' + STRUCT_TIPS.map(t => '<li>' + t + '</li>').join("") + '</ul>' + structList();
+function lessonHTML(l){
+  if (l.startsWith("w:")) return wordCard(WORD[l.slice(2)]);
+  const g = GRAM.find(g => g.id === l); if (g) return '<h4>' + g.t + ' (pp. ' + g.pg + ')</h4>' + g.html;
+  return l === "jump" ? jumpBody() : l === "pyr" ? pyrBody() : l === "struct" ? structBody() : NOUN_HTML;
+}
+const lessonName = l => l.startsWith("w:") ? "the word “" + l.slice(2) + "”" : (GRAM.find(g => g.id === l) || {}).t || PART[l].name;
+const lessonPeek = l => '<details class="peek"><summary>Look at ' + esc(lessonName(l)) + '</summary><div class="peek-in">' + lessonHTML(l) + '</div></details>';
+const anchor = l => l.startsWith("w:") ? "w-" + l.slice(2) : GRAM.some(g => g.id === l) ? l : "p-" + l;
+const lessonLink = l => '<a href="#' + anchor(l) + '" data-act="lesson" data-l="' + esc(l) + '">Review ' + esc(lessonName(l)) + ' →</a>';
+
+/* ---------- ANSWERS ---------- */
+function record(ok, given, right, why, l, text, p){
+  /* every answer goes to the parent's report (assets/answers.js) */
+  if (window.MonmonAnswers) MonmonAnswers.log({tp:l, tn:lessonName(l), k:R.steps[R.i].type, q:text, a:given, r:right, ok, w:why, m:R.mode});
+  R.res.push({ok, given, right, why, l, text, p, type:R.steps[R.i].type});
+  R.rep = false;
+  if (ok){
+    if (!S.xq || typeof S.xq !== "object") S.xq = {};
+    const k = xqKey(R.steps[R.i].type, text, right);
+    if (S.xq[k]) R.rep = true; else { S.xq[k] = 1; addXP(10); }
+  }
+}
+function feedback(ok, why, l, extra){
+  R.locked = true;
+  const last = R.i === R.steps.length - 1;
+  $("#fbBox").innerHTML = '<div class="fb ' + (ok ? "ok" : "no") + '"><span class="burst">' + (ok ? "Nice! ✔" : "Not quite ✖") + '</span>' + (ok && R.rep ? '<p class="why">⭐ You already got points for this question, so no new points this time. New points come from questions you haven’t answered right before.</p>' : "") + (extra || "")
+    + '<p class="why">' + esc(why) + '</p>' + (ok ? "" : lessonPeek(l)) + '</div>'
+    + '<div class="actions"><button class="btn ink" type="button" data-act="next" id="nextBtn">' + (last ? "See my result →" : "Next →") + '</button></div>';
+  announce((ok ? "Correct. " : "Not quite. ") + why);
+  $("#nextBtn").focus({preventScroll:true});
+}
+function answerMC(k){
+  const st = R.steps[R.i]; if (R.locked) return;
+  const ok = k === 0;
+  document.querySelectorAll(".opt").forEach(b => { const bk = +b.dataset.k; b.disabled = true; b.classList.add(bk === 0 ? "right" : bk === k ? "wrong" : "dim"); });
+  record(ok, st.q.o[k], st.q.o[0], st.q.w, st.q.l, strip(st.q.q), st.q.p);
+  feedback(ok, st.q.w, st.q.l);
+}
+function answerTF(v){
+  const st = R.steps[R.i]; if (R.locked) return;
+  const ok = v === st.q.a;
+  document.querySelectorAll(".opt").forEach(b => { const bv = b.dataset.v === "1"; b.disabled = true; b.classList.add(bv === st.q.a ? "right" : bv === v ? "wrong" : "dim"); });
+  record(ok, v ? "True" : "False", st.q.a ? "True" : "False", st.q.w, st.q.l, st.q.q, st.q.p);
+  feedback(ok, st.q.w, st.q.l);
+}
+function checkMatch(){
+  const st = R.steps[R.i]; if (R.locked) return;
+  const sel = [...document.querySelectorAll(".mrow select")];
+  if (sel.some(s => s.value === "")){ announce("Choose an answer for each row first."); sel.find(s => s.value === "").focus(); return; }
+  let right = 0;
+  sel.forEach(s => {
+    const i = +s.dataset.i, ok = +s.value === i, row = s.closest(".mrow");
+    s.disabled = true; row.classList.add(ok ? "right" : "wrong");
+    if (!ok) row.insertAdjacentHTML("beforeend", '<p class="fix">Right answer: ' + esc(st.ps[i].b) + '</p>');
+    if (ok) right++;
+    record(ok, st.ps[+s.value].b, st.ps[i].b, st.ps[i].a + ": " + st.ps[i].b + ".", st.ps[i].l, st.ps[i].a, st.p);
+  });
+  const miss = st.ps.find((x, i) => +sel[i].value !== i);
+  feedback(right === st.ps.length, right + " of " + st.ps.length + " right.", miss ? miss.l : st.ps[0].l);
+}
+function checkType(){
+  const st = R.steps[R.i]; if (R.locked) return;
+  const inp = $("#typeIn"), v = inp.value.trim().toLowerCase().replace(/[^a-z]/g, "");
+  if (!v){ announce("Type your answer first."); inp.focus(); return; }
+  const ok = v === st.q.a;
+  inp.readOnly = true;
+  const hint = ok ? "" : st.q.v ? verbHint(st.q, v) : v.startsWith(st.q.a) ? "Right word, but the sentence needs the base form." : "";
+  record(ok, inp.value.trim(), st.q.a, st.q.w, st.q.l, strip(st.q.q).replace(/Hint:.*$/, ""), st.q.p);
+  feedback(ok, st.q.w, st.q.l, ok ? "" : '<p><b>The answer is: ' + esc(st.q.a) + '</b></p>' + (hint ? '<p>' + esc(hint) + '</p>' : ""));
+}
+function next(){ if (R.i < R.steps.length - 1){ R.i++; renderStep(); window.scrollTo(0, 0); } else result(); }
+
+/* ---------- RESULT ---------- */
+function result(){
+  const res = R.res, right = res.filter(r => r.ok).length;
+  let h = '<section class="result panel p-' + MODES[R.mode].p + '">';
+  if (R.mode === "test"){
+    const nb = S.best === null || right > S.best; S.tests++; if (nb) S.best = right;
+    if (right >= TEST_PASS) master("test");
+    if (nb) addXP(20);   /* only a new best score earns the test bonus */
+    h += '<p class="q-part">Practice test</p><div class="big">' + right + ' <small>of ' + res.length + '</small></div><div class="parts6">'
+      + PARTS.map(p => { const mine = res.filter(r => r.p === p.id); return '<div class="stat p-' + p.id + '"><b>' + mine.filter(r => r.ok).length + '/' + mine.length + '</b><span>' + p.short + '</span></div>'; }).join("") + '</div>'
+      + '<p>' + (right >= 27 ? "Excellent: you are ready! 🌟" : right >= TEST_PASS ? "Good work. Fix the questions below, then try a new test." : "Review the parts below, then try a new test: the questions change every time.") + '</p>';
+  } else {
+    S.rounds++;
+    if (right / res.length >= .8) master(R.mode);
+    h += '<p class="q-part">' + esc(MODES[R.mode].name) + '</p><div class="big">' + right + ' <small>of ' + res.length + '</small></div>'
+      + '<p>' + (right === res.length ? "All correct! 🌟" : "Fix the ones below. The questions change every round.") + '</p>';
+  }
+  save();
+  h += '<div class="row" style="justify-content:center"><button class="btn go" type="button" data-act="start" data-m="' + R.mode + '">New round</button>'
+    + (R.mode !== "test" ? '<button class="btn" type="button" data-act="start" data-m="test">Practice test (30)</button>' : "") + '<button class="btn sm" type="button" data-act="home">Back to the page</button></div></section>';
+  const miss = res.filter(r => !r.ok);
+  if (miss.length) h += '<div class="sec"><div class="sec-head"><h2>Fix these</h2><p>Read why, then go back to the lesson.</p></div><div class="miss-list">'
+    + miss.map(r => '<div class="miss panel"><p class="q">' + esc(r.text) + '</p><p class="a">Your answer: ' + esc(r.given) + ' · Right: ' + esc(r.right) + '</p><p>' + esc(r.why) + '</p><p>' + lessonLink(r.l) + '</p></div>').join("") + '</div></div>';
+  $("#main").innerHTML = h;
+  window.scrollTo(0, 0);
+  announce("Result: " + right + " of " + res.length);
+}
+
+/* ---------- HOME ---------- */
+const practiceBtn = (m, label) => '<div class="row" style="margin-top:12px"><button class="btn go" type="button" data-act="start" data-m="' + m + '">' + (S.mastered && S.mastered[m] ? "✓ " : "") + label + '</button></div>';
+const partHead = (n, id) => '<div class="part-head"><h2>' + n + '. ' + PART[id].name + '</h2><span>' + PART[id].src + ' · pp. ' + PART[id].pg + '</span></div>';
+function renderHome(){
+  const n = dayDiff(todayISO(), EXAM_DAY), nw = dayDiff(todayISO(), WRITE_DAY);
+  let h = '<section class="hero panel p-jump"><h1>English: Final Exam Review</h1>'
+    + '<p class="sub">Tuesday 5 January 2027 · Term 1 · vocabulary, two StudySync texts, text structure and verbs <span class="badge' + (n >= 0 && n <= 1 ? " hot" : "") + '">' + when(n, "The exam is over") + '</span></p>'
+    + '<div class="stats"><div class="stat"><b>' + (S.best === null ? "–" : S.best + "/" + TEST_N) + '</b><span>Best practice test</span></div><div class="stat"><b>' + masteredCount() + '/' + PRACTICE.length + '</b><span>Parts mastered</span></div><div class="stat"><b>' + S.xp + '</b><span>Points</span></div></div>'
+    + '<div class="row"><button class="btn go" type="button" data-act="start" data-m="test">Start a practice test</button><a class="btn" href="#p-write">Writing test (30/12)</a><a class="btn sm" href="../../review/finals-t1/index.html#eng">Finals checklist</a></div></section>';
+  h += '<section class="sec"><div class="sec-head"><h2>What’s on the exam</h2><p>The parts and pages from the school’s final exam outline. A round of 80% or more means you have mastered that part.</p></div><div class="tiles">'
+    + PARTS.map(p => '<article class="tile p-' + p.id + '"><b>' + (S.mastered && S.mastered[p.id] ? "✓ " : "") + p.name + '</b><span>' + p.src + ' · pp. ' + p.pg + '</span><div class="row"><a class="btn sm" href="#p-' + p.id + '">Learn</a>'
+      + (MODES[p.id] ? '<button class="btn sm go" type="button" data-act="start" data-m="' + p.id + '">Practice</button>' : '<a class="btn sm go" href="../quiz-2/index.html#g1">Practice in Quiz 2</a>') + '</div></article>').join("") + '</div>'
+    + '<div class="test-cta panel"><p><b>Practice test:</b> 30 questions from all the parts (8 vocabulary, 5 “Everybody Jump”, 4 pyramids, 4 text structure, 7 verbs, 2 nouns), then your result for each part.</p>'
+    + '<button class="btn go" type="button" data-act="start" data-m="test">Start</button></div></section>';
+  /* 1. vocabulary */
+  h += '<section class="sec part p-vocab" id="p-vocab">' + partHead(1, "vocab")
+    + '<p class="intro">' + esc(VW_PASSAGE) + ' Each word has its meaning in English and Arabic, synonyms, antonyms and a sentence. Tap 🔊 to hear it.</p><div class="wgrid">'
+    + WORDS.map(x => '<article class="word panel" id="w-' + x.w + '">' + wordCard(x).replace('</small></h3>', '</small><button class="say" type="button" data-act="say" data-w="' + x.w + '" aria-label="Say ' + x.w + '">' + ICON_SAY + '</button></h3>') + '</article>').join("")
+    + '</div>' + practiceBtn("vocab", "Practice vocabulary (11)") + '</section>';
+  /* 2. Everybody Jump */
+  h += '<section class="sec part p-jump" id="p-jump">' + partHead(2, "jump")
+    + '<article class="card panel"><h3>What happens</h3>' + jumpBody()
+    + '<p><b>Author’s purpose:</b> ' + JUMP.purpose + '</p><p><b>How it is organized:</b> ' + JUMP.structure + '</p><p><b>Style:</b> ' + JUMP.style + '</p><p><b>The author:</b> ' + JUMP.author + '</p>'
+    + '<h4>Words from the text</h4>' + wordsMini(JUMP.words) + '</article>'
+    + '<article class="card panel"><h3>Think questions</h3><p>Answer in your head first, then open each one for a model answer. Use evidence from the text.</p>'
+    + JUMP.think.map(t => '<details class="think"><summary>' + esc(t[0]) + '</summary><p>' + esc(t[1]) + '</p></details>').join("") + '</article>'
+    + practiceBtn("jump", "Practice “Everybody Jump” (8)") + '</section>';
+  /* 3. the pyramids */
+  h += '<section class="sec part p-pyr" id="p-pyr">' + partHead(3, "pyr")
+    + '<article class="card panel"><h3>The big question</h3>' + pyrBody() + '<p><b>How texts like this are organized:</b> ' + PYR.structure + '</p><h4>Words to know</h4>' + wordsMini(PYR.terms) + '</article>'
+    + '<article class="card panel"><h3>Reread it like a detective</h3><p>Read pp. 71–74 in the book again: the exam asks about the authors’ own details. As you read:</p><ol>' + PYR.read.map(s => '<li>' + s + '</li>').join("") + '</ol></article>'
+    + '<article class="card panel"><h3>Practice passage</h3><p>A short passage written for this page, on the same topic. The practice questions ask about it.</p><p class="passage">' + esc(PASSAGES.pyr) + '</p></article>'
+    + practiceBtn("pyr", "Practice the pyramids (8)") + '</section>';
+  /* 4. text structure */
+  h += '<section class="sec part p-struct" id="p-struct">' + partHead(4, "struct")
+    + '<article class="card panel"><h3>Five structures</h3>' + structBody() + '</article>'
+    + '<article class="card panel"><h3>Worked example</h3><p class="passage">' + esc(PASSAGES.quarry) + '</p>'
+    + '<p><b>Signal words:</b> first, next, then, finally. <b>What the author does:</b> tells steps in order. <b>Structure:</b> sequence (chronological order). <b>Organizer:</b> a flow chart: quarry → sledge → river → boat → Giza.</p></article>'
+    + practiceBtn("struct", "Practice text structure (9)") + '</section>';
+  /* 5. verbs */
+  h += '<section class="sec part p-verb" id="p-verb">' + partHead(5, "verb")
+    + GRAM.map(g => '<article class="card panel" id="' + g.id + '"><h3>' + g.t + ' <small class="pg">pp. ' + g.pg + '</small></h3>' + g.html + '</article>').join("")
+    + '<article class="card panel"><h3>Irregular verbs to know</h3><p>Cover the last two columns and say them aloud; then check.</p><div class="vgrid">'
+    + VERBS.filter(v => !v[5]).map(v => '<p><b>' + v[0] + '</b><span>' + v[1] + '</span><span>' + v[2] + '</span></p>').join("") + '</div></article>'
+    + practiceBtn("verb", "Practice verbs (10)") + '</section>';
+  /* 6. nouns, 7. the writing test */
+  h += '<section class="sec part p-noun" id="p-noun">' + partHead(6, "noun")
+    + '<article class="card panel"><h3>Common and proper nouns</h3>' + NOUN_HTML + '<p>This lesson is taught with its practice in the Quiz 2 review. Two noun questions are in the practice test here.</p>'
+    + '<div class="row"><a class="btn go sm" href="../quiz-2/index.html#g1">Open Lesson 7.1 in the Quiz 2 review →</a></div></article></section>';
+  h += '<section class="sec part p-write" id="p-write"><div class="part-head"><h2>Writing test</h2><span>Wednesday 30 December · a friendly letter</span></div>'
+    + '<article class="card panel"><h3>A friendly letter <span class="badge' + (nw >= 0 && nw <= 1 ? " hot" : "") + '">' + when(nw, "Done") + '</span></h3>'
+    + '<p>The writing test comes before the exam: a friendly letter with the date, a greeting, a body of at least eight complete sentences, a friendly closing and your name. The five parts, a model letter, how it is marked and a letter checker are in the Quiz 2 review.</p>'
+    + '<div class="row"><a class="btn go sm" href="../quiz-2/index.html#letter">Write a letter and check it →</a><a class="btn sm" href="../quiz-2/index.html#p-write">The five parts</a></div></article></section>';
+  h += '<footer class="foot"><p>Parts and pages from the school’s final exam outline. The meanings, summaries, passages and questions are written for this page; the books’ texts are not copied. The pyramid summary gives what is widely known about how the pyramids were built; reread the StudySync text for the authors’ own details. If anything here differs from the book, follow the teacher and the book.</p></footer>';
+  $("#main").innerHTML = h;
+}
+
+/* ---------- PRINT: a study sheet, the word list, then a practice test with its answer key ---------- */
+const PT = {
+  vocab:["conserve", "amiable", "vacate", "leeway", "befuddle", "reimburse", "boisterous", "debut"],
+  bank:["agenda", "amiable", "befuddle", "boisterous", "conserve", "debut", "leeway", "limber", "reimburse", "vacate"],
+  verbs:[["Yesterday we ___ in the sea. (swim)", "swam"], ["She has ___ three letters this week. (write)", "written"], ["Ali ___ his lunch to school. (bring)", "brought"], ["The bell had already ___. (ring)", "rung"],
+    ["Right now my brother is ___ for his test. (study)", "studying"], ["We ___ a trip to Taif last month. (plan)", "planned"], ["By Friday, I will have ___ the whole book. (read)", "read"], ["Have you ___ your homework? (do)", "done"]],
+  tense:[["She has finished her book.", "present perfect"], ["The train had left before we arrived.", "past perfect"], ["By June, I will have learned 100 words.", "future perfect"]],
+  struct:["camel", "towers", "phones", "bottles"],
+  structKey:["description (features)", "compare and contrast (both, however, while)", "cause and effect (because, as a result)", "problem and solution (one solution is)"],
+  read:[["Why does the jump hardly move Earth?", "Earth is far more massive than all the people (over ten trillion times heavier)."], ["What is the real problem in the text?", "Getting billions of people home: phones, roads, the airport, food and water all fail."], ["Name the text’s structure and one signal of it.", "Question and answer, told in time order (then, within weeks…), with cause and effect inside."]]
+};
+function renderPrint(){
+  const vw = PT.vocab.map(w => WORD[w]), irr = VERBS.filter(v => !v[5]), rows = Math.ceil(irr.length / 4);
+  const jump = '<div class="ps-b"><h3>“Everybody Jump” (StudySync, pp. 62–65)</h3><ul>' + JUMP.facts.map(f => '<li><b>' + f[0] + ':</b> ' + f[1] + '</li>').join("") + '</ul>'
+    + '<p><b>Central idea:</b> ' + JUMP.central + '</p><p><b>Purpose:</b> ' + JUMP.purpose + '</p><p><b>Structure:</b> question and answer, in time order, with cause and effect. Present tense.</p>'
+    + '<p><b>Words:</b> ' + JUMP.words.map(w => '<i>' + w[0] + '</i> = ' + esc(w[1])).join("; ") + '</p></div>';
+  const pyr = '<div class="ps-b"><h3>“The Puzzle of the Pyramids” (StudySync, pp. 71–74)</h3><p>' + PYR.big + '</p><ul>' + PYR.facts.map(f => '<li><b>' + f[0] + ':</b> ' + f[1] + '</li>').join("") + '</ul>'
+    + '<p><b>Words:</b> ' + PYR.terms.map(w => '<i>' + w[0] + '</i> = ' + esc(w[1])).join("; ") + '</p></div>';
+  const struct = '<div class="ps-b"><h3>Informational text structure (pp. 67–68)</h3><ul>' + STRUCTS.map(s => '<li><b>' + s.n + ':</b> ' + s.sig + ' · <i>' + s.org + '</i></li>').join("") + '</ul>'
+    + '<p>Look at the whole text: one main structure, often with others inside. Intro = hook or question; body = details and evidence; conclusion = sums up.</p></div>';
+  const verbs = '<div class="ps-b"><h3>Verbs (Grammar for Writing 8.2–8.4, pp. 163–168)</h3><ul><li><b>Principal parts:</b> base (walk) · present participle (is walking) · past (walked) · past participle (has walked).</li>'
+    + '<li><b>Regular:</b> + -d / -ed. Spelling: hope → hoped, hoping · carry → carried, carrying · play → played · stop → stopped, stopping.</li>'
+    + '<li><b>Irregular:</b> no -ed. Past alone (I saw); past participle after has / have / had (I have seen). Not: I seen, has went, have ate, brang. The list is on page 2.</li>'
+    + '<li><b>Tenses:</b> present (writes) · past (wrote) · future (will write) · present perfect (has written) · past perfect (had written: the earlier past action) · future perfect (will have written).</li>'
+    + '<li>Keep the tense the same unless the time changes.</li></ul></div>';
+  $("#printSheet").innerHTML = '<div class="ps-s1"><header class="ps-head"><h1>English · Final Exam Study Sheet</h1><p>Grade 6 · Tuesday 5/1/2027</p></header><div class="ps-cols"><div>'
+    + jump + struct + '</div><div>' + pyr + verbs + '</div></div></div>'
+    + '<section class="ps-page"><header class="ps-head"><h1>Vocabulary · Level A, Unit 6 (pp. 72–78)</h1><p>20 words</p></header><table class="ps-words"><tr><th>Word</th><th>Part of speech</th><th>Meaning</th><th>Synonyms · antonyms</th><th>بالعربي</th></tr>'
+    + WORDS.map(x => '<tr><td><b>' + x.w + '</b></td><td>' + x.pos + '</td><td>' + esc(x.m) + '</td><td>' + x.syn.join(", ") + (x.ant ? ' · <i>≠ ' + x.ant.join(", ") + '</i>' : "") + '</td><td class="ps-ar" lang="ar" dir="rtl">' + esc(x.ar) + '</td></tr>').join("") + '</table>'
+    + '<h3 class="ps-irr-h">Irregular verbs (8.3): base · past · past participle</h3><table class="ps-irr">'
+    + Array.from({length:rows}, (_, i) => '<tr>' + [0, 1, 2, 3].map(c => { const v = irr[i + c * rows]; return v ? '<td><b>' + v[0] + '</b></td><td>' + v[1] + '</td><td>' + v[2] + '</td>' : '<td></td><td></td><td></td>'; }).join("") + '</tr>').join("") + '</table></section>'
+    + '<section class="ps-page"><header class="ps-head"><h1>Practice test</h1><p>Name: ……………………</p></header>'
+    + '<div class="ps-q"><h2>A. Vocabulary: write the word from the box that completes each sentence.</h2><p class="ps-bank">' + PT.bank.join(" · ") + '</p><ol>'
+    + vw.map(x => '<li>' + esc(x.s[0][0]).replace("___", "…………………") + '</li>').join("") + '</ol></div>'
+    + '<div class="ps-q"><h2>B. Verbs: write the correct form of the verb in brackets.</h2><ol class="ps-two">' + PT.verbs.map(v => '<li>' + esc(v[0]).replace("___", "……………") + '</li>').join("") + '</ol></div>'
+    + '<div class="ps-q"><h2>C. Name the tense of each verb.</h2><ol>' + PT.tense.map(t => '<li>' + esc(t[0]) + ' ……………………</li>').join("") + '</ol></div>'
+    + '<div class="ps-q"><h2>D. Text structure: name the structure of each paragraph and circle its signal words.</h2><ol>' + PT.struct.map(k => '<li>' + esc(PASSAGES[k]) + '<br>Structure: ……………………</li>').join("") + '</ol></div>'
+    + '<div class="ps-q"><h2>E. “Everybody Jump”: answer in a complete sentence.</h2><ol>' + PT.read.map(r => '<li>' + esc(r[0]) + '<div class="ps-line"></div></li>').join("") + '</ol></div>'
+    + '<div class="ps-key"><h3>Answers</h3><p><b>A:</b> ' + vw.map((x, i) => (i + 1) + ') ' + x.w).join(" · ") + '</p><p><b>B:</b> ' + PT.verbs.map((v, i) => (i + 1) + ') ' + v[1]).join(" · ") + '</p>'
+    + '<p><b>C:</b> ' + PT.tense.map((t, i) => (i + 1) + ') ' + t[1]).join(" · ") + '</p><p><b>D:</b> ' + PT.structKey.map((s, i) => (i + 1) + ') ' + s).join(" · ") + '</p>'
+    + '<p><b>E:</b> ' + PT.read.map((r, i) => (i + 1) + ') ' + esc(r[1])).join(" ") + '</p></div></section>';
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+  const a = b.dataset.act;
+  if (a === "start") start(b.dataset.m);
+  else if (a === "mc") answerMC(+b.dataset.k);
+  else if (a === "tf") answerTF(b.dataset.v === "1");
+  else if (a === "checkmatch") checkMatch();
+  else if (a === "checktype") checkType();
+  else if (a === "next") next();
+  else if (a === "say") speak(b.dataset.w);
+  else if (a === "home"){ R = null; renderHome(); window.scrollTo(0, 0); }
+  else if (a === "lesson"){ e.preventDefault(); R = null; renderHome(); const t = document.getElementById(anchor(b.dataset.l)); if (t) t.scrollIntoView(); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "typeIn" && R && !R.locked){ e.preventDefault(); checkType(); } });
+$("#printBtn").addEventListener("click", () => window.print());
+/* another device's progress arrived: refresh the numbers on the home view */
+window.addEventListener("monmon-sync", e => {
+  try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v) S = Object.assign(fresh(), v); } catch (err) {}
+  $("#xpVal").textContent = S.xp;
+  if (!R){ const st = document.querySelectorAll(".hero .stat b"); if (st.length === 3){ st[0].textContent = S.best === null ? "–" : S.best + "/" + TEST_N; st[1].textContent = masteredCount() + "/" + PRACTICE.length; st[2].textContent = S.xp; } }
+  e.preventDefault();
+});
+
+$("#xpVal").textContent = S.xp;
+renderHome();
+renderPrint();
+if (location.hash.length > 1){ const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+</script>
+</body>
+</html>
