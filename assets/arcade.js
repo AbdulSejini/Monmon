@@ -41,6 +41,7 @@
   var AR = {a1: "همزتا الوصل والقطع", a2: "الهمزة المتوسطة", a3: "الهمزة المتطرفة", a4: "كان وأخواتها", dict: "قطعة الإملاء", mock: "الاختبار التجريبي"};
   var SCI = {l2: "Structure and Support", l3: "Energy and Waste", l4: "Moving Materials", l5: "Control and Information", test: "Practice test"};
   var SCF = {c2: "Cell Structure", r1: "Inheritance", r2: "Types of Reproduction", r3: "Animals", r4: "Plants", test: "Practice test"};   /* science/finals-t1 */
+  var ARF = {a1: "المدح والذم", a2: "الإغراء والتحذير", a5: "إنّ وأخواتها", a6: "اسم الفاعل واسم المفعول", a7: "اسم الآلة", a8: "اختبار الوحدة الأولى", mock: "الاختبار التجريبي"};   /* arabic/finals-t1 */
   var WHZ = {c: "Cells & Life", d: "Digestion, Energy & Waste", r: "Blood & Breathing", m: "Support, Movement & Control", g: "Reproduction & Genetics",
              p: "Plants", e: "Energy & Heat", w: "Weather, Climate & Oceans", n: "Environment & Resources", final: "Grand Final test"};   /* science/whizz */
   var WSP = {sim: "Simulator 17/20", blitz: "Lightning 60: 18", buzz: "Buzz In 10/12", spell: "Speed Spelling 10/12", map: "120 terms fast"};   /* science/whizz/speed */
@@ -103,6 +104,9 @@
     {key: "arabic-g6-quiz2-v1", page: "arabic/quiz-2/index.html", title: "لغتي: الاختبار القصير 2", rule: "80% أو أكثر في جولة كاملة، أو 16 من 20 في الاختبار التجريبي، أو قطعة الإملاء بلا خطأ",
      all: Object.keys(AR).map(function (m) { return ["ar-" + m, "لغتي: " + AR[m]]; }),
      parts: function (v) { return keys(v && v.mastered).filter(function (m) { return AR[m]; }).map(function (m) { return ["ar-" + m, "لغتي: " + AR[m]]; }); }},
+    {key: "arabic-g6-finals-t1-v1", page: "arabic/finals-t1/index.html", title: "لغتي: مراجعة الاختبار النهائي", rule: "80% أو أكثر في جولة كاملة، أو 24 من 30 في الاختبار التجريبي",
+     all: Object.keys(ARF).map(function (m) { return ["arf-" + m, "نهائي لغتي: " + ARF[m]]; }),
+     parts: function (v) { return keys(v && v.mastered).filter(function (m) { return ARF[m]; }).map(function (m) { return ["arf-" + m, "نهائي لغتي: " + ARF[m]]; }); }},
     {key: "science-g6-quiz2-v1", page: "science/quiz-2/index.html", title: "العلوم: الاختبار القصير 2", rule: "80% أو أكثر في جولة كاملة، أو 24 من 30 في الاختبار التجريبي",
      all: Object.keys(SCI).map(function (m) { return ["sci-" + m, "العلوم: " + SCI[m]]; }),
      parts: function (v) { return keys(v && v.mastered).filter(function (m) { return SCI[m]; }).map(function (m) { return ["sci-" + m, "العلوم: " + SCI[m]]; }); }},
