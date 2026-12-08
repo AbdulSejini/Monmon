@@ -15,9 +15,10 @@
      time that grows with the definition's length: 2.8 s + 0.12 s a word, 3.5–7 s), slow, missed (the last answer was
      wrong) or not timed yet. The rounds ask the missed and slow terms most, then the terms not timed, then the weak terms
      of the trainer (its boxes and focus list in science-g6-whizz-v1, read only), and spread the questions over the topics.
-   - Round 2 Simulator (20 questions, 20 s on each, or a tough 10 s; points for speed: 1000 at once
+   - Round 2 Simulator (20 questions, 30 s on each; points for speed: 1000 at once
      down to 500 at the buzzer, plus a streak bonus), Lightning 60 (as many as he can in 60 s, a wrong answer costs 3 s),
-     Buzz In (the definition appears word by word: answer as early as you can), Speed Spelling (type the term, 20 s) and
+     Buzz In (the definition appears word by word: answer as early as you can; 30 s once it is all shown), Speed Spelling
+     (type the term, 30 s) and
      Fix my slow terms (each red or orange term until it is answered fast twice in a row); a Speed scan times every term
      once to colour the map.
    - Typed answers: one or two slipped letters (a wrong, missing, extra or swapped letter; one for terms of 5 letters or
@@ -27,7 +28,9 @@
    - Fair, close wrong options: what he confused the term with before, its look-alikes, then "close cousins" (the terms whose
      definitions share the most words), never "a kind of" the answer (NEST: budding and asexual reproduction, evaporation
      and vaporization…) and never a term whose name is written in the question, unless the two are look-alikes. True or
-     false uses a look-alike's definition the same way. A Look-alike sprint asks 15 terms against their look-alikes (8 s).
+     false uses a look-alike's definition the same way. A Look-alike sprint asks 15 terms against their look-alikes (30 s).
+   - Every clock that times one question is 30 s (the parent's choice for Round 2); Lightning 60 is one 60 s clock for the
+     whole round.
    - "Fast twice in a row" in Fix my slow terms is what turns a term green: the map averages the last two timed answers.
    - A plan for Mon 7, Tue 8 and the morning of Wed 9 Dec, ticked as he goes.
    Progress is saved in science-g6-whizz-speed-v1, synced by assets/sync.js: xp counts towards the rewards (10 for a right
@@ -303,9 +306,8 @@ ul,ol{margin:0;padding:0}
   <section class="modes" aria-label="Speed training">
     <div class="mode wide">
       <span class="em" aria-hidden="true">🏁</span><b>Round 2 Simulator</b>
-      <small>20 questions, 20 seconds each, like a live quiz: pick the term, pick the definition, true or false, and type the term. Points for being right <i>and</i> quick (up to 1000 each), plus a streak bonus.</small>
-      <div class="btn-row"><button class="btn btn-main" type="button" data-act="sim">▶ Start</button>
-        <span class="seg" role="group" aria-label="Time for each question"><button type="button" data-timer="20" aria-pressed="true">20 s</button><button type="button" data-timer="10" aria-pressed="false">Tough 10 s</button></span></div>
+      <small>20 questions, 30 seconds each, like a live quiz: pick the term, pick the definition, true or false, and type the term. Points for being right <i>and</i> quick (up to 1000 each), plus a streak bonus.</small>
+      <div class="btn-row"><button class="btn btn-main" type="button" data-act="sim">▶ Start</button></div>
       <span class="best" id="bestSim"></span><span class="hist" id="histSim" aria-hidden="true"></span>
     </div>
     <div class="mode">
@@ -322,13 +324,13 @@ ul,ol{margin:0;padding:0}
     </div>
     <div class="mode">
       <span class="em" aria-hidden="true">⌨️</span><b>Speed Spelling</b>
-      <small>Read the definition and type the term, 20 seconds each. One or two slipped letters still count, and you see the right spelling. The long and tricky ones come up most.</small>
+      <small>Read the definition and type the term, 30 seconds each. One or two slipped letters still count, and you see the right spelling. The long and tricky ones come up most.</small>
       <div class="btn-row"><button class="btn btn-main" type="button" data-act="spell">▶ 12 terms</button></div>
       <span class="best" id="bestSpell"></span>
     </div>
     <div class="mode">
       <span class="em" aria-hidden="true">🔀</span><b>Look-alike sprint</b>
-      <small>15 terms against their look-alikes (artery or vein, xylem or phloem, heat or temperature), 8 seconds each. The ones you've mixed up before come back first.</small>
+      <small>15 terms against their look-alikes (artery or vein, xylem or phloem, heat or temperature), 30 seconds each. The ones you've mixed up before come back first.</small>
       <div class="btn-row"><button class="btn btn-main" type="button" data-act="look">▶ 15 terms</button></div>
       <span class="best" id="bestLook"></span>
     </div>
@@ -340,7 +342,7 @@ ul,ol{margin:0;padding:0}
     </div>
     <div class="mode">
       <span class="em" aria-hidden="true">🗺️</span><b>Speed scan</b>
-      <small>Every term once, 10 seconds each, to colour your speed map. Stop when you like: it carries on later.</small>
+      <small>Every term once, 30 seconds each, to colour your speed map. Stop when you like: it carries on later.</small>
       <div class="btn-row"><button class="btn btn-main" type="button" data-act="scan">▶ Scan</button></div>
       <span class="best" id="scanNote"></span>
     </div>
@@ -461,11 +463,11 @@ const daysBetween = (a, b) => dnum(b) - dnum(a);
 /* ---------- saved progress ---------- */
 /* sp: each term's last answers [right 1/0, ms, kind, date, 1 when a typed answer had slipped letters]; best and hist: scores of each kind of round; last: the terms
    each kind of round asked last time; day: what he did today; mastered: the arcade parts */
-function fresh() { return {v: 1, xp: 0, xq: {}, sp: {}, best: {}, hist: {}, last: {}, day: {}, mastered: {}, cf: {}, timer: 20, wps: 3}; }
+function fresh() { return {v: 1, xp: 0, xq: {}, sp: {}, best: {}, hist: {}, last: {}, day: {}, mastered: {}, cf: {}, timer: 30, wps: 3}; }
 let S = fresh();
 const tidy = () => {
   ["xq", "sp", "best", "hist", "last", "day", "mastered", "cf"].forEach(k => { if (!S[k] || typeof S[k] !== "object" || Array.isArray(S[k])) S[k] = {}; });
-  if (S.timer !== 10) S.timer = 20; if (![2, 3, 4].includes(S.wps)) S.wps = 3;
+  S.timer = 30; if (![2, 3, 4].includes(S.wps)) S.wps = 3;
 };
 function load() { try { const raw = localStorage.getItem(KEY); S = raw ? Object.assign(fresh(), JSON.parse(raw)) : fresh(); } catch (e) { S = fresh(); } tidy(); }
 load();
@@ -777,7 +779,7 @@ function results(o) {
 
 /* ---------- 🏁 Round 2 Simulator ---------- */
 function startSim() {
-  const T = (S.timer === 10 ? 10 : 20) * 1000;
+  const T = 30000;
   const time = () => T;   /* the same clock on every question */
   const terms = choose(20, {spread: true, avoid: S.last.sim});
   const kinds = shuffle([].concat(Array(12).fill("rec"), Array(3).fill("def"), Array(3).fill("tf"), Array(2).fill("type")));
@@ -887,7 +889,7 @@ function startLook() {
     if (Z !== z) return;
     const t = terms[z.i]; pQ.textContent = (z.i + 1) + "/" + terms.length; keepInView();
     const q = {kind: "rec", t, opts: shuffle([t].concat(lookOpts(t)))};
-    showQ(box, q, {mode: "look", T: 8000, label: "8 s", done: (r, fb) => {
+    showQ(box, q, {mode: "look", T: 30000, label: "30 s", done: (r, fb) => {
       z.res.push(r); note(t, r.ok, r.ms, "rec"); save();
       pR.textContent = "✔ " + z.res.filter(x => x.ok).length;
       feedback(fb, r, r.ok ? {head: "Right! " + sec(r.ms)} : null);
@@ -923,7 +925,7 @@ function startBuzz(n) {
     if (Z !== z) return;
     const t = terms[z.i]; pQ.textContent = (z.i + 1) + "/" + terms.length; keepInView();
     const q = makeQ("rec", t);
-    showQ(box, q, {mode: "buzz", reveal: S.wps, after: 6000, label: "answer as early as you can", done: (r, fb) => {
+    showQ(box, q, {mode: "buzz", reveal: S.wps, after: 30000, label: "answer as early as you can", done: (r, fb) => {
       const hiddenPart = r.words ? 1 - r.shown / r.words : 0;
       r.pts = r.ok ? 100 + Math.round(400 * hiddenPart) : 0; z.score += r.pts; z.res.push(r);
       note(t, r.ok, r.ms, "buzz"); save(); pS.textContent = "⭐ " + fmt(z.score);
@@ -956,7 +958,7 @@ function startSpell() {
   const show = () => {
     if (Z !== z) return;
     const t = terms[z.i]; pQ.textContent = (z.i + 1) + "/" + terms.length; keepInView();
-    showQ(box, makeQ("type", t), {mode: "spell", T: 20000, label: "20 s", done: (r, fb) => {
+    showQ(box, makeQ("type", t), {mode: "spell", T: 30000, label: "30 s", done: (r, fb) => {
       z.res.push(r); note(t, r.ok, r.ms, "type", r.slip); save();
       pR.textContent = "✔ " + z.res.filter(x => x.ok).length;
       feedback(fb, r, r.ok ? {head: (r.slip ? "Counted! " : "Spelled right! ") + sec(r.ms)} : null);
@@ -1022,7 +1024,7 @@ function startFix(list) {
       if (Z !== z) return;
       if (!queue.length || asked >= list.length * 5) return end();
       const t = queue.shift(); asked++; pL.textContent = (list.length - left()) + "/" + list.length + " fixed"; keepInView();
-      showQ(body, makeQ("rec", t), {mode: "fix", T: 10000, label: "fast = under " + sec(limit(t)), done: (r, fb) => {
+      showQ(body, makeQ("rec", t), {mode: "fix", T: 30000, label: "fast = under " + sec(limit(t)), done: (r, fb) => {
         z.res.push(r); note(t, r.ok, r.ms, "rec"); save();
         const fast = r.ok && r.ms <= limit(t);
         if (fast) need[t.id]--; else need[t.id] = 2;   /* fast twice in a row */
@@ -1074,7 +1076,7 @@ function startScan(pool, name) {
     if (Z !== z) return;
     if (z.i >= terms.length) return end();
     const t = terms[z.i]; pQ.textContent = (z.i + 1) + "/" + terms.length; keepInView();
-    showQ(box, makeQ("rec", t), {mode: "scan", T: 10000, label: "10 s", done: (r, fb) => {
+    showQ(box, makeQ("rec", t), {mode: "scan", T: 30000, label: "30 s", done: (r, fb) => {
       z.res.push(r); note(t, r.ok, r.ms, "rec"); save(); z.i++;
       pR.textContent = "✔ " + z.res.filter(x => x.ok).length;
       const slow = r.ok && r.ms > limit(t);
@@ -1090,7 +1092,7 @@ function startScan(pool, name) {
 /* ---------- the plan for the days before Round 2 ---------- */
 function planFor(d) {
   const c = counts(), r2 = daysBetween(d, ROUND2), N = doneToday, nFix = toFix().length;
-  const S_SCAN = {k: "scan", em: "🗺️", t: "Speed scan", s: c.new ? c.new + " terms not timed yet, 10 s each (about " + Math.max(1, Math.round(c.new * 4.5 / 60)) + " min). Stop and carry on whenever you like." : "Every term is timed ✓", done: !c.new, go: () => startScan()};
+  const S_SCAN = {k: "scan", em: "🗺️", t: "Speed scan", s: c.new ? c.new + " terms not timed yet, up to 30 s each (about " + Math.max(1, Math.round(c.new * 4.5 / 60)) + " min). Stop and carry on whenever you like." : "Every term is timed ✓", done: !c.new, go: () => startScan()};
   const S_FIX = {k: "fix", em: "🎯", t: "Fix my slow terms", s: nFix ? nFix + " red or orange term" + (nFix === 1 ? "" : "s") + ": each until it's fast twice." : c.new ? "It fills up after the scan." : "Nothing to fix ✓", done: N("fix") >= 1 || (!nFix && !c.new), go: () => startFix()};
   const S_SIM = (s) => ({k: "sim", em: "🏁", t: "Round 2 Simulator", s, done: N("sim") >= 1, go: startSim});
   const S_BLITZ = n => ({k: "blitz", em: "⚡", t: "Lightning 60" + (n > 1 ? " ×" + n : ""), s: n > 1 ? "Done " + Math.min(n, N("blitz")) + " of " + n + ". Try to beat your best" + (S.best.blitz ? " (" + S.best.blitz + ")" : "") + "." : "One round to wake your eyes up.", done: N("blitz") >= n, go: () => startBlitz(false)});
@@ -1098,7 +1100,7 @@ function planFor(d) {
   const S_LOOK = {k: "look", em: "🔀", t: "Look-alike sprint", s: "The pairs that trip people up.", done: N("look") >= 1, go: startLook};
   if (r2 === 1) return {h: "Round 2 is tomorrow: tonight's plan", steps: [S_SIM(S.best.sim ? "Beat your best: " + fmt(S.best.sim) + " points." : "20 questions on the clock."), S_FIX,
     {k: "buzz", em: "🔔", t: "Buzz In", s: "Answer from the first key word.", done: N("buzz") >= 1, go: () => startBuzz(12)},
-    {k: "look", em: "🔀", t: "Look-alike sprint", s: "The pairs that trip people up, 8 s each.", done: N("look") >= 1, go: startLook},
+    {k: "look", em: "🔀", t: "Look-alike sprint", s: "The pairs that trip people up, 30 s each.", done: N("look") >= 1, go: startLook},
     {k: "spell", em: "⌨️", t: "Speed Spelling", s: "In case you have to type the term.", done: N("spell") >= 1, go: startSpell},
     S_BLITZ(2),
     {k: "sleep", em: "😴", t: "Charge the device, sleep early", s: "A rested brain is a fast brain.", manual: true}]};
@@ -1148,7 +1150,6 @@ function paintModes() {
   $("#fixNote").textContent = nF ? nF + " to fix: " + c.miss + " red, " + c.slow + " orange" : c.new ? "Scan first to find them." : "Nothing to fix ✓";
   $("#scanNote").textContent = c.new ? c.new + " of 145 not timed yet" : "All 145 timed ✓";
   $('[data-act="scan"]').textContent = c.new ? "▶ Scan " + c.new + " terms" : "▶ Scan all 145 again";
-  document.querySelectorAll("[data-timer]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.timer === S.timer ? "true" : "false"));
   paintHist($("#histSim"), "sim"); paintHist($("#histBlitz"), "blitz");
 }
 let FILTER = "all", OPEN = null;
@@ -1199,7 +1200,6 @@ document.querySelector('[data-act="spell"]').addEventListener("click", startSpel
 document.querySelector('[data-act="look"]').addEventListener("click", startLook);
 document.querySelector('[data-act="fix"]').addEventListener("click", () => startFix());
 document.querySelector('[data-act="scan"]').addEventListener("click", () => startScan());
-document.querySelectorAll("[data-timer]").forEach(b => b.addEventListener("click", () => { S.timer = +b.dataset.timer; save(); paintModes(); }));
 document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { FILTER = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); paintMap(); }));
 paintAll();
 </script>
