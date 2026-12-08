@@ -597,14 +597,18 @@ function lcsMarks(a, b) {
 }
 function diffEl(text, marks, cls) { const s = h("span", {class: "diff"}); [...text].forEach((ch, i) => s.append(marks[i] || ch === " " ? ch : h("span", {class: cls}, ch))); return s; }
 
-/* ---------- clocks (they stop while the page is hidden) ---------- */
+/* ---------- clocks (they stop while the page is hidden) ----------
+   Frames drive the bar, but some devices stop drawing frames while the page is still on screen,
+   so a plain timer checks too: time always runs out on the clock, never minutes later. */
 const clocks = new Set();
 function clock(ms, tick, end) {
   const c = {ms, t0: performance.now(), held: 0, at: 0, live: true};
   c.used = () => (c.at || performance.now()) - c.t0 - c.held;
   c.left = () => Math.max(0, c.ms - c.used());
-  c.stop = () => { c.live = false; clocks.delete(c); };
-  const step = () => { if (!c.live) return; if (!c.at) { const L = c.left(); if (tick) tick(L, c.ms); if (L <= 0) { c.stop(); end(); return; } } requestAnimationFrame(step); };
+  c.stop = () => { c.live = false; clearInterval(c.iv); clocks.delete(c); };
+  const check = () => { if (!c.live || c.at) return; const L = c.left(); if (tick) tick(L, c.ms); if (L <= 0) { c.stop(); end(); } };
+  const step = () => { if (!c.live) return; check(); if (c.live) requestAnimationFrame(step); };
+  c.iv = setInterval(check, 200);
   clocks.add(c); requestAnimationFrame(step); return c;
 }
 document.addEventListener("visibilitychange", () => clocks.forEach(c => { if (document.hidden) { if (!c.at) c.at = performance.now(); } else if (c.at) { c.held += performance.now() - c.at; c.at = 0; } }));
