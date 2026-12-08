@@ -136,6 +136,8 @@
      zones: {z1: "Factor Factory", z2: "Power Plant", z3: "Fraction Falls", z4: "Ten Tower", z5: "Puzzle Peak"}, pre: "pl"},
     {key: "gridquest-envision-2-4-2-5-v1", page: "math/coordinate-plane/index.html", title: "رياضيات: المستوى الإحداثي", rule: "3 نجوم في المنطقة، أو 80% في التحدي النهائي",
      zones: {z1: "Grid City", z2: "Fraction Forest", z3: "Mirror Lake", z4: "Distance Dunes", z5: "Town Map"}, pre: "gq"},
+    {key: "math-g6-finals-t1-v1", page: "math/finals-t1/index.html", title: "رياضيات: مراجعة الاختبار النهائي", rule: "3 نجوم في المنطقة، أو 80% في الاختبار التجريبي",
+     zones: {z1: "Fraction Times", z2: "Fraction Flip", z3: "Inequality Writer", z4: "Inequality Solver"}, pre: "mf", fin: "الاختبار التجريبي"},
     {key: "monmon-ixl-coach-v1", page: "ixl/coach/index.html", title: "عيادة IXL", rule: "تنجح في اختبار الجاهزية",
      all: ["b54", "42p", "cqj", "pqq", "pf8"].map(function (s) { return ["coach-" + s, "عيادة IXL: " + s.toUpperCase()]; }),
      parts: function (v) { return keys(v && v.passed).map(function (s) { return ["coach-" + s, "عيادة IXL: " + s.toUpperCase()]; }); }}
