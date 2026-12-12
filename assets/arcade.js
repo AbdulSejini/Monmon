@@ -56,6 +56,7 @@
     return out;
   }
   var VQ4 = {m1: "Meanings", m2: "Right Word", m3: "Synonyms & Antonyms", m4: "Completing the Sentence", boss: "Final Boss"};   /* vocabulary/unit-04-missions */
+  var SP6 = {d1: "Day 1 (words 1–5)", d2: "Day 2 (words 6–10)", d3: "Day 3 (words 11–15)", d4: "Day 4 (words 16–20)", test: "Full dictation 18/20"};   /* vocabulary/unit-06-spelling */
   function vq4(v) {   /* nothing counts until missions 1, 2 and 3 are all passed; then each passed mission is a part */
     var m = v && v.missions, ok = function (id) { return !!(m && m[id] && m[id].passed); };
     if (!(ok("m1") && ok("m2") && ok("m3"))) return [];
@@ -99,6 +100,9 @@
     {key: "vocabquest-sadlier-unit4-v1", page: "vocabulary/unit-04-missions/index.html", title: "الإنجليزي: مهمات كلمات الوحدة 4", rule: "ما يُحسب شيء قبل اجتياز المهمات 1 و2 و3 (80%)، بعدها كل مهمة مجتازة جزء (والزعيم الأخير 85%)",
      all: Object.keys(VQ4).map(function (id) { return ["vq4-" + id, "مهمات الوحدة 4: " + VQ4[id]]; }),
      parts: vq4},
+    {key: "spelling-sadlier-unit6-v1", page: "vocabulary/unit-06-spelling/index.html", title: "الإنجليزي: إملاء كلمات الوحدة 6", rule: "كل يوم يخلّص خطواته الأربع (التعلّم والمعاني والإملاء والكتابة على الورق) جزء، والإملاء الكامل 18 من 20 أو أكثر صح من أول مرة جزء",
+     all: Object.keys(SP6).map(function (id) { return ["sp6-" + id, "إملاء الوحدة 6: " + SP6[id]]; }),
+     parts: function (v) { return keys(v && v.mastered).filter(function (m) { return SP6[m]; }).map(function (m) { return ["sp6-" + m, "إملاء الوحدة 6: " + SP6[m]]; }); }},
     {key: "english-missions-quiz2-v1", page: "english/missions/index.html", title: "الإنجليزي: مهمات القواعد والقراءة والرسالة", rule: "لكل قسم: ما يُحسب شيء قبل اجتياز المهمات 1 و2 و3 (80%)، بعدها كل مهمة مجتازة جزء (والزعيم الأخير 85%)",
      all: ["g", "r", "w"].reduce(function (a, t) { return a.concat(Object.keys(EMQ2[t]).map(function (id) { return ["em-" + t + "-" + id, EMQ2_T[t] + EMQ2[t][id]]; })); }, []),
      parts: emq2},
