@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unit 6 Spelling Plan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%23FFC93C%22 stroke=%22%23141B33%22 stroke-width=%225%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2224%22 fill=%22%23141B33%22%3EU6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@500;700;800;900&family=Tajawal:wght@500;700;800&display=swap">
+<style>
+/* Unit 6 Spelling Plan (vocabulary/unit-06-spelling): the 20 words of Vocabulary Workshop Level A, Unit 6 (pp. 72–74)
+   for the vocabulary test on Thursday 17 Dec 2026, split into four days of 5 words (Sat 12 – Tue 15 Dec) and a full
+   review on Wednesday 16 Dec. Each day: Learn (look, say, cover, write), Meanings, Dictation (hear it, type it, instant
+   feedback, missed words come back until written right) and Write on paper.
+   Progress is saved in spelling-sadlier-unit6-v1 (synced by assets/sync.js; its xp counts towards the rewards).
+   Arcade time (assets/arcade.js): each finished day is one part, and a full 20-word dictation with 18 or more right
+   first time is one more. */
+:root{
+  --bg:#EEF2FA; --surface:#FFFFFF; --surface-2:#F3F6FC; --ink:#131A31; --muted:#58627F; --line:#D8DEEC;
+  --banana:#FFC93C; --banana-deep:#D99B00; --banana-ink:#2A1E00;
+  --blue:#2D5BFF; --blue-soft:#E3EAFF;
+  --good:#0F8F55; --good-soft:#DDF4E8; --bad:#D23F35; --bad-soft:#FCE5E3; --warn:#A86400; --warn-soft:#FFF1D6;
+  --shadow:0 1px 2px rgba(19,26,49,.06),0 12px 30px -16px rgba(19,26,49,.30);
+  --f-display:'Bungee','Nunito',system-ui,sans-serif;
+  --f-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-ar:'Tajawal','Geeza Pro','Noto Sans Arabic',system-ui,sans-serif;
+  --r:16px; --r-l:22px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0D1326; --surface:#151D37; --surface-2:#1B2546; --ink:#EBEFFF; --muted:#A2ACCA; --line:#2A355A;
+    --banana:#FFCD47; --banana-deep:#FFB703; --banana-ink:#241A00;
+    --blue:#7A9BFF; --blue-soft:rgba(122,155,255,.16);
+    --good:#3DD68C; --good-soft:rgba(61,214,140,.15); --bad:#FF7B70; --bad-soft:rgba(255,123,112,.15); --warn:#FFB547; --warn-soft:rgba(255,181,71,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 32px -16px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:10px}
+[lang="ar"]{font-family:var(--f-ar);direction:rtl;unicode-bidi:isolate}
+.ar-line{display:block;font-family:var(--f-ar);direction:rtl;text-align:right;color:var(--muted);font-size:15px;line-height:1.6}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+p{margin:0}
+.muted{color:var(--muted)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:58px;padding-block:6px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:2px;margin-right:auto;text-align:left}
+.brand-badge{width:40px;height:40px;border-radius:12px;background:var(--banana);color:var(--banana-ink);display:grid;place-items:center;font-family:var(--f-display);font-size:16px;box-shadow:0 3px 0 var(--banana-deep)}
+.brand b{display:block;font-family:var(--f-display);font-weight:400;font-size:17px;letter-spacing:.02em}
+.brand small{display:block;color:var(--muted);font-size:12.5px;font-weight:700}
+.chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:800;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.icon-btn{min-width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:17px;padding:0 8px}
+
+main{padding-block:18px 90px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:14px;border:2px solid transparent;font-weight:900;font-size:16px;line-height:1.2;transition:transform .1s ease,opacity .2s;text-decoration:none;color:inherit}
+.btn:active{transform:translateY(2px)}
+.btn-main{background:var(--banana);color:var(--banana-ink);box-shadow:0 4px 0 var(--banana-deep)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--blue) 60%,#000 40%)}
+.btn-ghost{background:var(--surface);border-color:var(--line)}
+.btn-sm{min-height:40px;padding:6px 14px;font-size:14.5px;border-radius:12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:18px;box-shadow:var(--shadow);min-width:0}
+.eyebrow{font-size:12.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
+.title{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,4.4vw,34px);letter-spacing:.01em}
+.title em{font-style:normal;color:var(--banana-deep)}
+h2.sec{font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacing:.02em}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.hero .card{display:flex;flex-direction:column;gap:10px}
+.facts{display:flex;gap:8px;flex-wrap:wrap}
+.fact{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:800;font-size:14.5px}
+.count{font-family:var(--f-display);font-size:clamp(44px,9vw,60px);line-height:1;color:var(--banana-deep)}
+.ringrow{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.ring{width:84px;height:84px}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:var(--surface-2)}
+.ring .fg{stroke:var(--good);stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.ring text{font-family:var(--f-display);font-size:17px;fill:var(--ink)}
+
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.day{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px;min-width:0;color:inherit}
+.day:hover{border-color:var(--blue)}
+.day .dn{font-family:var(--f-display);font-size:15px}
+.day .dd{font-size:13px;font-weight:800;color:var(--muted)}
+.day .dw{font-size:13.5px;font-weight:700;line-height:1.35;word-break:break-word}
+.day .st{font-size:12.5px;font-weight:900;padding:3px 8px;border-radius:999px;align-self:flex-start;background:var(--surface-2);color:var(--muted)}
+.day.today{border-color:var(--banana-deep);box-shadow:0 0 0 4px color-mix(in srgb,var(--banana) 35%,transparent)}
+.day.today .st{background:var(--banana);color:var(--banana-ink)}
+.day.done .st{background:var(--good-soft);color:var(--good)}
+.day.late .st{background:var(--warn-soft);color:var(--warn)}
+.day .bar{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:auto}
+.day .bar i{display:block;height:100%;background:var(--good);border-radius:99px}
+
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-weight:800;font-size:15px}
+.pill.fix{background:var(--bad-soft);border-color:transparent;color:var(--bad)}
+.pill.ok{background:var(--good-soft);border-color:transparent;color:var(--good)}
+.pill button{background:none;border:0;padding:0;font-size:15px}
+
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.wl{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--surface-2);font-weight:800}
+.wl .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.wl .dot.g{background:var(--good)} .wl .dot.r{background:var(--bad)} .wl .dot.o{background:var(--banana-deep)}
+.wl small{font-weight:700;color:var(--muted);margin-left:auto;font-size:12.5px}
+.wl button{background:none;border:0;padding:2px 4px;font-size:16px}
+
+/* steps */
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:900;font-size:15px;min-height:42px}
+.step.on{border-color:var(--blue);background:var(--blue-soft)}
+.step.ok{border-color:transparent;background:var(--good-soft);color:var(--good)}
+.step .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);font-size:13px}
+.step.ok .n{background:var(--good);color:#fff}
+
+/* word card */
+.wcards{display:grid;gap:14px}
+.wcard{display:grid;gap:10px}
+.wcard.learned{border-color:color-mix(in srgb,var(--good) 55%,var(--line))}
+.big{font-family:var(--f-display);font-weight:400;font-size:clamp(34px,8vw,52px);line-height:1.05;letter-spacing:.03em;word-break:break-word}
+.big .sy:nth-child(odd){color:var(--blue)} .big .sy:nth-child(even){color:var(--banana-deep)}
+.big .dt{color:var(--muted);opacity:.6;padding:0 2px}
+.big.hidden{color:var(--muted);letter-spacing:.2em}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:800;color:var(--muted);font-size:14.5px}
+.tag{padding:3px 9px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line)}
+.mean{font-weight:800}
+.sent{padding:10px 12px;border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:10px}
+.tip{padding:10px 12px;border-radius:12px;background:var(--warn-soft)}
+.tip b{color:var(--warn)}
+.tip .ar-line{color:inherit;opacity:.85}
+.write{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.inp{flex:1 1 220px;min-width:0;min-height:52px;font-size:24px;font-weight:800;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);letter-spacing:.04em}
+.inp:focus{border-color:var(--blue);outline:none}
+.inp.ok{border-color:var(--good);background:var(--good-soft)}
+.inp.bad{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-weight:800;border-radius:12px;padding:10px 12px}
+.fb.ok{background:var(--good-soft);color:var(--good)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.fb.info{background:var(--surface-2);color:var(--ink)}
+.diff{font-family:var(--f-display);font-weight:400;font-size:26px;letter-spacing:.06em;color:var(--ink);word-break:break-word}
+.diff .m{color:var(--good)}
+.diff .x{color:var(--bad);text-decoration:line-through}
+.diff .a{color:#fff;background:var(--bad);border-radius:6px;padding:0 3px}
+.diff small{display:block;font-family:var(--f-body);font-size:13px;letter-spacing:0;color:var(--muted);font-weight:800}
+
+/* question */
+.qbox{display:grid;gap:14px}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-weight:900;color:var(--muted);font-size:14.5px}
+.prog{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.hear{display:flex;gap:10px;flex-wrap:wrap}
+.hear .btn-blue{font-size:19px;min-height:56px;padding:10px 22px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:54px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-weight:900;font-size:19px;text-align:center}
+.opt.ok{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.cue{font-size:19px;font-weight:800}
+.blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--blue);margin:0 4px}
+
+.result{display:grid;gap:12px;text-align:center;justify-items:center}
+.result .score{font-family:var(--f-display);font-size:54px;line-height:1;color:var(--banana-deep)}
+.mist{display:grid;gap:6px;width:100%;text-align:left}
+.mist div{padding:8px 12px;border-radius:12px;background:var(--surface-2);font-weight:800}
+.mist s{color:var(--bad)} .mist b{color:var(--good)}
+
+.paper ol{margin:6px 0 0;padding-left:22px;font-weight:700}
+.check{display:flex;gap:10px;align-items:center;font-weight:900;padding:12px;border-radius:14px;background:var(--surface-2);cursor:pointer}
+.check input{width:26px;height:26px;accent-color:var(--good)}
+
+.note{padding:12px 14px;border-radius:14px;background:var(--blue-soft);font-weight:700}
+.note.warn{background:var(--warn-soft)}
+
+#print{display:none}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}
+  .plan{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plan .day:last-child{grid-column:1/-1}
+  .opts{grid-template-columns:1fr}
+}
+@media print{
+  .topbar,#app,#monmon-nav,.mm-top,[data-no-print]{display:none!important}
+  body{background:#fff;color:#000;font-size:12.5px}
+  #print{display:block}
+  #print h1{font-size:18px;margin:0 0 4px}
+  #print h2{font-size:14px;margin:14px 0 4px}
+  #print table{width:100%;border-collapse:collapse}
+  #print th,#print td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top}
+  #print td.ar{direction:rtl;text-align:right;font-family:var(--f-ar)}
+  #print .pb{break-before:page}
+  #print .line{display:inline-block;width:46%;border-bottom:1px solid #000;height:22px;margin:4px 2%}
+}
+</style>
+</head><body>
+<script src="../../assets/sync.js"></script>
+<script src="../../assets/answers.js"></script>
+<script src="../../assets/site-nav.js" data-root="../../"></script>
+<script src="../../assets/rewards.js" data-root="../../"></script>
+<script src="../../assets/arcade.js" data-root="../../"></script>
+<script src="../../assets/fx.js"></script>
+<script src="../../assets/voice.js"></script>
+
+<header class="topbar">
+  <div class="wrap">
+    <button class="brand" id="homeBtn" type="button" aria-label="Back to the plan">
+      <span class="brand-badge" aria-hidden="true">U6</span>
+      <span><b>Spell It Right</b><small>Unit 6 · Vocabulary Workshop Level A · pp. 72–74</small></span>
+    </button>
+    <span class="chip" id="countChip"></span>
+    <button class="icon-btn" type="button" data-voice-panel="en" aria-label="Choose the reading voice">🗣️</button>
+    <button class="icon-btn" id="printBtn" type="button" aria-label="Print the word list">🖨️</button>
+  </div>
+</header>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+<section id="print" aria-hidden="true"></section>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= settings ================= */
+const KEY = 'spelling-sadlier-unit6-v1';
+const TZ = 'Asia/Riyadh';
+const TEST_DAY = '2026-12-17';   // Vocabulary Test Unit 6, all 20 words (EduPage, Thursday)
+const DAYS = [
+  {id:'d1', date:'2026-12-12', name:'Day 1', from:0, to:5},
+  {id:'d2', date:'2026-12-13', name:'Day 2', from:5, to:10},
+  {id:'d3', date:'2026-12-14', name:'Day 3', from:10, to:15},
+  {id:'d4', date:'2026-12-15', name:'Day 4', from:15, to:20},
+  {id:'d5', date:'2026-12-16', name:'Review', from:0, to:20, review:true}
+];
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const WD_AR = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+/* ================= the 20 words (Unit 6, pp. 72–74) =================
+   syl: the parts to say and write; s: two sentences written for the page (___ is the word); tip: how to spell it. */
+const W = [
+ {w:'agenda', syl:['a','gen','da'], pr:'ə jen′ də', pos:'noun', m:'a list or plan of things to be talked about or done, as at a meeting', ar:'جدول أعمال',
+  s:['The first item on the club’s ___ was choosing a team captain.','Before the meeting, the principal handed out the ___ so everyone knew what would be discussed.'],
+  tip:'It starts with <b>a</b> and ends with <b>a</b>: <b>a</b>·gen·d<b>a</b>. The middle is <b>gen</b>, as in “gentle”.', tipAr:'تبدأ بحرف a وتنتهي بحرف a، وفي وسطها gen مثل gentle.'},
+ {w:'amiable', syl:['a','mi','a','ble'], pr:'ā′ mē ə bəl', pos:'adjective', m:'friendly and good-natured; pleasant to be with', ar:'ودود، لطيف المعشر',
+  s:['Our ___ new neighbor waved and brought us a plate of dates.','The ___ shopkeeper always greets customers with a smile.'],
+  tip:'<b>ami</b> (“friend” in French) + <b>able</b>. Four parts: a·mi·<b>a</b>·ble. Don’t forget the <b>a</b> after <b>mi</b>.', tipAr:'ami معناها «صديق» بالفرنسي، ثم able. أربعة مقاطع، ولا تنسَ حرف a بعد mi.'},
+ {w:'befuddle', syl:['be','fud','dle'], pr:'bi fəd′ əl', pos:'verb', m:'to confuse; to make someone unable to think clearly', ar:'يُربك ويُحيّر',
+  s:['Long, tricky directions can ___ even a careful reader.','The magician’s trick was meant to ___ the audience.'],
+  tip:'<b>be</b> + <b>fuddle</b>. Two <b>d</b>s, and it ends in <b>-dle</b> like “puddle” and “muddle”: be·fu<b>dd</b>le.', tipAr:'be ثم fuddle: حرفا d اثنان، وتنتهي بـ dle مثل puddle.'},
+ {w:'blight', syl:['blight'], pr:'blīt', pos:'noun / verb', m:'a disease that makes plants wither and die; something that ruins; (verb) to ruin', ar:'آفة تُتلف النبات، أو شيء يُفسد ويُخرّب',
+  s:['A ___ spread through the potato fields and killed the crops.','Piles of trash were a ___ on the beautiful beach.'],
+  tip:'<b>b</b> + <b>light</b>. The <b>gh</b> is silent, as in “light” and “night”: b·l<b>igh</b>t.', tipAr:'b ثم light. الحرفان gh لا يُنطقان، مثل light وnight.'},
+ {w:'boisterous', syl:['bois','ter','ous'], pr:'boi′ strəs', pos:'adjective', m:'loud, rough and full of energy in a cheerful way', ar:'صاخب، كثير الضجيج والحركة',
+  s:['The ___ fans cheered and stamped their feet after every goal.','The teacher asked the ___ group to lower their voices in the library.'],
+  tip:'<b>boi</b> sounds like “boy”, so it is b-<b>oi</b>, not “bei”. Then <b>ster</b>, then <b>ous</b> as in “famous”: b<b>oi</b>s·ter·<b>ous</b>.', tipAr:'أولها boi بصوت boy، يُكتب oi وليس ei. ثم ster ثم ous مثل famous.'},
+ {w:'clarity', syl:['clar','i','ty'], pr:'klar′ ə tē', pos:'noun', m:'clearness; being easy to see or understand', ar:'الوضوح',
+  s:['The ___ of her explanation helped everyone understand the math problem.','The lake water had such ___ that we could see fish on the bottom.'],
+  tip:'It comes from “clear”, but the <b>e</b> drops out: <b>clar</b>·i·ty. It ends in <b>-ity</b> like “city”.', tipAr:'من كلمة clear لكن يسقط حرف e فتصير clar، وتنتهي بـ ity مثل city.'},
+ {w:'compliant', syl:['com','pli','ant'], pr:'kəm plī′ ənt', pos:'adjective', m:'willing to do what is asked or to follow the rules; obedient', ar:'مُمتثل ومطيع، يلتزم بالقواعد',
+  s:['The puppy became more ___ after a few weeks of training.','A ___ child is easy to guide, even in a new place.'],
+  tip:'From “comply”: the <b>y</b> turns into <b>i</b>, then add <b>-ant</b>: com·pl<b>i</b>·<b>ant</b>.', tipAr:'من comply: يتحوّل y إلى i ثم نضيف ant.'},
+ {w:'conserve', syl:['con','serve'], pr:'kən sərv′', pos:'verb', m:'to keep from being wasted, lost or damaged; to save', ar:'يحافظ على الشيء ويقتصد في استعماله',
+  s:['Turn off the tap while you brush your teeth to ___ water.','Hikers ___ their energy on the way up so they can make it back down.'],
+  tip:'<b>con</b> + <b>serve</b> (like serving a ball in tennis). It ends with a silent <b>e</b>.', tipAr:'con ثم serve مثل الإرسال في التنس، وتنتهي بحرف e لا يُنطق.'},
+ {w:'debut', syl:['de','but'], pr:'dā′ byü', pos:'noun / verb', m:'a first public appearance; (verb) to appear or be shown for the first time', ar:'الظهور الأول أمام الجمهور',
+  s:['The young player scored a goal in his ___ for the national team.','The museum will ___ its new dinosaur exhibit next month.'],
+  tip:'You say “day-BYOO”, but you write <b>d-e-b-u-t</b>. The <b>t</b> at the end is silent (the word is French).', tipAr:'تُنطق «داي-بيو» لكن تُكتب debut، والحرف t في آخرها لا يُنطق لأنها كلمة فرنسية.'},
+ {w:'gory', syl:['gor','y'], pr:'gôr′ ē', pos:'adjective', m:'full of blood or violence; bloody', ar:'دموي، مليء بالدماء والعنف',
+  s:['My little brother covered his eyes during the ___ battle scene in the movie.','The news report left out the ___ details of the accident.'],
+  tip:'From “gore” (blood): drop the <b>e</b> and add <b>y</b>: gor<b>y</b>. Only one <b>r</b>.', tipAr:'من gore (دم): نحذف e ونضيف y. حرف r واحد فقط.'},
+ {w:'gross', syl:['gross'], pr:'grōs', pos:'adjective / noun / verb', m:'very easy to notice (a gross mistake); total, before anything is taken away; (noun) twelve dozen', ar:'فادح وواضح، أو إجمالي قبل أي خصم',
+  s:['Calling a whale a fish is a ___ error, since whales are mammals.','The bake sale’s ___ income was 900 riyals before we paid for the flour and sugar.'],
+  tip:'It ends in double <b>s</b>: gro<b>ss</b>. The <b>o</b> says its name: “grohs”.', tipAr:'تنتهي بحرفي s، وحرف o يُنطق «أو».'},
+ {w:'induce', syl:['in','duce'], pr:'in düs′', pos:'verb', m:'to persuade someone to do something; to cause or bring about', ar:'يُقنع ويحثّ، أو يُسبّب',
+  s:['Nothing could ___ my cat to take a bath.','A warm glass of milk may help ___ sleep.'],
+  tip:'<b>in</b> + <b>duce</b>. It ends in <b>-duce</b> like “produce” and “reduce”.', tipAr:'in ثم duce، وتنتهي بـ duce مثل produce وreduce.'},
+ {w:'leeway', syl:['lee','way'], pr:'lē′ wā', pos:'noun', m:'extra room, time or freedom; room for mistakes', ar:'هامش من الحرية أو الوقت أو المساحة',
+  s:['The teacher gave us some ___ in choosing a topic for the report.','Leave home early so you have some ___ if the traffic is heavy.'],
+  tip:'<b>lee</b> + <b>way</b>: double <b>e</b>, then the word “way”: l<b>ee</b>·<b>way</b>.', tipAr:'lee بحرفي e، ثم كلمة way.'},
+ {w:'limber', syl:['lim','ber'], pr:'lim′ bər', pos:'adjective / verb', m:'able to bend and move easily; (verb) to loosen up', ar:'مرن، لَيِّن الجسم',
+  s:['Gymnasts stretch every day to stay ___.','Runners ___ up before a race so they don’t hurt their muscles.'],
+  tip:'<b>lim</b> + <b>ber</b>. It ends in <b>-er</b> like “number”. One <b>m</b> and one <b>b</b>.', tipAr:'lim ثم ber، وتنتهي بـ er مثل number.'},
+ {w:'maze', syl:['maze'], pr:'māz', pos:'noun', m:'a set of paths in which it is easy to get lost; something very mixed-up and confusing', ar:'متاهة',
+  s:['We got lost in the ___ of narrow streets in the old part of the city.','The mouse found the cheese at the center of the ___.'],
+  tip:'<b>m-a-z-e</b>: it is a <b>z</b>, not an s. The silent <b>e</b> makes the <b>a</b> say its name, as in “gaze”.', tipAr:'بحرف z وليس s، وحرف e في آخرها لا يُنطق مثل gaze.'},
+ {w:'oracle', syl:['or','a','cle'], pr:'ôr′ ə kəl', pos:'noun', m:'someone thought to be very wise, who gives advice or tells the future', ar:'حكيم يُستشار، أو من يُقال إنه يتنبأ بالمستقبل',
+  s:['In the old Greek story, the king traveled far to ask the ___ about his future.','Grandpa is our family ___: everyone asks him for advice.'],
+  tip:'<b>or</b> + <b>a</b> + <b>cle</b>. It ends in <b>-cle</b> like “miracle”.', tipAr:'or ثم a ثم cle، وتنتهي بـ cle مثل miracle.'},
+ {w:'partisan', syl:['par','ti','san'], pr:'pärt′ ə zən', pos:'noun / adjective', m:'a strong supporter of a person, group or cause; (adjective) taking one side only', ar:'مناصر متحمّس لطرف، أو متحيّز',
+  s:['A judge should be fair, not ___.','Every ___ of the home team wore green to the final.'],
+  tip:'A partisan takes one <b>PART</b>: <b>part</b>·<b>i</b>·san. Don’t skip the <b>i</b> in the middle.', tipAr:'المناصر يأخذ part أي طرفًا: part ثم i ثم san، ولا تنسَ حرف i في الوسط.'},
+ {w:'reimburse', syl:['re','im','burse'], pr:'rē im bərs′', pos:'verb', m:'to pay back money that someone spent', ar:'يُعيد إلى الشخص المال الذي دفعه',
+  s:['The school will ___ parents who paid for the canceled trip.','If you buy the snacks, I will ___ you for half the cost.'],
+  tip:'<b>re</b> (back) + <b>im</b> + <b>burse</b> (“purse” with a <b>b</b>): the money goes back into your purse.', tipAr:'re (رجوع) ثم im ثم burse مثل purse بحرف b: الفلوس ترجع لمحفظتك.'},
+ {w:'vacate', syl:['va','cate'], pr:'vā′ kāt', pos:'verb', m:'to leave a place empty; to move out of', ar:'يُخلي المكان ويغادره',
+  s:['Guests must ___ their hotel rooms by noon.','The firefighters asked everyone to ___ the building at once.'],
+  tip:'Like “<b>vaca</b>tion” without the ending: on vacation you vacate your house. <b>v-a-c-a-t-e</b>.', tipAr:'مثل vacation: في الإجازة تُخلي البيت. تُكتب vacate.'},
+ {w:'vagabond', syl:['vag','a','bond'], pr:'vag′ ə bänd', pos:'noun / adjective', m:'a person who wanders from place to place with no fixed home; (adjective) wandering', ar:'رحّال بلا مسكن ثابت',
+  s:['In the story, the ___ slept under a different tree every night.','After he retired, my uncle lived a ___ life, driving his van from country to country.'],
+  tip:'<b>vag</b> + <b>a</b> + <b>bond</b>. Remember the <b>a</b> in the middle and the word “bond” at the end.', tipAr:'vag ثم a ثم bond: تذكّر حرف a في الوسط وكلمة bond في الآخر.'}
+];
+const BYW = Object.fromEntries(W.map(x => [x.w, x]));
+/* words close in meaning are never wrong choices for each other */
+const GROUPS = [['befuddle','maze'],['gory','gross'],['amiable','compliant'],['vacate','vagabond'],['amiable','boisterous']];
+
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function todayISO(){ return new Intl.DateTimeFormat('en-CA', {timeZone:TZ, year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date()); }
+function dayDiff(a, b){ return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5); }
+function wd(iso){ return new Date(iso + 'T12:00:00Z').getUTCDay(); }
+function niceDate(iso){ const d = new Date(iso + 'T12:00:00Z'); return WD[d.getUTCDay()] + ' ' + d.getUTCDate() + ' Dec'; }
+function norm(s){ return String(s || '').trim().toLowerCase().replace(/[’']/g, '').replace(/é/g, 'e').replace(/\s+/g, ' '); }
+function fill(s, w){ return s.replace('___', w); }
+function wordsOf(day){ return W.slice(day.from, day.to).map(x => x.w); }
+function tooClose(a, b){ return GROUPS.some(g => g.includes(a) && g.includes(b)); }
+
+/* ================= saved progress ================= */
+function fresh(){ return {v:1, xp:0, xq:{}, ws:{}, days:{}, mastered:{}, tests:[], best:0}; }
+function load(){
+  let s; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
+  if (!s || typeof s !== 'object') s = fresh();
+  const f = fresh();
+  for (const k in f) if (!(k in s) || typeof s[k] !== typeof f[k] || Array.isArray(s[k]) !== Array.isArray(f[k])) s[k] = f[k];
+  return s;
+}
+let S = load();
+function save(){ S.updatedAt = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function earn(k, n){ if (S.xq[k]) return false; S.xq[k] = 1; S.xp = (S.xp || 0) + n; return true; }
+function D(id){ if (!S.days[id] || typeof S.days[id] !== 'object') S.days[id] = {}; const d = S.days[id]; d.learn = d.learn || {}; d.mean = d.mean || {}; return d; }
+function WS(w){ if (!S.ws[w] || typeof S.ws[w] !== 'object') S.ws[w] = {h:[]}; if (!Array.isArray(S.ws[w].h)) S.ws[w].h = []; return S.ws[w]; }
+/* a word's dictation record: its last 6 answers without help (1 right, 0 wrong) */
+function record(w, ok){ const r = WS(w); r.h.push(ok ? 1 : 0); if (r.h.length > 6) r.h = r.h.slice(-6); r.t = Date.now(); }
+function wState(w){ const r = S.ws[w], h = r && Array.isArray(r.h) ? r.h : []; if (!h.length) return 'new'; const n = h.length; if (h[n - 1] === 0) return 'fix'; if (n >= 2 && h[n - 2] === 1) return 'sure'; return 'getting'; }
+function fixWords(){ return W.map(x => x.w).filter(w => wState(w) === 'fix'); }
+function sureCount(){ return W.filter(x => wState(x.w) === 'sure').length; }
+
+function dayParts(day){
+  const d = D(day.id), ws = wordsOf(day);
+  if (day.review) return {learn:true, mean:true, dict:!!d.dict, paper:!!d.sent, n:(d.dict ? 1 : 0) + (d.sent ? 1 : 0), of:2};
+  const learn = ws.every(w => d.learn[w]), mean = ws.every(w => d.mean[w]);
+  return {learn, mean, dict:!!d.dict, paper:!!d.paper, n:[learn, mean, !!d.dict, !!d.paper].filter(Boolean).length, of:4};
+}
+function checkDayDone(day){
+  const p = dayParts(day);
+  if (!day.review && p.n === p.of && !S.mastered[day.id]) { S.mastered[day.id] = 1; return true; }
+  if (day.review && p.dict && p.paper && !D(day.id).done) { D(day.id).done = 1; return true; }
+  return false;
+}
+
+/* ================= voice ================= */
+const V = window.MonmonVoice;
+function say(text, rate){
+  if (V && V.can) { V.stop(); V.speak(text, {lang:'en', rate:rate}); return; }
+  try { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate || .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+}
+function sayWord(w, slow){ say(w, slow ? .6 : undefined); }
+function sayLetters(w){ say(w.split('').join(', ') + '. ' + w + '.', .75); }
+function sayDictation(x, i){ const s = fill(x.s[i || 0], x.w); say(x.w + '. ' + s + ' ' + x.w + '.'); }
+const fxBurst = el => { try { if (window.MonmonFx && el) { const r = el.getBoundingClientRect(); MonmonFx.burst(r.left + r.width / 2, r.top + r.height / 2, 18); } } catch (e) {} };
+
+/* ================= letter-by-letter feedback =================
+   Lines up what he typed with the word (longest common subsequence): letters in both are green, letters he typed that
+   don't belong are crossed out, and letters he left out are shown on red. */
+function diffHTML(typed, word){
+  const a = norm(typed), b = word;
+  const n = a.length, m = b.length, L = Array.from({length:n + 1}, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0, out = '';
+  while (i < n || j < m) {
+    if (i < n && j < m && a[i] === b[j]) { out += '<span class="m">' + esc(b[j]) + '</span>'; i++; j++; }
+    else if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) { out += '<span class="a">' + esc(b[j]) + '</span>'; j++; }
+    else { out += '<span class="x">' + esc(a[i]) + '</span>'; i++; }
+  }
+  return out;
+}
+function bigWord(x){ return x.syl.map(s => '<span class="sy">' + esc(s) + '</span>').join('<span class="dt">·</span>'); }
+
+/* ================= home ================= */
+function countdown(){
+  const t = todayISO(), n = dayDiff(t, TEST_DAY);
+  return {t, n, label: n > 1 ? n + ' days to the test' : n === 1 ? 'Test tomorrow!' : n === 0 ? 'Test today!' : 'Test done'};
+}
+function paintChip(){ $('#countChip').textContent = '📅 ' + countdown().label; }
+
+function dayStatus(day){
+  const t = todayISO(), p = dayParts(day), done = day.review ? !!D(day.id).done : !!S.mastered[day.id];
+  if (done) return {cls:'done', label:'Done ✓'};
+  if (day.date === t) return {cls:'today', label:'Today'};
+  if (day.date < t) return {cls:'late', label: p.n ? 'Finish it' : 'Catch up'};
+  return {cls:'', label: p.n ? 'Started' : 'Coming'};
+}
+function nextDay(){
+  const t = todayISO();
+  const open = DAYS.filter(d => !(d.review ? D(d.id).done : S.mastered[d.id]));
+  return open.find(d => d.date < t) || open.find(d => d.date === t) || open[0] || null;
+}
+
+function home(){
+  const c = countdown(), sure = sureCount(), fixes = fixWords(), nd = nextDay();
+  const pct = sure / W.length, R = 36, C = 2 * Math.PI * R;
+  const todayAr = c.n > 0 ? `اختبار كلمات الوحدة 6 يوم الخميس 17 ديسمبر: الكلمات العشرون كلها (ص 72–74). كل يوم 5 كلمات، والأربعاء مراجعة شاملة.` : `اختبار الوحدة 6 كان يوم الخميس 17 ديسمبر، وتقدر تراجع الكلمات هنا أي وقت.`;
+  app.innerHTML = `<div class="stack">
+  <div class="hero">
+    <div class="card">
+      <span class="eyebrow">Unit 6 · Vocabulary Test · Thursday 17 Dec</span>
+      <h1 class="title">Spell all <em>20</em> words right</h1>
+      <p class="muted">Five new words a day, then a full review on Wednesday. For every word: hear it, learn what it means, then write it from dictation until it is right.</p>
+      <span class="ar-line" lang="ar">${todayAr}</span>
+      <div class="facts"><span class="fact">📖 pp. 72–74</span><span class="fact">✍️ 20 words</span><span class="fact">⭐ <b>${S.xp || 0}</b> xp</span>${S.best ? `<span class="fact">🏆 best dictation <b>${S.best}/20</b></span>` : ''}</div>
+      ${nd ? `<div class="row"><a class="btn btn-main" href="#/day/${nd.id}">${nd.review ? 'Start the review' : 'Start ' + nd.name} →</a><a class="btn btn-ghost btn-sm" href="#/test">Full dictation (20)</a></div>` :
+             `<div class="row"><a class="btn btn-main" href="#/test">Full dictation (20) →</a></div>`}
+    </div>
+    <div class="card">
+      <div class="count">${c.n > 0 ? c.n : '✓'}</div>
+      <b>${c.n > 1 ? 'days until the test' : c.n === 1 ? 'day: the test is tomorrow' : c.n === 0 ? 'The test is today. You’ve got this!' : 'The test is over'}</b>
+      <div class="ringrow">
+        <svg class="ring" viewBox="0 0 84 84" aria-hidden="true"><circle class="bg" cx="42" cy="42" r="${R}"/><circle class="fg" cx="42" cy="42" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle">${sure}</text></svg>
+        <div><b>${sure} of 20 words sure</b><p class="muted" style="font-size:14.5px">A word is sure when he writes it right from dictation twice in a row.</p>
+        <span class="ar-line" lang="ar">الكلمة «مضمونة» إذا كتبها صح من الإملاء مرتين ورا بعض.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="card stack" aria-labelledby="planT">
+    <h2 class="sec" id="planT">The plan</h2>
+    <div class="plan">${DAYS.map(day => {
+      const st = dayStatus(day), p = dayParts(day);
+      const words = day.review ? 'All 20 words: dictation + sentences' : wordsOf(day).join(', ');
+      return `<a class="day ${st.cls}" href="#/day/${day.id}"><span class="dn">${day.name}</span><span class="dd">${niceDate(day.date)} · <span lang="ar">${WD_AR[wd(day.date)]}</span></span><span class="dw">${esc(words)}</span><span class="st">${st.label}</span><span class="bar"><i style="width:${Math.round(100 * p.n / p.of)}%"></i></span></a>`;
+    }).join('')}</div>
+    <span class="ar-line" lang="ar">إذا فاته يوم، يبدأ به أولًا ثم يكمل يوم اليوم. الكلمات اللي يغلط فيها ترجع له في إملاء كل يوم حتى يكتبها صح مرتين.</span>
+  </section>
+
+  ${fixes.length ? `<section class="card stack"><h2 class="sec">Words to fix</h2>
+    <div class="pills">${fixes.map(w => `<span class="pill fix">${esc(w)} <button type="button" data-say="${w}" aria-label="Hear ${w}">🔊</button></span>`).join('')}</div>
+    <div class="row"><a class="btn btn-blue btn-sm" href="#/fix">Practise these ${fixes.length} words</a></div>
+    <span class="ar-line" lang="ar">هذه الكلمات غلط فيها آخر مرة. تطلع له في إملاء كل يوم حتى يكتبها صح مرتين ورا بعض.</span></section>` : ''}
+
+  <section class="card stack" aria-labelledby="allT">
+    <h2 class="sec" id="allT">All 20 words</h2>
+    <div class="wlist">${W.map((x, i) => { const st = wState(x.w); return `<div class="wl"><span class="dot ${st === 'sure' ? 'g' : st === 'fix' ? 'r' : st === 'getting' ? 'o' : ''}"></span>${i + 1}. ${esc(x.w)}<small>${st === 'sure' ? 'sure' : st === 'fix' ? 'fix' : st === 'getting' ? '1 right' : ''}</small><button type="button" data-say="${x.w}" aria-label="Hear ${x.w}">🔊</button></div>`; }).join('')}</div>
+    <p class="muted" style="font-size:14px">🟢 sure · 🟠 right once · 🔴 to fix · ⚪ not tested yet</p>
+    <div class="row" data-no-print><button class="btn btn-ghost btn-sm" type="button" id="printBtn2">🖨️ Print the word list and a dictation sheet</button></div>
+  </section>
+
+  ${S.tests.length ? `<section class="card stack"><h2 class="sec">Full dictations</h2><div class="pills">${S.tests.slice(-6).reverse().map(t => `<span class="pill ${t.score >= 18 ? 'ok' : ''}">${t.score}/${t.of} · ${esc(niceDate(t.d))}</span>`).join('')}</div></section>` : ''}
+  </div>`;
+  $('#printBtn2').onclick = printSheet;
+}
+
+/* ================= a day ================= */
+let view = {day:null, step:null};
+function openDay(id){
+  const day = DAYS.find(d => d.id === id); if (!day) { location.hash = ''; return; }
+  const p = dayParts(day);
+  let step = view.day === id && view.step ? view.step : null;
+  if (!step) step = day.review ? (p.dict ? 'sent' : 'dict') : !p.learn ? 'learn' : !p.mean ? 'mean' : !p.dict ? 'dict' : 'paper';
+  view = {day:id, step};
+  paintDay(day);
+}
+function stepsBar(day){
+  const p = dayParts(day);
+  const list = day.review ? [['dict', 'Dictation of 20', p.dict], ['sent', 'Words in sentences', p.paper]]
+    : [['learn', 'Learn', p.learn], ['mean', 'Meanings', p.mean], ['dict', 'Dictation', p.dict], ['paper', 'On paper', p.paper]];
+  return `<div class="steps" role="tablist">${list.map((s, i) => `<button type="button" class="step ${s[2] ? 'ok' : ''} ${view.step === s[0] ? 'on' : ''}" data-step="${s[0]}"><span class="n">${s[2] ? '✓' : i + 1}</span>${s[1]}</button>`).join('')}</div>`;
+}
+function paintDay(day){
+  const late = !day.review && day.date < todayISO() && !S.mastered[day.id];
+  app.innerHTML = `<div class="stack">
+    <div class="card stack">
+      <div class="row" style="justify-content:space-between"><span class="eyebrow">${day.name} · ${niceDate(day.date)}</span><a class="btn btn-ghost btn-sm" href="#">← The plan</a></div>
+      <h1 class="title">${day.review ? 'Review: <em>all 20</em> words' : 'Words ' + (day.from + 1) + '–' + day.to + ': <em>' + esc(wordsOf(day).join(', ')) + '</em>'}</h1>
+      ${day.review ? `<span class="ar-line" lang="ar">يوم الأربعاء قبل الاختبار: إملاء للكلمات العشرين، والكلمات اللي يغلط فيها يعيدها حتى يكتبها صح، ثم يكتب الكلمة المناسبة في جمل.</span>` :
+        `<span class="ar-line" lang="ar">الخطوات بالترتيب: يتعلّم الكلمات الخمس (يشوف ويسمع ويغطّي ويكتب)، ثم المعاني، ثم الإملاء، ثم يكتبها على الورق لأن الاختبار ورقي.</span>`}
+      ${late ? `<div class="note warn">This day’s date has passed. Finish it first, then go on to today’s day.<span class="ar-line" lang="ar">فات تاريخ هذا اليوم، فخلّصه أولًا ثم كمّل يوم اليوم.</span></div>` : ''}
+      ${stepsBar(day)}
+    </div>
+    <div id="stage"></div>
+  </div>`;
+  app.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { view.step = b.dataset.step; paintDay(day); });
+  const st = $('#stage');
+  if (view.step === 'learn') learnStep(day, st);
+  else if (view.step === 'mean') meanStep(day, st);
+  else if (view.step === 'dict') dictStep(day, st);
+  else if (view.step === 'paper') paperStep(day, st);
+  else if (view.step === 'sent') sentStep(day, st);
+}
+function afterStep(day){
+  const fin = checkDayDone(day);
+  save();
+  if (fin) { try { window.MonmonFx && MonmonFx.banner && MonmonFx.banner(5); } catch (e) {} }
+  return fin;
+}
+
+/* ---------- step 1: learn (look, say, cover, write, check) ---------- */
+function learnStep(day, st){
+  const d = D(day.id);
+  st.innerHTML = `<div class="wcards">${wordsOf(day).map(w => {
+    const x = BYW[w], n = W.indexOf(x) + 1;
+    return `<article class="card wcard ${d.learn[w] ? 'learned' : ''}" data-w="${w}">
+      <div class="row" style="justify-content:space-between"><span class="eyebrow">Word ${n} of 20</span>${d.learn[w] ? '<span class="pill ok">Learned ✓</span>' : ''}</div>
+      <div class="big" data-big>${bigWord(x)}</div>
+      <div class="meta"><span class="tag">${esc(x.pos)}</span><span>(${esc(x.pr)})</span></div>
+      <div class="row">
+        <button class="btn btn-blue btn-sm" type="button" data-act="say">🔊 Hear it</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-act="slow">🐢 Slowly</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-act="spell">🔤 Spell it out</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-act="sent">💬 In a sentence</button>
+      </div>
+      <p class="mean">${esc(x.m)}</p>
+      <span class="ar-line" lang="ar">المعنى: ${esc(x.ar)}</span>
+      <p class="sent" data-sent>${esc(x.s[0]).replace('___', '<b>' + esc(x.w) + '</b>')}</p>
+      <div class="tip">✏️ ${x.tip}<span class="ar-line" lang="ar">${esc(x.tipAr)}</span></div>
+      <div class="write" data-write>
+        <button class="btn btn-main" type="button" data-act="cover">🙈 Cover it and write it</button>
+      </div>
+      <div data-fb></div>
+    </article>`;
+  }).join('')}</div>
+  <div class="card row" style="justify-content:space-between;margin-top:14px"><span class="muted" style="font-weight:800">Cover each word and write it from memory. When all 5 are learned, go on to the meanings.</span>
+  <button class="btn btn-main" type="button" id="toMean" ${dayParts(day).learn ? '' : 'disabled'}>Next: Meanings →</button></div>`;
+  $('#toMean').onclick = () => { view.step = 'mean'; paintDay(day); scrollTo(0, 0); };
+  st.querySelectorAll('.wcard').forEach(card => {
+    const w = card.dataset.w, x = BYW[w];
+    card.addEventListener('click', e => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const act = b.dataset.act;
+      if (act === 'say') sayWord(w);
+      else if (act === 'slow') sayWord(w, true);
+      else if (act === 'spell') sayLetters(w);
+      else if (act === 'sent') say(fill(x.s[0], w));
+      else if (act === 'cover') cover(card, x, day);
+    });
+  });
+}
+function cover(card, x, day){
+  const big = card.querySelector('[data-big]'), sent = card.querySelector('[data-sent]'), wr = card.querySelector('[data-write]'), fb = card.querySelector('[data-fb]');
+  big.classList.add('hidden'); big.textContent = '• '.repeat(x.w.length).trim();
+  sent.innerHTML = esc(x.s[0]).replace('___', '<span class="blank"></span>');
+  card.querySelector('.tip').style.display = 'none';
+  wr.innerHTML = `<input class="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Write the word" placeholder="write it here"><button class="btn btn-main" type="button" data-check>Check</button>`;
+  fb.innerHTML = '';
+  const inp = wr.querySelector('input'); inp.focus();
+  sayWord(x.w);
+  const check = () => {
+    const v = inp.value; if (!norm(v)) { inp.focus(); return; }
+    const ok = norm(v) === x.w;
+    if (window.MonmonAnswers) MonmonAnswers.log({tp:'sp6-' + x.w, tn:'Unit 6 spelling: ' + x.w, k:'cover-write', q:'Cover and write: ' + x.w, a:v, r:x.w, ok, m:day.id + ' learn'});
+    big.classList.remove('hidden'); big.innerHTML = bigWord(x);
+    sent.innerHTML = esc(x.s[0]).replace('___', '<b>' + esc(x.w) + '</b>');
+    card.querySelector('.tip').style.display = '';
+    if (ok) {
+      D(day.id).learn[x.w] = 1; earn('learn:' + x.w, 5); afterStep(day);
+      card.classList.add('learned');
+      fb.innerHTML = `<div class="fb ok">✅ Right! ${esc(x.w)}</div>`;
+      wr.innerHTML = `<button class="btn btn-ghost btn-sm" type="button" data-act="cover">Write it again</button>`;
+      fxBurst(fb);
+      const btn = $('#toMean'); if (btn) btn.disabled = !dayParts(day).learn;
+    } else {
+      fb.innerHTML = `<div class="fb bad">Not yet. Look at the difference, read the tip again, then cover it and try once more.<div class="diff">${diffHTML(v, x.w)}<small>green = right · crossed out = not in the word · red box = missing</small></div><span class="ar-line" lang="ar">شوف الفرق، واقرأ الحيلة مرة ثانية، ثم غطِّ الكلمة وجرّب.</span></div>`;
+      wr.innerHTML = `<button class="btn btn-main" type="button" data-act="cover">🙈 Cover it and try again</button>`;
+      sayLetters(x.w);
+    }
+  };
+  wr.querySelector('[data-check]').onclick = check;
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+}
+
+/* ---------- step 2: meanings (choose the word) ---------- */
+function meanStep(day, st){
+  const ws = wordsOf(day);
+  let queue = shuffle(ws), i = 0, total = ws.length, right = 0;
+  const others = W.map(x => x.w);
+  function q(){
+    if (!queue.length) {
+      st.innerHTML = `<div class="card result"><div class="score">${right}/${total}</div><b>Meanings done!</b><span class="ar-line" lang="ar">عرف معاني الكلمات الخمس. الحين الإملاء.</span>
+        <button class="btn btn-main" type="button" id="toDict">Next: Dictation →</button></div>`;
+      $('#toDict').onclick = () => { view.step = 'dict'; paintDay(day); scrollTo(0, 0); };
+      return;
+    }
+    const w = queue[0], x = BYW[w];
+    const wrong = shuffle(others.filter(o => o !== w && !tooClose(o, w))).slice(0, 3);
+    const opts = shuffle([w].concat(wrong));
+    const useAr = Math.random() < .4;
+    st.innerHTML = `<div class="card qbox">
+      <div class="qtop"><span>Meanings · word ${Math.min(total - new Set(queue).size + 1, total)} of ${total}</span><span>${right} right first time</span></div>
+      <div class="prog"><i style="width:${Math.round(100 * (total - new Set(queue).size) / total)}%"></i></div>
+      <span class="eyebrow">Which word means…</span>
+      ${useAr ? `<p class="cue" lang="ar" style="text-align:right">${esc(x.ar)}</p><p class="muted">${esc(x.m)}</p>` : `<p class="cue">${esc(x.m)}</p>`}
+      <div class="opts">${opts.map(o => `<button class="opt" type="button" data-o="${o}">${esc(o)}</button>`).join('')}</div>
+      <div data-fb></div></div>`;
+    if (window.MonmonAnswers) MonmonAnswers.ask();
+    let first = true;
+    st.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+      const ok = b.dataset.o === w;
+      if (window.MonmonAnswers) MonmonAnswers.log({tp:'sp6-' + w, tn:'Unit 6 meaning: ' + w, k:'meaning', q:x.m, a:b.dataset.o, r:w, ok, m:day.id + ' meanings'});
+      if (ok) {
+        b.classList.add('ok'); sayWord(w);
+        if (first) { right++; D(day.id).mean[w] = 1; earn('mean:' + w, 5); }
+        queue.shift(); if (!first) queue.push(w);
+        afterStep(day);
+        i++;
+        st.querySelectorAll('[data-o]').forEach(o => o.disabled = true);
+        st.querySelector('[data-fb]').innerHTML = `<div class="fb ok">✅ ${esc(w)}: ${esc(x.ar)}</div>`;
+        setTimeout(q, 900);
+      } else {
+        first = false; b.classList.add('bad'); b.disabled = true;
+        st.querySelector('[data-fb]').innerHTML = `<div class="fb bad">Not this one: <b>${esc(b.dataset.o)}</b> means “${esc(BYW[b.dataset.o].m)}”. Try again.</div>`;
+      }
+    });
+  }
+  q();
+}
+
+/* ---------- dictation (a day, the review, the full test, words to fix) ----------
+   Hear it, type it, see at once if it is right. A missed word: he sees the difference, types it right once while
+   looking, and it comes back later in the round until he writes it right without help. */
+function dictation(st, words, opt){
+  const total = words.length;
+  let queue = shuffle(words), firstTry = {}, missed = [], helped = {}, shown = 0;
+  words.forEach(w => firstTry[w] = null);
+  function done(){
+    const score = words.filter(w => firstTry[w] === true).length;
+    opt.onDone(score, missed);
+  }
+  function q(){
+    if (!queue.length) return done();
+    const w = queue[0], x = BYW[w], si = Math.random() < .5 ? 0 : 1;
+    const answered = words.filter(v => firstTry[v] !== null).length;
+    st.innerHTML = `<div class="card qbox">
+      <div class="qtop"><span>${esc(opt.title)} · word ${Math.min(answered + 1, total)} of ${total}</span><span>${words.filter(v => firstTry[v] === true).length} right first time</span></div>
+      <div class="prog"><i style="width:${Math.round(100 * answered / total)}%"></i></div>
+      ${firstTry[w] === false ? `<div class="note warn">This one came back: write it again without looking.<span class="ar-line" lang="ar">هذي الكلمة رجعت لك: اكتبها مرة ثانية بدون ما تشوفها.</span></div>` : ''}
+      <div class="hear">
+        <button class="btn btn-blue" type="button" data-h="word">🔊 Hear the word</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-h="sent">💬 In a sentence</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-h="slow">🐢 Slowly</button>
+      </div>
+      <p class="muted">${opt.showMeaning ? esc(x.m) : 'Listen, then type the word.'}</p>
+      <div class="write"><input class="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the word you hear" placeholder="type the word">
+        <button class="btn btn-main" type="button" data-check>Check</button></div>
+      <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-hint>💡 First letter</button></div>
+      <div data-fb></div></div>`;
+    const inp = st.querySelector('input'), fb = st.querySelector('[data-fb]');
+    let hinted = false;
+    st.querySelector('[data-h="word"]').onclick = () => sayWord(w);
+    st.querySelector('[data-h="slow"]').onclick = () => sayWord(w, true);
+    st.querySelector('[data-h="sent"]').onclick = () => say(fill(x.s[si], w));
+    st.querySelector('[data-hint]').onclick = () => { hinted = true; helped[w] = 1; if (!inp.value) inp.value = w[0]; inp.focus(); fb.innerHTML = `<div class="fb info">It starts with <b>${esc(w[0])}</b>. With a hint it comes back once more later.</div>`; };
+    shown++;
+    setTimeout(() => sayDictation(x, si), shown === 1 ? 250 : 350);
+    inp.focus();
+    if (window.MonmonAnswers) MonmonAnswers.ask();
+    const check = () => {
+      const v = inp.value; if (!norm(v)) { inp.focus(); return; }
+      const ok = norm(v) === w;
+      const isFirst = firstTry[w] === null;
+      if (isFirst) firstTry[w] = ok && !hinted;
+      if (!hinted) record(w, ok);
+      if (window.MonmonAnswers) MonmonAnswers.log({tp:'sp6-' + w, tn:'Unit 6 spelling: ' + w, k:'dictation', q:'Dictation: ' + w, a:v, r:w, ok, w:x.tip.replace(/<[^>]+>/g, ''), m:opt.mode});
+      st.querySelectorAll('button').forEach(b => b.disabled = true); inp.disabled = true;
+      if (ok && !hinted) {
+        inp.classList.add('ok');
+        if (opt.xpKey) earn(opt.xpKey + ':' + w, 10);
+        save();
+        queue.shift();
+        fb.innerHTML = `<div class="fb ok">✅ ${esc(w)}</div>`;
+        fxBurst(inp);
+        setTimeout(q, 800);
+      } else if (ok && hinted) {
+        inp.classList.add('ok'); save();
+        queue.shift(); queue.splice(Math.min(2, queue.length), 0, w);
+        fb.innerHTML = `<div class="fb ok">Right, with a hint. It comes back soon so you can write it on your own.</div>`;
+        setTimeout(q, 1100);
+      } else {
+        inp.classList.add('bad'); save();
+        if (!missed.some(m => m.w === w && m.a === norm(v))) missed.push({w, a:norm(v)});
+        fb.innerHTML = `<div class="fb bad">Not quite. This is how it is spelled:
+          <div class="diff">${diffHTML(v, w)}<small>green = right · crossed out = not in the word · red box = missing</small></div>
+          <div class="tip" style="color:var(--ink)">✏️ ${x.tip}<span class="ar-line" lang="ar">${esc(x.tipAr)}</span></div>
+          <p style="margin-top:8px">Now type it correctly while you look at it:</p>
+          <div class="write"><input class="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Copy the word correctly" placeholder="${esc(w)}"><button class="btn btn-main" type="button" data-copy>OK</button></div>
+          <div data-copyfb></div></div>`;
+        sayLetters(w);
+        const c = fb.querySelector('input'), cb = fb.querySelector('[data-copy]');
+        c.focus();
+        const copy = () => {
+          if (norm(c.value) === w) {
+            queue.shift(); queue.splice(Math.min(3, queue.length), 0, w);   /* back in a few words */
+            setTimeout(q, 500);
+          } else { c.classList.add('bad'); fb.querySelector('[data-copyfb]').innerHTML = `<div class="fb bad">Copy it letter by letter: <b>${esc(w.split('').join(' '))}</b></div>`; c.focus(); }
+        };
+        cb.onclick = copy;
+        c.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); copy(); } });
+      }
+    };
+    st.querySelector('[data-check]').onclick = check;
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+  }
+  q();
+}
+function resultHTML(score, total, missed, msg, ar){
+  return `<div class="card result"><div class="score">${score}/${total}</div><b>${esc(msg)}</b>${ar ? `<span class="ar-line" lang="ar">${esc(ar)}</span>` : ''}
+    ${missed.length ? `<div class="mist"><span class="eyebrow">Mistakes this round (each one was fixed)</span>${missed.map(m => `<div><s>${esc(m.a)}</s> → <b>${esc(m.w)}</b></div>`).join('')}</div>` : ''}
+    <div class="row" data-next></div></div>`;
+}
+
+function dictStep(day, st){
+  const ws = wordsOf(day);
+  const extra = day.review ? [] : fixWords().filter(w => !ws.includes(w)).slice(0, 5);
+  const words = ws.concat(extra);
+  st.innerHTML = `<div class="card stack"><h2 class="sec">${day.review ? 'Dictation of all 20 words' : 'Dictation'}</h2>
+    <p>${day.review ? 'Like the real test: you hear each word, then type it. A missed word comes back until you write it right.' :
+      'You’ll hear each word, then the word in a sentence, then the word again. Type it and check.' + (extra.length ? ' Today it also brings back ' + extra.length + ' word' + (extra.length > 1 ? 's' : '') + ' to fix: <b>' + esc(extra.join(', ')) + '</b>.' : '')}</p>
+    <span class="ar-line" lang="ar">يسمع الكلمة، ثم الكلمة في جملة، ثم الكلمة مرة ثانية، ويكتبها. إذا غلط يشوف الفرق حرفًا حرفًا، ويكتبها صح وهو يشوفها، ثم ترجع له بعد كم كلمة حتى يكتبها لحاله.</span>
+    <div class="row"><button class="btn btn-main" type="button" id="go">▶ Start (${words.length} words)</button></div></div>`;
+  $('#go').onclick = () => dictation(st, words, {title: day.review ? 'Review dictation' : day.name + ' dictation', mode: day.id + ' dictation', xpKey: day.id,
+    onDone(score, missed){
+      const d = D(day.id); d.dict = 1; d.dictBest = Math.max(d.dictBest || 0, score);
+      if (day.review) logTest(score, words.length);
+      const fin = afterStep(day);
+      st.innerHTML = resultHTML(score, words.length, missed, score === words.length ? 'Perfect: every word right the first time!' : 'Dictation done, and every word was written right in the end.',
+        score === words.length ? 'ممتاز! كل الكلمات صح من أول مرة.' : 'خلص الإملاء، وكل كلمة غلط فيها كتبها صح في الآخر. بترجع له في الأيام الجاية.');
+      const nx = st.querySelector('[data-next]');
+      nx.innerHTML = day.review ? `<button class="btn btn-main" type="button" id="nx">Next: Words in sentences →</button>` : `<button class="btn btn-main" type="button" id="nx">Next: Write them on paper →</button>`;
+      nx.innerHTML += `<button class="btn btn-ghost btn-sm" type="button" id="again">Do the dictation again</button>`;
+      $('#nx').onclick = () => { view.step = day.review ? 'sent' : 'paper'; paintDay(day); scrollTo(0, 0); };
+      $('#again').onclick = () => dictStep(day, st);
+      if (fin) celebrateDay(day);
+    }});
+}
+function logTest(score, of){
+  S.tests.push({d:todayISO(), score, of}); if (S.tests.length > 30) S.tests = S.tests.slice(-30);
+  if (of === 20 && score > (S.best || 0)) { S.best = score; earn('best:' + score, 20); }
+  if (of === 20 && score >= 18) S.mastered.test = 1;
+  save();
+}
+
+/* ---------- step 4: on paper ---------- */
+function paperStep(day, st){
+  const d = D(day.id), ws = wordsOf(day);
+  st.innerHTML = `<div class="card stack paper"><h2 class="sec">Write them on paper</h2>
+    <p>The test is on paper, so finish with a pencil. Do it like this:</p>
+    <ol><li>Ask someone to read each word to you (or press 🔊).</li><li>Write it in your notebook without looking.</li><li>Check it against the word here. Circle any mistake.</li><li>Write every word <b>3 times</b> neatly. A word you got wrong: <b>5 times</b>.</li></ol>
+    <span class="ar-line" lang="ar">الاختبار ورقي، فلازم يكتب بالقلم: أحد يقرأ عليه الكلمة، يكتبها بدون ما يشوف، يصحّحها من هنا، ثم يكتب كل كلمة 3 مرات (واللي غلط فيها 5 مرات).</span>
+    <div class="pills">${ws.map(w => `<span class="pill">${esc(w)} <button type="button" data-say="${w}" aria-label="Hear ${w}">🔊</button></span>`).join('')}</div>
+    <label class="check"><input type="checkbox" id="paperOk" ${d.paper ? 'checked' : ''}> I wrote all 5 words on paper and checked them</label>
+    <span class="ar-line" lang="ar">يعلّم هنا بعد ما يكتبها ويصحّحها.</span>
+    <div id="paperFb"></div></div>`;
+  $('#paperOk').onchange = e => {
+    d.paper = e.target.checked ? 1 : 0;
+    if (d.paper) earn('paper:' + day.id, 20);
+    const fin = afterStep(day);
+    $('#paperFb').innerHTML = d.paper ? `<div class="fb ok">✅ Great work today.${fin ? ' Day finished!' : dayParts(day).n < 4 ? ' Finish the other steps too.' : ''}</div>` : '';
+    if (fin) celebrateDay(day);
+  };
+}
+function celebrateDay(day){
+  const st = $('#stage'); if (!st) return;
+  const nd = nextDay();
+  const box = document.createElement('div');
+  box.className = 'card result'; box.style.marginTop = '14px';
+  box.innerHTML = `<div class="score">🎉</div><b>${esc(day.name)} finished!</b><span class="ar-line" lang="ar">خلّص ${day.review ? 'المراجعة' : 'كلمات اليوم'}، وانحسب له جزء في صالة الألعاب.</span>
+    <div class="row"><a class="btn btn-main" href="#">Back to the plan</a>${nd && nd.date <= todayISO() ? `<a class="btn btn-ghost btn-sm" href="#/day/${nd.id}">${esc(nd.name)} →</a>` : ''}</div>`;
+  st.appendChild(box); fxBurst(box);
+}
+
+/* ---------- review: words in sentences (meaning + spelling) ---------- */
+function sentStep(day, st){
+  const pickW = shuffle(W.map(x => x.w)).slice(0, 10);
+  let i = 0, right = 0;
+  st.innerHTML = `<div class="card stack"><h2 class="sec">Words in sentences</h2>
+    <p>Read the sentence and type the Unit 6 word that fits. This checks the meaning <b>and</b> the spelling.</p>
+    <span class="ar-line" lang="ar">يقرأ الجملة ويكتب كلمة الوحدة 6 المناسبة: يختبر المعنى والإملاء مع بعض.</span>
+    <div class="row"><button class="btn btn-main" type="button" id="go">▶ Start (10 sentences)</button></div></div>`;
+  $('#go').onclick = () => q();
+  function q(){
+    if (i >= pickW.length) {
+      const d = D(day.id); d.sent = 1; d.sentBest = Math.max(d.sentBest || 0, right);
+      const fin = afterStep(day);
+      st.innerHTML = `<div class="card result"><div class="score">${right}/10</div><b>${right >= 9 ? 'Excellent!' : right >= 7 ? 'Good work!' : 'Keep going: try the full dictation again.'}</b>
+        <div class="row"><a class="btn btn-main" href="#">Back to the plan</a><a class="btn btn-ghost btn-sm" href="#/test">Full dictation (20)</a></div></div>`;
+      if (fin) celebrateDay(day);
+      return;
+    }
+    const w = pickW[i], x = BYW[w], si = Math.random() < .5 ? 0 : 1;
+    st.innerHTML = `<div class="card qbox">
+      <div class="qtop"><span>Sentence ${i + 1} of 10</span><span>${right} right</span></div>
+      <div class="prog"><i style="width:${i * 10}%"></i></div>
+      <p class="cue">${esc(x.s[si]).replace('___', '<span class="blank"></span>')}</p>
+      <span class="ar-line" lang="ar">تلميح: ${esc(x.ar)}</span>
+      <div class="write"><input class="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the missing word" placeholder="the missing word"><button class="btn btn-main" type="button" data-check>Check</button></div>
+      <div data-fb></div></div>`;
+    const inp = st.querySelector('input'), fb = st.querySelector('[data-fb]'); inp.focus();
+    if (window.MonmonAnswers) MonmonAnswers.ask();
+    const check = () => {
+      const v = inp.value; if (!norm(v)) return;
+      const ok = norm(v) === w;
+      if (window.MonmonAnswers) MonmonAnswers.log({tp:'sp6-' + w, tn:'Unit 6 word in a sentence: ' + w, k:'sentence', q:x.s[si], a:v, r:w, ok, m:'review sentences'});
+      inp.disabled = true; st.querySelector('[data-check]').disabled = true;
+      if (ok) { right++; earn('sent:' + w, 10); inp.classList.add('ok'); fb.innerHTML = `<div class="fb ok">✅ ${esc(fill(x.s[si], w))}</div>`; save(); fxBurst(inp); }
+      else {
+        inp.classList.add('bad'); record(w, false); save();
+        fb.innerHTML = `<div class="fb bad">The word is <b>${esc(w)}</b>.${norm(v) && BYW[norm(v)] ? ' (' + esc(norm(v)) + ' is a Unit 6 word, but it means “' + esc(BYW[norm(v)].m) + '”.)' : '<div class="diff">' + diffHTML(v, w) + '</div>'}</div>`;
+      }
+      sayWord(w);
+      fb.insertAdjacentHTML('beforeend', `<div class="row" style="margin-top:10px"><button class="btn btn-main" type="button" id="nx">Next →</button></div>`);
+      $('#nx').onclick = () => { i++; q(); }; $('#nx').focus();
+    };
+    st.querySelector('[data-check]').onclick = check;
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+  }
+}
+
+/* ================= full dictation and words to fix ================= */
+function fullTest(){
+  app.innerHTML = `<div class="stack"><div class="card stack"><div class="row" style="justify-content:space-between"><span class="eyebrow">Practice test</span><a class="btn btn-ghost btn-sm" href="#">← The plan</a></div>
+    <h1 class="title">Full dictation: <em>all 20</em> words</h1>
+    <p>Just like Thursday’s test. 18 or more right the first time earns arcade time.</p>
+    <span class="ar-line" lang="ar">مثل اختبار الخميس: الكلمات العشرون كلها. إذا كتب 18 أو أكثر صح من أول مرة ينحسب له جزء في صالة الألعاب.</span>
+    <div class="row"><button class="btn btn-main" type="button" id="go">▶ Start</button></div></div><div id="stage"></div></div>`;
+  $('#go').onclick = () => {
+    const st = $('#stage'); app.querySelector('.card').style.display = 'none';
+    dictation(st, W.map(x => x.w), {title:'Full dictation', mode:'full dictation', xpKey:'test', onDone(score, missed){
+      logTest(score, 20);
+      st.innerHTML = resultHTML(score, 20, missed, score >= 18 ? 'Ready for Thursday!' : 'Good practice. The missed words are now on your “words to fix” list.',
+        score >= 18 ? 'جاهز للخميس!' : 'الكلمات اللي غلط فيها صارت في قائمة «كلمات للإصلاح» وبترجع له.');
+      st.querySelector('[data-next]').innerHTML = `<a class="btn btn-main" href="#">Back to the plan</a><button class="btn btn-ghost btn-sm" type="button" id="again">Try again</button>`;
+      $('#again').onclick = fullTest;
+    }});
+  };
+}
+function fixRound(){
+  const ws = fixWords();
+  if (!ws.length) { location.hash = ''; return; }
+  app.innerHTML = `<div class="stack"><div class="card stack"><div class="row" style="justify-content:space-between"><span class="eyebrow">Words to fix</span><a class="btn btn-ghost btn-sm" href="#">← The plan</a></div>
+    <h1 class="title">Fix <em>${ws.length}</em> word${ws.length > 1 ? 's' : ''}</h1>
+    <div class="pills">${ws.map(w => `<span class="pill fix">${esc(w)}</span>`).join('')}</div></div><div id="stage"></div></div>`;
+  dictation($('#stage'), ws, {title:'Words to fix', mode:'fix round', showMeaning:true, xpKey:'', onDone(score, missed){
+    $('#stage').innerHTML = resultHTML(score, ws.length, missed, 'Round done!', 'الكلمة تطلع من القائمة إذا كتبها صح مرتين ورا بعض.');
+    $('#stage [data-next]').innerHTML = `<a class="btn btn-main" href="#">Back to the plan</a>`;
+  }});
+}
+
+/* ================= print: the word list by day and a dictation sheet ================= */
+function printSheet(){
+  const p = $('#print');
+  p.innerHTML = `<h1>Unit 6 words: Vocabulary Test, Thursday 17 December 2026 (pp. 72–74)</h1>
+  ${DAYS.filter(d => !d.review).map(day => `<h2>${day.name}: ${niceDate(day.date)}</h2><table><thead><tr><th>#</th><th>Word</th><th>Parts</th><th>Meaning</th><th>بالعربي</th></tr></thead><tbody>${wordsOf(day).map(w => { const x = BYW[w]; return `<tr><td>${W.indexOf(x) + 1}</td><td><b>${esc(w)}</b></td><td>${esc(x.syl.join(' · '))}</td><td>${esc(x.m)}</td><td class="ar" dir="rtl">${esc(x.ar)}</td></tr>`; }).join('')}</tbody></table>`).join('')}
+  <div class="pb"><h1>Dictation sheet (for the person reading)</h1><p>Read the word, the sentence, then the word again. Wednesday: all 20.</p>
+  <table><thead><tr><th>#</th><th>Read aloud</th></tr></thead><tbody>${shuffle(W).map((x, i) => `<tr><td>${i + 1}</td><td><b>${esc(x.w)}</b>. ${esc(fill(x.s[0], x.w))} <b>${esc(x.w)}</b>.</td></tr>`).join('')}</tbody></table>
+  <h2>Answer lines</h2>${W.map((x, i) => `<span class="line">${i + 1}.</span>`).join('')}</div>`;
+  setTimeout(() => window.print(), 50);
+}
+$('#printBtn').onclick = printSheet;
+
+/* ================= routing ================= */
+function route(){
+  try { if (window.MonmonVoice) MonmonVoice.stop(); } catch (e) {}
+  paintChip();
+  const h = location.hash.replace(/^#\/?/, '');
+  const m = h.match(/^day\/(d\d)$/);
+  if (m) { if (view.day !== m[1]) view = {day:null, step:null}; openDay(m[1]); }
+  else if (h === 'test') { view = {day:null, step:null}; fullTest(); }
+  else if (h === 'fix') { view = {day:null, step:null}; fixRound(); }
+  else { view = {day:null, step:null}; home(); }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); sayWord(b.dataset.say); } });
+$('#homeBtn').onclick = () => { location.hash = ''; };
+window.addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+/* new progress from another device: redraw the plan when it is showing, otherwise let sync.js offer a reload */
+window.addEventListener('monmon-sync', e => {
+  if (location.hash.replace(/^#\/?/, '') !== '') return;
+  S = load(); home(); e.preventDefault();
+});
+save();   /* pages save as they open (rewards.js counts from the saved progress) */
+route();
+})();
+</script>
+</body></html>
