@@ -28,6 +28,11 @@ jobs:
   sync:
     runs-on: macos-latest
     timeout-minutes: 15
+    # GitHub sometimes has no macOS machine free and drops this job unstarted
+    # after about 15 minutes ("not acquired by Runner"), which marked the whole
+    # run failed even when the fallback job then did the sync. Let the fallback
+    # decide the run's result instead.
+    continue-on-error: true
     outputs:
       read: ${{ steps.fetch.outputs.read }}
     steps:
