@@ -56,7 +56,7 @@
     return out;
   }
   var VQ4 = {m1: "Meanings", m2: "Right Word", m3: "Synonyms & Antonyms", m4: "Completing the Sentence", boss: "Final Boss"};   /* vocabulary/unit-04-missions */
-  var SP6 = {d1: "Day 1 (words 1–5)", d2: "Day 2 (words 6–10)", d3: "Day 3 (words 11–15)", d4: "Day 4 (words 16–20)", test: "Full dictation 18/20"};   /* vocabulary/unit-06-spelling */
+  var SP6 = {d1: "Day 1 (words 1–7)", d2: "Day 2 (words 8–14)", d3: "Day 3 (words 15–20)", test: "Full dictation 18/20"};   /* vocabulary/unit-06-spelling */
   function vq4(v) {   /* nothing counts until missions 1, 2 and 3 are all passed; then each passed mission is a part */
     var m = v && v.missions, ok = function (id) { return !!(m && m[id] && m[id].passed); };
     if (!(ok("m1") && ok("m2") && ok("m3"))) return [];

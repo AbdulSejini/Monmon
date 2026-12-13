@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@500;700;800;900&family=Tajawal:wght@500;700;800&display=swap">
 <style>
 /* Unit 6 Spelling Plan (vocabulary/unit-06-spelling): the 20 words of Vocabulary Workshop Level A, Unit 6 (pp. 72–74)
-   for the vocabulary test on Thursday 17 Dec 2026, split into four days of 5 words (Sat 12 – Tue 15 Dec) and a full
+   for the vocabulary test on Thursday 17 Dec 2026, split into three days (7, 7 and 6 words, Sun 13 – Tue 15 Dec) and a full
    review on Wednesday 16 Dec. Each day: Learn (look, say, cover, write), Meanings, Dictation (hear it, type it, instant
    feedback, missed words come back until written right) and Write on paper.
    Progress is saved in spelling-sadlier-unit6-v1 (synced by assets/sync.js; its xp counts towards the rewards).
@@ -87,7 +87,7 @@ h2.sec{font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacin
 .ring text{font-family:var(--f-display);font-size:17px;fill:var(--ink)}
 
 /* plan */
-.plan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .day{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px;min-width:0;color:inherit}
 .day:hover{border-color:var(--blue)}
 .day .dn{font-family:var(--f-display);font-size:15px}
@@ -183,7 +183,6 @@ h2.sec{font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacin
 @media (max-width:760px){
   .hero{grid-template-columns:1fr}
   .plan{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .plan .day:last-child{grid-column:1/-1}
   .opts{grid-template-columns:1fr}
 }
 @media print{
@@ -232,10 +231,9 @@ const KEY = 'spelling-sadlier-unit6-v1';
 const TZ = 'Asia/Riyadh';
 const TEST_DAY = '2026-12-17';   // Vocabulary Test Unit 6, all 20 words (EduPage, Thursday)
 const DAYS = [
-  {id:'d1', date:'2026-12-12', name:'Day 1', from:0, to:5},
-  {id:'d2', date:'2026-12-13', name:'Day 2', from:5, to:10},
-  {id:'d3', date:'2026-12-14', name:'Day 3', from:10, to:15},
-  {id:'d4', date:'2026-12-15', name:'Day 4', from:15, to:20},
+  {id:'d1', date:'2026-12-13', name:'Day 1', from:0, to:7},
+  {id:'d2', date:'2026-12-14', name:'Day 2', from:7, to:14},
+  {id:'d3', date:'2026-12-15', name:'Day 3', from:14, to:20},
   {id:'d5', date:'2026-12-16', name:'Review', from:0, to:20, review:true}
 ];
 const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -408,13 +406,13 @@ function nextDay(){
 function home(){
   const c = countdown(), sure = sureCount(), fixes = fixWords(), nd = nextDay();
   const pct = sure / W.length, R = 36, C = 2 * Math.PI * R;
-  const todayAr = c.n > 0 ? `اختبار كلمات الوحدة 6 يوم الخميس 17 ديسمبر: الكلمات العشرون كلها (ص 72–74). كل يوم 5 كلمات، والأربعاء مراجعة شاملة.` : `اختبار الوحدة 6 كان يوم الخميس 17 ديسمبر، وتقدر تراجع الكلمات هنا أي وقت.`;
+  const todayAr = c.n > 0 ? `اختبار كلمات الوحدة 6 يوم الخميس 17 ديسمبر: الكلمات العشرون كلها (ص 72–74). من الأحد إلى الثلاثاء 7 كلمات في اليوم (والثلاثاء 6)، والأربعاء مراجعة شاملة.` : `اختبار الوحدة 6 كان يوم الخميس 17 ديسمبر، وتقدر تراجع الكلمات هنا أي وقت.`;
   app.innerHTML = `<div class="stack">
   <div class="hero">
     <div class="card">
       <span class="eyebrow">Unit 6 · Vocabulary Test · Thursday 17 Dec</span>
       <h1 class="title">Spell all <em>20</em> words right</h1>
-      <p class="muted">Five new words a day, then a full review on Wednesday. For every word: hear it, learn what it means, then write it from dictation until it is right.</p>
+      <p class="muted">Seven new words a day from Sunday to Tuesday (six on Tuesday), then a full review on Wednesday. For every word: hear it, learn what it means, then write it from dictation until it is right.</p>
       <span class="ar-line" lang="ar">${todayAr}</span>
       <div class="facts"><span class="fact">📖 pp. 72–74</span><span class="fact">✍️ 20 words</span><span class="fact">⭐ <b>${S.xp || 0}</b> xp</span>${S.best ? `<span class="fact">🏆 best dictation <b>${S.best}/20</b></span>` : ''}</div>
       ${nd ? `<div class="row"><a class="btn btn-main" href="#/day/${nd.id}">${nd.review ? 'Start the review' : 'Start ' + nd.name} →</a><a class="btn btn-ghost btn-sm" href="#/test">Full dictation (20)</a></div>` :
@@ -481,7 +479,7 @@ function paintDay(day){
       <div class="row" style="justify-content:space-between"><span class="eyebrow">${day.name} · ${niceDate(day.date)}</span><a class="btn btn-ghost btn-sm" href="#">← The plan</a></div>
       <h1 class="title">${day.review ? 'Review: <em>all 20</em> words' : 'Words ' + (day.from + 1) + '–' + day.to + ': <em>' + esc(wordsOf(day).join(', ')) + '</em>'}</h1>
       ${day.review ? `<span class="ar-line" lang="ar">يوم الأربعاء قبل الاختبار: إملاء للكلمات العشرين، والكلمات اللي يغلط فيها يعيدها حتى يكتبها صح، ثم يكتب الكلمة المناسبة في جمل.</span>` :
-        `<span class="ar-line" lang="ar">الخطوات بالترتيب: يتعلّم الكلمات الخمس (يشوف ويسمع ويغطّي ويكتب)، ثم المعاني، ثم الإملاء، ثم يكتبها على الورق لأن الاختبار ورقي.</span>`}
+        `<span class="ar-line" lang="ar">الخطوات بالترتيب: يتعلّم كلمات اليوم (يشوف ويسمع ويغطّي ويكتب)، ثم المعاني، ثم الإملاء، ثم يكتبها على الورق لأن الاختبار ورقي.</span>`}
       ${late ? `<div class="note warn">This day’s date has passed. Finish it first, then go on to today’s day.<span class="ar-line" lang="ar">فات تاريخ هذا اليوم، فخلّصه أولًا ثم كمّل يوم اليوم.</span></div>` : ''}
       ${stepsBar(day)}
     </div>
@@ -527,7 +525,7 @@ function learnStep(day, st){
       <div data-fb></div>
     </article>`;
   }).join('')}</div>
-  <div class="card row" style="justify-content:space-between;margin-top:14px"><span class="muted" style="font-weight:800">Cover each word and write it from memory. When all 5 are learned, go on to the meanings.</span>
+  <div class="card row" style="justify-content:space-between;margin-top:14px"><span class="muted" style="font-weight:800">Cover each word and write it from memory. When all ${wordsOf(day).length} are learned, go on to the meanings.</span>
   <button class="btn btn-main" type="button" id="toMean" ${dayParts(day).learn ? '' : 'disabled'}>Next: Meanings →</button></div>`;
   $('#toMean').onclick = () => { view.step = 'mean'; paintDay(day); scrollTo(0, 0); };
   st.querySelectorAll('.wcard').forEach(card => {
@@ -583,7 +581,7 @@ function meanStep(day, st){
   const others = W.map(x => x.w);
   function q(){
     if (!queue.length) {
-      st.innerHTML = `<div class="card result"><div class="score">${right}/${total}</div><b>Meanings done!</b><span class="ar-line" lang="ar">عرف معاني الكلمات الخمس. الحين الإملاء.</span>
+      st.innerHTML = `<div class="card result"><div class="score">${right}/${total}</div><b>Meanings done!</b><span class="ar-line" lang="ar">عرف معاني كلمات اليوم. الحين الإملاء.</span>
         <button class="btn btn-main" type="button" id="toDict">Next: Dictation →</button></div>`;
       $('#toDict').onclick = () => { view.step = 'dict'; paintDay(day); scrollTo(0, 0); };
       return;
@@ -754,7 +752,7 @@ function paperStep(day, st){
     <ol><li>Ask someone to read each word to you (or press 🔊).</li><li>Write it in your notebook without looking.</li><li>Check it against the word here. Circle any mistake.</li><li>Write every word <b>3 times</b> neatly. A word you got wrong: <b>5 times</b>.</li></ol>
     <span class="ar-line" lang="ar">الاختبار ورقي، فلازم يكتب بالقلم: أحد يقرأ عليه الكلمة، يكتبها بدون ما يشوف، يصحّحها من هنا، ثم يكتب كل كلمة 3 مرات (واللي غلط فيها 5 مرات).</span>
     <div class="pills">${ws.map(w => `<span class="pill">${esc(w)} <button type="button" data-say="${w}" aria-label="Hear ${w}">🔊</button></span>`).join('')}</div>
-    <label class="check"><input type="checkbox" id="paperOk" ${d.paper ? 'checked' : ''}> I wrote all 5 words on paper and checked them</label>
+    <label class="check"><input type="checkbox" id="paperOk" ${d.paper ? 'checked' : ''}> I wrote all ${ws.length} words on paper and checked them</label>
     <span class="ar-line" lang="ar">يعلّم هنا بعد ما يكتبها ويصحّحها.</span>
     <div id="paperFb"></div></div>`;
   $('#paperOk').onchange = e => {
