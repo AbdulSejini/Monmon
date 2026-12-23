@@ -256,7 +256,8 @@ details.think p{padding:2px 0 10px;color:var(--ink-2)}
    is taught in english/quiz-2; here it is a tile that links there, and two of its questions join the practice test. Each part
    has a lesson and a practice round, and a 30-question practice test covers them all. The word meanings, summaries,
    passages and questions are written for this page; the books' texts are not copied. "The Puzzle of the Pyramids" is
-   summed up from what is widely known about how the pyramids were built, with a short passage written for practice.
+   summed up in this page's own words from the ideas in the English department's revision pack (23/12/2026), with a short
+   passage on Roman concrete written for practice.
    Progress is saved in english-g6-finals-t1-v1 (synced by assets/sync.js; its xp counts towards the rewards, and mastered
    parts open the arcade). review/finals-t1 links each part here (#p-vocab, #p-jump, #p-pyr, #p-struct, #p-verb). */
 const KEY = "english-g6-finals-t1-v1", TZ = "Asia/Riyadh", EXAM_DAY = "2027-01-05", WRITE_DAY = "2026-12-30";
@@ -356,7 +357,7 @@ const JUMP = {
   structure:"It starts with a question and then answers it. The answer is told in time order: before the jump, the jump, the landing, then the hours and weeks after. Inside that there is cause and effect: tiny people + huge planet → a tiny effect; a huge crowd in one place → no signal, traffic jams, hunger.",
   style:"Most of it is in the present tense (everyone jumps, the phones show “no signal”), as if it is happening now. The humor comes from serious science about a silly idea, and from short, dramatic sentences.",
   author:"Randall Munroe, a scientist and cartoonist who once built robots for NASA. The text comes from his book <i>What If?</i>, which answers strange questions with real science.",
-  words:[["unprecedented", "never seen or done before"], ["dissipate", "to spread out and fade away"], ["commandeer", "to take over something for your own use"], ["pristine", "clean and untouched, like new"]],
+  words:[["unprecedented", "never seen or done before"], ["dissipate", "to spread out and fade away"], ["commandeer", "to take over something for your own use"], ["pristine", "clean and untouched, like new"], ["rigid", "stiff; not able to bend"]],
   think:[["Why does the jump hardly affect Earth? Give a detail.", "Because Earth is much more massive than all the people together: more than ten trillion times heavier. So the jump moves it less than an atom’s width."],
     ["Why does the author put everybody in one small place?", "The question says everyone stands as close together as possible. Packing the whole world into one small state makes the jump possible, and it also creates the real problem of the text: getting everyone home."],
     ["Which is the bigger problem, the jump or what comes after? Use evidence.", "What comes after. The landing only makes a roar and footprints, but afterwards the phone networks fail, the roads jam, the airport can carry only a few thousand people a day, and food and water run out."],
@@ -365,20 +366,24 @@ const JUMP = {
 
 /* ---------- READING 2: "The Puzzle of the Pyramids" ---------- */
 const PYR = {
-  big:"How did the ancient Egyptians build the pyramids thousands of years ago, without machines? It is a puzzle because the builders left no step-by-step record, so experts put clues together, like the pieces of a puzzle.",
-  facts:[["When and who", "The Great Pyramid at Giza was built about 4,500 years ago as a tomb for the pharaoh (king) Khufu."],
-    ["How big", "About 2.3 million stone blocks, many heavier than two tons. It took about 20 years to build, and for almost 4,000 years it was the tallest building made by people."],
-    ["The builders", "Most experts now think they were paid workers, not slaves: archaeologists found their town nearby, with bakeries, and the workers’ own tombs close to the pyramids."],
-    ["Moving the stone", "Blocks came from quarries, some by boat on the Nile. Workers pulled them on wooden sledges; wetting the sand in front of a sledge makes it slide much more easily."],
-    ["Lifting the stone", "Most experts think workers built ramps of mud brick and rubble. They still disagree about the shape: one straight ramp, a zigzag, or a ramp wrapping around the pyramid."]],
-  terms:[["theory", "an idea that explains something and is supported by evidence, but is not proven"], ["evidence", "facts or clues that show something is true"], ["archaeologist", "a scientist who studies the past by digging up and studying old objects"], ["quarry", "a place where stone is cut out of the ground"], ["sledge", "a heavy wooden sled for dragging loads"]],
-  structure:"Problem and solution: the problem is how such huge blocks were moved and lifted; the solutions are the theories, each with its evidence. Authors of this kind of text also compare the theories.",
-  read:["Find the problem (the puzzle) in the first paragraphs.", "List each idea or theory the authors give, and the evidence for it.", "Notice what experts agree on and what they still argue about.", "Find the authors’ conclusion: what do we know, and what is still a puzzle?"]
+  big:"How could builders 4,500 years ago set more than two million stones in the Great Pyramid in about twenty years? The text’s answer: scientific evidence suggests that the ancient Egyptians used an early form of <b>concrete</b> for some of the stones, mostly near the top.",
+  facts:[["The opening", "The text starts with today’s amazing towers, then goes back to a much older building puzzle."],
+    ["When and why", "The pyramids were built about 4,500 years ago as lasting tombs for Egypt’s rulers. <i>(paragraph 3)</i>"],
+    ["The challenge", "In Khufu’s reign of about twenty years, more than two million stones had to be put in place, some weighing up to ten tons, in a pyramid as high as 147 meters. <i>(paragraph 7)</i>"],
+    ["The old idea", "Every stone was cut from rock and dragged up ramps. Many researchers think that was nearly impossible for <b>all</b> of the stones."],
+    ["Concrete", "Concrete is a <b>composite</b>: different materials mixed together. The wet mix is poured into wooden molds, and it hardens over several days. <i>(paragraph 5)</i>"],
+    ["The evidence", "French and American researchers studied pieces of stone with X-rays and electron microscopes. They found a surprising amount of <b>water trapped</b> inside, and <b>chemicals</b> that did not match Egypt’s natural limestone. <i>(paragraph 6)</i>"],
+    ["Where and why", "Poured stones were used mostly on the high, steep levels. Carrying a wet mix up in light containers is far easier than dragging huge blocks. <i>(paragraph 8)</i>"],
+    ["The debate", "Some historians say all the stones were carved and hauled. The concrete researchers say the upper ones were poured. <i>(paragraph 7)</i>"],
+    ["The lesson for today", "Making modern cement gives off carbon dioxide (CO₂), which adds to global warming. Ideas from long ago could help us build in cleaner ways. <i>(paragraphs 9–11)</i>"]],
+  terms:[["composite", "made by mixing different materials together"], ["concrete", "a building material that is poured wet and dries as hard as stone"], ["mold", "a hollow shape you fill, so that the material hardens in that shape"], ["limestone", "a common rock used for building"], ["electron microscope", "a very powerful microscope that shows tiny details"], ["debate", "a discussion between people with different opinions"]],
+  structure:"modern buildings → the ancient mystery → the scientific evidence → the debate → lessons for today. The puzzle is a problem, and concrete is one solution to it.",
+  read:["Paragraph 3: when and why were the pyramids built?", "Paragraph 5: how is concrete made, and what does composite mean?", "Paragraph 6: which tools did the scientists use, and which two clues did they find?", "Paragraph 7: why is the old idea hard to believe, and who disagrees with whom?", "Paragraph 8: where was concrete used, and why there?", "Paragraphs 9–11: what can builders today learn?"]
 };
 
 /* short passages written for this page */
 const PASSAGES = {
-  pyr:"Imagine dragging a stone as heavy as two cars across the desert. Egyptian builders had to move more than two million blocks like this to build the Great Pyramid, and they had no trucks or cranes. How did they do it? The first problem was friction: a sledge loaded with stone digs into dry sand. A team of scientists tested a simple solution. They found that when sand is wet, but not too wet, it becomes firmer, and a sledge slides over it with about half the effort. An old Egyptian wall painting may show the same trick: a worker pours water on the sand in front of a giant statue on a sledge. The second problem was lifting the blocks. Most experts think workers pulled them up ramps, but they still argue about the ramps’ shape.",
+  pyr:"In ancient Rome, builders made harbor walls from concrete. They mixed lime with ash from volcanoes, packed the wet mix into wooden forms, and let the sea flow around it. Two thousand years later, many of those walls are still standing. Modern concrete in the sea often cracks after only fifty years or so. Scientists wanted to know why, so they looked at small pieces of Roman concrete with X-rays and powerful microscopes. They discovered that seawater had seeped into tiny spaces and helped new crystals grow there. The crystals locked the wall together, so it became stronger with time. Making cement today gives off a lot of carbon dioxide. That is why some engineers are studying the Roman recipe again.",
   camel:"Camels are built for the desert. Long eyelashes keep sand out of their eyes, wide feet stop them from sinking, and their humps store fat they can use for energy when food is scarce.",
   quarry:"First, workers cut a block out of the quarry. Next, they loaded it onto a sledge. Then a team dragged it to the river, and finally a boat carried it to Giza.",
   towers:"Both the Great Pyramid and the Eiffel Tower were the tallest buildings in the world in their time. However, the pyramid is solid stone, while the tower is an open frame of iron.",
@@ -481,6 +486,10 @@ const JUMP_MC = [
   {q:"“The networks fail under an unprecedented load.” What does <b>unprecedented</b> mean?", o:["never seen before", "very light", "planned ahead"], w:"Billions of calls at once had never happened before: unprecedented."},
   {q:"“All the cars are commandeered.” This means people…", o:["take the cars over for their own use", "wash and repair the cars", "sell the cars"], w:"To commandeer is to take something over for your own use."},
   {q:"What makes the text funny?", o:["Serious science is used to answer a silly question.", "It is full of jokes about the author’s family.", "It is written in rhyme."], w:"The humor comes from treating an absurd idea with real numbers and a serious tone."},
+  {q:"The author imagines Earth as perfectly <b>rigid</b>. What does rigid mean?", o:["stiff and hard to bend", "able to move fast", "made of many parts"], w:"Something rigid does not bend or give way."},
+  {q:"Why does the author imagine the airport working at 500 percent of its usual capacity?", o:["To show that even then it could hardly shrink the crowd", "To show that the airport caused the problem", "To show that planes are free"], w:"Even five times the normal work is tiny next to billions of people."},
+  {q:"What makes it harder for the people to work together after the crowd spreads out?", o:["Many share no common language and don’t know the area.", "They all know the same roads.", "The shops have enough food for everyone."], w:"People from the whole world are suddenly strangers in one small place."},
+  {q:"What do the failed phones and the missing food and water have in common?", o:["Both show how hard it is to serve so many people at once.", "Both were broken by the landing.", "Both are fixed when someone finds a car."], w:"The systems were built for far fewer people."},
   {q:"What kind of text is “Everybody Jump”?", o:["Informational: a science explanation", "A poem", "A fairy tale"], w:"It explains real science, so it is informational, even though the event is imagined."}
 ].map(q => Object.assign({l:"jump"}, q));
 const JUMP_TF = [
@@ -493,27 +502,34 @@ const JUMP_TF = [
 ].map(q => Object.assign({l:"jump"}, q));
 
 const PYR_MC = [
-  {q:"What is the “puzzle” of the pyramids?", o:["How people built them thousands of years ago without machines", "Why they were built in Egypt and not in Greece", "How many tourists visit them each year"], w:"The big question is how the builders did it with simple tools and their own muscles."},
-  {q:"Why is it still a puzzle today?", o:["The builders left no step-by-step record of how they did it.", "The pyramids are buried under the sand.", "No one has ever measured them."], w:"With no written instructions, experts must put clues together."},
-  {q:"About how long ago was the Great Pyramid built?", o:["about 4,500 years ago", "about 450 years ago", "about 45,000 years ago"], w:"It was built about 4,500 years ago, for the pharaoh Khufu."},
-  {q:"Why was the Great Pyramid built?", o:["As a tomb for a pharaoh, an Egyptian king", "As a home for the workers", "As a lighthouse for ships on the Nile"], w:"The pyramids were tombs for Egypt’s kings."},
-  {q:"What evidence makes most experts think the builders were paid workers, not slaves?", o:["Their town, with bakeries, and their own tombs were found near the pyramids.", "The blocks are very heavy.", "The pyramids are very tall."], w:"Workers buried with honor beside the pyramids, in a town with bakeries, were not treated as slaves."},
-  {q:"Which idea explains how the blocks reached the top?", o:["Ramps of mud brick and rubble", "Cranes powered by engines", "Balloons that lifted the blocks"], w:"Most experts think the workers built ramps and pulled the blocks up."},
-  {q:"What do experts still disagree about?", o:["The shape of the ramps", "Whether the pyramids exist", "Whether the blocks are made of stone"], w:"Straight, zigzag or wrapping around the pyramid: the ramps’ shape is still argued about."},
-  {q:"Which is a FACT, not a theory?", o:["The Great Pyramid is made of millions of stone blocks.", "The workers used one ramp that wrapped around the pyramid.", "Every block was pulled by exactly twenty men."], w:"A fact can be checked; a theory is an idea that explains something but is not proven."},
-  {q:"What is a <b>theory</b>?", o:["an idea that explains something and is supported by evidence, but is not proven", "a fact that everyone agrees on", "a story that is made up"], w:"Scientists test theories against evidence."},
-  {q:"Why do the authors call it a “puzzle” in the title?", o:["Experts fit clues together, like puzzle pieces, to find the answer.", "The pyramids are made of puzzle pieces.", "It is a game for tourists."], w:"Each clue (a painting, a tomb, a test) is a piece of the picture."},
-  {pass:"pyr", q:"According to the passage, why did workers pour water on the sand?", o:["Wet sand is firmer, so a sledge slides over it more easily.", "To cool the hot stones", "To wash the dust off the blocks"], w:"Wet sand becomes firmer, so pulling a sledge takes about half the effort."},
-  {pass:"pyr", q:"What evidence from ancient Egypt supports the wet-sand idea?", o:["A wall painting of a worker pouring water in front of a sledge", "A letter from the pharaoh", "A modern photograph of the pyramid"], w:"The painting may show the same trick the scientists tested."},
-  {pass:"pyr", q:"How is the passage organized?", o:["Problem and solution: two problems, and the ideas that solve them", "Time order, from today back to the past", "Description of a single statue"], w:"Signal words: problem, solution. First problem: friction. Second problem: lifting."},
-  {pass:"pyr", q:"What does <b>friction</b> mean in the passage?", o:["the force that makes it hard for one thing to slide over another", "a kind of wet sand", "the weight of a stone"], w:"Context clue: a sledge “digs into dry sand”, so it is hard to drag."}
+  {q:"What is the main idea of “The Puzzle of the Pyramids”?", o:["Evidence suggests the Egyptians used an early concrete to help build the pyramids.", "Modern towers are safer than the pyramids.", "The pyramids were built by one ruler without any workers."], w:"The text presents scientific clues that some of the stones were poured, not carved."},
+  {q:"About how long ago were the pyramids built?", o:["about 4,500 years ago", "about 450 years ago", "about 45,000 years ago"], w:"Paragraph 3 says about 4,500 years ago."},
+  {q:"Why were the pyramids built?", o:["As lasting tombs for rulers", "As places to store grain and water", "As towers for watching the desert"], w:"They were tombs for Egypt’s rulers."},
+  {q:"What made the Great Pyramid such a hard project?", o:["Millions of heavy stones had to be placed in about twenty years.", "There was no stone anywhere in Egypt.", "The builders had to work under water."], w:"Khufu ruled for about twenty years, and more than two million stones were needed."},
+  {q:"Why do many researchers doubt that <b>all</b> the stones were dragged up ramps?", o:["Moving so many stones, some up to ten tons, up to 147 meters high in twenty years seems nearly impossible.", "Ramps had not been invented yet.", "The stones were too light to drag."], w:"The number, the weight, the height and the short time make it hard to believe."},
+  {q:"Concrete is a <b>composite</b>. What does that mean?", o:["It is made by mixing different materials.", "It is found deep inside tombs.", "It is a kind of glass."], w:"Paragraph 5 explains that it is made of different materials."},
+  {q:"Which tools did the researchers use to study the stones?", o:["X-rays and electron microscopes", "Hammers and ropes", "Thermometers and scales"], w:"Paragraph 6 names X-rays and electron microscopes."},
+  {q:"Which clue inside the stones pointed to poured concrete?", o:["A large amount of trapped water", "Iron nails", "Empty spaces full of air"], w:"Natural dry rock would not hold that much water."},
+  {q:"How did the <b>chemicals</b> in the stones support the concrete idea?", o:["They did not match Egypt’s natural limestone.", "They matched sea water.", "They showed the stones were made of gold."], w:"If the stones had been cut from local rock, the chemicals would match it."},
+  {q:"How did builders turn wet concrete into blocks?", o:["They poured it into wooden molds and let it harden.", "They froze it in the cold night air.", "They carved it with metal saws."], w:"The mix hardened in the molds over several days."},
+  {q:"Where do the scientists think concrete was used most?", o:["On the high, steep levels", "Only in the underground rooms", "Around the bottom"], w:"Paragraph 8: at the higher levels, where hauling stone was hardest."},
+  {q:"Why would concrete make sense near the top?", o:["Carrying wet mix in light containers is easier than dragging huge blocks up.", "Concrete floats in high air.", "The ruler did not allow stone near the sky."], w:"Many small loads are easier to lift than one stone of several tons."},
+  {q:"What is the <b>debate</b> in the text about?", o:["Whether all the stones were carved and hauled, or some were poured", "Which country has the tallest tower", "How old the ruler was"], w:"Some historians and the concrete researchers disagree about the upper stones."},
+  {q:"What problem does making modern cement cause?", o:["It gives off carbon dioxide, which adds to global warming.", "It uses up all the rain in the desert.", "It makes strong winds."], w:"Paragraph 10 links cement to CO₂."},
+  {q:"What is the authors’ purpose?", o:["To inform readers about ancient ideas that can inspire better building today", "To persuade readers to visit a tower", "To tell a made-up story about a king"], w:"It is informational text: it explains evidence and ends with a lesson for today."},
+  {q:"In what order does the text present its ideas?", o:["Modern towers, the ancient mystery, the evidence, lessons for today", "The evidence, a poem, a diary, a map", "Lessons for today, then a list of prices"], w:"It moves from today to the past, and back to today."},
+  {pass:"pyr", q:"According to the passage, why did the Roman walls last so long?", o:["Seawater helped new crystals grow inside them.", "They were built far from the sea.", "They were made of solid iron."], w:"The crystals filled tiny spaces and locked the wall together."},
+  {pass:"pyr", q:"What do the Roman walls and the pyramid stones have in common?", o:["Scientists found clues with X-rays and powerful microscopes.", "Both were built for the same ruler.", "Both were built under the sea."], w:"In both cases, tools showed what eyes could not see."},
+  {pass:"pyr", q:"What does <b>seeped</b> mean in the passage?", o:["moved slowly through small spaces", "dried very quickly", "pushed the wall over"], w:"Context clue: the water went into tiny spaces."},
+  {pass:"pyr", q:"Why are engineers studying the Roman recipe again?", o:["Making cement today gives off a lot of carbon dioxide.", "Roman walls are easy to knock down.", "They want to build more pyramids."], w:"The last two sentences are cause and effect."}
 ].map(q => Object.assign({l:"pyr"}, q));
 const PYR_TF = [
-  {q:"Experts agree on exactly how every block was lifted into place.", a:false, w:"False. They still argue, for example about the shape of the ramps."},
-  {q:"The Great Pyramid was built as a tomb for a pharaoh.", a:true, w:"True: for the pharaoh Khufu."},
-  {q:"The builders used modern machines.", a:false, w:"False. They had simple tools, sledges, ramps, boats and their own muscles."},
-  {q:"A theory is an idea supported by evidence that is not yet proven.", a:true, w:"True. That is why experts keep looking for new evidence."},
-  {q:"An archaeologist studies the past by finding and studying old objects.", a:true, w:"True. Archaeologists found the workers’ town and tombs."}
+  {q:"The text says scientists found evidence of an early kind of concrete in some pyramid stones.", a:true, w:"True: trapped water and chemicals that did not match natural limestone."},
+  {q:"Everyone agrees that the upper stones were poured.", a:false, w:"False. The text describes a debate: some historians say all the stones were carved and hauled."},
+  {q:"Concrete is made of one single material.", a:false, w:"False. It is a composite: a mix of different materials."},
+  {q:"Khufu’s builders had about two hundred years to finish the Great Pyramid.", a:false, w:"False. They had about twenty years, and that is why it was such a challenge."},
+  {q:"“The Puzzle of the Pyramids” is informational text.", a:true, w:"True. It gives facts, evidence and explanations."},
+  {q:"The text says that ancient ideas can help people build in cleaner ways today.", a:true, w:"True: that is the lesson at the end."}
 ].map(q => Object.assign({l:"pyr"}, q));
 
 const STRUCT_MC = [
@@ -862,9 +878,9 @@ function renderHome(){
     + practiceBtn("jump", "Practice “Everybody Jump” (8)") + '</section>';
   /* 3. the pyramids */
   h += '<section class="sec part p-pyr" id="p-pyr">' + partHead(3, "pyr")
-    + '<article class="card panel"><h3>The big question</h3>' + pyrBody() + '<p><b>How texts like this are organized:</b> ' + PYR.structure + '</p><h4>Words to know</h4>' + wordsMini(PYR.terms) + '</article>'
-    + '<article class="card panel"><h3>Reread it like a detective</h3><p>Read pp. 71–74 in the book again: the exam asks about the authors’ own details. As you read:</p><ol>' + PYR.read.map(s => '<li>' + s + '</li>').join("") + '</ol></article>'
-    + '<article class="card panel"><h3>Practice passage</h3><p>A short passage written for this page, on the same topic. The practice questions ask about it.</p><p class="passage">' + esc(PASSAGES.pyr) + '</p></article>'
+    + '<article class="card panel"><h3>The big question</h3>' + pyrBody() + '<p><b>How it is organized:</b> ' + PYR.structure + '</p><h4>Words to know</h4>' + wordsMini(PYR.terms) + '</article>'
+    + '<article class="card panel"><h3>Reread it like a detective</h3><p>Read pp. 71–74 in the book again, and answer one question at a time:</p><ol>' + PYR.read.map(s => '<li>' + s + '</li>').join("") + '</ol></article>'
+    + '<article class="card panel"><h3>Practice passage</h3><p>A short passage written for this page, on a similar topic. The practice questions ask about it.</p><p class="passage">' + esc(PASSAGES.pyr) + '</p></article>'
     + practiceBtn("pyr", "Practice the pyramids (8)") + '</section>';
   /* 4. text structure */
   h += '<section class="sec part p-struct" id="p-struct">' + partHead(4, "struct")
@@ -877,6 +893,7 @@ function renderHome(){
     + GRAM.map(g => '<article class="card panel" id="' + g.id + '"><h3>' + g.t + ' <small class="pg">pp. ' + g.pg + '</small></h3>' + g.html + '</article>').join("")
     + '<article class="card panel"><h3>Irregular verbs to know</h3><p>Cover the last two columns and say them aloud; then check.</p><div class="vgrid">'
     + VERBS.filter(v => !v[5]).map(v => '<p><b>' + v[0] + '</b><span>' + v[1] + '</span><span>' + v[2] + '</span></p>').join("") + '</div></article>'
+    + '<div class="test-cta panel"><p><b>Want every rule in Chapter 8?</b> The Verb Lab has a card and questions for each one, from 8.1 to 8.5 (Verbals).</p><a class="btn go" href="../verbs-lab/index.html">Open the Verb Lab</a></div>'
     + practiceBtn("verb", "Practice verbs (10)") + '</section>';
   /* 6. nouns, 7. the writing test */
   h += '<section class="sec part p-noun" id="p-noun">' + partHead(6, "noun")
@@ -884,7 +901,7 @@ function renderHome(){
     + '<div class="row"><a class="btn go sm" href="../quiz-2/index.html#g1">Open Lesson 7.1 in the Quiz 2 review →</a></div></article></section>';
   h += '<section class="sec part p-write" id="p-write"><div class="part-head"><h2>Writing test</h2><span>Wednesday 30 December · a friendly letter</span></div>'
     + '<article class="card panel"><h3>A friendly letter <span class="badge' + (nw >= 0 && nw <= 1 ? " hot" : "") + '">' + when(nw, "Done") + '</span></h3>'
-    + '<p>The writing test comes before the exam: a friendly letter with the date, a greeting, a body of at least eight complete sentences, a friendly closing and your name. The five parts, a model letter, how it is marked and a letter checker are in the Quiz 2 review.</p>'
+    + '<p>The writing test comes before the exam: a friendly letter with the date, a greeting, a body of at least ten complete sentences, a friendly closing and your name. The five parts, a model letter, how it is marked and a letter checker are in the Quiz 2 review.</p>'
     + '<div class="row"><a class="btn go sm" href="../quiz-2/index.html#letter">Write a letter and check it →</a><a class="btn sm" href="../quiz-2/index.html#p-write">The five parts</a></div></article></section>';
   h += '<footer class="foot"><p>Parts and pages from the school’s final exam outline. The meanings, summaries, passages and questions are written for this page; the books’ texts are not copied. The pyramid summary gives what is widely known about how the pyramids were built; reread the StudySync text for the authors’ own details. If anything here differs from the book, follow the teacher and the book.</p></footer>';
   $("#main").innerHTML = h;

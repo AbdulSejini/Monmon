@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Particles Lab: Energy and Matter</title>
+<meta name="description" content="Particles in Motion: random motion, diffusion, kinetic energy, thermal expansion and contraction, temperature and its scales, and solids, liquids and gases, with moving models and interactive practice.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%23EEE0FF%22 stroke=%22%2314163A%22 stroke-width=%225%22/%3E%3Cg fill=%22%237A4FB5%22 stroke=%22%2314163A%22 stroke-width=%222.5%22%3E%3Ccircle cx=%2222%22 cy=%2224%22 r=%227%22/%3E%3Ccircle cx=%2242%22 cy=%2220%22 r=%227%22/%3E%3Ccircle cx=%2232%22 cy=%2242%22 r=%227%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Lexend:wght@400;500;700;800&family=Tajawal:wght@500;700&display=swap">
+<style>
+:root{
+  --ink:#14163A; --ink-2:#4A4D78; --ink-3:#8A8DB0; --paper:#FFFFFF; --page:#E4F2FF; --dot:rgba(20,22,58,.07);
+  --sun:#FFD23F; --sun-2:#FFF3C4; --good:#12A15E; --good-bg:#DCF7E9; --bad:#E23D45; --bad-bg:#FFE1E2;
+  --col:#2F7DE1; --tint:#DCEBFF; --shadow:4px 4px 0 var(--ink); --shadow-sm:3px 3px 0 var(--ink); --r:14px; --r-sm:10px;
+  --display:"Bangers","Impact","Arial Black",sans-serif; --body:"Lexend","Segoe UI",system-ui,-apple-system,sans-serif; --arf:"Tajawal","Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--page);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.7px);background-size:18px 18px;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.03em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0} ul,ol{margin:0;padding:0}
+:focus-visible{outline:3px solid #2F7DE1;outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow)}
+.muted{color:var(--ink-2)}
+.ar{font-family:var(--arf);direction:rtl;unicode-bidi:isolate;font-weight:700}
+.la{--col:#7A4FB5;--tint:#EEE0FF} .lb{--col:#E23F66;--tint:#FFDDE6} .lc{--col:#E07B00;--tint:#FFE8C2} .ld{--col:#2F7DE1;--tint:#DCEBFF} .le{--col:#0E8C9E;--tint:#D3F2F6} .lf{--col:#119C77;--tint:#D2F4E8}
+
+.topbar{background:var(--paper);border-bottom:3px solid var(--ink)}
+.topbar-in{max-width:960px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-family:var(--display);font-size:28px;letter-spacing:.05em;color:#7FB4FF;-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg);white-space:nowrap;line-height:1.2}
+.chip{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:#fff;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.xp{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--sun-2);border:2px solid var(--ink);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.spacer{flex:1}
+.icon-btn{flex:none;width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px;background:var(--sun-2);box-shadow:2px 2px 0 var(--ink);text-decoration:none;padding:0}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 16px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);font-weight:800;text-decoration:none;box-shadow:var(--shadow-sm);text-align:center;line-height:1.25}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn.go{background:var(--sun)} .btn.ink{background:var(--ink);color:#fff}
+.btn.sm{min-height:40px;padding:5px 12px;font-size:15px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.hero{margin-top:20px;padding:18px;display:grid;gap:12px;border-inline-start:12px solid var(--col)}
+.hero h1{font-size:clamp(36px,7.4vw,56px)}
+.hero .sub{color:var(--ink-2);font-weight:700}
+.badge{font-size:13px;font-weight:800;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--sun-2);white-space:nowrap}
+.badge.hot{background:var(--bad);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border:2px solid var(--ink);border-radius:var(--r-sm);padding:8px;background:var(--page);text-align:center;display:grid}
+.stat b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:13px;font-weight:700;color:var(--ink-2)}
+.sec{margin-top:32px}
+.sec-head{margin-bottom:12px;display:grid;gap:2px}
+.sec-head h2{font-size:36px}
+.sec-head p{color:var(--ink-2);font-size:15px}
+
+/* the rule map */
+.maps{display:grid;gap:12px}
+.mapl{padding:12px 14px;display:grid;gap:10px;border-inline-start:10px solid var(--col)}
+.mapl-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.mapl-h h3{font-size:22px;color:var(--col);-webkit-text-stroke:.5px var(--ink)}
+.mapl-h .btn{margin-inline-start:auto}
+.rchips{display:flex;flex-wrap:wrap;gap:8px}
+.rchip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:700;font-size:14.5px}
+.rchip.done{background:var(--good-bg)}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);background:#fff}
+.dots i.on{background:var(--good)}
+
+/* rule cards */
+.lesson{margin-top:28px;scroll-margin-top:12px}
+.lesson-h{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:12px}
+.lesson-h h2{font-size:34px;color:var(--col);-webkit-text-stroke:.6px var(--ink)}
+.lesson-h small{font-weight:700;color:var(--ink-2);font-size:14px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.rcard{padding:14px;display:grid;gap:9px;align-content:start;border-inline-start:8px solid var(--col);scroll-margin-top:12px}
+.rcard h3{font-size:22px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.rcard h3 .dots{margin-inline-start:auto}
+.rcard .ex,.peek .ex{background:var(--tint);border-radius:var(--r-sm);padding:8px 12px;display:grid;gap:4px;font-size:15.5px}
+.rcard .ar,.peek .ar{font-size:16px;color:var(--ink-2);text-align:right;line-height:1.55}
+.v{font-weight:800;color:var(--col);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.vlist{display:flex;flex-wrap:wrap;gap:5px}
+.vlist span{border:1.5px solid var(--ink);border-radius:7px;background:#fff;padding:1px 8px;font-size:14px;font-weight:700}
+
+/* the models to play with */
+.play{padding:14px;display:grid;gap:12px;margin-bottom:12px;border-inline-start:10px solid var(--col)}
+.play h3{font-size:24px}
+.play canvas{width:100%;height:auto;display:block;border:2px solid var(--ink);border-radius:var(--r-sm);background:#fff}
+#pb{aspect-ratio:640/330} #dy{aspect-ratio:640/300}
+.play .bin{text-transform:capitalize;min-width:92px}
+.slab{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.slab input{flex:1;min-width:0;height:44px;accent-color:#7A4FB5}
+.out{display:grid;gap:6px}
+.meter{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.meter i{flex:1;height:18px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.meter b{display:block;height:100%;background:linear-gradient(90deg,#7FB4FF,#FFD23F,#E23F66);transition:width .25s}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.pick label{display:grid;gap:3px;font-weight:700;font-size:14px;color:var(--ink-2)}
+.pick>b{font-size:24px;padding-bottom:7px}
+.pick select{min-height:46px;border:3px solid var(--ink);border-radius:12px;background:#fff;padding:4px 10px;font-weight:700;font-size:17px}
+.tout{display:flex;gap:18px;align-items:center}
+.tube{width:34px;height:170px;border:3px solid var(--ink);border-radius:18px;background:#fff;position:relative;overflow:hidden;flex:none}
+.tube i{position:absolute;inset:auto 0 0 0;background:var(--bad);transition:height .2s}
+.tnum p{font-size:22px} .tnum p.muted{font-size:15.5px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.three figure{margin:0;padding:10px;display:grid;gap:6px;text-align:center}
+.pm{width:100%;max-width:230px;height:auto;display:block;margin-inline:auto}
+.q-text .pm{margin:8px 0;max-width:190px} .q-text .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px}
+.opts.pics{grid-template-columns:repeat(3,1fr)}
+.opts.pics .opt{flex-direction:column;padding:8px} .opts.pics .opt>span:last-child{width:100%}
+.steps{display:grid;gap:9px}
+.stepb{display:flex;align-items:center;gap:10px;min-height:50px;padding:7px 12px;border:2.5px solid var(--ink);border-radius:11px;background:#fff;font-weight:600;font-size:17px;text-align:start;box-shadow:2px 2px 0 var(--ink)}
+.stepb .n{flex:none;display:grid;place-items:center;width:32px;height:32px;border:2px dashed var(--ink-3);border-radius:50%;font-weight:800}
+.stepb.on{background:var(--sun-2)} .stepb.on .n{border:2px solid var(--ink);background:var(--sun)}
+.stepb.right{background:var(--good-bg);border-color:var(--good)} .stepb.wrong{background:var(--bad-bg);border-color:var(--bad)}
+ol.fixl{padding-inline-start:24px;font-weight:600}
+
+/* practice */
+.run{margin-top:20px;padding:16px;display:grid;gap:14px;border-inline-start:10px solid var(--col)}
+.run-top{display:flex;align-items:center;gap:10px}
+.run-top b{font-size:17px}
+.counter{margin-inline-start:auto;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.progress{height:12px;border:2px solid var(--ink);border-radius:999px;background:var(--page);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--col);transition:width .3s}
+.q-part{font-size:13px;font-weight:800;color:var(--col);text-transform:uppercase;letter-spacing:.05em}
+.q-text{font-size:20px;font-weight:600;line-height:1.6}
+.q-text .blank{display:inline-block;min-width:74px;border-bottom:3px solid var(--ink)}
+.q-text u{text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--col)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:var(--shadow-sm);font-weight:600;text-align:start;font-size:17px;line-height:1.35}
+.opt .k{display:grid;place-items:center;width:30px;height:30px;flex:none;border:2px solid var(--ink);border-radius:8px;background:var(--tint);font-weight:800}
+.opt.right{background:var(--good-bg);border-color:var(--good)} .opt.wrong{background:var(--bad-bg);border-color:var(--bad)} .opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf .opt{justify-content:center;font-size:20px;min-height:60px}
+.typein input{width:100%;min-height:54px;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;font-size:20px;font-weight:600;background:#fff}
+.typein input.right{background:var(--good-bg);border-color:var(--good)} .typein input.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.words{display:flex;flex-wrap:wrap;gap:7px;font-size:20px}
+.wbtn{min-height:46px;padding:4px 11px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;font-weight:600;font-size:19px;box-shadow:2px 2px 0 var(--ink)}
+.wbtn[aria-pressed="true"]{background:var(--sun)}
+.wbtn.right{background:var(--good-bg);border-color:var(--good)} .wbtn.miss{background:#fff;border-color:var(--good);border-style:dashed} .wbtn.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.sort{display:grid;gap:10px}
+.srow{border:2px solid var(--ink);border-radius:var(--r-sm);background:#fff;padding:8px 10px;display:grid;gap:8px}
+.srow p{font-size:17px;font-weight:600}
+.srow .bins{display:flex;flex-wrap:wrap;gap:8px}
+.bin{min-height:42px;padding:4px 12px;border:2px solid var(--ink);border-radius:9px;background:#fff;font-weight:800;font-size:15px}
+.bin[aria-pressed="true"]{background:var(--sun)}
+.srow.right{background:var(--good-bg);border-color:var(--good)} .srow.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.srow .fix{font-size:14.5px;font-weight:700;color:var(--good)}
+.fb{border:3px solid var(--ink);border-radius:var(--r-sm);padding:10px 14px;display:grid;gap:6px}
+.fb.ok{background:var(--good-bg)} .fb.no{background:var(--bad-bg)}
+.fb .burst{font-family:var(--display);font-size:26px;letter-spacing:.04em}
+.peek{border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--paper);padding:4px 12px}
+.peek summary{font-weight:800;color:#1F5FB8;cursor:pointer;min-height:40px;padding-block:6px}
+.peek .in{display:grid;gap:8px;padding:2px 0 10px;font-size:15.5px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.result{margin-top:20px;padding:18px;display:grid;gap:12px;text-align:center}
+.result .big{font-family:var(--display);font-size:56px;letter-spacing:.03em;line-height:1.1}
+.result .big small{font-family:var(--body);font-size:20px;color:var(--ink-2)}
+.rbreak{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;text-align:start}
+.rbreak div{border:2px solid var(--ink);border-radius:var(--r-sm);padding:6px 10px;border-inline-start:7px solid var(--col);background:#fff;display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px}
+.rbreak div span{margin-inline-start:auto;white-space:nowrap}
+.miss-list{display:grid;gap:10px;margin-top:12px}
+.miss{padding:10px 14px;display:grid;gap:4px;text-align:start}
+.miss .q{font-weight:600}
+.miss .a{font-size:15px;color:var(--ink-2);font-weight:700}
+.foot{margin-top:28px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:560px){.three{gap:8px}.three figure{padding:6px;font-size:13.5px;line-height:1.35}.opts.pics{gap:8px}.opts.pics .opt{padding:5px}.pick>b{width:100%;padding:0}}
+@media (max-width:520px){.chip{display:none}.logo{font-size:24px}.q-text{font-size:18.5px}.stat b{font-size:21px}.sec-head h2,.lesson-h h2{font-size:30px}.wbtn{font-size:17.5px}.ttable{font-size:14.5px}.ttable th,.ttable td{padding:5px 7px}}
+@media (max-width:374px){.topbar-in{padding:8px 10px;gap:6px}.logo{font-size:20px}.xp{padding:2px 8px}.icon-btn{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="../../assets/sync.js"></script>
+<script src="../../assets/answers.js"></script>
+<script src="../../assets/site-nav.js" data-root="../../"></script>
+<script src="../../assets/rewards.js" data-root="../../"></script>
+<script src="../../assets/arcade.js" data-root="../../"></script>
+<script src="../../assets/fx.js" data-sound="1" data-enter=".run"></script>
+<script src="../../assets/voice.js"></script>
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="logo">Particles</span>
+    <span class="chip">Energy and Matter · Lesson 1</span>
+    <span class="spacer"></span>
+    <span class="xp" title="Your points on this page">⭐ <b id="xpVal">0</b></span>
+    <button class="icon-btn" type="button" data-voice-panel="en" aria-label="Reading voice" title="Reading voice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 20c.9-3.4 3.3-5.3 6.2-5.3s5.3 1.9 6.2 5.3"/><path d="M17 6.8q2 2.7 0 5.4M19.6 4.6q3.8 4.9 0 9.8"/></svg></button>
+    <a class="icon-btn" href="../../index.html" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* Particles Lab: Inspire Science, Module: Energy and Matter, Lesson 1 "Particles in Motion" (pp. 14–36), for the Term 1
+   science final. Each idea has a card and its own questions in several shapes: choose, true or false, type, sort, put in
+   order, and pick the right particle model. An idea is mastered after 3 right answers in a row. Three models can be played
+   with: a box of particles (solid, liquid, gas, hotter or colder), dye in cold and hot water, and mixing water as in the
+   lesson's lab; plus a thermometer with the three scales and a kinetic energy calculator (the formula is from class notes,
+   not from the book). The explanations and questions are written for this page; the book's sentences are not copied.
+   Progress is saved in science-g6-particles-lab-v1 (synced by assets/sync.js; its xp counts towards the rewards, and the
+   mastered parts give play time in assets/arcade.js): r: {idea: {s: right in a row, n: answers, k: right answers,
+   m: when mastered}}, xq: questions already given points, best: the best Final check, mastered: {part: when}. */
+const KEY = "science-g6-particles-lab-v1", EXAM = "2027-01-03", TZ = "Asia/Riyadh", NEED = 3, TEST_N = 20, TEST_PASS = 16;
+const LESSONS = [
+  {id:"la", n:"1.", t:"Particles on the move", pg:"18–20", ar:"كيف تتحرك الجسيمات"},
+  {id:"lb", n:"2.", t:"Kinetic energy", pg:"20–22, 34", ar:"الطاقة الحركية"},
+  {id:"lc", n:"3.", t:"Expansion and temperature", pg:"24–26", ar:"التمدد والانكماش ودرجة الحرارة"},
+  {id:"ld", n:"4.", t:"Solids, liquids and gases", pg:"27–29", ar:"الصلب والسائل والغاز"},
+  {id:"le", n:"5.", t:"How much energy?", pg:"23, 29–32", ar:"كمية الطاقة والكتلة"},
+  {id:"lf", n:"6.", t:"Explain it: real life", pg:"15, 33, 35–36", ar:"تفسير أشياء من الحياة"}
+];
+const LES = Object.fromEntries(LESSONS.map(l => [l.id, l]));
+const V = s => '<span class="v">' + s + '</span>';
+
+/* ---------- the ideas ---------- */
+const RULES = [
+  {id:"part", l:"la", t:"Particles", x:"A <b>particle</b> is a small unit of matter. Every solid, liquid and gas is made of particles, and they are always moving, even in an object that looks still.",
+    ex:["A desk, a glass of water and the air around you are all made of particles."], ar:"الجسيم (particle) وحدة صغيرة من المادة. وكل شيء صلب أو سائل أو غاز مكوّن من جسيمات تتحرك دايمًا."},
+  {id:"rand", l:"la", t:"Random motion", x:"<b>Random motion</b> is movement in <b>all directions</b> and at <b>different speeds</b>. The particles of a liquid keep bumping into each other and sliding past each other this way.",
+    ex:["Water in a cup looks still, but its particles never stop bumping around."], ar:"الحركة العشوائية: في كل الاتجاهات وبسرعات مختلفة."},
+  {id:"diff", l:"la", t:"Diffusion", x:"<b>Diffusion</b> is the movement of particles from an area of <b>higher concentration</b> to an area of <b>lower concentration</b>. It takes time, and it goes on until the concentration is the same everywhere.",
+    ex:["A drop of food coloring slowly spreads until all the water is one color.", "The smell of lunch reaches the nearest classroom first."], ar:"الانتشار: تتحرك الجسيمات من المكان المزدحم بها إلى المكان الأقل، لين تتساوى في كل مكان."},
+
+  {id:"ke", l:"lb", t:"Kinetic energy", x:"<b>Kinetic energy</b> is the energy of <b>motion</b>. The faster a particle moves, the more kinetic energy it has.",
+    ex:["A rolling ball has kinetic energy. So does every moving particle."], ar:"الطاقة الحركية هي طاقة الحركة: كل ما أسرع الجسيم زادت طاقته."},
+  {id:"heat", l:"lb", t:"Adding energy speeds particles up", x:"When energy is added to a substance, its particles <b>move faster</b> and collide more often. That is why dye <b>diffuses faster</b> in hot water than in cold water.",
+    ex:["Dye in 80 °C water spreads faster than dye in 20 °C water."], ar:"إذا زدنا الطاقة أسرعت الجسيمات، فينتشر اللون في الماء الحار أسرع من البارد."},
+  {id:"lines", l:"lb", t:"Motion lines in a model", x:"A drawing can’t move, so scientists add <b>motion lines</b> to show speed. <b>More lines</b> next to a particle mean it is moving <b>faster</b>.",
+    ex:["Few lines: slow, less kinetic energy. Many lines: fast, more kinetic energy."], ar:"خطوط الحركة في الرسم تبيّن السرعة: خطوط أكثر = أسرع."},
+  {id:"mass", l:"lb", t:"Speed, mass and kinetic energy", x:"<b>No speed</b>: no kinetic energy. <b>Greater speed</b>: more kinetic energy. <b>Greater mass</b>: more kinetic energy. From class notes: <b>KE = ½ × m × v²</b>. Square the speed first.",
+    ex:["m = 6 kg, v = 2 m/s: v² = 4, then ½ × 6 × 4 = 12 J"], ar:"بدون سرعة ما فيه طاقة حركية. وتزيد مع السرعة ومع الكتلة. وفي القانون ربّع السرعة أول."},
+
+  {id:"exp", l:"lc", t:"Thermal expansion", x:"<b>Thermal expansion</b> is an <b>increase in volume</b> when particle motion increases. Hotter particles move faster, collide more often and push each other <b>farther apart</b>. The particles do not get bigger; the space between them does.",
+    ex:["heat → faster → more collisions → farther apart → more volume"], ar:"التمدد الحراري: مع الحرارة تسرع الجسيمات وتتباعد، فيكبر الحجم. الجسيم نفسه ما يكبر."},
+  {id:"con", l:"lc", t:"Thermal contraction", x:"<b>Thermal contraction</b> is the opposite. The particles lose kinetic energy, <b>slow down</b>, collide less often and take up <b>less volume</b>.",
+    ex:["A balloon shrinks in the freezer and grows back in a warm room."], ar:"الانكماش الحراري: مع البرودة تبطئ الجسيمات وتتقارب، فيصغر الحجم."},
+  {id:"temp", l:"lc", t:"Temperature", x:"<b>Temperature</b> is the measure of the <b>average kinetic energy</b> of the particles in a material. Higher average kinetic energy means a higher temperature.",
+    ex:["Particles speed up → the temperature goes up. Particles slow down → it goes down."], ar:"درجة الحرارة تقيس متوسط الطاقة الحركية للجسيمات، مو مجموعها."},
+  {id:"thermo", l:"lc", t:"How a thermometer works", x:"A liquid thermometer uses expansion and contraction. When it gets hotter, the liquid inside <b>expands and rises</b>. When it gets colder, the liquid <b>contracts and drops</b>.",
+    ex:["How much the liquid expands tells you how fast its particles are moving."], ar:"السائل داخل الميزان يتمدد ويرتفع مع الحرارة، وينكمش وينزل مع البرودة."},
+  {id:"scale", l:"lc", t:"Celsius, Fahrenheit and Kelvin", x:"A scale has <b>two fixed points</b> with even steps between them. Water freezes at <b>0 °C = 32 °F = 273 K</b> and boils at <b>100 °C = 212 °F = 373 K</b>. At <b>absolute zero, 0 K</b>, particles would stop moving. No one has reached it.",
+    ex:["°C to K: add 273. 20 °C = 293 K", "Scientists use Celsius and Kelvin."], ar:"للتحويل من سيليزيوس إلى كلفن: زد 273. والصفر المطلق 0 K تتوقف عنده الجسيمات، وما وصل له أحد."},
+
+  {id:"gas", l:"ld", t:"Gas particles", x:"Gas particles move at <b>high speed</b> in <b>straight lines until they collide</b> with something. A collision changes their speed and direction. They have a lot of kinetic energy.",
+    ex:["Smelling food from far away is evidence that gas particles move."], ar:"جسيمات الغاز سريعة جدًا، تمشي في خط مستقيم لين تصطدم بشيء."},
+  {id:"liq", l:"ld", t:"Liquid particles", x:"Liquid particles stay close together but <b>flow past each other</b>. That is why a liquid can be poured and takes the shape of its container.",
+    ex:["Juice poured from a jug takes the shape of the glass."], ar:"جسيمات السائل متقاربة لكنها تنزلق فوق بعضها، عشان كذا ينسكب."},
+  {id:"sol", l:"ld", t:"Solid particles", x:"Solid particles hold each other <b>in place</b> and only <b>vibrate</b> back and forth. They have low kinetic energy. Solids do expand and contract, but it is harder to notice.",
+    ex:["A metal ball fits through a ring when it is cool, but not when it is hot."], ar:"جسيمات الصلب ثابتة في مكانها وتهتز بس. وتتمدد مع الحرارة، لكن صعب نلاحظه."},
+
+  {id:"tot", l:"le", t:"Same temperature, more mass", x:"Two samples at the <b>same temperature</b> have the <b>same average</b> kinetic energy. The one with <b>more mass</b> has more particles, so it has <b>more total energy</b>.",
+    ex:["100 g of water has 5 times as many particles as 20 g of water."], ar:"نفس الحرارة = نفس متوسط الطاقة. لكن الأكبر كتلة فيه جسيمات أكثر، فمجموع طاقته أكبر."},
+  {id:"mix", l:"le", t:"Mixing warm and cool water", x:"How much added water changes the temperature depends on <b>both</b> its <b>mass</b> and its <b>temperature</b>. More warm water brings more energy.",
+    ex:["100 g of 30 °C water warms a beaker more than 20 g of 30 °C water."], ar:"تأثير الماء المضاف يعتمد على كتلته وعلى حرارته، مو الحرارة بس."},
+  {id:"joule", l:"le", t:"Thermodynamics and the joule", x:"<b>Thermodynamics</b> is the study of heat. James Prescott Joule said that even in still objects the particles are moving. The unit of energy, the <b>joule (J)</b>, is named after him.",
+    ex:["He also said that faster particles mean a higher temperature."], ar:"الديناميكا الحرارية هي دراسة الحرارة. والجول (J) وحدة الطاقة، على اسم العالم جول."},
+
+  {id:"joint", l:"lf", t:"Expansion joints", x:"Bridges, roads and sidewalks expand on hot days. Engineers leave gaps called <b>expansion joints</b> so the material has room to <b>expand and contract</b> without cracking.",
+    ex:["Metal teeth across a bridge road and lines cut in a sidewalk are expansion joints."], ar:"فواصل التمدد في الجسور والأرصفة تعطي المادة مكان تتمدد فيه بدون ما تتشقق."},
+  {id:"life", l:"lf", t:"Use particles to explain it", x:"To explain something you see, follow the chain: <b>energy → particle speed → distance between particles → what you notice</b>.",
+    ex:["Metal and wood in the same room have the same temperature. Metal <b>feels</b> colder because it moves thermal energy away from your hand faster.", "Trash smells stronger in summer because warmer particles diffuse faster."], ar:"عشان تفسّر: الطاقة ثم سرعة الجسيمات ثم المسافة بينها ثم اللي تلاحظه."}
+];
+const RULE = Object.fromEntries(RULES.map(r => [r.id, r]));
+const rulesOf = l => RULES.filter(r => r.l === l);
+
+/* ---------- particle models, drawn ----------
+   k: solid, liquid or gas · n: motion lines (0 to 3) · far: extra space between the particles */
+function model(k, n, far) {
+  const pts = [], C = "#7A4FB5";
+  if (k === "solid") for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) pts.push([36 + c * (17 + (far || 0)), 60 + r * (17 + (far || 0) * .7)]);
+  else if (k === "liquid") [[24,72],[46,66],[67,74],[90,65],[112,73],[135,67],[30,93],[54,90],[78,95],[101,90],[124,95],[142,90],[22,112],[43,114],[66,112],[88,115],[111,112],[133,114]].forEach(p => pts.push(p));
+  else [[26,30],[78,22],[128,38],[48,66],[104,72],[138,98],[24,104],[76,108]].forEach(p => pts.push(p));
+  const R = 7.5, arcs = (x, y, i) => { let s = ""; const d = i % 2 ? 1 : -1; for (let j = 1; j <= n; j++) s += '<path d="M' + (x + d * (R + j * 3)) + " " + (y - 4.5) + "q" + (d * 2.6) + " 4.5 0 9" + '" fill="none" stroke="#B79AE0" stroke-width="1.5" stroke-linecap="round"/>'; return s; };
+  const tail = (x, y, i) => { const a = [0.6, 2.4, 3.9, 5.2, 1.3, 4.5, 0.2, 2.9][i % 8]; let s = ""; for (let j = 1; j <= n; j++) s += '<path d="M' + (x - Math.cos(a) * (R + j * 4)) + " " + (y - Math.sin(a) * (R + j * 4)) + "l" + (-Math.sin(a) * 5) + " " + (Math.cos(a) * 5) + "m" + (Math.sin(a) * 10) + " " + (-Math.cos(a) * 10) + "l" + (-Math.sin(a) * 5) + " " + (Math.cos(a) * 5) + '" stroke="#B79AE0" stroke-width="1.6" stroke-linecap="round" fill="none"/>'; return s; };
+  return '<svg class="pm" viewBox="0 0 164 132" aria-hidden="true"><rect x="2" y="2" width="160" height="128" rx="8" fill="#F6F1FF" stroke="#14163A" stroke-width="2.5"/>' + pts.map((p, i) => (k === "gas" ? tail(p[0], p[1], i) : arcs(p[0], p[1], i)) + '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + R + '" fill="' + C + '" stroke="#14163A" stroke-width="1.4"/>').join("") + '</svg>';
+}
+/* a liquid whose particles are spread out (after expansion) or squeezed (after contraction) */
+function spread(f, n) { const c = [82, 74], s = [[-1,-1],[0,-1],[1,-1],[-1.5,0],[-.5,0],[.5,0],[1.5,0],[-1,1],[0,1],[1,1]], R = 7.5; return '<svg class="pm" viewBox="0 0 164 132" aria-hidden="true"><rect x="2" y="2" width="160" height="128" rx="8" fill="#F6F1FF" stroke="#14163A" stroke-width="2.5"/>' + s.map((p, i) => { const x = c[0] + p[0] * f, y = c[1] + p[1] * f; let a = ""; for (let j = 1; j <= n; j++) { const d = i % 2 ? 1 : -1; a += '<path d="M' + (x + d * (R + j * 3)) + " " + (y - 4.5) + "q" + (d * 2.6) + ' 4.5 0 9" fill="none" stroke="#B79AE0" stroke-width="1.5" stroke-linecap="round"/>'; } return a + '<circle cx="' + x + '" cy="' + y + '" r="' + R + '" fill="#7A4FB5" stroke="#14163A" stroke-width="1.4"/>'; }).join("") + '</svg>'; }
+
+/* ---------- question makers: o[0] is right · a picture choice is {h: picture, t: words for the report} ---------- */
+const mc = (r, q, o, w) => ({r, t:"mc", q, o, w});
+const tf = (r, q, a, w) => ({r, t:"tf", q, a, w});
+const ty = (r, q, a, w) => ({r, t:"ty", q, a:[].concat(a).map(String), w});
+const od = (r, q, s, w) => ({r, t:"od", q, steps:s, w});
+const pic = (h, t) => ({h, t});
+const BL = '<span class="blank" aria-label="blank"></span>';
+const it = s => "<i>" + s + "</i>";
+const sortQ = (r, q, bins, pool, n, w) => () => { let p = shuffle(pool); const first = bins.map((b, i) => p.find(x => x[1] === i)); p = first.concat(p.filter(x => !first.includes(x))).slice(0, n); return {r, t:"sort", q, bins, items:shuffle(p), w}; };
+const UPDOWN = [["Tea is heated on the stove.", 0], ["Juice is put in the fridge.", 1], ["A metal spoon sits in hot soup.", 0], ["Warm air cools at night.", 1], ["A football is left in the sun.", 0], ["A hot pan cools on the counter.", 1]];
+const EXCON = [["A balloon gets smaller in a cold car.", 1], ["The liquid rises in a thermometer.", 0], ["A metal bridge gets a little longer on a hot day.", 0], ["A metal lid gets a little smaller in cold water.", 1], ["Heated air in a balloon takes up more space.", 0], ["Electric wires get shorter and tighter in winter.", 1]];
+const SLG = [["The particles only vibrate in place.", 0, "sol"], ["The particles hold each other in place.", 0, "sol"], ["The particles have the least kinetic energy of the three.", 0, "sol"], ["The particles stay close but flow past each other.", 1, "liq"], ["It pours, and its particles stay close together.", 1, "liq"],
+  ["The particles fly in straight lines until they hit something.", 2, "gas"], ["The particles have the most freedom to move.", 2, "gas"], ["The particles are far apart and very fast.", 2, "gas"]];
+const slgQ = r => sortQ(r, "Is it a solid, a liquid or a gas?", ["Solid", "Liquid", "Gas"], SLG, 4, "Solid: vibrate in place. Liquid: close, but flow past each other. Gas: fast, far apart, straight lines until they collide.");
+const HOT = ["Energy is added to the material.", "Its particles move faster.", "They collide more often.", "They push each other farther apart.", "The material takes up more space."];
+const COLD = ["The material loses energy.", "Its particles slow down.", "They collide less often.", "They move closer together.", "The material takes up less space."];
+const f1 = x => (Math.round(x * 10) / 10).toFixed(1);
+const mixT = (m, t) => (200 * 20 + m * t) / (200 + m);
+
+const FIX = {
+  part:[mc("part", "What is a <b>particle</b>?", ["a small unit of matter", "a tiny empty space", "a kind of energy", "a drop of liquid"], "Matter is made of particles. A drop of water has a huge number of them."),
+    tf("part", "Only liquids and gases are made of particles.", false, "Solids are too. All matter is made of particles."),
+    tf("part", "The particles in a wooden desk are moving.", true, "They vibrate in place, even though the desk stays still."),
+    mc("part", "Which one is <b>not</b> made of particles?", ["the speed of a car", "the car’s windows", "the fuel in the car", "the air in the tires"], "Speed is something we measure. The others are matter."),
+    mc("part", "A cup of water has not been touched for an hour. What are its particles doing?", ["moving and bumping into each other", "staying perfectly still", "waiting for heat before they move", "moving only at the surface"], "Particles are always moving, even when the liquid looks still.")],
+  rand:[mc("rand", "What is <b>random motion</b>?", ["movement in all directions at different speeds", "movement in one direction at one speed", "movement only when something is shaken", "movement from cold to hot"], "Random means no pattern: any direction, different speeds."),
+    tf("rand", "In random motion, every particle has the same speed.", false, "The particles move at different speeds."),
+    ty("rand", "Movement in all directions and at different speeds is called " + BL + " motion.", "random", "Random motion."),
+    mc("rand", "Food coloring spreads through water nobody stirred. Why?", ["Moving water particles bump into it and push it around.", "Food coloring is heavier than water.", "The glass pulls it to the sides.", "The coloring melts in water."], "The collisions of the moving water particles spread it out."),
+    tf("rand", "Water can look still while its particles move in every direction.", true, "The particles are too small to see.")],
+  diff:[mc("diff", "In <b>diffusion</b>, particles move from…", ["higher concentration to lower concentration", "lower concentration to higher concentration", "the bottom to the top", "cold places to hot places"], "They spread out from where there are many to where there are few."),
+    ty("diff", "The movement of particles from higher to lower concentration is called " + BL + ".", "diffusion", "Diffusion."),
+    tf("diff", "Diffusion happens in an instant.", false, "It takes time. The coloring keeps spreading for minutes."),
+    mc("diff", "When does the coloring stop changing the look of the water?", ["when its concentration is the same everywhere", "when it reaches the bottom", "after exactly one minute", "when the water stops moving"], "Then the whole liquid is one color."),
+    mc("diff", "Popcorn is made in the kitchen. Who smells it first?", ["the person nearest the kitchen", "the person farthest away", "everyone at the same moment", "nobody, until a door closes"], "The particles spread outward from the kitchen, so they reach nearby people first."),
+    od("diff", "Put the steps of dye diffusing in water in order.", ["A drop of dye falls into still water.", "The dye is crowded in one place.", "Water particles bump into the dye.", "The dye spreads to where there is less of it.", "The water is one color everywhere."], "High concentration in one place → even everywhere.")],
+
+  ke:[mc("ke", "<b>Kinetic energy</b> is the energy of…", ["motion", "light", "sound", "size"], "Anything that moves has it."),
+    ty("ke", "The energy of motion is called " + BL + " energy.", "kinetic", "Kinetic energy."),
+    mc("ke", "Which water particle has the <b>most</b> kinetic energy?", ["the fastest one", "the slowest one", "the one at the bottom", "they all have the same"], "Faster means more kinetic energy."),
+    tf("ke", "When particles slow down, their kinetic energy goes up.", false, "It goes down. Less speed means less kinetic energy."),
+    mc("ke", "Which model shows the <b>most</b> kinetic energy?", [pic(model("liquid", 3), "liquid particles with many motion lines"), pic(model("liquid", 1), "liquid particles with few motion lines"), pic(model("liquid", 0), "liquid particles with no motion lines")], "More motion lines mean faster particles, so more kinetic energy.")],
+  heat:[mc("heat", "The same dye is dropped into 20 °C water and into 80 °C water. What happens?", ["It spreads faster in the 80 °C water.", "It spreads faster in the 20 °C water.", "It spreads at the same speed in both.", "It does not spread in the 80 °C water."], "The hot water particles move faster and push the dye around faster."),
+    mc("heat", "Why does dye spread faster in hot water?", ["The particles move faster and collide more often.", "Hot water has more particles.", "Dye is lighter in hot water.", "The particles get bigger."], "Added energy means more kinetic energy, more speed and more collisions."),
+    tf("heat", "Adding energy to a liquid makes its particles slower.", false, "Adding energy makes them faster."),
+    mc("heat", "How could you compare how fast the particles move in two cups of water?", ["Add a drop of dye to each and watch how fast it spreads.", "Weigh the two cups.", "Look at the particles with your eyes.", "Listen to the water."], "The faster the dye diffuses, the faster the particles are moving."),
+    sortQ("heat", "What happens to the kinetic energy of the particles?", ["Goes up", "Goes down"], UPDOWN, 4, "Heating adds energy, so particles speed up. Cooling takes it away, so they slow down.")],
+  lines:[mc("lines", "In a drawing of particles, what do <b>motion lines</b> show?", ["how fast the particles are moving", "how big the particles are", "how many particles there are", "what the particles are made of"], "They show speed in a picture that can’t move."),
+    mc("lines", "A particle has more motion lines than its neighbor. It is…", ["faster", "slower", "bigger", "colder"], "More lines mean more speed."),
+    mc("lines", "Which gas model has the <b>fastest</b> particles?", [pic(model("gas", 3), "gas particles with many motion lines"), pic(model("gas", 1), "gas particles with few motion lines"), pic(model("gas", 0), "gas particles with no motion lines")], "Count the motion lines: more lines, more speed."),
+    tf("lines", "A model with fewer motion lines shows more kinetic energy.", false, "Fewer lines mean slower particles and less kinetic energy.")],
+  mass:[mc("mass", "An object has <b>no speed</b>. How much kinetic energy does it have?", ["none", "a little", "a lot", "it depends on its color"], "No motion, no kinetic energy."),
+    mc("mass", "A basketball and a tennis ball roll at the same speed. Which has more kinetic energy?", ["the basketball: it has more mass", "the tennis ball: it is smaller", "both have the same", "neither: only particles have it"], "Greater mass means more kinetic energy at the same speed."),
+    mc("mass", "Two toy cars have the same mass. Which has more kinetic energy?", ["the faster one", "the slower one", "both have the same", "the one that stopped"], "Greater speed means more kinetic energy."),
+    () => { const m = rand([2, 4, 6, 8, 10]), v = rand([1, 2, 3, 4, 5]), k = m * v * v / 2; return ty("mass", "KE = ½ × m × v². Find the kinetic energy:<br><b>m = " + m + " kg, v = " + v + " m/s</b><br>KE = " + BL + " J", [k, k + "j", k + " j", k + " joules"], "Square the speed first: " + v + " × " + v + " = " + v * v + ". Then ½ × " + m + " × " + v * v + " = " + k + " J."); },
+    () => { const m = rand([2, 4, 6, 8]), v = rand([3, 4, 5]), k = m * v * v / 2; return mc("mass", "Which is right for m = " + m + " kg and v = " + v + " m/s?", ["½ × " + m + " × " + v * v + " = " + k + " J", "½ × " + m + " × " + v + " = " + m * v / 2 + " J", m + " × " + v + " = " + m * v + " J"], "v² means " + v + " × " + v + " = " + v * v + ", not just " + v + "."); }],
+
+  exp:[mc("exp", "What is <b>thermal expansion</b>?", ["an increase in volume when particle motion increases", "a decrease in volume when particles slow down", "an increase in the number of particles", "a change from liquid to gas"], "Hotter, faster particles take up more space."),
+    od("exp", "Put the steps of <b>thermal expansion</b> in order.", HOT, "energy → speed → collisions → distance → volume."),
+    tf("exp", "In thermal expansion, each particle gets bigger.", false, "The particles stay the same size. They move farther apart."),
+    ty("exp", "An increase in volume when particle motion increases is called thermal " + BL + ".", "expansion", "Thermal expansion."),
+    mc("exp", "These particles are heated:" + spread(19, 1) + "Which model shows them <b>after</b> thermal expansion?", [pic(spread(30, 3), "farther apart, faster"), pic(spread(16, 0), "closer together, slower"), pic(spread(19, 1), "no change")], "After heating they are faster (more lines) and farther apart, but the same size and the same number."),
+    mc("exp", "A half-filled balloon is moved from the shade to hot sunlight. What happens?", ["The air inside expands and the balloon gets bigger.", "The air inside contracts and the balloon gets smaller.", "New air is made inside the balloon.", "Nothing can change inside a closed balloon."], "The air particles gain energy, speed up and push farther apart.")],
+  con:[mc("con", "What is <b>thermal contraction</b>?", ["a decrease in volume when particle motion decreases", "an increase in volume when particles speed up", "particles sticking to the container", "a loss of particles"], "Slower particles collide less and take up less space."),
+    od("con", "Put the steps of <b>thermal contraction</b> in order.", COLD, "energy down → speed down → fewer collisions → closer → less volume."),
+    ty("con", "A decrease in volume when particle motion decreases is called thermal " + BL + ".", "contraction", "Thermal contraction."),
+    mc("con", "A full balloon goes into the freezer. What happens to the air particles inside?", ["They slow down and move closer together.", "They speed up and move apart.", "They disappear.", "They get smaller."], "They lose kinetic energy, so the balloon shrinks."),
+    sortQ("con", "Expansion or contraction?", ["Expansion", "Contraction"], EXCON, 4, "Warmer: expansion, more volume. Colder: contraction, less volume.")],
+  temp:[mc("temp", "<b>Temperature</b> is the measure of…", ["the average kinetic energy of the particles", "the total number of particles", "the size of the particles", "the weight of the material"], "Average is the key word."),
+    ty("temp", "Temperature measures the " + BL + " kinetic energy of the particles.", "average", "The average kinetic energy."),
+    tf("temp", "The lower the kinetic energy of the particles, the lower the temperature.", true, "Slower particles, lower temperature."),
+    mc("temp", "The particles of a drink are moving faster and faster. Its temperature is…", ["going up", "going down", "staying the same", "zero"], "Average kinetic energy goes up, so the temperature goes up."),
+    tf("temp", "Temperature measures the total energy of all the particles added together.", false, "It measures the average kinetic energy. The total also depends on how many particles there are.")],
+  thermo:[mc("thermo", "Why does the liquid in a thermometer <b>rise</b> in hot tea?", ["It expands as its particles speed up.", "Tea leaks into the glass.", "Its particles get bigger.", "Heat pushes it from below."], "The liquid takes up more space, so it climbs the thin tube."),
+    od("thermo", "Put in order what happens when a thermometer goes into hot water.", ["Energy moves from the hot water to the thermometer.", "The particles of the liquid inside speed up.", "They push farther apart.", "The liquid expands.", "The level in the tube rises."], "The thermometer shows expansion that you can read."),
+    mc("thermo", "The liquid in a thermometer <b>drops</b>. What happened to it?", ["It contracted: its particles slowed down.", "It expanded: its particles sped up.", "Some of it disappeared.", "The glass got bigger."], "Colder means contraction, so the level goes down."),
+    tf("thermo", "A liquid thermometer works because liquids expand and contract.", true, "The scale next to the tube turns the level into a temperature.")],
+  scale:[mc("scale", "At what temperature does water <b>freeze</b>?", ["0 °C", "32 °C", "100 °C", "0 K"], "0 °C, which is 32 °F and 273 K."),
+    mc("scale", "At what temperature does water <b>boil</b>?", ["100 °C", "212 °C", "100 °F", "273 K"], "100 °C, which is 212 °F and 373 K."),
+    mc("scale", "0 °C is the same as…", ["32 °F and 273 K", "0 °F and 0 K", "100 °F and 32 K", "212 °F and 373 K"], "Water freezes at 0 °C = 32 °F = 273 K."),
+    () => { const c = rand([5, 10, 15, 20, 25, 30, 40, 50, 77, 100]); return ty("scale", "To change Celsius to kelvins, add 273.<br><b>" + c + " °C = " + BL + " K</b>", [c + 273, (c + 273) + "k", (c + 273) + " k"], c + " + 273 = " + (c + 273) + " K."); },
+    mc("scale", "What would happen at <b>absolute zero</b>, 0 K?", ["Particles would stop moving.", "Water would boil.", "Particles would move fastest.", "Air would expand."], "With no motion there would be no kinetic energy."),
+    tf("scale", "Scientists have cooled a material all the way to 0 K.", false, "They have come close, but no one has reached it."),
+    mc("scale", "Which scale was made to find when particles would stop moving?", ["Kelvin", "Celsius", "Fahrenheit"], "The Kelvin scale starts at absolute zero."),
+    mc("scale", "A temperature scale is made from…", ["two fixed points with even steps between them", "one fixed point and a guess", "the highest temperature ever measured", "the size of the thermometer"], "Celsius uses the freezing and boiling points of water."),
+    mc("scale", "Which of these is the <b>warmest</b>?", ["50 °C", "50 °F", "50 K"], "50 °C is hot water. 50 °F is only 10 °C, and 50 K is far below freezing (−223 °C).")],
+
+  gas:[mc("gas", "Which model shows a <b>gas</b>?", [pic(model("gas", 2), "gas: far apart, straight paths"), pic(model("liquid", 1), "liquid: close, flowing"), pic(model("solid", 1), "solid: in rows, vibrating")], "Gas particles are far apart and very fast."),
+    mc("gas", "How do gas particles move?", ["in straight lines until they collide", "back and forth in one place", "slowly past each other", "only downward"], "A collision changes their speed and direction."),
+    tf("gas", "Gas particles have low amounts of kinetic energy.", false, "They move at high speeds, so they have a lot."),
+    mc("gas", "You smell pizza from the hallway. What is that evidence of?", ["Gas particles move and spread out.", "Pizza is a gas.", "Solids can fly.", "The air is not moving."], "The scent particles travel through the air to you."),
+    slgQ("gas")],
+  liq:[mc("liq", "Which model shows a <b>liquid</b>?", [pic(model("liquid", 1), "liquid: close, flowing"), pic(model("gas", 2), "gas: far apart, straight paths"), pic(model("solid", 1), "solid: in rows, vibrating")], "Close together, but not locked in rows, and able to flow."),
+    mc("liq", "Why can you pour a liquid but not a brick?", ["Liquid particles flow past each other.", "Liquid particles don’t move.", "A brick has no particles.", "Liquid particles are bigger."], "The particles in a solid hold each other in place."),
+    tf("liq", "Liquid particles hold each other in place.", false, "That is a solid. Liquid particles flow past each other."),
+    slgQ("liq")],
+  sol:[mc("sol", "Which model shows a <b>solid</b>?", [pic(model("solid", 1), "solid: in rows, vibrating"), pic(model("liquid", 1), "liquid: close, flowing"), pic(model("gas", 2), "gas: far apart, straight paths")], "Packed together, vibrating in place."),
+    mc("sol", "How do the particles in a solid move?", ["They vibrate back and forth in place.", "They flow past each other.", "They fly around the container.", "They don’t move at all."], "Small, quick movements in one place."),
+    tf("sol", "Solids can’t expand or contract.", false, "They can, but it is less noticeable because the particles hold each other in place."),
+    mc("sol", "A metal ball fits through a ring. After heating, it gets stuck. Why?", ["The ball expanded.", "The ball got heavier.", "The ring melted.", "The ball lost particles."], "Its particles vibrate more and push slightly farther apart."),
+    mc("sol", "Look at the models from left to right:<span class=\"trio\">" + model("gas", 2) + model("liquid", 1) + model("solid", 1) + "</span>What happened to the particles?", ["They lost kinetic energy.", "They gained kinetic energy.", "They got bigger.", "Nothing changed."], "From gas to liquid to solid the particles slow down, so energy was taken away."),
+    slgQ("sol")],
+
+  tot:[mc("tot", "100 g and 20 g of water are both at 25 °C. Which has <b>more total energy</b>?", ["the 100 g", "the 20 g", "they have the same"], "Same temperature, but 100 g has more particles."),
+    mc("tot", "100 g and 20 g of water are both at 25 °C. How do their <b>average</b> kinetic energies compare?", ["They are the same.", "The 100 g has more.", "The 20 g has more."], "Same temperature means the same average kinetic energy."),
+    ty("tot", "100 g of water has " + BL + " times as many particles as 20 g of water.", ["5", "five"], "100 ÷ 20 = 5."),
+    tf("tot", "The more particles a substance has, the more total energy it has at the same temperature.", true, "Each particle adds its share of energy."),
+    mc("tot", "A swimming pool and a cup of water are both at 28 °C. Which is true?", ["The pool has more total energy.", "The cup has more total energy.", "The pool’s particles are faster on average.", "The cup is hotter."], "Same temperature, so the same average, but the pool has far more particles.")],
+  mix:[mc("mix", "Two beakers hold 200 g of room-temperature water. Beaker A gets <b>100 g</b> of 30 °C water. Beaker B gets <b>20 g</b> of 30 °C water. Which ends warmer?", ["A", "B", "both the same"], "The same temperature, but A gets more warm water, so more energy."),
+    () => { let a, b, ta, tb; do { a = [rand([20, 50, 100]), rand([30, 40, 50])]; b = [rand([20, 50, 100]), rand([30, 40, 50])]; ta = mixT(a[0], a[1]); tb = mixT(b[0], b[1]); } while (Math.abs(ta - tb) < .8);
+      const A = ta > tb; return mc("mix", "Each beaker starts with 200 g of water at 20 °C.<br><b>A</b> gets " + a[0] + " g at " + a[1] + " °C. <b>B</b> gets " + b[0] + " g at " + b[1] + " °C. Which ends warmer?", [A ? "Beaker A" : "Beaker B", A ? "Beaker B" : "Beaker A", "Both end the same"], "Beaker A ends at about " + f1(ta) + " °C and Beaker B at about " + f1(tb) + " °C. Both the mass and the temperature of the added water matter."); },
+    tf("mix", "Only the temperature of the added water matters, not how much you add.", false, "The mass matters too: more warm water brings more energy."),
+    mc("mix", "A water bottle is half full of hot water. Which cools it more?", ["filling the other half with cool tap water", "adding one spoon of fridge water", "both cool it the same"], "The spoon is colder, but it has very few particles. A lot of cool water takes in much more energy.")],
+  joule:[mc("joule", "<b>Thermodynamics</b> is the study of…", ["heat", "light", "sound", "rocks"], "Thermo means heat."),
+    ty("joule", "The study of heat is called " + BL + ".", ["thermodynamics", "thermodynamic"], "Thermodynamics."),
+    mc("joule", "The <b>joule (J)</b> is a unit of…", ["energy", "temperature", "mass", "speed"], "It is named after James Prescott Joule."),
+    mc("joule", "What did Joule say about an object that isn’t moving?", ["Its particles are still moving.", "Its particles are still.", "It has no particles.", "It has no mass."], "The object is still, but its particles are in motion."),
+    tf("joule", "Joule said that faster particles mean a higher temperature.", true, "More particle speed means more average kinetic energy.")],
+
+  joint:[mc("joint", "Why do engineers build <b>expansion joints</b> into bridges?", ["to give the metal room to expand on hot days", "to make the bridge lighter", "to let rain through", "to make cars slow down"], "Without room, the hot metal would bend or break."),
+    mc("joint", "A sidewalk has no expansion joints. What can happen in very hot weather?", ["The concrete expands and cracks.", "The concrete melts.", "The concrete gets smaller.", "Nothing: solids never expand."], "Expanding concrete with no room pushes until it cracks."),
+    mc("joint", "On a <b>cold</b> day, the gap in a bridge’s expansion joint gets…", ["wider", "narrower", "no different"], "The metal contracts, so the ends pull apart and the gap grows."),
+    tf("joint", "Expansion joints also let the metal contract when it is cool.", true, "The gap works both ways.")],
+  life:[mc("life", "In the same room, a metal chair feels colder than a wooden one. Why?", ["Metal moves thermal energy away from your hand faster.", "The metal has a lower temperature.", "Wood makes its own heat.", "Metal has no particles."], "Both are at room temperature. Your hand loses energy to the metal faster."),
+    tf("life", "If a metal block feels colder than a wood block in the same room, its temperature must be lower.", false, "They are at the same temperature. Feeling is not a thermometer."),
+    mc("life", "Why does a trash can smell stronger in summer than in winter?", ["Warmer particles move faster and diffuse farther.", "Trash weighs more in summer.", "Cold air has no particles.", "Smell is not made of particles."], "More energy means faster diffusion."),
+    mc("life", "A metal gate closes easily in winter but sticks in summer. Why?", ["The metal expands in the heat.", "The metal contracts in the heat.", "The gate gains particles.", "The gate gets softer."], "The gate gets slightly bigger when it is hot."),
+    mc("life", "The air inside a hot-air balloon is heated. What do its particles do?", ["move faster and spread farther apart", "slow down and move closer", "stop moving", "get heavier"], "The heated air expands, which helps the balloon float."),
+    od("life", "Explain why you smell trash faster on a hot day.", ["The hot day adds energy.", "The scent particles move faster.", "They diffuse through the air faster.", "They reach your nose sooner."], "energy → speed → diffusion → what you notice.")]
+};
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]));
+const strip = s => String(s).replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<span class="blank"[^>]*><\/span>/g, "___").replace(/<br>/g, " ").replace(/<[^>]+>/g, "");
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pick(a, n) { return shuffle(a).slice(0, n); }
+function rand(a) { return a[Math.floor(Math.random() * a.length)]; }
+function todayISO() { try { return new Intl.DateTimeFormat("en-CA", {timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+const dayNo = d => { const p = d.split("-").map(Number); return Date.UTC(p[0], p[1] - 1, p[2]) / 864e5; };
+function announce(t) { const l = $("#live"); if (l) { l.textContent = ""; setTimeout(() => { l.textContent = t; }, 40); } }
+function speak(t) { if (window.MonmonVoice) { MonmonVoice.speak(t, {lang:"en", rate:.85}); return; } try { const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+
+/* ---------- saved progress ---------- */
+const fresh = () => ({xp:0, xq:{}, r:{}, best:null, tests:0, rounds:0, mastered:{}});
+const isO = o => o && typeof o === "object" && !Array.isArray(o);
+let S = fresh();
+function load() { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); S = isO(v) ? Object.assign(fresh(), v) : fresh(); } catch (e) { S = fresh(); } ["xq", "r", "mastered"].forEach(k => { if (!isO(S[k])) S[k] = {}; }); }
+load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} const x = $("#xpVal"); if (x) x.textContent = S.xp; }
+function addXP(n) { S.xp = (S.xp || 0) + n; }
+/* points once for each question (same kind, text and answer) */
+function xqKey() { const s = Array.prototype.join.call(arguments, "|"); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+const rs = id => isO(S.r[id]) ? S.r[id] : {s:0, n:0, k:0};
+const mastered = id => !!rs(id).m;
+function mark(id, ok) {
+  const v = Object.assign({s:0, n:0, k:0}, rs(id)); v.n++; if (ok) { v.k++; v.s++; } else v.s = 0;
+  if (v.s >= NEED && !v.m) v.m = Date.now();
+  S.r[id] = v;
+}
+function master(p) { if (!S.mastered[p]) { S.mastered[p] = Date.now(); addXP(20); } }
+const checkParts = () => LESSONS.forEach(l => { if (rulesOf(l.id).every(r => mastered(r.id))) master(l.id); });
+const nDone = () => RULES.filter(r => mastered(r.id)).length;
+const dots = id => { const s = mastered(id) ? NEED : Math.min(NEED, rs(id).s || 0); return '<span class="dots" role="img" aria-label="' + s + ' of ' + NEED + '">' + [0, 1, 2].map(i => '<i class="' + (i < s ? "on" : "") + '"></i>').join("") + '</span>'; };
+
+/* ---------- rounds ---------- */
+let R = null;
+function makeQ(id, used) {
+  for (let k = 0; k < 40; k++) { const e = rand(FIX[id]), q = typeof e === "function" ? e() : e, key = q.t + (q.q || "") + (q.s || "") + (q.items ? q.items.map(x => x[0]).join() : "") + (q.steps ? q.steps.join() : "");
+    if (used.has(key) && k < 39) continue; used.add(key); return Object.assign({}, q); }
+}
+const cycle = (ids, n) => { const out = []; while (out.length < n) out.push(...shuffle(ids)); return out.slice(0, n); };
+function need(id) { const v = rs(id); return (v.m ? 0 : 3) + (v.n ? (1 - v.k / v.n) * 5 : 2) - (v.s || 0) * .6 + Math.random() * 1.4; }
+function start(mode, arg) {
+  const used = new Set(); let ids, name, cls = "la";
+  if (mode === "lesson") { ids = cycle(rulesOf(arg).map(r => r.id), 8); name = LES[arg].t; cls = arg; }
+  else if (mode === "rule") { ids = Array(6).fill(arg); name = RULE[arg].t; cls = RULE[arg].l; }
+  else if (mode === "smart") { ids = shuffle(RULES.map(r => [r.id, need(r.id)]).sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0])); name = "Smart practice"; }
+  else { ids = shuffle(RULES.map(r => r.id)); name = "Final check"; }
+  R = {mode, arg, name, cls, steps:ids.map(id => makeQ(id, used)), i:0, res:[], locked:false};
+  render(); window.scrollTo(0, 0);
+}
+const KIND_N = {mc:"Choose the best answer", tf:"True or false?", ty:"Type the answer", od:"Put in order", sort:"Sort them"};
+/* a choice is text, or a picture with its words for the report */
+const oh = x => typeof x === "string" ? x : x.h, ot = x => typeof x === "string" ? strip(x) : x.t;
+function render() {
+  const q = R.steps[R.i], n = R.steps.length, rule = RULE[q.r]; R.locked = false; let b = "";
+  if (q.t === "mc") {
+    q.ord = shuffle(q.o.map((x, i) => i)); const pics = typeof q.o[0] !== "string";
+    b = '<p class="q-text" id="qt">' + q.q + '</p><div class="opts' + (pics ? " pics" : "") + '" role="group" aria-labelledby="qt">' + q.ord.map((k, i) => '<button class="opt" type="button" data-act="mc" data-k="' + k + '"' + (pics ? ' aria-label="' + "ABCD"[i] + ": " + esc(q.o[k].t) + '"' : "") + '><span class="k" aria-hidden="true">' + "ABCDE"[i] + '</span><span>' + oh(q.o[k]) + '</span></button>').join("") + '</div>';
+  } else if (q.t === "tf") b = '<p class="q-text" id="qt">' + q.q + '</p><div class="tf" role="group" aria-labelledby="qt"><button class="opt" type="button" data-act="tf" data-v="1">✔ True</button><button class="opt" type="button" data-act="tf" data-v="0">✖ False</button></div>';
+  else if (q.t === "ty") b = '<p class="q-text" id="qt">' + q.q + '</p><div class="typein"><input id="ti" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-labelledby="qt" placeholder="Type here"></div><div class="actions"><button class="btn go" type="button" data-act="ty">Check</button></div>';
+  else if (q.t === "od") {
+    do q.ord = shuffle(q.steps.map((x, i) => i)); while (q.ord.every((x, i) => x === i)); q.sel = [];
+    b = '<p class="q-text" id="qt">' + q.q + '<br><small class="muted">Tap the first step, then the next one. Tap a numbered step to take it back.</small></p><div class="steps" role="group" aria-labelledby="qt">' + q.ord.map(k => '<button class="stepb" type="button" data-act="step" data-k="' + k + '"><span class="n" aria-hidden="true"></span><span>' + q.steps[k] + '</span></button>').join("") + '</div><div class="actions"><button class="btn go" type="button" data-act="order">Check</button></div>';
+  } else b = '<p class="q-text" id="qt">' + q.q + '</p><div class="sort">' + q.items.map((x, i) => '<div class="srow" data-i="' + i + '"><p id="s' + i + '">' + x[0] + '</p><div class="bins" role="group" aria-labelledby="s' + i + '">' + q.bins.map((n, j) => '<button class="bin" type="button" aria-pressed="false" data-act="bin" data-i="' + i + '" data-j="' + j + '">' + n + '</button>').join("") + '</div></div>').join("") + '</div><div class="actions"><button class="btn go" type="button" data-act="sort">Check</button></div>';
+  $("#main").innerHTML = '<section class="run panel ' + rule.l + '"><div class="run-top"><button class="btn sm" type="button" data-act="home">← Lab</button><b>' + esc(R.name) + '</b><span class="counter">' + (R.i + 1) + " / " + n + '</span></div>'
+    + '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + R.i + '" aria-label="Questions done"><i style="width:' + Math.round(R.i / n * 100) + '%"></i></div>'
+    + '<p class="q-part">' + LES[rule.l].n + " · " + esc(rule.t) + " · " + KIND_N[q.t] + '</p>' + b + '<div id="fb"></div></section>';
+  if (window.MonmonAnswers) MonmonAnswers.ask();
+  if (window.matchMedia && matchMedia("(pointer: fine)").matches) { const f = $("#ti") || $(".opt"); if (f) f.focus({preventScroll:true}); }
+}
+function record(ok, given, right, rules) {
+  const q = R.steps[R.i], text = strip(q.q).replace(/\s+/g, " ").trim();
+  (rules || [[q.r, ok]]).forEach(x => mark(x[0], x[1]));
+  R.rep = false;
+  if (ok) { const k = xqKey(q.t, text, right); if (S.xq[k]) R.rep = true; else { S.xq[k] = 1; addXP(10); } }
+  if (window.MonmonAnswers) MonmonAnswers.log({s:"science", tp:q.r, tn:"Particles Lab: " + RULE[q.r].t, k:q.t, q:text, a:given, r:right, ok, w:strip(q.w), m:R.mode});
+  R.res.push({ok, given, right, q, text}); save();
+}
+const cardIn = r => '<p>' + r.x + '</p><div class="ex">' + r.ex.map(e => '<p>' + e + '</p>').join("") + '</div>' + (r.list ? '<div class="vlist">' + r.list.map(w => '<span>' + w + '</span>').join("") + '</div>' : "") + '<p class="ar" lang="ar">' + r.ar + '</p>';
+function feedback(ok, extra) {
+  R.locked = true; const q = R.steps[R.i], r = RULE[q.r], v = rs(q.r), last = R.i === R.steps.length - 1;
+  $("#fb").innerHTML = '<div class="fb ' + (ok ? "ok" : "no") + '"><span class="burst">' + (ok ? (v.m && v.s === NEED ? "Idea mastered! ★" : "Right! ✔") : "Not quite ✖") + '</span>' + (extra || "") + '<p>' + q.w + '</p>'
+    + (R.rep ? '<p class="muted">⭐ You already have points for this question.</p>' : "")
+    + (ok ? "" : '<details class="peek ' + r.l + '" open><summary>The idea: ' + esc(r.t) + '</summary><div class="in">' + cardIn(r) + '</div></details>') + '</div>'
+    + '<div class="actions"><button class="btn ink" type="button" data-act="next" id="nx">' + (last ? "See my result →" : "Next →") + '</button></div>';
+  announce((ok ? "Right. " : "Not quite. ") + strip(q.w)); $("#nx").focus({preventScroll:true});
+}
+const norm = s => String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9.' ]+/g, " ").replace(/[.]+(?![0-9])/g, " ").replace(/\s+/g, " ").trim();
+function act(e) {
+  const b = e.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act, q = R && R.steps[R.i];
+  if (a === "home") { R = null; home(); window.scrollTo(0, 0); }
+  else if (a === "go") start(b.dataset.m, b.dataset.r);
+  else if (a === "jump") { e.preventDefault(); const t = document.getElementById(b.dataset.to); if (t) { t.scrollIntoView({behavior:"smooth", block:"start"}); } }
+  else if (widget(a, b)) return;
+  else if (a === "next") { if (R.i < R.steps.length - 1) { R.i++; render(); window.scrollTo(0, 0); } else result(); }
+  else if (!q || R.locked) return;
+  else if (a === "mc") {
+    const k = +b.dataset.k, i = 0, ok = k === i;
+    document.querySelectorAll(".opt").forEach(o => { const j = +o.dataset.k; o.disabled = true; o.classList.add(j === i ? "right" : j === k ? "wrong" : "dim"); });
+    record(ok, ot(q.o[k]), ot(q.o[i])); feedback(ok);
+  } else if (a === "tf") {
+    const v = b.dataset.v === "1", ok = v === q.a;
+    document.querySelectorAll(".opt").forEach(o => { const j = o.dataset.v === "1"; o.disabled = true; o.classList.add(j === q.a ? "right" : j === v ? "wrong" : "dim"); });
+    record(ok, v ? "True" : "False", q.a ? "True" : "False"); feedback(ok);
+  } else if (a === "step") {
+    const k = +b.dataset.k, at = q.sel.indexOf(k); if (at >= 0) q.sel.splice(at); else q.sel.push(k);
+    document.querySelectorAll(".stepb").forEach(x => { const i = q.sel.indexOf(+x.dataset.k); x.classList.toggle("on", i >= 0); x.querySelector(".n").textContent = i >= 0 ? i + 1 : ""; });
+  } else if (a === "order") {
+    if (q.sel.length < q.steps.length) { announce("Number every step first."); return; }
+    const ok = q.sel.every((k, i) => k === i);
+    document.querySelectorAll(".stepb").forEach(x => { x.disabled = true; x.classList.add(q.sel[+x.dataset.k] === +x.dataset.k ? "right" : "wrong"); });
+    record(ok, q.sel.map((k, i) => (i + 1) + ". " + q.steps[k]).join(" "), q.steps.map((s, i) => (i + 1) + ". " + s).join(" "));
+    feedback(ok, ok ? "" : '<p><b>The right order:</b></p><ol class="fixl">' + q.steps.map(s => '<li>' + s + '</li>').join("") + '</ol>');
+  } else if (a === "bin") { b.parentElement.querySelectorAll(".bin").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }
+  else if (a === "sort") {
+    const rows = [...document.querySelectorAll(".srow")], sel = rows.map(r => { const x = r.querySelector('.bin[aria-pressed="true"]'); return x ? +x.dataset.j : -1; });
+    if (sel.includes(-1)) { announce("Choose for every sentence first."); const r = rows[sel.indexOf(-1)]; r.querySelector(".bin").focus(); return; }
+    const oks = q.items.map((x, i) => sel[i] === x[1]), all = oks.every(Boolean);
+    rows.forEach((r, i) => { r.querySelectorAll(".bin").forEach(x => { x.disabled = true; }); r.classList.add(oks[i] ? "right" : "wrong"); if (!oks[i]) r.insertAdjacentHTML("beforeend", '<p class="fix">→ ' + q.bins[q.items[i][1]] + '</p>'); });
+    const by = {}; q.items.forEach((x, i) => { const id = x[2] || q.r; by[id] = (id in by ? by[id] : true) && oks[i]; });
+    record(all, q.items.map((x, i) => strip(x[0]) + " → " + q.bins[sel[i]]).join(" · "), q.items.map(x => strip(x[0]) + " → " + q.bins[x[1]]).join(" · "), Object.entries(by));
+    feedback(all, all ? "" : '<p><b>' + oks.filter(Boolean).length + ' of ' + oks.length + ' right.</b></p>');
+  } else if (a === "ty") checkType();
+}
+function checkType() {
+  const q = R.steps[R.i]; if (R.locked || q.t !== "ty") return; const inp = $("#ti"), g = norm(inp.value); if (!g) { announce("Type your answer first."); inp.focus(); return; }
+  const ok = q.a.some(x => norm(x) === g); inp.readOnly = true; inp.classList.add(ok ? "right" : "wrong"); const h = "";
+  record(ok, inp.value.trim(), q.a[0]); feedback(ok, ok ? "" : '<p><b>The answer: ' + esc(q.a[0]) + '</b></p>' + (h ? '<p>' + esc(h) + '</p>' : ""));
+}
+
+/* ---------- the result ---------- */
+function result() {
+  const n = R.res.length, k = R.res.filter(x => x.ok).length, pct = k / n; S.rounds++;
+  if (R.mode === "lesson" && pct >= .8) master(R.arg);
+  if (R.mode === "test") { S.tests++; if (S.best == null || k > S.best) { if (S.best != null) addXP(20); S.best = k; } if (k >= TEST_PASS) master("test"); }
+  checkParts(); save();
+  const byR = {}; R.res.forEach(x => { const id = x.q.r; (byR[id] = byR[id] || [0, 0])[1]++; if (x.ok) byR[id][0]++; });
+  const miss = R.res.filter(x => !x.ok), worst = Object.keys(byR).filter(id => byR[id][0] < byR[id][1]);
+  $("#main").innerHTML = '<section class="result panel ' + R.cls + '"><p class="q-part">' + esc(R.name) + '</p><div class="big">' + k + ' <small>of ' + n + '</small></div>'
+    + '<p><b>' + (pct === 1 ? "Every answer right! 🌟" : pct >= .8 ? "Strong round. Fix the few you missed." : pct >= .6 ? "Good start. Read the ideas below, then go again." : "Read the ideas below slowly, then practice them one by one.") + '</b></p>'
+    + (R.mode === "test" ? '<p class="muted">Best Final check: ' + S.best + ' of ' + TEST_N + '. ' + (k >= TEST_PASS ? "Passed ✔" : TEST_PASS + " passes.") + '</p>' : "")
+    + '<div class="rbreak">' + Object.keys(byR).map(id => '<div class="' + RULE[id].l + '">' + esc(RULE[id].t) + '<span>' + byR[id][0] + "/" + byR[id][1] + " " + dots(id) + '</span></div>').join("") + '</div>'
+    + '<div class="row" style="justify-content:center">' + (worst.length ? '<button class="btn go" type="button" data-act="go" data-m="rule" data-r="' + worst[0] + '">Fix: ' + esc(RULE[worst[0]].t) + '</button>' : "")
+    + '<button class="btn' + (worst.length ? "" : " go") + '" type="button" data-act="go" data-m="' + R.mode + '" data-r="' + (R.arg || "") + '">' + (R.mode === "test" ? "New check" : "Again, new questions") + '</button><button class="btn sm" type="button" data-act="home">Back to the lab</button></div></section>'
+    + (miss.length ? '<section class="sec"><div class="sec-head"><h2>Fix these</h2></div><div class="miss-list">' + miss.map(x => '<div class="miss panel ' + RULE[x.q.r].l + '"><p class="q">' + esc(x.text) + '</p><p class="a">Your answer: ' + esc(x.given) + ' · Right: ' + esc(x.right) + '</p><p>' + x.q.w + '</p></div>').join("") + '</div></section>' : "");
+  window.scrollTo(0, 0); announce("Result: " + k + " of " + n);
+}
+
+/* ---------- models to play with ---------- */
+const still = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+function ctxOf(c, w, h) { const d = Math.min(2, window.devicePixelRatio || 1); if (c.width !== w * d) { c.width = w * d; c.height = h * d; } const g = c.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0); return g; }
+/* 1. the particle box: solid, liquid or gas, colder or hotter. The expansion is drawn bigger than in real life. */
+const BOX = {st:"liquid", T:30, ps:[], W:640, H:330, R:11};
+function boxInit() {
+  const B = BOX; B.ps = [];
+  for (let i = 0; i < 40; i++) { const a = Math.random() * 6.283; B.ps.push({x:0, y:0, vx:Math.cos(a), vy:Math.sin(a), k:.65 + Math.random() * .7, c:i % 10, r:Math.floor(i / 10)}); }
+  const L = boxLim(); B.ps.forEach(p => { if (B.st === "gas") { p.x = L.x0 + 15 + Math.random() * (L.x1 - L.x0 - 30); p.y = L.y0 + 15 + Math.random() * (L.y1 - L.y0 - 30); } else { p.x = L.x0 + 22 + p.c * 28 + (p.r % 2) * 10; p.y = L.y1 - 14 - p.r * 27; } });
+}
+function boxLim() { const B = BOX, t = B.T; return B.st === "gas" ? {x0:40, x1:330 + t * 2.6, y0:30, y1:300} : {x0:170, x1:470, y0:300 - (B.st === "liquid" ? 118 + t * .75 : 200), y1:300}; }
+function boxStep() {
+  const B = BOX, L = boxLim(), R = B.R, t = B.T / 100, sp = B.st === "gas" ? 1.6 + t * 5 : .35 + t * 1.9;
+  if (B.st === "solid") { const g = 24.5 + t * 5, a = .5 + t * 3.2, x0 = 320 - g * 4.5; B.ps.forEach(p => { p.x = x0 + p.c * g + (Math.random() - .5) * a * 2; p.y = 288 - p.r * g + (Math.random() - .5) * a * 2; }); return; }
+  B.ps.forEach(p => { p.x += p.vx * sp * p.k; p.y += p.vy * sp * p.k; if (B.st === "liquid" && Math.random() < .03) { const a = Math.random() * 6.283; p.vx = Math.cos(a); p.vy = Math.sin(a); } });
+  for (let i = 0; i < B.ps.length; i++) for (let j = i + 1; j < B.ps.length; j++) { const p = B.ps[i], q = B.ps[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || .01, m = 2 * R + 1;
+    if (d < m) { const u = dx / d, v = dy / d, s = (m - d) / 2, pn = p.vx * u + p.vy * v, qn = q.vx * u + q.vy * v; p.x -= u * s; p.y -= v * s; q.x += u * s; q.y += v * s; if (pn - qn > 0) { p.vx += (qn - pn) * u; p.vy += (qn - pn) * v; q.vx += (pn - qn) * u; q.vy += (pn - qn) * v; } } }
+  B.ps.forEach(p => { if (p.x < L.x0 + R) { p.x = L.x0 + R; p.vx = Math.abs(p.vx); } if (p.x > L.x1 - R) { p.x = L.x1 - R; p.vx = -Math.abs(p.vx); } if (p.y < L.y0 + R) { p.y = L.y0 + R; p.vy = Math.abs(p.vy); } if (p.y > L.y1 - R) { p.y = L.y1 - R; p.vy = -Math.abs(p.vy); }
+    const m = Math.hypot(p.vx, p.vy) || 1; p.vx /= m; p.vy /= m; });
+}
+function boxDraw() {
+  const c = $("#pb"); if (!c) return; const B = BOX, g = ctxOf(c, B.W, B.H), L = boxLim(), t = B.T / 100, ink = "#14163A"; g.clearRect(0, 0, B.W, B.H);
+  g.lineWidth = 4; g.strokeStyle = ink; g.lineJoin = "round";
+  if (B.st === "gas") { g.fillStyle = "#F6F1FF"; g.fillRect(L.x0, L.y0, L.x1 - L.x0, L.y1 - L.y0); g.strokeRect(L.x0, L.y0, L.x1 - L.x0, L.y1 - L.y0); g.fillStyle = "#8A8DB0"; g.fillRect(L.x1, L.y0, 12, L.y1 - L.y0); g.strokeRect(L.x1, L.y0, 12, L.y1 - L.y0); g.fillRect(L.x1 + 12, (L.y0 + L.y1) / 2 - 7, B.W - L.x1 - 14, 14); g.strokeRect(L.x1 + 12, (L.y0 + L.y1) / 2 - 7, B.W - L.x1 - 14, 14); }
+  else { if (B.st === "liquid") { g.fillStyle = "#D8ECFF"; g.fillRect(170, L.y0, 300, 300 - L.y0); } g.beginPath(); g.moveTo(168, 60); g.lineTo(168, 302); g.lineTo(472, 302); g.lineTo(472, 60); g.stroke(); }
+  const col = "hsl(" + Math.round(265 - t * 265 * .95) % 360 + " 62% 52%)";
+  B.ps.forEach(p => { if (B.st === "gas") { g.strokeStyle = "rgba(122,79,181,.28)"; g.lineWidth = 9; g.lineCap = "round"; const l = (8 + t * 30) * p.k; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * l, p.y - p.vy * l); g.stroke(); } });
+  B.ps.forEach(p => { g.beginPath(); g.arc(p.x, p.y, B.R, 0, 6.283); g.fillStyle = col; g.fill(); g.lineWidth = 2; g.strokeStyle = ink; g.stroke(); });
+}
+const BOXT = {solid:"They <b>vibrate in place</b> and hold each other in position. Low kinetic energy.", liquid:"They stay close but <b>flow past each other</b>.", gas:"They fly in <b>straight lines until they collide</b>. High kinetic energy."};
+function boxText() {
+  const B = BOX, base = {solid:8, liquid:30, gas:55}[B.st], ke = Math.round(base + B.T * .45), e = $("#pbt"); if (!e) return;
+  e.innerHTML = '<p><b>' + B.st.charAt(0).toUpperCase() + B.st.slice(1) + '.</b> ' + BOXT[B.st] + ' ' + (B.T > 65 ? "Hot: faster particles, farther apart, <b>more volume</b> (expansion)." : B.T < 25 ? "Cold: slower particles, closer together, <b>less volume</b> (contraction)." : "Now move the slider and watch the speed and the space.") + '</p><div class="meter"><span>Kinetic energy</span><i><b style="width:' + ke + '%"></b></i></div>';
+  document.querySelectorAll("[data-act=\"state\"]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === B.st)));
+}
+/* 2. dye in cold and hot water */
+const DYE = {on:false, t:0, a:[[], []], W:640, H:300};
+const dyeStart = () => { DYE.a = [0, 1].map(() => Array.from({length:150}, () => ({x:(Math.random() - .5) * 16, y:18 + Math.random() * 14}))); DYE.t = 0; DYE.on = true; };
+function dyeStep() { DYE.t++; [2.1, 5.2].forEach((s, i) => DYE.a[i].forEach(p => { p.x += (Math.random() - .5) * 2 * s; p.y += (Math.random() - .5) * 2 * s; p.x = Math.max(-104, Math.min(104, p.x)); p.y = Math.max(6, Math.min(196, p.y)); })); if (DYE.t > 1500) DYE.on = false; }
+const dyeSpread = i => { const s = new Set(); DYE.a[i].forEach(p => s.add(Math.floor((p.x + 105) / 35) + "," + Math.floor((p.y - 5) / 38.5))); return Math.round(Math.min(30, s.size) / 30 * 100); };
+function dyeDraw() {
+  const c = $("#dy"); if (!c) return; const g = ctxOf(c, DYE.W, DYE.H); g.clearRect(0, 0, DYE.W, DYE.H);
+  [["20 °C", 165, "#D8ECFF"], ["80 °C", 475, "#FFE3D6"]].forEach((b, i) => { g.fillStyle = b[2]; g.fillRect(b[1] - 114, 62, 228, 208); g.fillStyle = "rgba(226,63,102,.75)"; DYE.a[i].forEach(p => { g.beginPath(); g.arc(b[1] + p.x, 64 + p.y, 5, 0, 6.283); g.fill(); });
+    g.strokeStyle = "#14163A"; g.lineWidth = 4; g.beginPath(); g.moveTo(b[1] - 116, 40); g.lineTo(b[1] - 116, 272); g.lineTo(b[1] + 116, 272); g.lineTo(b[1] + 116, 40); g.stroke(); g.fillStyle = "#14163A"; g.font = "800 22px Lexend, sans-serif"; g.textAlign = "center"; g.fillText(b[0], b[1], 28); });
+}
+let LAST = 0;
+function loop(t) {
+  if (!$("#pb")) { LAST = 0; return; }
+  if (!still()) { boxStep(); boxDraw(); }
+  if (DYE.on) { dyeStep(); dyeDraw(); if (DYE.t % 15 === 0) { const e = $("#dyt"); if (e) e.innerHTML = '<b>' + Math.round(DYE.t / 60) + ' s</b> · cold water: ' + dyeSpread(0) + '% spread · hot water: ' + dyeSpread(1) + '% spread'; } }
+  LAST = requestAnimationFrame(loop);
+}
+/* 3. the thermometer, 4. mixing water, 5. kinetic energy */
+function thermo() {
+  const c = +$("#tc").value, h = (c + 20) / 140 * 100;
+  $("#tout").innerHTML = '<div class="tube" aria-hidden="true"><i style="height:' + h.toFixed(1) + '%"></i></div><div class="tnum"><p><b>' + c + ' °C</b></p><p><b>' + Math.round(c * 9 / 5 + 32) + ' °F</b></p><p><b>' + (c + 273) + ' K</b></p><p class="muted">' + (c === 0 ? "Water freezes here." : c === 100 ? "Water boils here." : c < 0 ? "Below freezing: slow particles, the liquid contracts." : c > 100 ? "Above the boiling point of water." : c >= 60 ? "Hot: fast particles, the liquid expands and rises." : "Particles speed up as you go higher.") + '</p></div>';
+}
+function mix(show) {
+  const v = id => +$(id).value, a = mixT(v("#am"), v("#at")), b = mixT(v("#bm"), v("#bt")), o = $("#mxo");
+  if (!show) { o.innerHTML = '<p class="muted">Which beaker will be warmer? Decide first, then check.</p>'; return; }
+  o.innerHTML = '<p><b>A: ' + f1(a) + ' °C</b> · <b>B: ' + f1(b) + ' °C</b> → ' + (Math.abs(a - b) < .05 ? "They end the same." : (a > b ? "A" : "B") + " is warmer.") + '</p><p class="muted">Each started with 200 g at 20 °C. The warmer one got more energy: look at the mass <b>and</b> the temperature you added.</p>';
+}
+function kin() { const m = +$("#km").value, v = +$("#kv").value; $("#ko").innerHTML = '<p>v² = ' + v + ' × ' + v + ' = <b>' + v * v + '</b></p><p>KE = ½ × ' + m + ' × ' + v * v + ' = <b>' + m * v * v / 2 + ' J</b></p><p class="muted">Double the mass and the energy doubles. Double the speed and it becomes 4 times as much.</p>'; }
+
+/* ---------- the lab ---------- */
+const btn = (m, r, t, c) => '<button class="btn ' + (c || "") + '" type="button" data-act="go" data-m="' + m + '" data-r="' + r + '">' + t + '</button>';
+const sel = (id, label, a, d) => '<label>' + label + '<select id="' + id + '">' + a.map(x => '<option value="' + x[0] + '"' + (x[0] === d ? " selected" : "") + '>' + x[1] + '</option>').join("") + '</select></label>';
+function rcard(r) { return '<article class="rcard panel ' + r.l + '" id="r-' + r.id + '"><h3>' + esc(r.t) + dots(r.id) + '</h3>' + cardIn(r) + '<div class="row">' + btn("rule", r.id, mastered(r.id) ? "Practice again" : "Practice this idea", "sm" + (mastered(r.id) ? "" : " go")) + '</div></article>'; }
+const G = [20, 50, 100].map(x => [x, x + " g"]), D = [30, 40, 50, 80].map(x => [x, x + " °C"]);
+const PLAY = {
+  la:'<div class="play panel"><h3>Try it: dye in cold and hot water</h3><canvas id="dy" role="img" aria-label="Two beakers, 20 degrees and 80 degrees Celsius. The dye spreads faster in the hot one."></canvas><div class="row"><button class="btn go" type="button" data-act="dye">💧 Drop the dye</button><p id="dyt" class="muted">Which one will spread faster?</p></div></div>',
+  lb:'<div class="play panel"><h3>Try it: kinetic energy</h3><div class="pick">' + sel("km", "Mass (m)", [1, 2, 4, 6, 8, 10].map(x => [x, x + " kg"]), 4) + sel("kv", "Speed (v)", [0, 1, 2, 3, 4, 5, 6].map(x => [x, x + " m/s"]), 2) + '</div><div id="ko" class="out"></div></div>',
+  lc:'<div class="play panel"><h3>Try it: one temperature, three scales</h3><label class="slab">Slide it<input id="tc" type="range" min="-20" max="120" step="5" value="20" aria-label="Temperature in degrees Celsius"></label><div id="tout" class="tout"></div></div>',
+  le:'<div class="play panel"><h3>Try it: which beaker ends warmer?</h3><p class="muted">Each beaker starts with 200 g of water at 20 °C. Choose what to add.</p><div class="pick"><b>A</b>' + sel("am", "Add", G, 100) + sel("at", "at", D, 30) + '<b>B</b>' + sel("bm", "Add", G, 20) + sel("bt", "at", D, 50) + '<button class="btn go sm" type="button" data-act="mix">Check</button></div><div id="mxo" class="out"></div></div>'
+};
+function home() {
+  const n = nDone(), left = Math.round(dayNo(EXAM) - dayNo(todayISO())), tried = RULES.reduce((a, r) => a + rs(r.id).n, 0), okn = RULES.reduce((a, r) => a + rs(r.id).k, 0);
+  $("#main").innerHTML = '<section class="hero panel la"><div class="row"><span class="badge' + (left >= 0 && left <= 7 ? " hot" : "") + '">Science final · Sun 3 Jan' + (left > 1 ? " · in " + left + " days" : left === 1 ? " · tomorrow" : left === 0 ? " · today" : "") + '</span><span class="badge">Energy and Matter · Lesson 1 · pp. 14–36</span></div>'
+    + '<h1>Particles in Motion</h1><p class="sub">20 ideas, each with its own questions. Get an idea right 3 times in a row to master it.</p><p class="ar" lang="ar">كل أفكار الدرس بنماذج تتحرك وأسئلة متنوعة: افهم البطاقة، ثم تدرّب عليها لين تصير خضراء.</p>'
+    + '<div class="stats"><div class="stat"><b>' + n + ' / ' + RULES.length + '</b><span>ideas mastered</span></div><div class="stat"><b>' + (tried ? Math.round(okn / tried * 100) + "%" : "–") + '</b><span>right answers</span></div><div class="stat"><b>' + (S.best == null ? "–" : S.best + "/" + TEST_N) + '</b><span>best Final check</span></div></div>'
+    + '<div class="row">' + btn("smart", "", "🧠 Smart practice (12)", "go") + btn("test", "", "🏁 Final check (" + TEST_N + ")", "ink") + '</div><p class="muted" style="font-size:15px">Smart practice picks the ideas you need most. The Final check asks about all 20; ' + TEST_PASS + ' passes.</p></section>'
+    + '<section class="sec"><div class="sec-head"><h2>The particle box</h2><p>Change the state and the temperature. Watch the speed and the space between the particles.</p></div><div class="play panel"><div class="row" role="group" aria-label="State">' + ["solid", "liquid", "gas"].map(s => '<button class="bin" type="button" data-act="state" data-s="' + s + '" aria-pressed="false">' + s + '</button>').join("") + '</div><canvas id="pb" role="img" aria-label="Moving particles of a solid, a liquid or a gas"></canvas><label class="slab"><span>❄️ colder</span><input id="pt" type="range" min="0" max="100" value="' + BOX.T + '" aria-label="Temperature, colder to hotter"><span>hotter 🔥</span></label><div id="pbt" class="out"></div><p class="muted" style="font-size:13.5px">The growth is drawn bigger than in real life. In a real solid you could hardly see it.</p></div></section>'
+    + '<section class="sec"><div class="sec-head"><h2>Your idea map</h2><p>Tap an idea to practice it. Three green dots: mastered.</p></div><div class="maps">'
+    + LESSONS.map(l => '<div class="mapl panel ' + l.id + '"><div class="mapl-h"><h3>' + l.n + " " + l.t + '</h3>' + (S.mastered[l.id] ? '<span class="badge">✔ part done</span>' : "") + btn("lesson", l.id, "Round of 8", "sm go") + '</div><div class="rchips">'
+      + rulesOf(l.id).map(r => '<button class="rchip' + (mastered(r.id) ? " done" : "") + '" type="button" data-act="go" data-m="rule" data-r="' + r.id + '">' + esc(r.t) + dots(r.id) + '</button>').join("") + '</div></div>').join("") + '</div></section>'
+    + LESSONS.map(l => '<section class="lesson ' + l.id + '" id="' + l.id + '"><div class="lesson-h"><h2>' + l.n + " " + l.t + '</h2><small>pp. ' + l.pg + ' · <span class="ar" lang="ar">' + l.ar + '</span></small></div>' + (PLAY[l.id] || "")
+      + (l.id === "ld" ? '<div class="three">' + [["solid", 1, "Solid", "vibrate in place"], ["liquid", 1, "Liquid", "flow past each other"], ["gas", 2, "Gas", "fly until they collide"]].map(x => '<figure class="panel">' + model(x[0], x[1]) + '<figcaption><b>' + x[2] + '</b> ' + x[3] + '</figcaption></figure>').join("") + '</div>' : "")
+      + '<div class="rgrid">' + rulesOf(l.id).map(rcard).join("") + '</div><div class="row" style="margin-top:12px">' + btn("lesson", l.id, "▶ " + l.t + " round (8)", "go") + '</div></section>').join("")
+    + '<p class="foot">Written for this lesson, with new examples and new questions. Every round is different.</p>';
+  boxInit(); if (still()) for (let i = 0; i < 80; i++) boxStep(); boxDraw(); boxText(); dyeDraw(); thermo(); mix(false); kin();
+  if (LAST) cancelAnimationFrame(LAST); LAST = requestAnimationFrame(loop);
+}
+function widget(a, b) {
+  if (a === "state") { BOX.st = b.dataset.s; boxInit(); if (still()) for (let i = 0; i < 80; i++) boxStep(); boxDraw(); boxText(); return true; }
+  if (a === "dye") { dyeStart(); if (still()) { for (let i = 0; i < 300; i++) dyeStep(); DYE.on = false; $("#dyt").textContent = "After 5 s · cold water: " + dyeSpread(0) + "% spread · hot water: " + dyeSpread(1) + "% spread"; } dyeDraw(); return true; }
+  if (a === "mix") { mix(true); return true; }
+  return false;
+}
+document.addEventListener("input", e => { const id = e.target.id; if (id === "pt") { BOX.T = +e.target.value; if (still()) { boxStep(); boxDraw(); } boxText(); } else if (id === "tc") thermo(); });
+document.addEventListener("change", e => { const id = e.target.id; if (id === "km" || id === "kv") kin(); else if (/^[ab][mt]$/.test(id)) mix(false); });
+
+/* ---------- wiring ---------- */
+document.addEventListener("click", act);
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "ti") { e.preventDefault(); if (!R.locked) checkType(); } });
+window.addEventListener("monmon-sync", e => { if (R) return; load(); save(); home(); e.preventDefault(); });
+home(); save();
+if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView({block:"start"}), 60); }
+</script>
+</body></html>

@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Verb Lab: Grammar Chapter 8</title>
+<meta name="description" content="Every verb rule in Chapter 8: action and linking verbs, verb phrases, principal parts, spelling, irregular verbs, tenses and verbals, with interactive practice for each rule.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%23DCEBFF%22 stroke=%22%2314163A%22 stroke-width=%225%22/%3E%3Cpath d=%22M16 20l16 26 16-26%22 fill=%22none%22 stroke=%22%232F7DE1%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Lexend:wght@400;500;700;800&family=Tajawal:wght@500;700&display=swap">
+<style>
+:root{
+  --ink:#14163A; --ink-2:#4A4D78; --ink-3:#8A8DB0; --paper:#FFFFFF; --page:#E4F2FF; --dot:rgba(20,22,58,.07);
+  --sun:#FFD23F; --sun-2:#FFF3C4; --good:#12A15E; --good-bg:#DCF7E9; --bad:#E23D45; --bad-bg:#FFE1E2;
+  --col:#2F7DE1; --tint:#DCEBFF; --shadow:4px 4px 0 var(--ink); --shadow-sm:3px 3px 0 var(--ink); --r:14px; --r-sm:10px;
+  --display:"Bangers","Impact","Arial Black",sans-serif; --body:"Lexend","Segoe UI",system-ui,-apple-system,sans-serif; --arf:"Tajawal","Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--page);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.7px);background-size:18px 18px;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.03em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0} ul,ol{margin:0;padding:0}
+:focus-visible{outline:3px solid #2F7DE1;outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow)}
+.muted{color:var(--ink-2)}
+.ar{font-family:var(--arf);direction:rtl;unicode-bidi:isolate;font-weight:700}
+.l81{--col:#2F7DE1;--tint:#DCEBFF} .l82{--col:#119C77;--tint:#D2F4E8} .l83{--col:#E23F66;--tint:#FFDDE6} .l84{--col:#F39200;--tint:#FFE8C2} .lvb{--col:#9A4FE0;--tint:#EEE0FF} .ltest{--col:#14163A;--tint:#E3E4F0}
+
+.topbar{background:var(--paper);border-bottom:3px solid var(--ink)}
+.topbar-in{max-width:960px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-family:var(--display);font-size:28px;letter-spacing:.05em;color:#7FB4FF;-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg);white-space:nowrap;line-height:1.2}
+.chip{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:#fff;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.xp{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--sun-2);border:2px solid var(--ink);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.spacer{flex:1}
+.icon-btn{flex:none;width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px;background:var(--sun-2);box-shadow:2px 2px 0 var(--ink);text-decoration:none;padding:0}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 16px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);font-weight:800;text-decoration:none;box-shadow:var(--shadow-sm);text-align:center;line-height:1.25}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn.go{background:var(--sun)} .btn.ink{background:var(--ink);color:#fff}
+.btn.sm{min-height:40px;padding:5px 12px;font-size:15px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.hero{margin-top:20px;padding:18px;display:grid;gap:12px;border-inline-start:12px solid var(--col)}
+.hero h1{font-size:clamp(36px,7.4vw,56px)}
+.hero .sub{color:var(--ink-2);font-weight:700}
+.badge{font-size:13px;font-weight:800;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--sun-2);white-space:nowrap}
+.badge.hot{background:var(--bad);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border:2px solid var(--ink);border-radius:var(--r-sm);padding:8px;background:var(--page);text-align:center;display:grid}
+.stat b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:13px;font-weight:700;color:var(--ink-2)}
+.sec{margin-top:32px}
+.sec-head{margin-bottom:12px;display:grid;gap:2px}
+.sec-head h2{font-size:36px}
+.sec-head p{color:var(--ink-2);font-size:15px}
+
+/* the rule map */
+.maps{display:grid;gap:12px}
+.mapl{padding:12px 14px;display:grid;gap:10px;border-inline-start:10px solid var(--col)}
+.mapl-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.mapl-h h3{font-size:22px;color:var(--col);-webkit-text-stroke:.5px var(--ink)}
+.mapl-h .btn{margin-inline-start:auto}
+.rchips{display:flex;flex-wrap:wrap;gap:8px}
+.rchip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:700;font-size:14.5px}
+.rchip.done{background:var(--good-bg)}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);background:#fff}
+.dots i.on{background:var(--good)}
+
+/* rule cards */
+.lesson{margin-top:28px;scroll-margin-top:12px}
+.lesson-h{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:12px}
+.lesson-h h2{font-size:34px;color:var(--col);-webkit-text-stroke:.6px var(--ink)}
+.lesson-h small{font-weight:700;color:var(--ink-2);font-size:14px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.rcard{padding:14px;display:grid;gap:9px;align-content:start;border-inline-start:8px solid var(--col);scroll-margin-top:12px}
+.rcard h3{font-size:22px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.rcard h3 .dots{margin-inline-start:auto}
+.rcard .ex,.peek .ex{background:var(--tint);border-radius:var(--r-sm);padding:8px 12px;display:grid;gap:4px;font-size:15.5px}
+.rcard .ar,.peek .ar{font-size:16px;color:var(--ink-2);text-align:right;line-height:1.55}
+.v{font-weight:800;color:var(--col);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.vlist{display:flex;flex-wrap:wrap;gap:5px}
+.vlist span{border:1.5px solid var(--ink);border-radius:7px;background:#fff;padding:1px 8px;font-size:14px;font-weight:700}
+
+/* the verb machine */
+.machine{padding:16px;display:grid;gap:14px;border-inline-start:10px solid #0E8C9E}
+.machine .pick{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.machine label{display:grid;gap:3px;font-weight:700;font-size:14px;color:var(--ink-2)}
+.machine select{min-height:48px;border:3px solid var(--ink);border-radius:12px;background:#fff;padding:4px 10px;font-weight:700;font-size:17px;max-width:100%}
+.parts4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.p4{border:2px solid var(--ink);border-radius:var(--r-sm);background:#D3F2F6;padding:8px 10px;display:grid;gap:1px;min-width:0}
+.p4 small{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.p4 b{font-size:20px;overflow-wrap:anywhere}
+.ttable{width:100%;border-collapse:collapse;font-size:15.5px}
+.ttable th,.ttable td{border:2px solid var(--ink);padding:6px 9px;text-align:start;vertical-align:top}
+.ttable th{background:#D3F2F6;white-space:nowrap}
+.ttable .why{font-size:13.5px;color:var(--ink-2);display:block}
+.twrap{overflow-x:auto}
+.tline{width:100%;height:auto;display:block}
+
+/* irregular chart */
+.irr{width:100%;border-collapse:collapse;font-size:16px}
+.irr th,.irr td{border:2px solid var(--ink);padding:6px 10px;text-align:start}
+.irr th{background:var(--tint)}
+.irr td.hid{background:repeating-linear-gradient(45deg,#fff,#fff 6px,#F0F0F6 6px,#F0F0F6 12px);cursor:pointer;color:transparent;user-select:none}
+.irr td.hid::after{content:"tap";color:var(--ink-3);font-size:13px;font-weight:700}
+.irr tr.book td:first-child{font-weight:800}
+
+/* practice */
+.run{margin-top:20px;padding:16px;display:grid;gap:14px;border-inline-start:10px solid var(--col)}
+.run-top{display:flex;align-items:center;gap:10px}
+.run-top b{font-size:17px}
+.counter{margin-inline-start:auto;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.progress{height:12px;border:2px solid var(--ink);border-radius:999px;background:var(--page);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--col);transition:width .3s}
+.q-part{font-size:13px;font-weight:800;color:var(--col);text-transform:uppercase;letter-spacing:.05em}
+.q-text{font-size:20px;font-weight:600;line-height:1.6}
+.q-text .blank{display:inline-block;min-width:74px;border-bottom:3px solid var(--ink)}
+.q-text u{text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--col)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:var(--shadow-sm);font-weight:600;text-align:start;font-size:17px;line-height:1.35}
+.opt .k{display:grid;place-items:center;width:30px;height:30px;flex:none;border:2px solid var(--ink);border-radius:8px;background:var(--tint);font-weight:800}
+.opt.right{background:var(--good-bg);border-color:var(--good)} .opt.wrong{background:var(--bad-bg);border-color:var(--bad)} .opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf .opt{justify-content:center;font-size:20px;min-height:60px}
+.typein input{width:100%;min-height:54px;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;font-size:20px;font-weight:600;background:#fff}
+.typein input.right{background:var(--good-bg);border-color:var(--good)} .typein input.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.words{display:flex;flex-wrap:wrap;gap:7px;font-size:20px}
+.wbtn{min-height:46px;padding:4px 11px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;font-weight:600;font-size:19px;box-shadow:2px 2px 0 var(--ink)}
+.wbtn[aria-pressed="true"]{background:var(--sun)}
+.wbtn.right{background:var(--good-bg);border-color:var(--good)} .wbtn.miss{background:#fff;border-color:var(--good);border-style:dashed} .wbtn.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.sort{display:grid;gap:10px}
+.srow{border:2px solid var(--ink);border-radius:var(--r-sm);background:#fff;padding:8px 10px;display:grid;gap:8px}
+.srow p{font-size:17px;font-weight:600}
+.srow .bins{display:flex;flex-wrap:wrap;gap:8px}
+.bin{min-height:42px;padding:4px 12px;border:2px solid var(--ink);border-radius:9px;background:#fff;font-weight:800;font-size:15px}
+.bin[aria-pressed="true"]{background:var(--sun)}
+.srow.right{background:var(--good-bg);border-color:var(--good)} .srow.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.srow .fix{font-size:14.5px;font-weight:700;color:var(--good)}
+.fb{border:3px solid var(--ink);border-radius:var(--r-sm);padding:10px 14px;display:grid;gap:6px}
+.fb.ok{background:var(--good-bg)} .fb.no{background:var(--bad-bg)}
+.fb .burst{font-family:var(--display);font-size:26px;letter-spacing:.04em}
+.peek{border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--paper);padding:4px 12px}
+.peek summary{font-weight:800;color:#1F5FB8;cursor:pointer;min-height:40px;padding-block:6px}
+.peek .in{display:grid;gap:8px;padding:2px 0 10px;font-size:15.5px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.result{margin-top:20px;padding:18px;display:grid;gap:12px;text-align:center}
+.result .big{font-family:var(--display);font-size:56px;letter-spacing:.03em;line-height:1.1}
+.result .big small{font-family:var(--body);font-size:20px;color:var(--ink-2)}
+.rbreak{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;text-align:start}
+.rbreak div{border:2px solid var(--ink);border-radius:var(--r-sm);padding:6px 10px;border-inline-start:7px solid var(--col);background:#fff;display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px}
+.rbreak div span{margin-inline-start:auto;white-space:nowrap}
+.miss-list{display:grid;gap:10px;margin-top:12px}
+.miss{padding:10px 14px;display:grid;gap:4px;text-align:start}
+.miss .q{font-weight:600}
+.miss .a{font-size:15px;color:var(--ink-2);font-weight:700}
+.foot{margin-top:28px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tl{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.tl li{border:2px solid var(--ink);border-radius:var(--r-sm);padding:8px;display:grid;gap:2px;align-content:start;position:relative;font-size:14.5px;background:#FFE8C2}
+.tl li b{font-size:15.5px} .tl li i{font-weight:700;color:#A35A00} .tl li small{color:var(--ink-2);font-weight:600}
+.tl .now{background:var(--sun)} .tl .fu{background:#D3F2F6} .tl .fu i{color:#0B6472} .tl .now i{color:var(--ink)}
+.tl li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-weight:800;z-index:1}
+@media (max-width:760px){.tl{grid-template-columns:1fr 1fr}.tl li::after{display:none}}
+@media (max-width:620px){.parts4{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.chip{display:none}.logo{font-size:24px}.q-text{font-size:18.5px}.stat b{font-size:21px}.sec-head h2,.lesson-h h2{font-size:30px}.wbtn{font-size:17.5px}.ttable{font-size:14.5px}.ttable th,.ttable td{padding:5px 7px}}
+@media (max-width:374px){.topbar-in{padding:8px 10px;gap:6px}.logo{font-size:20px}.xp{padding:2px 8px}.icon-btn{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="../../assets/sync.js"></script>
+<script src="../../assets/answers.js"></script>
+<script src="../../assets/site-nav.js" data-root="../../"></script>
+<script src="../../assets/rewards.js" data-root="../../"></script>
+<script src="../../assets/arcade.js" data-root="../../"></script>
+<script src="../../assets/fx.js" data-sound="1" data-enter=".run"></script>
+<script src="../../assets/voice.js"></script>
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="logo">Verb Lab</span>
+    <span class="chip">Grammar · Chapter 8</span>
+    <span class="spacer"></span>
+    <span class="xp" title="Your points on this page">⭐ <b id="xpVal">0</b></span>
+    <button class="icon-btn" type="button" data-voice-panel="en" aria-label="Reading voice" title="Reading voice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 20c.9-3.4 3.3-5.3 6.2-5.3s5.3 1.9 6.2 5.3"/><path d="M17 6.8q2 2.7 0 5.4M19.6 4.6q3.8 4.9 0 9.8"/></svg></button>
+    <a class="icon-btn" href="../../index.html" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* Verb Lab: Grammar for Writing, Chapter 8 (Verbs), Lessons 8.1 to 8.5 (pp. 160–170) and the kinds of question in the
+   Chapter Review (pp. 175–177), for the Term 1 final. Every rule has its own card and its own questions, asked in several
+   shapes: choose, true or false, type the form, tap the verb phrase, sort, and pick the best replacement. A rule is
+   mastered after 3 right answers in a row. The explanations, examples and questions are written for this page; the book's
+   sentences are not copied.
+   Progress is saved in english-g6-verbs-lab-v1 (synced by assets/sync.js; its xp counts towards the rewards, and the
+   mastered parts give play time in assets/arcade.js):
+   r: {rule: {s: right in a row, n: answers, k: right answers, m: when mastered}}, xq: questions already given points,
+   best: the best Final check, mastered: {part: when}. */
+const KEY = "english-g6-verbs-lab-v1", EXAM = "2027-01-05", TZ = "Asia/Riyadh", NEED = 3, TEST_N = 25, TEST_PASS = 20;
+
+const LESSONS = [
+  {id:"l81", n:"8.1", t:"Verbs", pg:"161–162", ar:"أنواع الأفعال وعبارة الفعل"},
+  {id:"l82", n:"8.2", t:"Verb Forms and Regular Verbs", pg:"163–164", ar:"صيغ الفعل الأربع والأفعال المنتظمة"},
+  {id:"l83", n:"8.3", t:"Irregular Verbs", pg:"165–166", ar:"الأفعال الشاذة"},
+  {id:"l84", n:"8.4", t:"Verb Tense", pg:"167–168", ar:"أزمنة الفعل"},
+  {id:"lvb", n:"8.5", t:"Verbals", pg:"169–170, 176", ar:"المصدر واسم الفاعل: gerund و infinitive و participle"},
+  {id:"ltest", n:"Review A", t:"Best replacement", pg:"175–176", ar:"سؤال الاختبار: اختر البديل الأفضل"}
+];
+const LES = Object.fromEntries(LESSONS.map(l => [l.id, l]));
+const V = s => '<span class="v">' + s + '</span>';
+const HELPERS = "am are be been being can could did do does had has have is may might must shall should was were will would".split(" ");
+const LINKERS = "am are is was were become seem appear look feel grow smell sound taste".split(" ");
+
+/* ---------- the rules ---------- */
+const RULES = [
+  {id:"def", l:"l81", t:"What a verb does", x:"A <b>verb</b> tells an <b>action</b> (<i>paint, run, think</i>) or a <b>state of being</b> (<i>is, were, seems</i>). Every sentence has one.",
+    ex:["The team " + V("practiced") + " after school. <i>(action)</i>", "The gym " + V("is") + " empty. <i>(state of being)</i>"], ar:"الفعل يدل على حدث مثل paint، أو على حالة مثل is. وكل جملة لازم فيها فعل."},
+  {id:"act", l:"l81", t:"Action verbs", x:"An <b>action verb</b> tells what the subject does or did. You can see some actions (<i>kick, paint</i>). Others happen in the mind (<i>wonder, remember, hope</i>).",
+    ex:["Hana " + V("kicked") + " the ball. <i>(you can see it)</i>", "Hana " + V("remembers") + " the answer. <i>(you can’t see it)</i>"], ar:"فعل الحدث يقول وش سوّى الفاعل. حتى think و remember أفعال حدث، مع إنك ما تشوفها."},
+  {id:"link", l:"l81", t:"Linking verbs", x:"A <b>linking verb</b> shows no action. It joins the subject to a word that <b>renames</b> it (a noun) or <b>describes</b> it (an adjective).",
+    ex:["My uncle " + V("is") + " a pilot. → <i>pilot</i> renames <i>uncle</i>", "The soup " + V("smells") + " delicious. → <i>delicious</i> describes <i>soup</i>"], list:LINKERS, ar:"فعل الربط يوصل الفاعل بكلمة تسمّيه مرة ثانية أو تصفه."},
+  {id:"sense", l:"l81", t:"Action or linking? The swap test", x:"<i>look, feel, taste, smell, sound, grow</i> and <i>appear</i> can be either one. Put <b>is</b> (or <b>was</b>) in their place. If the sentence still makes sense, the verb is <b>linking</b>.",
+    ex:["The bread " + V("smells") + " fresh. → The bread is fresh. ✔ linking", "The cat " + V("smells") + " the bread. → The cat is the bread. ✖ so it’s action"], ar:"بدّل الفعل بـ is: إذا الجملة صارت مفهومة فهو linking، وإذا صارت غريبة فهو action."},
+  {id:"phr", l:"l81", t:"Verb phrase = helping + main", x:"A <b>verb phrase</b> is one or more <b>helping verbs</b> plus the <b>main verb</b>, the most important one. When you find the verb, take <b>every</b> word of the phrase. Words like <i>not, never, always</i> and <i>probably</i> are not part of it.",
+    ex:["The bus " + V("should have arrived") + " by now. <i>(2 helpers + main verb)</i>", "We " + V("have") + " never " + V("seen") + " snow."], list:HELPERS, ar:"عبارة الفعل = فعل مساعد (أو أكثر) + الفعل الأساسي. خذ كل كلماتها، بس never و not مو منها."},
+  {id:"qst", l:"l81", t:"Helping verbs in questions", x:"Questions almost always use a helping verb. It jumps in front of the subject and <b>splits</b> the verb phrase. Turn the question into a statement to find both parts.",
+    ex:[V("Did") + " Lina " + V("finish") + " the puzzle? → Lina " + V("did finish") + " it.", V("Can") + " you " + V("hear") + " the rain? → You " + V("can hear") + " it."], ar:"في السؤال المساعد يجي قبل الفاعل، فتنقسم عبارة الفعل. حوّل السؤال لجملة عادية وتلقى الجزأين."},
+  {id:"hm", l:"l81", t:"Helper here, main verb there", x:"The same word can be a helper in one sentence and the main verb in another. If it helps another verb, it is <b>helping</b>. If it is the only verb, it is the <b>main verb</b>.",
+    ex:["She " + V("has") + " taken art classes. <i>(helps “taken”: helping)</i>", "She " + V("has") + " a blue guitar. <i>(alone: main verb)</i>"], ar:"نفس الكلمة ممكن تكون مساعدة أو أساسية. إذا بعدها فعل تساعده فهي مساعدة، وإذا هي الفعل الوحيد فهي أساسية."},
+
+  {id:"parts", l:"l82", t:"The four principal parts", x:"Every verb has four main forms: <b>present</b>, <b>present participle</b> (used with <i>am, is, are, was, were</i>), <b>past</b>, and <b>past participle</b> (used with <i>has, have, had</i>).",
+    ex:["walk · (is) walking · walked · (has) walked", "fly · (is) flying · flew · (has) flown"], ar:"لكل فعل 4 صيغ. الـ present participle مع am/is/are/was/were، والـ past participle مع has/have/had."},
+  {id:"form", l:"l82", t:"Name the form", x:"Look for the helper. A form of <i>be</i> + <b>-ing</b>: present participle. <i>Has, have</i> or <i>had</i> before it: past participle. No helper and it already happened: past. No helper and it happens now or every day: present.",
+    ex:["Omar " + V("is waiting") + " → present participle", "Omar " + V("has waited") + " → past participle", "Omar " + V("waited") + " → past · Omar " + V("waits") + " → present"], ar:"شوف المساعد أول: be + ing، أو has/have/had، أو بدون مساعد."},
+  {id:"reg", l:"l82", t:"Regular verbs: add -d or -ed", x:"A <b>regular verb</b> makes its past <b>and</b> its past participle the same way: add <b>-ed</b>, or only <b>-d</b> when it already ends in e.",
+    ex:["watch → watched → (has) watched", "arrive → arrived → (has) arrived"], ar:"الفعل المنتظم: الماضي والـ past participle نفس الشيء بإضافة ed أو d."},
+  {id:"dbl", l:"l82", t:"Double the last consonant", x:"One syllable that ends in <b>one vowel + one consonant</b>: double the consonant before -ed and -ing. (Never double w, x or y.)",
+    ex:["plan → pla" + V("nn") + "ed → pla" + V("nn") + "ing", "slip → sli" + V("pp") + "ed → sli" + V("pp") + "ing", "But: help → helped <i>(two consonants)</i> · clean → cleaned <i>(two vowels)</i>"], ar:"مقطع واحد وآخره حرف علة واحد ثم حرف ساكن واحد: كرّر الحرف الأخير. مثل stop → stopped."},
+  {id:"y", l:"l82", t:"Verbs that end in y", x:"Consonant + y: change <b>y to i</b> before -ed, but keep the y before -ing. Vowel + y: keep the y.",
+    ex:["carry → carr" + V("i") + "ed → carrying", "rely → rel" + V("i") + "ed → relying", "play → played → playing <i>(vowel + y)</i>"], ar:"إذا قبل الـ y حرف ساكن تصير i مع ed، وتبقى y مع ing. وإذا قبلها حرف علة ما تتغير."},
+  {id:"e", l:"l82", t:"Verbs that end in silent e", x:"Past: add only <b>-d</b>. Present participle: <b>drop the e</b>, then add -ing.",
+    ex:["save → saved → saving", "encourage → encouraged → encouraging"], ar:"للماضي زد d بس. ومع ing احذف الـ e."},
+
+  {id:"irr", l:"l83", t:"Irregular verbs", x:"An <b>irregular verb</b> does not add -d or -ed. Its past and past participle change in their own way, so they must be learned by heart.",
+    ex:["know · knew · (has) known", "bring · brought · (has) brought", "put · put · (has) put"], ar:"الفعل الشاذ ما ياخذ ed، ولازم ينحفظ. مثل go, went, gone."},
+  {id:"be", l:"l83", t:"The verb to be", x:"<b>Be</b> is the most common irregular verb, with many forms. Present: <b>am, are, is</b>. Past: <b>was, were</b>. Past participle: <b>been</b>. Present participle: <b>being</b>.",
+    ex:["I am · you are · she is · they are", "I was · you were · she was · they were", "They have " + V("been") + " here before."], ar:"am مع I، و is مع المفرد، و are مع you والجمع. وفي الماضي was للمفرد و were مع you والجمع."},
+  {id:"ppp", l:"l83", t:"Past or past participle?", x:"The <b>past</b> stands alone. The <b>past participle</b> needs <i>has, have</i> or <i>had</i>. So never “I seen” and never “she has went”.",
+    ex:["I " + V("saw") + " it. · I " + V("have seen") + " it.", "She " + V("went") + " home. · She " + V("has gone") + " home."], ar:"بعد has/have/had استخدم الـ past participle: has gone مو has went. وبدونها استخدم الماضي: I saw مو I seen."},
+
+  {id:"simple", l:"l84", t:"The three simple tenses", x:"<b>Tense</b> tells when. <b>Present</b>: the present form. <b>Past</b>: the past form. <b>Future</b>: <i>will</i> or <i>shall</i> + the present form.",
+    ex:["Amal " + V("sings") + " every day. · Amal " + V("sang") + " last night. · Amal " + V("will sing") + " tomorrow."], ar:"الأزمنة البسيطة ثلاثة: مضارع وماضي ومستقبل (will أو shall + الفعل)."},
+  {id:"perf", l:"l84", t:"The three perfect tenses", x:"A helper + the <b>past participle</b>. <b>Present perfect</b> (<i>has/have</i>): it happened in the past and may still be going on. <b>Past perfect</b> (<i>had</i>): before another past action. <b>Future perfect</b> (<i>will have</i>): done before a time in the future.",
+    ex:["He " + V("has lived") + " here for ten years.", "The film " + V("had started") + " before we sat down.", "By Friday, I " + V("will have read") + " the book."], ar:"has/have + الصيغة الرابعة = present perfect. و had = past perfect. و will have = future perfect."},
+  {id:"prog", l:"l84", t:"Be + -ing, in the exercises", x:"The exercises also use forms of <i>be</i> with <b>-ing</b> for an action that keeps going: <i>was playing, will be playing, has been playing</i>.",
+    ex:["We " + V("were playing") + " when it rained.", "She " + V("has been studying") + " since noon. <i>(started before, still going)</i>"], ar:"هذي صيغ تطلع في التمارين: be + فعل ing لشيء مستمر."},
+  {id:"cons", l:"l84", t:"Keep the tense the same", x:"Don’t switch tense for no reason. If the first verbs are in the past, keep the rest in the past.",
+    ex:["✖ He " + V("opened") + " the box and " + V("finds") + " a letter.", "✔ He " + V("opened") + " the box and " + V("found") + " a letter."], ar:"إذا بدأت القصة بالماضي كمّلها بالماضي. لا تخلط الأزمنة بدون سبب."},
+
+  {id:"ger", l:"lvb", t:"Gerunds", x:"A <b>gerund</b> ends in <b>-ing</b> and works as a <b>noun</b>: it names an activity. It can be the subject, or come after a verb or a preposition.",
+    ex:[V("Swimming") + " is fun. <i>(subject)</i>", "She enjoys " + V("drawing") + "."], ar:"فعل + ing ويشتغل كاسم: Swimming is fun = السباحة ممتعة."},
+  {id:"inf", l:"lvb", t:"Infinitives", x:"An <b>infinitive</b> is <b>to + a verb</b>: <i>to go, to win</i>. But <i>to</i> + a place or thing is not an infinitive: <i>to the park</i>.",
+    ex:["He wants " + V("to learn") + " chess.", "We walked to the park. <i>(not an infinitive)</i>"], ar:"to + فعل. أما to + مكان مثل to the park فمو infinitive."},
+  {id:"ptc", l:"lvb", t:"Participles", x:"A <b>participle</b> is an -ing or -ed (or irregular) form that works as an <b>adjective</b>: it describes a noun or a pronoun.",
+    ex:["the " + V("barking") + " dog · the " + V("broken") + " window", V("Excited") + " by the news, she called her friend."], ar:"صيغة فعل تصف اسم مثل الصفة: the broken window = النافذة المكسورة."},
+
+  {id:"best", l:"ltest", t:"Pick the best replacement", x:"Read the sentence with <b>each</b> choice in place. Check three things: the tense, the verb form, and the helper. Choose <b>A</b> only when nothing needs fixing.",
+    ex:["✖ The crew has " + V("wrote") + " it. → after <i>has</i> use <i>written</i>.", "✖ It " + V("rains") + " when we left. → <i>left</i> is past, so <i>was raining</i>."], ar:"جرّب كل اختيار داخل الجملة قبل ما تجاوب. و A معناها الجملة صحيحة كما هي."}
+];
+const RULE = Object.fromEntries(RULES.map(r => [r.id, r]));
+const rulesOf = l => RULES.filter(r => r.l === l);
+
+/* ---------- the verbs: [present, he/she form, -ing, past, past participle, kind, object, flags]
+   kind: i irregular · ed · e · dbl · y · vy (vowel + y).  flags: b in the book's chart · t not in the tense questions · p not in the -ing tenses */
+const VB = [
+  ["begin","begins","beginning","began","begun","i","the test","bp"], ["break","breaks","breaking","broke","broken","i","a glass","bp"], ["bring","brings","bringing","brought","brought","i","lunch to school","b"],
+  ["do","does","doing","did","done","i","the homework","b"], ["drive","drives","driving","drove","driven","i","to the beach","b"], ["fall","falls","falling","fell","fallen","i","off the bike","btp"],
+  ["feel","feels","feeling","felt","felt","i","the soft sand","btp"], ["go","goes","going","went","gone","i","to the park","b"], ["put","puts","putting","put","put","i","the books away","btp"],
+  ["see","sees","seeing","saw","seen","i","the full moon","btp"], ["sing","sings","singing","sang","sung","i","the anthem","b"], ["wear","wears","wearing","wore","worn","i","a red cap","b"],
+  ["know","knows","knowing","knew","known","i","the answer","tp"], ["think","thinks","thinking","thought","thought","i","about the problem"], ["keep","keeps","keeping","kept","kept","i","a diary","p"],
+  ["tear","tears","tearing","tore","torn","i","the old jeans","tp"], ["take","takes","taking","took","taken","i","a photo"], ["swim","swims","swimming","swam","swum","i","across the pool"],
+  ["write","writes","writing","wrote","written","i","a story"], ["set","sets","setting","set","set","i","the table","tp"], ["make","makes","making","made","made","i","a cake"],
+  ["send","sends","sending","sent","sent","i","a message"], ["lose","loses","losing","lost","lost","i","the keys","tp"], ["bite","bites","biting","bit","bitten","i","the apple","tp"],
+  ["win","wins","winning","won","won","i","the race","tp"], ["eat","eats","eating","ate","eaten","i","breakfast"], ["give","gives","giving","gave","given","i","a speech"],
+  ["ride","rides","riding","rode","ridden","i","a camel"], ["lead","leads","leading","led","led","i","the team"], ["fight","fights","fighting","fought","fought","i","the fire","t"],
+  ["come","comes","coming","came","come","i","to practice","p"], ["run","runs","running","ran","run","i","a mile"], ["buy","buys","buying","bought","bought","i","a new book"],
+  ["catch","catches","catching","caught","caught","i","the ball","p"], ["teach","teaches","teaching","taught","taught","i","a chess class"], ["choose","chooses","choosing","chose","chosen","i","a book","p"],
+  ["speak","speaks","speaking","spoke","spoken","i","to the class"], ["freeze","freezes","freezing","froze","frozen","i","the juice","t"], ["fly","flies","flying","flew","flown","i","a kite"],
+  ["draw","draws","drawing","drew","drawn","i","a map"], ["grow","grows","growing","grew","grown","i","tomatoes"], ["throw","throws","throwing","threw","thrown","i","the ball"],
+  ["sleep","sleeps","sleeping","slept","slept","i","for ten hours","t"], ["build","builds","building","built","built","i","a sandcastle"], ["hide","hides","hiding","hid","hidden","i","the present","p"],
+  ["drink","drinks","drinking","drank","drunk","i","a glass of water"], ["ring","rings","ringing","rang","rung","i","the bell"], ["tell","tells","telling","told","told","i","a joke"],
+  ["walk","walks","walking","walked","walked","ed","to school"], ["talk","talks","talking","talked","talked","ed","about the match"], ["wash","washes","washing","washed","washed","ed","the car"],
+  ["follow","follows","following","followed","followed","ed","the map"], ["help","helps","helping","helped","helped","ed","the new student"], ["watch","watches","watching","watched","watched","ed","the match"],
+  ["paint","paints","painting","painted","painted","ed","the fence"], ["clean","cleans","cleaning","cleaned","cleaned","ed","the kitchen"], ["open","opens","opening","opened","opened","ed","the window","tp"],
+  ["finish","finishes","finishing","finished","finished","ed","the puzzle","p"], ["perform","performs","performing","performed","performed","ed","on stage"], ["jump","jumps","jumping","jumped","jumped","ed","over the puddle"],
+  ["plan","plans","planning","planned","planned","dbl","a trip"], ["stop","stops","stopping","stopped","stopped","dbl","at the red light","p"], ["slip","slips","slipping","slipped","slipped","dbl","on the wet floor","tp"],
+  ["drop","drops","dropping","dropped","dropped","dbl","a plate","tp"], ["clap","claps","clapping","clapped","clapped","dbl","for the winners"], ["shop","shops","shopping","shopped","shopped","dbl","for shoes"],
+  ["chat","chats","chatting","chatted","chatted","dbl","with a friend"], ["mop","mops","mopping","mopped","mopped","dbl","the floor"], ["jog","jogs","jogging","jogged","jogged","dbl","around the track"],
+  ["carry","carries","carrying","carried","carried","y","the bags"], ["study","studies","studying","studied","studied","y","for the test"], ["rely","relies","relying","relied","relied","y","on the map","tp"],
+  ["copy","copies","copying","copied","copied","y","the notes"], ["hurry","hurries","hurrying","hurried","hurried","y","to class","p"], ["dry","dries","drying","dried","dried","y","the dishes"],
+  ["play","plays","playing","played","played","vy","football"], ["stay","stays","staying","stayed","stayed","vy","at home","p"], ["enjoy","enjoys","enjoying","enjoyed","enjoyed","vy","the party","p"], ["obey","obeys","obeying","obeyed","obeyed","vy","the rules","p"],
+  ["save","saves","saving","saved","saved","e","some money"], ["bake","bakes","baking","baked","baked","e","some bread"], ["arrive","arrives","arriving","arrived","arrived","e","late","p"],
+  ["encourage","encourages","encouraging","encouraged","encouraged","e","the team"], ["dance","dances","dancing","danced","danced","e","at the party"], ["practice","practices","practicing","practiced","practiced","e","the piano"]
+].map(a => ({b:a[0], s:a[1], g:a[2], p:a[3], pp:a[4], k:a[5], o:a[6], f:a[7] || ""}));
+const VERB = Object.fromEntries(VB.map(v => [v.b, v]));
+const KIND = {i:"irregular", ed:"regular: add -ed", e:"regular, ends in silent e: add -d, and drop the e before -ing", dbl:"regular: double the last consonant", y:"regular, consonant + y: y changes to i before -ed", vy:"regular, vowel + y: keep the y"};
+const four = v => v.b + " · (is) " + v.g + " · " + v.p + " · (has) " + v.pp;
+
+/* ---------- question makers ----------
+   mc: o[0] is right · tf: a true/false · ty: type, a = the accepted answers · tap: *words* to tap · sort: items [sentence, bin, rule]
+   ab: a test-style item whose choices keep their order (A = no change), i = the right one */
+const mc = (r, q, o, w) => ({r, t:"mc", q, o, w});
+const tf = (r, q, a, w) => ({r, t:"tf", q, a, w});
+const ty = (r, q, a, w, v) => ({r, t:"ty", q, a:[].concat(a), w, v});
+const tap = (r, s, w, q) => ({r, t:"tap", s, w, q});
+const ab = (s, o, i, w) => ({r:"best", t:"ab", q:s, o, i, w});
+const BL = '<span class="blank" aria-label="blank"></span>';
+const it = s => "<i>" + s + "</i>";
+
+/* the word pairs for the sorting questions: [sentence, bin] */
+const SENSE = [["The milk <u>smells</u> strange.", 1], ["The guard dog <u>smells</u> the bag.", 0], ["This coat <u>feels</u> warm.", 1], ["The nurse <u>felt</u> my forehead.", 0],
+  ["The soup <u>tastes</u> salty.", 1], ["The chef <u>tasted</u> the sauce.", 0], ["You <u>look</u> tired today.", 1], ["She <u>looked</u> under the bed.", 0],
+  ["Your plan <u>sounds</u> clever.", 1], ["The captain <u>sounded</u> the alarm.", 0], ["The room <u>grew</u> quiet.", 1], ["Our neighbors <u>grow</u> mint.", 0],
+  ["The answer <u>appears</u> correct.", 1], ["A rainbow <u>appeared</u> over the hills.", 0]];
+const HM = [["Rana <u>has</u> finished her project.", 0], ["Rana <u>has</u> two brothers.", 1], ["We <u>are</u> leaving soon.", 0], ["We <u>are</u> ready.", 1],
+  ["Tariq <u>did</u> not hear you.", 0], ["Tariq <u>did</u> his chores.", 1], ["They <u>were</u> laughing.", 0], ["They <u>were</u> at the beach.", 1],
+  ["I <u>have</u> forgotten the password.", 0], ["I <u>have</u> a spare pen.", 1], ["The wall <u>was</u> painted green.", 0], ["The wall <u>was</u> very tall.", 1],
+  ["It <u>had</u> snowed all night.", 0], ["It <u>had</u> a broken wheel.", 1]];
+const VBL = [["<u>Painting</u> is her favorite hobby.", 0, "ger"], ["He is afraid of <u>flying</u>.", 0, "ger"], ["They stopped <u>arguing</u>.", 0, "ger"], ["<u>Saving</u> money takes patience.", 0, "ger"],
+  ["She hopes <u>to visit</u> Japan.", 1, "inf"], ["<u>To forgive</u> takes courage.", 1, "inf"], ["I have a story <u>to tell</u>.", 1, "inf"], ["He went out <u>to play</u>.", 1, "inf"],
+  ["The <u>whistling</u> wind kept us awake.", 2, "ptc"], ["We drank <u>boiled</u> water.", 2, "ptc"], ["<u>Surprised</u> by the noise, the deer ran.", 2, "ptc"], ["The man <u>wearing</u> a hat is my uncle.", 2, "ptc"]];
+const sortQ = (r, q, bins, pool, n, w) => () => { let p = shuffle(pool); /* keep both (or all) bins in the question */
+  const first = bins.map((b, i) => p.find(x => x[1] === i)); p = first.concat(p.filter(x => !first.includes(x))).slice(0, n);
+  return {r, t:"sort", q, bins, items:shuffle(p), w}; };
+
+const FIX = {
+  def:[tf("def", "A verb can tell a state of being, not only an action.", true, "Is, were and seems tell a state of being."),
+    tf("def", "A complete sentence can leave out the verb.", false, "Every complete sentence has a verb."),
+    mc("def", "Which word is the <b>verb</b>?<br>" + it("The old clock stopped at noon."), ["stopped", "old", "clock", "noon"], "Stopped tells what the clock did."),
+    mc("def", "Which word is the <b>verb</b>?<br>" + it("Those oranges are sweet."), ["are", "oranges", "sweet", "Those"], "Are tells a state of being: it links oranges to sweet."),
+    mc("def", "Which word tells a <b>state of being</b>?", ["were", "jumped", "wrote", "carry"], "Were is a form of be. The others are actions."),
+    mc("def", "Which word tells an <b>action</b>?", ["borrow", "am", "was", "are"], "Borrow is something you do. Am, was and are tell a state of being."),
+    tap("def", "The pilot *landed* the plane safely.", "Landed is the action."), tap("def", "My grandparents *are* in the garden.", "Are tells a state of being: where they are."),
+    tf("def", "In <i>The sky is cloudy</i>, the verb is <i>cloudy</i>.", false, "The verb is <i>is</i>. Cloudy is an adjective that describes the sky.")],
+  act:[mc("act", "Which action <b>can’t</b> be seen?", ["imagine", "climb", "throw", "sweep"], "You imagine in your mind. The other actions can be seen."),
+    mc("act", "Which action <b>can</b> be seen?", ["sweep", "wonder", "believe", "hope"], "Sweeping is something you can watch. The others happen in the mind."),
+    tap("act", "Yusuf *remembers* every password.", "Remembers is an action of the mind."), tap("act", "The baby *crawled* under the table.", "Crawled is what the baby did."),
+    tap("act", "We *hoped* for sunny weather.", "Hoped is an action, even if nobody sees it."), tap("act", "A big dog *chased* the red balloon.", "Chased is what the dog did."),
+    tf("act", "<i>Think</i> is an action verb, even though nobody can see it.", true, "Some action verbs name actions of the mind."),
+    mc("act", "Which sentence has an <b>action verb</b>?", ["The cook sliced the onions.", "The cook is my cousin.", "The cook seems busy.", "The cook was late."], "Sliced is an action. Is, seems and was are linking verbs."),
+    mc("act", "Which sentence has an action you <b>can’t see</b>?", ["Nora dreamed about space.", "Nora painted the wall.", "Nora waved at us.", "Nora is tall."], "Dreaming happens in the mind. Is is not an action verb at all.")],
+  link:[mc("link", it("The lemonade tastes sour.") + " Which word does the linking verb join to <i>lemonade</i>?", ["sour", "tastes", "The"], "Sour describes the lemonade."),
+    mc("link", it("My sister became a nurse.") + " What does <i>nurse</i> do?", ["It renames the subject, sister.", "It describes an action.", "It is a helping verb."], "Nurse is another name for sister: a noun after a linking verb renames the subject."),
+    mc("link", it("The hall was noisy.") + " What does <i>noisy</i> do?", ["It describes the subject, hall.", "It renames the subject, hall.", "It shows an action."], "Noisy is an adjective, so it describes the hall."),
+    tap("link", "The winners *were* very proud.", "Were joins winners to proud."), tap("link", "That plan *seems* risky.", "Seems joins plan to risky."),
+    tap("link", "The road *became* slippery after the rain.", "Became joins road to slippery."), tap("link", "Your idea *sounds* great.", "Sounds joins idea to great: your idea is great."),
+    tf("link", "A linking verb tells what the subject does.", false, "An action verb does that. A linking verb joins the subject to a word that renames or describes it."),
+    mc("link", "Which sentence has a <b>linking verb</b>?", ["The crowd grew silent.", "The farmer grew carrots.", "The crowd left early.", "The farmer fed the goats."], "The crowd was silent makes sense, so grew is linking here.")],
+  sense:[mc("sense", "Try the swap test on " + it("The child looked sleepy.") + " What is <i>looked</i>?", ["Linking: “The child was sleepy” makes sense.", "Action: “The child was sleepy” makes no sense.", "Helping: it helps the word sleepy."], "Swap in was. The sentence still works, so looked is a linking verb."),
+    mc("sense", "In which sentence is <i>felt</i> an <b>action</b> verb?", ["Ali felt the rough wall.", "Ali felt sick.", "Ali felt proud of his team."], "Ali was the rough wall makes no sense, so felt is an action there."),
+    mc("sense", "In which sentence is <i>grew</i> a <b>linking</b> verb?", ["The sky grew dark.", "Mom grew basil on the roof.", "The boys grew a pumpkin."], "The sky was dark makes sense, so grew is linking."),
+    tf("sense", "<i>Taste</i> is always an action verb.", false, "It can be linking: The tea tastes sweet = The tea is sweet."),
+    sortQ("sense", "Action or linking? Use the swap test on the underlined verb.", ["Action", "Linking"], SENSE, 4, "If is or was fits in its place, the verb is linking.")],
+  phr:[tap("phr", "The train *should have arrived* an hour ago.", "Two helping verbs, should and have, and the main verb arrived."), tap("phr", "My brother *has been practicing* all evening.", "Has and been help the main verb practicing."),
+    tap("phr", "We *have* never *visited* Egypt.", "The verb phrase is have visited. Never is an adverb."), tap("phr", "The students *are* not *talking* now.", "The verb phrase is are talking. Not is an adverb."),
+    tap("phr", "It *might rain* this afternoon.", "Might helps the main verb rain."), tap("phr", "The cake *must have been eaten* by the cat.", "Three helping verbs, must, have and been, and the main verb eaten."),
+    tap("phr", "She *will* probably *win* the race.", "The verb phrase is will win. Probably is an adverb."), tap("phr", "The gate *was opened* by the guard.", "Was helps the main verb opened."),
+    tap("phr", "You *must* always *wear* a seat belt.", "The verb phrase is must wear. Always is an adverb."), tap("phr", "Ahmad *could* not *find* his shoes.", "The verb phrase is could find."),
+    mc("phr", it("The guests may be waiting outside.") + " Which is the <b>main verb</b>?", ["waiting", "may", "be", "outside"], "May and be are the helping verbs. The main verb is waiting."),
+    mc("phr", "How many <b>helping verbs</b> are here?<br>" + it("They must have been joking."), ["3", "1", "2", "4"], "Must, have and been all help the main verb joking."),
+    mc("phr", "What is the complete verb phrase here?<br>" + it("Salma has not finished yet."), ["has finished", "has not finished", "finished", "has not"], "Take every word of the phrase, but not is an adverb."),
+    mc("phr", "Which list has <b>only</b> helping verbs?", ["can, should, will", "run, should, will", "can, quickly, must", "eat, may, did"], "Run and eat are main verbs, and quickly is an adverb."),
+    tf("phr", "In <i>I have never flown</i>, the word <i>never</i> is part of the verb phrase.", false, "The verb phrase is have flown. Never is an adverb.")],
+  qst:[tap("qst", "*Did* you *lock* the door?", "You did lock the door: did lock."), tap("qst", "*Can* your cousin *ride* a horse?", "Your cousin can ride: can ride."),
+    tap("qst", "*Is* the baby *sleeping* now?", "The baby is sleeping: is sleeping."), tap("qst", "*Have* the guests *arrived* yet?", "The guests have arrived: have arrived."),
+    tap("qst", "*Will* Dad *drive* us there?", "Dad will drive us: will drive."), tap("qst", "*Does* this bus *stop* here?", "This bus does stop here: does stop."),
+    tap("qst", "*Should* we *bring* water?", "We should bring water: should bring."), tap("qst", "When *does* the museum *open*?", "The museum does open: does open. When is not a verb."),
+    tap("qst", "*Has* anyone *seen* my jacket?", "Anyone has seen it: has seen."), tap("qst", "*Was* the window *broken* yesterday?", "The window was broken: was broken."),
+    mc("qst", "Which is the <b>helping verb</b> here?<br>" + it("Do these shoes belong to you?"), ["Do", "belong", "shoes", "you"], "These shoes do belong to you: do helps belong."),
+    mc("qst", "Turn it into a statement: " + it("Have they eaten lunch?"), ["They have eaten lunch.", "They eaten lunch.", "They had eat lunch."], "Now the whole verb phrase is together: have eaten."),
+    tf("qst", "In <i>Could Reem hear us?</i> the verb phrase is <i>could hear</i>.", true, "Reem could hear us: could hear.")],
+  hm:[mc("hm", "In which sentence is <i>had</i> the <b>main</b> verb?", ["We had pizza for dinner.", "We had eaten dinner.", "We had already left."], "In the others, had helps eaten and left."),
+    mc("hm", "In which sentence is <i>is</i> a <b>helping</b> verb?", ["The baker is mixing the dough.", "The baker is kind.", "The baker is in the shop."], "Is helps mixing. In the others it is the only verb."),
+    tf("hm", "In <i>She does her homework</i>, the word <i>does</i> is the main verb.", true, "It is the only verb, so it is the main verb."),
+    sortQ("hm", "Is the underlined word a helping verb or the main verb?", ["Helping", "Main"], HM, 4, "If another verb comes with it, it is helping. If it is the only verb, it is the main verb.")],
+
+  parts:[mc("parts", "Which helpers go with the <b>present participle</b> (-ing)?", ["am, is, are, was, were", "has, have, had", "will, shall", "do, does, did"], "Is walking, were walking: a form of be + -ing."),
+    mc("parts", "Which helpers go with the <b>past participle</b>?", ["has, have, had", "do, does, did", "will, shall", "can, could"], "Has walked, had flown: has, have or had + past participle."),
+    mc("parts", "How many principal parts does a verb have?", ["four", "two", "three", "six"], "Present, present participle, past, past participle."),
+    mc("parts", "Which phrase has a past participle with its helping verb?", ["has painted", "is painting", "paints", "painted yesterday"], "Has + painted. Is painting has a present participle."),
+    tf("parts", "Every verb has four principal parts.", true, "Present, present participle, past, past participle."),
+    mc("parts", "Which ending does every <b>present participle</b> have?", ["-ing", "-ed", "-s", "-en"], "Walking, flying, planning: always -ing."),
+    () => { const v = rand(VB.filter(v => v.k === "i" && v.p !== v.pp)); return mc("parts", "Which is the <b>past participle</b> of <b>" + v.b + "</b>?", [v.pp, v.p, v.g, v.s], four(v)); },
+    () => { const v = rand(VB.filter(v => v.k === "i" && v.p !== v.pp)); return mc("parts", "Complete the four parts:<br>" + it(v.b + " · (is) " + v.g + " · " + BL + " · (has) " + v.pp), [...new Set([v.p, v.pp, v.b, v.g])].slice(0, 3), four(v)); },
+    () => { const v = rand(VB); return ty("parts", "Type the <b>present participle</b> of <b>" + v.b + "</b>:<br>" + it("Omar is " + BL + " " + v.o + "."), v.g, four(v), v); }],
+  form:[() => { const v = rand(VB.filter(v => !/t/.test(v.f))), f = rand(["s", "g", "g2", "p", "pp", "pp2"]);
+      const m = {s:["Omar <u>" + v.s + "</u> " + v.o + " every day.", 0, "No helper, and it happens every day: present."], g:["Omar is <u>" + v.g + "</u> " + v.o + ".", 1, "Is + -ing: present participle."],
+        g2:["Omar was <u>" + v.g + "</u> " + v.o + ".", 1, "Was + -ing: present participle, even though it happened in the past."], p:["Omar <u>" + v.p + "</u> " + v.o + " yesterday.", 2, "No helper, and it already happened: past."],
+        pp:["Omar has <u>" + v.pp + "</u> " + v.o + ".", 3, "Has comes before it: past participle."], pp2:["Omar had <u>" + v.pp + "</u> " + v.o + " before.", 3, "Had comes before it: past participle."]}[f];
+      const n = ["present", "present participle", "past", "past participle"]; return mc("form", "Name the form of the underlined verb:<br>" + it(m[0]), [n[m[1]]].concat(n.filter((x, i) => i !== m[1])), m[2]); },
+    mc("form", it("My cousins have <u>bought</u> a boat.") + " Is <i>bought</i> past or past participle?", ["past participle, because of have", "past, because it already happened", "present, because they have it now"], "Bought looks the same in both, so look for the helper: have bought."),
+    mc("form", it("They were <u>waiting</u> outside.") + " Which form is <i>waiting</i>?", ["present participle", "past", "past participle", "present"], "Were makes the time past, but the form with -ing is still the present participle.")],
+  reg:[() => { const v = rand(VB.filter(v => v.k === "ed" || v.k === "e")); return ty("reg", "Type the <b>past</b> of <b>" + v.b + "</b>:<br>" + it("Yesterday Omar " + BL + " " + v.o + "."), v.p, four(v), v); },
+    () => { const v = rand(VB.filter(v => v.k === "ed" || v.k === "e")); return ty("reg", "Type the <b>past participle</b> of <b>" + v.b + "</b>:<br>" + it("Omar has " + BL + " " + v.o + "."), v.pp, four(v) + " For a regular verb the past and past participle are the same.", v); },
+    () => { const r = rand(VB.filter(v => v.k !== "i")), i = pick(VB.filter(v => v.k === "i"), 3); return mc("reg", "Which verb is <b>regular</b>?", [r.b].concat(i.map(v => v.b)), r.b + " → " + r.p + ". The others are irregular: " + i.map(v => v.b + " → " + v.p).join(", ") + "."); },
+    tf("reg", "For a regular verb, the past and the past participle are spelled the same.", true, "Watch: watched, has watched."),
+    mc("reg", "Which is spelled correctly?", ["washed", "washt", "washd"], "Wash is regular: add -ed.")],
+  dbl:[() => { const v = rand(VB.filter(v => v.k === "dbl")), g = Math.random() < .5; return ty("dbl", g ? "Type the <b>present participle</b> of <b>" + v.b + "</b>:<br>" + it("Omar is " + BL + " " + v.o + ".") : "Type the <b>past</b> of <b>" + v.b + "</b>:<br>" + it("Yesterday Omar " + BL + " " + v.o + "."), g ? v.g : v.p, v.b + " ends in one vowel + one consonant: double it. " + four(v), v); },
+    () => { const v = rand(VB.filter(v => v.k === "dbl")); return mc("dbl", "Which is spelled correctly?", [v.p, v.b + "ed", v.b + v.b.slice(-1) + "d"], v.b + " → " + v.p + ": double the last consonant."); },
+    mc("dbl", "Which verb does <b>not</b> double its last consonant?", ["help", "plan", "stop", "drop"], "Help ends in two consonants (lp): helped, helping."),
+    mc("dbl", "Which verb <b>doubles</b> its last consonant?", ["jog", "clean", "watch", "play"], "Jog ends in one vowel + one consonant: jogged, jogging."),
+    tf("dbl", "<i>He stoped at the corner</i> is spelled correctly.", false, "Stop doubles its p: stopped."),
+    mc("dbl", "Why is it <i>cleaned</i> and not <i>cleanned</i>?", ["There are two vowels before the n.", "It ends in a silent e.", "It is irregular."], "The rule needs one vowel + one consonant. Clean has two vowels (ea).")],
+  y:[() => { const v = rand(VB.filter(v => v.k === "y" || v.k === "vy")), g = Math.random() < .35; return ty("y", g ? "Type the <b>present participle</b> of <b>" + v.b + "</b>:<br>" + it("Omar is " + BL + " " + v.o + ".") : "Type the <b>past</b> of <b>" + v.b + "</b>:<br>" + it("Yesterday Omar " + BL + " " + v.o + "."), g ? v.g : v.p, (v.k === "y" ? "Consonant + y: y changes to i before -ed, and stays before -ing. " : "Vowel + y: the y stays. ") + four(v), v); },
+    () => { const v = rand(VB.filter(v => v.k === "y")); return mc("y", "Which is spelled correctly?", [v.p, v.b + "ed", v.b.slice(0, -1) + "id"], v.b + " → " + v.p + ": change y to i, then add -ed."); },
+    mc("y", "Which verb <b>keeps</b> its y before -ed?", ["enjoy", "study", "copy", "rely"], "Enjoy has a vowel before the y: enjoyed."),
+    mc("y", "Which is spelled correctly?", ["carrying", "carriing", "carring"], "Keep the y before -ing."),
+    tf("y", "<i>Plaied</i> is the past of play.", false, "Play has a vowel before the y, so it stays: played.")],
+  e:[() => { const v = rand(VB.filter(v => v.k === "e")), g = Math.random() < .5; return ty("e", g ? "Type the <b>present participle</b> of <b>" + v.b + "</b>:<br>" + it("Omar is " + BL + " " + v.o + ".") : "Type the <b>past</b> of <b>" + v.b + "</b>:<br>" + it("Yesterday Omar " + BL + " " + v.o + "."), g ? v.g : v.p, (g ? "Drop the e, then add -ing. " : "It already ends in e: add only -d. ") + four(v), v); },
+    mc("e", "Which is spelled correctly?", ["saving", "saveing", "savving"], "Drop the silent e: sav + ing."),
+    mc("e", "Which is spelled correctly?", ["arrived", "arriveed", "arrivd"], "It ends in e, so add only -d."),
+    tf("e", "<i>Bake</i> + -ing = <i>baking</i>.", true, "Drop the e, then add -ing.")],
+
+  irr:[() => { const v = rand(VB.filter(v => v.k === "i")); return ty("irr", "Type the <b>past</b> of <b>" + v.b + "</b>:<br>" + it("Yesterday Omar " + BL + " " + v.o + "."), v.p, four(v), v); },
+    () => { const v = rand(VB.filter(v => v.k === "i")); return ty("irr", "Type the <b>past participle</b> of <b>" + v.b + "</b>:<br>" + it("Omar has " + BL + " " + v.o + "."), v.pp, four(v), v); },
+    () => { const v = rand(VB.filter(v => v.k === "i" && /b/.test(v.f))); return ty("irr", "From the book’s chart: type the <b>past</b> of <b>" + v.b + "</b>.", v.p, four(v), v); },
+    () => { const v = rand(VB.filter(v => v.k === "i" && v.p !== v.b)); return mc("irr", "Which is the <b>past</b> of <b>" + v.b + "</b>?", [v.p, v.b + (v.b.endsWith("e") ? "d" : "ed")].concat(v.pp !== v.p ? [v.pp] : [v.s]), four(v)); },
+    () => { const i = rand(VB.filter(v => v.k === "i")), r = pick(VB.filter(v => v.k !== "i"), 3); return mc("irr", "Which verb is <b>irregular</b>?", [i.b].concat(r.map(v => v.b)), i.b + " → " + i.p + ". The others add -d or -ed: " + r.map(v => v.p).join(", ") + "."); },
+    () => { const v = rand(VB.filter(v => v.k === "i" && v.p !== v.pp && v.pp !== v.b && v.p !== v.b)), r = v.b + (v.b.endsWith("e") ? "d" : "ed"); return mc("irr", "Which set is in the order <b>present, past, past participle</b>?", [[v.b, v.p, v.pp], [v.b, v.pp, v.p], [v.p, v.b, v.pp], [v.b, r, v.pp]].map(x => x.join(", ")), four(v)); },
+    mc("irr", "What makes a verb <b>irregular</b>?", ["Its past and past participle don’t follow the -d or -ed pattern.", "It has no present form.", "It is never used with a helping verb.", "It always ends in -ed."], "Go, went, gone: the forms change in their own way."),
+    mc("irr", "Which verb stays the <b>same</b> in the past and the past participle?", ["put", "go", "see", "sing"], "Put · put · (has) put."),
+    mc("irr", "Which is correct?", ["brought", "bringed", "brang"], "Bring · brought · (has) brought."),
+    tf("irr", "The past of an irregular verb always ends in -ed.", false, "Irregular verbs change in their own way: go → went, fall → fell.")],
+  be:[mc("be", it("I " + BL + " ready for the test."), ["am", "is", "are"], "I am."), mc("be", it("The children " + BL + " at the zoo yesterday."), ["were", "was", "are"], "Children is plural, and yesterday is past: were."),
+    mc("be", it("My cousins have " + BL + " to Egypt twice."), ["been", "was", "being"], "After have, use the past participle: have been."), mc("be", it("You " + BL + " late yesterday."), ["were", "was", "are"], "You were, even for one person."),
+    mc("be", it("There " + BL + " many birds on the lake last winter."), ["were", "was", "is"], "Many birds is plural, and last winter is past: were."), mc("be", it("The puppy is " + BL + " very noisy today."), ["being", "been", "be"], "Is + -ing: is being."),
+    mc("be", it("She " + BL + " our team captain this year."), ["is", "are", "were"], "She is."), mc("be", "Which is <b>not</b> a form of <i>be</i>?", ["have", "am", "were", "been"], "Have is a different verb. Am, were and been are all forms of be."),
+    tf("be", "<i>Been</i> needs a helper: has, have or had.", true, "They have been here."), tf("be", "<i>I were at home</i> is correct.", false, "I was at home."),
+    ty("be", "Type the right form of <b>be</b>:<br>" + it("They have " + BL + " friends for years."), "been", "Have + past participle: have been.")],
+  ppp:[() => { const v = rand(VB.filter(v => v.p !== v.pp)), h = rand(["has", "had"]); return mc("ppp", it("Omar " + h + " " + BL + " " + v.o + "."), [v.pp, v.p], h + " + past participle: " + h + " " + v.pp + ". The past, " + v.p + ", stands alone."); },
+    () => { const v = rand(VB.filter(v => v.p !== v.pp)); return mc("ppp", it("Yesterday Omar " + BL + " " + v.o + "."), [v.p, v.pp], "There is no has, have or had, so use the past: " + v.p + "."); },
+    mc("ppp", "Which sentence is correct?", ["I saw a falcon.", "I seen a falcon.", "I have saw a falcon."], "Saw stands alone. Seen needs have: I have seen."),
+    mc("ppp", "Which sentence is correct?", ["She has gone to the library.", "She has went to the library.", "She gone to the library."], "Has + past participle: has gone."),
+    mc("ppp", "Which sentence is correct?", ["The divers have swum with turtles.", "The divers have swam with turtles.", "The divers swum with turtles."], "Have + past participle: have swum. Alone, it is swam."),
+    tf("ppp", "<i>He done his chores</i> is correct.", false, "Done needs a helper: He has done, or He did."), mc("ppp", it("The ice " + BL + " overnight."), ["froze", "frozen", "freezed"], "No helper: use the past, froze.")],
+
+  simple:[() => tenseName(["pres", "past", "fut"], "simple"), () => tenseType(["pres", "past", "fut"], "simple"),
+    tf("simple", "The future tense uses <i>will</i> or <i>shall</i>.", true, "Will or shall + the present form: will sing."),
+    mc("simple", "Which sentence is in the <b>future</b> tense?", ["The bus will leave at six.", "The bus leaves at six every day.", "The bus left at six."], "Will + leave = future."),
+    mc("simple", "Which clue word fits the <b>past</b> tense?", ["yesterday", "tomorrow", "every day", "soon"], "Yesterday is already over.")],
+  perf:[() => tenseName(["pperf", "paperf", "fperf"], "perf"), () => tenseType(["pperf", "paperf", "fperf"], "perf"),
+    tf("perf", "The present perfect can show something that started in the past and is still going on.", true, "He has lived here for ten years, and he still does."),
+    tf("perf", "The past perfect uses <i>has</i> or <i>have</i>.", false, "The past perfect uses had: had finished."),
+    mc("perf", "Which tense shows what happened <b>before another past action</b>?", ["past perfect", "past", "present perfect", "future perfect"], "The film had started before we sat down."),
+    mc("perf", "Which sentence uses the past perfect for the <b>earlier</b> event?", ["The shop had closed when we arrived.", "The shop closed when we arrived.", "The shop will have closed when we arrive."], "First it closed (had closed), then we arrived."),
+    mc("perf", it("By the end of the year, I " + BL + " thirty books."), ["will have read", "had read", "have read", "read"], "Done before a time in the future: will have + past participle."),
+    mc("perf", it("My family " + BL + " in this city since 2015."), ["has lived", "lived", "had lived", "will live"], "It started in the past and is still going on: has lived.")],
+  prog:[() => tenseName(["prprog", "paprog", "fprog", "ppprog"], "prog"), () => tenseType(["prprog", "paprog", "ppprog"], "prog"),
+    mc("prog", it("We " + BL + " about space since Monday."), ["have been learning", "will learn", "are learned"], "It began on Monday and is still going on: have been + -ing."),
+    mc("prog", it("The lights went out while we " + BL + "."), ["were playing", "play", "have played"], "An action in progress in the past: were + -ing."),
+    tf("prog", "<i>Was dancing</i> needs a form of <i>be</i> before the -ing verb.", true, "Was is a form of be.")],
+  cons:[tap("cons", "Last Friday we drove to the desert, set up a tent, and *cook* dinner.", "Drove and set are past, so it should be cooked.", "Tap the verb that breaks the tense."),
+    tap("cons", "The cat jumped on the shelf, knocked over a vase, and *runs* away.", "Jumped and knocked are past, so it should be ran.", "Tap the verb that breaks the tense."),
+    tap("cons", "Every morning Grandpa drinks tea, reads the news, and *watered* the plants.", "Drinks and reads are present, so it should be waters.", "Tap the verb that breaks the tense."),
+    tap("cons", "Huda opened the old box and *finds* a gold key inside.", "Opened is past, so it should be found.", "Tap the verb that breaks the tense."),
+    tap("cons", "When the bell rang, the boys packed their bags and *leave* the room.", "Rang and packed are past, so it should be left.", "Tap the verb that breaks the tense."),
+    tap("cons", "The baker mixes the dough, lets it rise, and *baked* it for an hour.", "Mixes and lets are present, so it should be bakes.", "Tap the verb that breaks the tense."),
+    tap("cons", "Yesterday the team practiced, rested, and then *is playing* a short game.", "Practiced and rested are past, so it should be played.", "Tap every word of the verb that breaks the tense."),
+    mc("cons", "Which sentence keeps the same tense?", ["Reem locked the gate and walked home.", "Reem locks the gate and walked home.", "Reem locked the gate and walks home.", "Reem will lock the gate and walked home."], "Locked and walked are both past."),
+    mc("cons", "Which verb is in the wrong tense?<br>" + it("Last winter, we camped in the desert and see a fox."), ["see", "camped", "Last"], "Camped is past, so it should be saw."),
+    mc("cons", it("Our bus broke down, so we " + BL + " to school."), ["walked", "walk", "are walking"], "Broke is past, so keep the past: walked."),
+    mc("cons", it("The moon rises, and the stars " + BL + " to shine."), ["begin", "began", "had begun"], "Rises is present, so keep the present: begin."),
+    mc("cons", it("The teacher was talking when someone " + BL + " on the door."), ["knocked", "knocks", "will knock"], "Was talking is past, so knocked."),
+    tf("cons", "<i>Sami ran to the window and looks outside</i> keeps the same tense.", false, "Ran is past, but looks is present. It should be looked.")],
+
+  ger:[mc("ger", "What is <u>Reading</u> here?<br>" + it("Reading calms me down."), ["a gerund: it is the subject", "a participle: it describes me", "part of a verb phrase", "an infinitive"], "Reading names an activity and is the subject, so it works as a noun."),
+    mc("ger", "What is <u>jogging</u> here?<br>" + it("My mother enjoys jogging."), ["a gerund: it names what she enjoys", "a participle: it describes mother", "part of the verb phrase", "an infinitive"], "Jogging is the thing she enjoys, so it works as a noun."),
+    mc("ger", "What is <u>playing</u> here?<br>" + it("The boys are playing outside."), ["part of the verb phrase are playing", "a gerund", "an infinitive"], "Are + playing is the verb. A gerund works as a noun instead."),
+    tap("ger", "*Cooking* relaxes my aunt.", "Cooking is the subject: a noun.", "Tap the gerund."), tap("ger", "Thank you for *helping* with the boxes.", "Helping comes after the preposition for, so it is a noun.", "Tap the gerund."),
+    tf("ger", "A gerund works as a noun.", true, "Swimming is fun: swimming names an activity."),
+    sortQ("ger", "Gerund, infinitive or participle?", ["Gerund", "Infinitive", "Participle"], VBL, 4, "Gerund: -ing as a noun. Infinitive: to + verb. Participle: it describes a noun.")],
+  inf:[tap("inf", "Nobody wants *to lose* the match.", "To + lose, a verb.", "Tap both words of the infinitive."), tap("inf", "*To win* was her only goal.", "To + win, a verb. Here it is the subject.", "Tap both words of the infinitive."),
+    tap("inf", "He saved his money *to buy* a bike.", "To + buy, a verb.", "Tap both words of the infinitive."),
+    mc("inf", "Which one is an <b>infinitive</b>?", ["to explore", "to school", "to them", "to Jeddah"], "Explore is a verb. The others are to + a place or a person."),
+    tf("inf", "In <i>We walked to the market</i>, <i>to the market</i> is an infinitive.", false, "Market is a place, not a verb."),
+    sortQ("inf", "Gerund, infinitive or participle?", ["Gerund", "Infinitive", "Participle"], VBL, 4, "Gerund: -ing as a noun. Infinitive: to + verb. Participle: it describes a noun.")],
+  ptc:[mc("ptc", "Which word does the participle <u>broken</u> describe?<br>" + it("The broken chair fell over."), ["chair", "fell", "over"], "It tells which chair: the broken one."),
+    mc("ptc", "What is <u>Tired</u> here?<br>" + it("Tired from the trip, we slept early."), ["a participle: it describes we", "a gerund: it is the subject", "the main verb"], "Tired describes we, so it works as an adjective. The verb is slept."),
+    tap("ptc", "The *smiling* host greeted us.", "Smiling describes the host.", "Tap the participle."), tap("ptc", "We sat by the *frozen* lake.", "Frozen describes the lake.", "Tap the participle."),
+    tap("ptc", "The *lost* puppy followed us home.", "Lost describes the puppy.", "Tap the participle."),
+    tf("ptc", "A participle works as an adjective.", true, "The barking dog: barking tells which dog."),
+    sortQ("ptc", "Gerund, infinitive or participle?", ["Gerund", "Infinitive", "Participle"], VBL, 4, "Gerund: -ing as a noun. Infinitive: to + verb. Participle: it describes a noun.")],
+
+  best:[ab("The boys <u>was playing chess when the lights goes</u> out.", ["was playing chess when the lights goes", "were playing chess when the lights went", "were playing chess when the lights go", "was playing chess when the lights went"], 1, "Boys is plural: were playing. The lights went out in the past: went."),
+    ab("Last month the crew <u>has wrote the whole script and films it</u>.", ["has wrote the whole script and films it", "wrote the whole script and filmed it", "has written the whole script and films it", "written the whole script and filmed it"], 1, "Last month is over, so both verbs are past: wrote and filmed."),
+    ab("By the time we reached the stadium, the match <u>already starts</u>.", ["already starts", "has already started", "had already started", "will already start"], 2, "It started before another past action, reached: had started."),
+    ab("Noor <u>swam across the lake and won</u> the gold medal.", ["swam across the lake and won", "swum across the lake and winned", "swam across the lake and winned", "has swam across the lake and won"], 0, "Swam and won are both past, and both are spelled right. No change."),
+    ab("The string <u>had broke, so the kite flied</u> away.", ["had broke, so the kite flied", "had broken, so the kite flew", "broken, so the kite flew", "had broken, so the kite flied"], 1, "Had + broken, and the past of fly is flew."),
+    ab("Next week our class <u>visits the museum and saw</u> the old coins.", ["visits the museum and saw", "will visit the museum and saw", "will visit the museum and see", "visited the museum and will see"], 2, "Next week is the future: will visit and (will) see."),
+    ab("My grandmother <u>has teached me to bake bread, and I bring</u> some to class yesterday.", ["has teached me to bake bread, and I bring", "has taught me to bake bread, and I brought", "has taught me to bake bread, and I bringed", "has teached me to bake bread, and I brought"], 1, "Has + taught, and yesterday needs the past: brought."),
+    ab("The divers <u>have swam with turtles and seen</u> a shark.", ["have swam with turtles and seen", "have swum with turtles and seen", "have swum with turtles and saw", "swum with turtles and seen"], 1, "Have works with both past participles: swum and seen."),
+    ab("Samir <u>is putting the books away when his sister called</u> him.", ["is putting the books away when his sister called", "was putting the books away when his sister called", "was putted the books away when his sister called", "is putting the books away when his sister had called"], 1, "Called is past, so the action in progress is was putting."),
+    ab("Every Friday the farmer <u>picks tomatoes and sold them</u> at the market.", ["picks tomatoes and sold them", "picks tomatoes and sells them", "picked tomatoes and sells them", "picking tomatoes and sells them"], 1, "Every Friday means the present: picks and sells."),
+    ab("When she was young, Layla <u>wanted to became</u> a doctor.", ["wanted to became", "wanted to become", "want to become", "wanted to becoming"], 1, "Wanted is past, and after to use the present form: to become."),
+    ab("My cousins <u>have gone to the beach and built</u> a huge sandcastle.", ["have gone to the beach and built", "have went to the beach and built", "have gone to the beach and builded", "gone to the beach and built"], 0, "Have + gone, and built is right too. No change.")]
+};
+
+/* ---------- the tenses ---------- */
+const TN = {
+  pres:{n:"present", f:v => v.s, s:v => "Omar ___ " + v.o + " every day.", h:"the present form"},
+  past:{n:"past", f:v => v.p, s:v => "Omar ___ " + v.o + " yesterday.", h:"the past form"},
+  fut:{n:"future", f:v => "will " + v.b, s:v => "Omar ___ " + v.o + " tomorrow.", h:"will + the present form"},
+  pperf:{n:"present perfect", f:v => "has " + v.pp, s:v => "Omar ___ " + v.o + " many times.", h:"has + past participle"},
+  paperf:{n:"past perfect", f:v => "had " + v.pp, s:v => "Omar ___ " + v.o + " before the guests came.", h:"had + past participle"},
+  fperf:{n:"future perfect", f:v => "will have " + v.pp, s:v => "By next week, Omar ___ " + v.o + ".", h:"will have + past participle"},
+  prprog:{n:"present progressive", f:v => "is " + v.g, s:v => "Omar ___ " + v.o + " right now.", h:"is + -ing", p:1},
+  paprog:{n:"past progressive", f:v => "was " + v.g, s:v => "Omar ___ " + v.o + " when the phone rang.", h:"was + -ing", p:1},
+  fprog:{n:"future progressive", f:v => "will be " + v.g, s:v => "This time tomorrow, Omar ___ " + v.o + ".", h:"will be + -ing", p:1},
+  ppprog:{n:"present perfect progressive", f:v => "has been " + v.g, s:v => "Omar ___ " + v.o + " since four o’clock.", h:"has been + -ing", p:1}
+};
+const tverb = t => rand(VB.filter(v => !/t/.test(v.f) && !(TN[t].p && /p/.test(v.f))));
+function tenseName(list, r) {
+  const t = rand(list), v = tverb(t), T = TN[t], all = r === "simple" ? ["pres", "past", "fut", "pperf"] : r === "perf" ? ["pperf", "paperf", "fperf", "past", "fut"] : ["prprog", "paprog", "fprog", "ppprog"];
+  return mc(r, "Name the tense of the underlined verb:<br>" + it(T.s(v).replace("___", "<u>" + T.f(v) + "</u>")), [T.n].concat(pick(all.filter(x => x !== t), 3).map(x => TN[x].n)), T.f(v) + " = " + T.h + ": " + T.n + ".");
+}
+function tenseType(list, r) {
+  const t = rand(list), v = tverb(t), T = TN[t];
+  return ty(r, "Put <b>" + v.b + "</b> in the <b>" + T.n + "</b>:<br>" + it(T.s(v).replace("___", BL)), T.f(v), T.n.charAt(0).toUpperCase() + T.n.slice(1) + " = " + T.h + ": " + T.s(v).replace("___", T.f(v)), v);
+}
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]));
+const strip = s => String(s).replace(/<span class="blank"[^>]*><\/span>/g, "___").replace(/<br>/g, " ").replace(/<[^>]+>/g, "");
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pick(a, n) { return shuffle(a).slice(0, n); }
+function rand(a) { return a[Math.floor(Math.random() * a.length)]; }
+function todayISO() { try { return new Intl.DateTimeFormat("en-CA", {timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+const dayNo = d => { const p = d.split("-").map(Number); return Date.UTC(p[0], p[1] - 1, p[2]) / 864e5; };
+function announce(t) { const l = $("#live"); if (l) { l.textContent = ""; setTimeout(() => { l.textContent = t; }, 40); } }
+function speak(t) { if (window.MonmonVoice) { MonmonVoice.speak(t, {lang:"en", rate:.85}); return; } try { const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+
+/* ---------- saved progress ---------- */
+const fresh = () => ({xp:0, xq:{}, r:{}, best:null, tests:0, rounds:0, mastered:{}});
+const isO = o => o && typeof o === "object" && !Array.isArray(o);
+let S = fresh();
+function load() { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); S = isO(v) ? Object.assign(fresh(), v) : fresh(); } catch (e) { S = fresh(); } ["xq", "r", "mastered"].forEach(k => { if (!isO(S[k])) S[k] = {}; }); }
+load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} const x = $("#xpVal"); if (x) x.textContent = S.xp; }
+function addXP(n) { S.xp = (S.xp || 0) + n; }
+/* points once for each question (same kind, text and answer) */
+function xqKey() { const s = Array.prototype.join.call(arguments, "|"); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+const rs = id => isO(S.r[id]) ? S.r[id] : {s:0, n:0, k:0};
+const mastered = id => !!rs(id).m;
+function mark(id, ok) {
+  const v = Object.assign({s:0, n:0, k:0}, rs(id)); v.n++; if (ok) { v.k++; v.s++; } else v.s = 0;
+  if (v.s >= NEED && !v.m) v.m = Date.now();
+  S.r[id] = v;
+}
+function master(p) { if (!S.mastered[p]) { S.mastered[p] = Date.now(); addXP(20); } }
+const checkParts = () => LESSONS.forEach(l => { if (rulesOf(l.id).every(r => mastered(r.id))) master(l.id); });
+const nDone = () => RULES.filter(r => mastered(r.id)).length;
+const dots = id => { const s = mastered(id) ? NEED : Math.min(NEED, rs(id).s || 0); return '<span class="dots" role="img" aria-label="' + s + ' of ' + NEED + '">' + [0, 1, 2].map(i => '<i class="' + (i < s ? "on" : "") + '"></i>').join("") + '</span>'; };
+
+/* ---------- rounds ---------- */
+let R = null;
+function makeQ(id, used) {
+  for (let k = 0; k < 40; k++) { const e = rand(FIX[id]), q = typeof e === "function" ? e() : e, key = q.t + (q.q || "") + (q.s || "") + (q.items ? q.items.map(x => x[0]).join() : "");
+    if (used.has(key) && k < 39) continue; used.add(key); return Object.assign({}, q); }
+}
+const cycle = (ids, n) => { const out = []; while (out.length < n) out.push(...shuffle(ids)); return out.slice(0, n); };
+function need(id) { const v = rs(id); return (v.m ? 0 : 3) + (v.n ? (1 - v.k / v.n) * 5 : 2) - (v.s || 0) * .6 + Math.random() * 1.4; }
+function start(mode, arg) {
+  const used = new Set(); let ids, name, cls = "l81";
+  if (mode === "lesson") { ids = cycle(rulesOf(arg).map(r => r.id), arg === "ltest" ? 8 : 10); name = LES[arg].n + " " + LES[arg].t; cls = arg; }
+  else if (mode === "rule") { ids = Array(6).fill(arg); name = RULE[arg].t; cls = RULE[arg].l; }
+  else if (mode === "smart") { ids = shuffle(RULES.map(r => [r.id, need(r.id)]).sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0])); name = "Smart practice"; }
+  else { const other = shuffle(RULES.filter(r => r.id !== "best").map(r => r.id)).slice(0, TEST_N - 4); ids = shuffle(other).concat(Array(4).fill("best")); name = "Final check"; cls = "ltest"; }
+  R = {mode, arg, name, cls, steps:ids.map(id => makeQ(id, used)), i:0, res:[], locked:false};
+  render(); window.scrollTo(0, 0);
+}
+const KIND_N = {mc:"Choose the best answer", tf:"True or false?", ty:"Type the answer", tap:"Tap the words", sort:"Sort them", ab:"Best replacement"};
+function render() {
+  const q = R.steps[R.i], n = R.steps.length, rule = RULE[q.r]; R.locked = false; let b = "";
+  if (q.t === "mc" || q.t === "ab") {
+    q.ord = q.t === "ab" ? q.o.map((x, i) => i) : shuffle(q.o.map((x, i) => i));
+    b = (q.t === "ab" ? '<p class="q-text" id="qt"><small class="muted">Which choice best replaces the underlined part? A means no change.</small><br>' + it(q.q) + '</p>' : '<p class="q-text" id="qt">' + q.q + '</p>')
+      + '<div class="opts" role="group" aria-labelledby="qt">' + q.ord.map((k, i) => '<button class="opt" type="button" data-act="mc" data-k="' + k + '"><span class="k" aria-hidden="true">' + "ABCDE"[i] + '</span><span>' + (q.t === "ab" && k === 0 ? "No change: " : "") + q.o[k] + '</span></button>').join("") + '</div>';
+  } else if (q.t === "tf") b = '<p class="q-text" id="qt">' + q.q + '</p><div class="tf" role="group" aria-labelledby="qt"><button class="opt" type="button" data-act="tf" data-v="1">✔ True</button><button class="opt" type="button" data-act="tf" data-v="0">✖ False</button></div>';
+  else if (q.t === "ty") b = '<p class="q-text" id="qt">' + q.q + '</p><div class="typein"><input id="ti" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-labelledby="qt" placeholder="Type here"></div><div class="actions"><button class="btn go" type="button" data-act="ty">Check</button></div>';
+  else if (q.t === "tap") {
+    q.w2 = []; q.s.split(/(\*[^*]+\*)/).forEach(p => { const hit = /^\*/.test(p); p.replace(/\*/g, "").trim().split(/\s+/).filter(Boolean).forEach(w => q.w2.push([w, hit])); });
+    /* punctuation right after a marked word joins it */
+    q.w2 = q.w2.reduce((a, x) => { if (/^[^\w’']+$/.test(x[0]) && a.length) a[a.length - 1][0] += x[0]; else a.push(x.slice()); return a; }, []);
+    b = '<p class="q-text" id="qt">' + (q.q || "Tap the verb. If it is a verb phrase, tap <b>every</b> word of it.") + '</p><div class="words" role="group" aria-labelledby="qt">' + q.w2.map((w, i) => '<button class="wbtn" type="button" aria-pressed="false" data-act="tap" data-i="' + i + '">' + esc(w[0]) + '</button>').join("") + '</div><div class="actions"><button class="btn go" type="button" data-act="taps">Check</button></div>';
+  } else b = '<p class="q-text" id="qt">' + q.q + '</p><div class="sort">' + q.items.map((x, i) => '<div class="srow" data-i="' + i + '"><p id="s' + i + '">' + x[0] + '</p><div class="bins" role="group" aria-labelledby="s' + i + '">' + q.bins.map((n, j) => '<button class="bin" type="button" aria-pressed="false" data-act="bin" data-i="' + i + '" data-j="' + j + '">' + n + '</button>').join("") + '</div></div>').join("") + '</div><div class="actions"><button class="btn go" type="button" data-act="sort">Check</button></div>';
+  $("#main").innerHTML = '<section class="run panel ' + rule.l + '"><div class="run-top"><button class="btn sm" type="button" data-act="home">← Lab</button><b>' + esc(R.name) + '</b><span class="counter">' + (R.i + 1) + " / " + n + '</span></div>'
+    + '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + R.i + '" aria-label="Questions done"><i style="width:' + Math.round(R.i / n * 100) + '%"></i></div>'
+    + '<p class="q-part">' + LES[rule.l].n + " · " + esc(rule.t) + " · " + KIND_N[q.t] + '</p>' + b + '<div id="fb"></div></section>';
+  if (window.MonmonAnswers) MonmonAnswers.ask();
+  if (window.matchMedia && matchMedia("(pointer: fine)").matches) { const f = $("#ti") || $(".opt"); if (f) f.focus({preventScroll:true}); }
+}
+function record(ok, given, right, rules) {
+  const q = R.steps[R.i], text = strip(q.q || q.s || "").replace(/\*/g, "");
+  (rules || [[q.r, ok]]).forEach(x => mark(x[0], x[1]));
+  R.rep = false;
+  if (ok) { const k = xqKey(q.t, q.q || q.s, right); if (S.xq[k]) R.rep = true; else { S.xq[k] = 1; addXP(10); } }
+  if (window.MonmonAnswers) MonmonAnswers.log({s:"english", tp:q.r, tn:"Verb Lab: " + RULE[q.r].t, k:q.t, q:q.t === "tap" ? "Tap the verb: " + q.s.replace(/\*/g, "") : q.t === "ab" ? "Best replacement: " + text : text, a:given, r:right, ok, w:strip(q.w), m:R.mode});
+  R.res.push({ok, given, right, q, text}); save();
+}
+const cardIn = r => '<p>' + r.x + '</p><div class="ex">' + r.ex.map(e => '<p>' + e + '</p>').join("") + '</div>' + (r.list ? '<div class="vlist">' + r.list.map(w => '<span>' + w + '</span>').join("") + '</div>' : "") + '<p class="ar" lang="ar">' + r.ar + '</p>';
+function feedback(ok, extra) {
+  R.locked = true; const q = R.steps[R.i], r = RULE[q.r], v = rs(q.r), last = R.i === R.steps.length - 1;
+  $("#fb").innerHTML = '<div class="fb ' + (ok ? "ok" : "no") + '"><span class="burst">' + (ok ? (v.m && v.s === NEED ? "Rule mastered! ★" : "Right! ✔") : "Not quite ✖") + '</span>' + (extra || "") + '<p>' + q.w + '</p>'
+    + (R.rep ? '<p class="muted">⭐ You already have points for this question.</p>' : "")
+    + (ok ? "" : '<details class="peek ' + r.l + '" open><summary>The rule: ' + esc(r.t) + '</summary><div class="in">' + cardIn(r) + '</div></details>') + '</div>'
+    + '<div class="actions"><button class="btn ink" type="button" data-act="next" id="nx">' + (last ? "See my result →" : "Next →") + '</button></div>';
+  announce((ok ? "Right. " : "Not quite. ") + strip(q.w)); $("#nx").focus({preventScroll:true});
+}
+const norm = s => String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim();
+function hint(q, g) {
+  const v = q.v, a = q.a[0]; if (!v) return "";
+  if (a.includes(" ") && !g.includes(" ")) return "Don’t forget the helper: " + a.split(" ").slice(0, -1).join(" ") + ".";
+  const w = a.split(" ").pop(), x = g.split(" ").pop();
+  if (v.k === "i" && /ed$/.test(x)) return "“" + v.b + "” is irregular: it doesn’t take -ed.";
+  if (w === v.pp && x === v.p && v.p !== v.pp) return "That is the past. After has, have or had, use the past participle: " + v.pp + ".";
+  if (w === v.p && x === v.pp && v.p !== v.pp) return "“" + v.pp + "” needs a helper. Alone, the past is " + v.p + ".";
+  return v.k !== "i" && x !== w ? "Check the spelling: " + KIND[v.k] + "." : "";
+}
+function act(e) {
+  const b = e.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act, q = R && R.steps[R.i];
+  if (a === "home") { R = null; home(); window.scrollTo(0, 0); }
+  else if (a === "go") start(b.dataset.m, b.dataset.r);
+  else if (a === "jump") { e.preventDefault(); const t = document.getElementById(b.dataset.to); if (t) { t.scrollIntoView({behavior:"smooth", block:"start"}); } }
+  else if (a === "say") speak(b.dataset.t);
+  else if (a === "hide") { const c = b.dataset.c, on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); document.querySelectorAll("#irr td." + c).forEach(td => td.classList.toggle("hid", on)); }
+  else if (a === "next") { if (R.i < R.steps.length - 1) { R.i++; render(); window.scrollTo(0, 0); } else result(); }
+  else if (!q || R.locked) return;
+  else if (a === "mc") {
+    const k = +b.dataset.k, i = q.t === "ab" ? q.i : 0, ok = k === i;
+    document.querySelectorAll(".opt").forEach(o => { const j = +o.dataset.k; o.disabled = true; o.classList.add(j === i ? "right" : j === k ? "wrong" : "dim"); });
+    record(ok, strip(q.o[k]), strip(q.o[i])); feedback(ok);
+  } else if (a === "tf") {
+    const v = b.dataset.v === "1", ok = v === q.a;
+    document.querySelectorAll(".opt").forEach(o => { const j = o.dataset.v === "1"; o.disabled = true; o.classList.add(j === q.a ? "right" : j === v ? "wrong" : "dim"); });
+    record(ok, v ? "True" : "False", q.a ? "True" : "False"); feedback(ok);
+  } else if (a === "tap") b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+  else if (a === "taps") {
+    const bs = [...document.querySelectorAll(".wbtn")]; if (!bs.some(x => x.getAttribute("aria-pressed") === "true")) { announce("Tap the words first."); return; }
+    const got = bs.map(x => x.getAttribute("aria-pressed") === "true"), ok = q.w2.every((w, i) => w[1] === got[i]);
+    bs.forEach((x, i) => { x.disabled = true; x.classList.add(...(q.w2[i][1] ? [got[i] ? "right" : "miss"] : got[i] ? ["wrong"] : [])); });
+    const words = f => q.w2.filter((w, i) => f(i)).map(w => w[0].replace(/[.,?!]+$/, "")).join(" ") || "(nothing)";
+    record(ok, words(i => got[i]), words(i => q.w2[i][1])); feedback(ok, ok ? "" : '<p><b>The answer: ' + esc(words(i => q.w2[i][1])) + '</b></p>');
+  } else if (a === "bin") { b.parentElement.querySelectorAll(".bin").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }
+  else if (a === "sort") {
+    const rows = [...document.querySelectorAll(".srow")], sel = rows.map(r => { const x = r.querySelector('.bin[aria-pressed="true"]'); return x ? +x.dataset.j : -1; });
+    if (sel.includes(-1)) { announce("Choose for every sentence first."); const r = rows[sel.indexOf(-1)]; r.querySelector(".bin").focus(); return; }
+    const oks = q.items.map((x, i) => sel[i] === x[1]), all = oks.every(Boolean);
+    rows.forEach((r, i) => { r.querySelectorAll(".bin").forEach(x => { x.disabled = true; }); r.classList.add(oks[i] ? "right" : "wrong"); if (!oks[i]) r.insertAdjacentHTML("beforeend", '<p class="fix">→ ' + q.bins[q.items[i][1]] + '</p>'); });
+    const by = {}; q.items.forEach((x, i) => { const id = x[2] || q.r; by[id] = (id in by ? by[id] : true) && oks[i]; });
+    record(all, q.items.map((x, i) => strip(x[0]) + " → " + q.bins[sel[i]]).join(" · "), q.items.map(x => strip(x[0]) + " → " + q.bins[x[1]]).join(" · "), Object.entries(by));
+    feedback(all, all ? "" : '<p><b>' + oks.filter(Boolean).length + ' of ' + oks.length + ' right.</b></p>');
+  } else if (a === "ty") checkType();
+}
+function checkType() {
+  const q = R.steps[R.i]; if (R.locked || q.t !== "ty") return; const inp = $("#ti"), g = norm(inp.value); if (!g) { announce("Type your answer first."); inp.focus(); return; }
+  const ok = q.a.some(x => norm(x) === g); inp.readOnly = true; inp.classList.add(ok ? "right" : "wrong"); const h = ok ? "" : hint(q, g);
+  record(ok, inp.value.trim(), q.a[0]); feedback(ok, ok ? "" : '<p><b>The answer: ' + esc(q.a[0]) + '</b></p>' + (h ? '<p>' + esc(h) + '</p>' : ""));
+}
+
+/* ---------- the result ---------- */
+function result() {
+  const n = R.res.length, k = R.res.filter(x => x.ok).length, pct = k / n; S.rounds++;
+  if (R.mode === "lesson" && pct >= .8) master(R.arg);
+  if (R.mode === "test") { S.tests++; if (S.best == null || k > S.best) { if (S.best != null) addXP(20); S.best = k; } if (k >= TEST_PASS) master("test"); }
+  checkParts(); save();
+  const byR = {}; R.res.forEach(x => { const id = x.q.r; (byR[id] = byR[id] || [0, 0])[1]++; if (x.ok) byR[id][0]++; });
+  const miss = R.res.filter(x => !x.ok), worst = Object.keys(byR).filter(id => byR[id][0] < byR[id][1]);
+  $("#main").innerHTML = '<section class="result panel ' + R.cls + '"><p class="q-part">' + esc(R.name) + '</p><div class="big">' + k + ' <small>of ' + n + '</small></div>'
+    + '<p><b>' + (pct === 1 ? "Every answer right! 🌟" : pct >= .8 ? "Strong round. Fix the few you missed." : pct >= .6 ? "Good start. Read the rules below, then go again." : "Read the rules below slowly, then practice them one by one.") + '</b></p>'
+    + (R.mode === "test" ? '<p class="muted">Best Final check: ' + S.best + ' of ' + TEST_N + '. ' + (k >= TEST_PASS ? "Passed ✔" : TEST_PASS + " passes.") + '</p>' : "")
+    + '<div class="rbreak">' + Object.keys(byR).map(id => '<div class="' + RULE[id].l + '">' + esc(RULE[id].t) + '<span>' + byR[id][0] + "/" + byR[id][1] + " " + dots(id) + '</span></div>').join("") + '</div>'
+    + '<div class="row" style="justify-content:center">' + (worst.length ? '<button class="btn go" type="button" data-act="go" data-m="rule" data-r="' + worst[0] + '">Fix: ' + esc(RULE[worst[0]].t) + '</button>' : "")
+    + '<button class="btn' + (worst.length ? "" : " go") + '" type="button" data-act="go" data-m="' + R.mode + '" data-r="' + (R.arg || "") + '">' + (R.mode === "test" ? "New check" : "Again, new questions") + '</button><button class="btn sm" type="button" data-act="home">Back to the lab</button></div></section>'
+    + (miss.length ? '<section class="sec"><div class="sec-head"><h2>Fix these</h2></div><div class="miss-list">' + miss.map(x => '<div class="miss panel ' + RULE[x.q.r].l + '"><p class="q">' + esc(x.text) + '</p><p class="a">Your answer: ' + esc(x.given) + ' · Right: ' + esc(x.right) + '</p><p>' + x.q.w + '</p></div>').join("") + '</div></section>' : "");
+  window.scrollTo(0, 0); announce("Result: " + k + " of " + n);
+}
+
+/* ---------- the lab ---------- */
+const PRON = {I:["am", "was", "have"], Omar:["is", "was", "has"], They:["are", "were", "have"]};
+function machine() {
+  const v = VERB[$("#mv").value], p = $("#ms").value, [be, was, hv] = PRON[p], pres = p === "Omar" ? v.s : v.b, o = " " + v.o, line = (f, t) => p + " <b>" + f + "</b>" + o + t;
+  const rows = [["Present", line(pres, " every day."), "the present form"], ["Past", line(v.p, " yesterday."), "the past form"], ["Future", line("will " + v.b, " tomorrow."), "will + present form"],
+    ["Present perfect", line(hv + " " + v.pp, " many times."), hv + " + past participle"], ["Past perfect", line("had " + v.pp, " before that."), "had + past participle"], ["Future perfect", "By Friday, " + (p === "I" ? "I" : p === "They" ? "they" : p) + " <b>will have " + v.pp + "</b>" + o + ".", "will have + past participle"]]
+    .concat(v.b === "know" ? [] : [["Present, in progress", line(be + " " + v.g, " now."), be + " + -ing"], ["Past, in progress", line(was + " " + v.g, " when you called."), was + " + -ing"], ["Perfect, in progress", line(hv + " been " + v.g, " since noon."), hv + " been + -ing"]]);
+  $("#mout").innerHTML = '<div class="parts4"><div class="p4"><small>present</small><b>' + v.b + '</b></div><div class="p4"><small>present participle<br>am, is, are, was, were</small><b>' + v.g + '</b></div><div class="p4"><small>past</small><b>' + v.p + '</b></div><div class="p4"><small>past participle<br>has, have, had</small><b>' + v.pp + '</b></div></div>'
+    + '<p class="muted"><b>' + v.b + '</b> is ' + KIND[v.k] + '. <button class="btn sm" type="button" data-act="say" data-t="' + v.b + '. ' + v.g + '. ' + v.p + '. ' + v.pp + '.">🔊 Hear them</button></p>'
+    + '<div class="twrap"><table class="ttable"><tr><th scope="col">Tense</th><th scope="col">Example</th></tr>' + rows.map(r => '<tr><td><b>' + r[0] + '</b><span class="why">' + r[2] + '</span></td><td>' + r[1] + '</td></tr>').join("") + '</table></div>';
+}
+const btn = (m, r, t, c) => '<button class="btn ' + (c || "") + '" type="button" data-act="go" data-m="' + m + '" data-r="' + r + '">' + t + '</button>';
+function rcard(r) { return '<article class="rcard panel ' + r.l + '" id="r-' + r.id + '"><h3>' + esc(r.t) + dots(r.id) + '</h3>' + cardIn(r) + '<div class="row">' + btn("rule", r.id, mastered(r.id) ? "Practice again" : "Practice this rule", "sm" + (mastered(r.id) ? "" : " go")) + '</div></article>'; }
+function home() {
+  const n = nDone(), left = Math.round(dayNo(EXAM) - dayNo(todayISO())), tried = RULES.reduce((a, r) => a + rs(r.id).n, 0), okn = RULES.reduce((a, r) => a + rs(r.id).k, 0);
+  const irr = VB.filter(v => v.k === "i").sort((a, b) => /b/.test(b.f) - /b/.test(a.f));
+  $("#main").innerHTML = '<section class="hero panel l81"><div class="row"><span class="badge' + (left >= 0 && left <= 7 ? " hot" : "") + '">English final · Tue 5 Jan' + (left > 1 ? " · in " + left + " days" : left === 1 ? " · tomorrow" : left === 0 ? " · today" : "") + '</span><span class="badge">Grammar for Writing · pp. 160–170, 175–177</span></div>'
+    + '<h1>Every verb rule, every way it’s asked</h1><p class="sub">24 rules from Lessons 8.1 to 8.5 and the Chapter Review. Get a rule right 3 times in a row to master it.</p><p class="ar" lang="ar">كل قواعد فصل الأفعال بكل صيغ أسئلتها: افهم البطاقة، ثم تدرّب عليها لين تصير خضراء.</p>'
+    + '<div class="stats"><div class="stat"><b>' + n + ' / ' + RULES.length + '</b><span>rules mastered</span></div><div class="stat"><b>' + (tried ? Math.round(okn / tried * 100) + "%" : "–") + '</b><span>right answers</span></div><div class="stat"><b>' + (S.best == null ? "–" : S.best + "/" + TEST_N) + '</b><span>best Final check</span></div></div>'
+    + '<div class="row">' + btn("smart", "", "🧠 Smart practice (12)", "go") + btn("test", "", "🏁 Final check (" + TEST_N + ")", "ink") + '</div><p class="muted" style="font-size:15px">Smart practice picks the rules you need most. The Final check covers the whole chapter; ' + TEST_PASS + ' of ' + TEST_N + ' passes.</p></section>'
+    + '<section class="sec"><div class="sec-head"><h2>Your rule map</h2><p>Tap a rule to practice it. Three green dots: mastered.</p></div><div class="maps">'
+    + LESSONS.map(l => '<div class="mapl panel ' + l.id + '"><div class="mapl-h"><h3>' + l.n + " " + l.t + '</h3>' + (S.mastered[l.id] ? '<span class="badge">✔ part done</span>' : "") + btn("lesson", l.id, "Round of " + (l.id === "ltest" ? 8 : 10), "sm go") + '</div><div class="rchips">'
+      + rulesOf(l.id).map(r => '<button class="rchip' + (mastered(r.id) ? " done" : "") + '" type="button" data-act="go" data-m="rule" data-r="' + r.id + '">' + esc(r.t) + dots(r.id) + '</button>').join("") + '</div></div>').join("") + '</div></section>'
+    + '<section class="sec"><div class="sec-head"><h2>Verb machine</h2><p>Pick any verb and see <b>every</b> form of it: the four parts and all the tenses.</p></div><div class="machine panel"><div class="pick"><label>Verb<select id="mv"><optgroup label="Irregular">' + VB.filter(v => v.k === "i").map(v => '<option>' + v.b + '</option>').join("") + '</optgroup><optgroup label="Regular">' + VB.filter(v => v.k !== "i").map(v => '<option>' + v.b + '</option>').join("") + '</optgroup></select></label><label>Who<select id="ms"><option value="I">I</option><option value="Omar" selected>Omar (he, she, it)</option><option value="They">They (we, you)</option></select></label></div><div id="mout"></div></div></section>'
+    + LESSONS.map(l => '<section class="lesson ' + l.id + '" id="' + l.id + '"><div class="lesson-h"><h2>' + l.n + " " + l.t + '</h2><small>pp. ' + l.pg + ' · <span class="ar" lang="ar">' + l.ar + '</span></small></div>'
+      + (l.id === "l84" ? timeline() : "") + '<div class="rgrid">' + rulesOf(l.id).map(rcard).join("") + '</div>'
+      + (l.id === "l83" ? '<div class="card panel" style="padding:14px;margin-top:12px;display:grid;gap:10px"><h3 style="font-size:24px">Test yourself: the irregular chart</h3><p class="muted">Hide a column, say each form out loud, then tap a box to check. <b>Bold</b> verbs are in the book’s chart.</p><div class="row"><button class="btn sm" type="button" data-act="hide" data-c="c1" aria-pressed="false">Hide the past</button><button class="btn sm" type="button" data-act="hide" data-c="c2" aria-pressed="false">Hide the past participle</button></div><div class="twrap"><table class="irr" id="irr"><tr><th scope="col">Present</th><th scope="col">Past</th><th scope="col">Past participle</th></tr><tr class="book"><td>be (am, is, are)</td><td class="c1">was, were</td><td class="c2">been</td></tr>'
+        + irr.map(v => '<tr' + (/b/.test(v.f) ? ' class="book"' : "") + '><td>' + v.b + '</td><td class="c1">' + v.p + '</td><td class="c2">' + v.pp + '</td></tr>').join("") + '</table></div></div>' : "")
+      + '<div class="row" style="margin-top:12px">' + btn("lesson", l.id, "▶ " + l.n + " round (" + (l.id === "ltest" ? 8 : 10) + ")", "go") + '</div></section>').join("")
+    + '<p class="foot">Written for Chapter 8 of the class grammar book, with new examples and new questions. Every round is different.</p>';
+  machine();
+}
+const TLS = [["past perfect", "had eaten", "before another past time"], ["past", "ate", "it’s over"], ["present perfect", "has eaten", "past, and may still go on"], ["present", "eats", "now, or every day"], ["future perfect", "will have eaten", "done before a future time"], ["future", "will eat", "not yet"]];
+function timeline() { return '<div class="panel" style="padding:14px;margin-bottom:12px"><h3 style="font-size:24px;margin-bottom:8px">The time line</h3><ol class="tl">' + TLS.map((t, i) => '<li class="' + (t[0] === "present" ? "now" : i > 3 ? "fu" : "pa") + '"><b>' + t[0] + '</b><i>' + t[1] + '</i><small>' + t[2] + '</small></li>').join("") + '</ol></div>'; }
+
+/* ---------- wiring ---------- */
+document.addEventListener("click", act);
+document.addEventListener("click", e => { const td = e.target.closest("#irr td.hid"); if (td) td.classList.remove("hid"); });
+document.addEventListener("change", e => { if (e.target.id === "mv" || e.target.id === "ms") machine(); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "ti") { e.preventDefault(); if (!R.locked) checkType(); } });
+window.addEventListener("monmon-sync", e => { if (R) return; load(); save(); home(); e.preventDefault(); });
+home(); save();
+if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView({block:"start"}), 60); }
+</script>
+</body></html>

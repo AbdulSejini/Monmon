@@ -260,10 +260,11 @@ details.think p{padding:2px 0 10px;color:var(--ink-2)}
    the rewards. The letter being written stays on this device only (english-g6-quiz2-letter is not synced).
    review/quiz-2 links each part here (#p-read, #p-idea, #p-vocab, #p-gram, #p-write). */
 const KEY = "english-g6-quiz2-v1", DRAFT = "english-g6-quiz2-letter", TZ = "Asia/Riyadh", QUIZ_DAY = "2026-11-12";
-/* After Quiz 2 the letter is practice for the final writing assessment (Wednesday 30 Dec 2026), which asks for eight
-   sentences and is marked out of 3 (review/finals-t1 has the outline). */
+/* After Quiz 2 the letter is practice for the final writing assessment (Wednesday 30 Dec 2026). The school's letter of
+   23/12 asks for ten complete sentences (the first outline said eight), gives three sample topics, and is marked out of 3,
+   with 0.25 off for every three language mistakes. */
 const AFTER_QUIZ = todayISO() > QUIZ_DAY;
-const LETTER = AFTER_QUIZ ? {n:8, word:"eight", test:"the final writing test"} : {n:6, word:"six", test:"the quiz"};
+const LETTER = AFTER_QUIZ ? {n:10, word:"ten", test:"the final writing test"} : {n:6, word:"six", test:"the quiz"};
 
 const PARTS = [
   {id:"read", name:"Reading: “Individual Twin”", short:"Reading", src:"StudySync, personal statement", pg:"42–44"},
@@ -488,11 +489,26 @@ const GRAM_TF = [
 ];
 
 /* ---------- WRITING: a friendly letter ---------- */
-const MODEL = {heading:"November 12, 2026", greeting:"Dear Uncle Khalid,", closing:"Your nephew,", signature:"Sami",
+const MODEL = AFTER_QUIZ ? {heading:"December 30, 2026", greeting:"Dear Adam,", closing:"Your friend,", signature:"Sami",
+  note:"Paragraph 1 says why Sami is writing. Paragraph 2 gives the plan in order (First, Next, After that). Paragraph 3 ends warmly. Ten complete sentences.",
+  body:["I hope you’re doing well. I’m writing to invite you to visit Saudi Arabia next summer! My whole family is excited to meet you.",
+    "First, we’ll walk through the old streets of Jeddah and look at the tall houses with wooden windows. Next, we’ll swim in the warm Red Sea and watch the colorful fish. After that, my father will drive us to AlUla to see the giant Elephant Rock at sunset. In the evening, we can ride camels and eat hot kabsa under the stars.",
+    "You’ll taste new food, hear a new language, and make new friends. Please ask your parents and write back soon. I can’t wait to show you my country!"]}
+  : {heading:"November 12, 2026", greeting:"Dear Uncle Khalid,", closing:"Your nephew,", signature:"Sami",
   body:["Thanks so much for the telescope you sent for my birthday! I couldn’t wait to try it, so I set it up on the roof that same night. The Moon looked huge and bright, and I could even see its craters. My little brother and I took turns until Mom called us inside.",
-    "I’ve wanted a telescope for a long time, so I was thrilled when I opened the box. Now I feel like a real astronomer. I’m planning to look at Saturn next week, and I’ll tell you what I see. Thank you again for such a wonderful gift!"]};
-const PROMPTS = ["Thank a relative for a gift you love.", "Thank a friend who helped you with something hard.", "Tell a friend about the best day of your holiday.",
-  "Invite a cousin to visit, and tell him what you will do together.", "Thank your teacher for something special he did for the class.", "Write to a friend who moved away, and share your news."];
+    "I’ve wanted a telescope for a long time, so I was thrilled when I opened the box. Now I feel like a real astronomer. I’m planning to look at Saturn next week, and I’ll tell you what I see. Thank you again for such a wonderful gift!"],
+  note:"Paragraph 1 tells what Uncle Khalid did and what happened; paragraph 2 tells how it made Sami feel. Eight complete sentences."};
+/* the three sample topics in the school's letter (23/12), said in this page's words, with help to plan each one */
+const FINAL_TOPICS = [
+  {t:"Tell your friend how much you enjoyed the things you did together last spring break, and share your best memories.", tense:"Past tense: went, saw, played, laughed.", plan:["Say hello, and say you were thinking about the spring break.", "Where did you go, and who was there?", "Memory 1: what did you do? What did you see or hear?", "Memory 2: something funny or surprising.", "How did you feel? What do you want to do together next time?"]},
+  {t:"Invite your friend to visit Saudi Arabia. Tell him about the interesting places and the fun things you will do together.", tense:"Future tense: will visit, will swim, will eat.", plan:["Say hello, and invite him. When should he come?", "First place: what will he see there?", "Next place: what will you do there?", "Food, family or weather: one detail he can taste or feel.", "Ask him to answer, and say how excited you are."]},
+  {t:"Tell your friend that you won first place in the Spelling Bee. Explain how you prepared, how you won, and how proud you felt.", tense:"Past tense: practiced, studied, spelled, won, felt.", plan:["Say hello, and share the big news.", "How did you prepare? How many words a day, and who helped you?", "The contest: how did you feel, and what was the hardest word?", "The moment you won: what did you see and hear?", "How proud were you, and your family? Ask about his news."]}
+];
+const topicsCard = () => '<article class="card panel"><h3>The school’s sample topics</h3><p>The test may give a topic like these. Open one, plan it with the five questions, and write two sentences for each: that makes ten.</p>'
+  + FINAL_TOPICS.map((x, i) => '<details class="think"><summary>' + (i + 1) + '. ' + esc(x.t) + '</summary><p><b>' + esc(x.tense) + '</b></p><ol style="padding-inline-start:22px">' + x.plan.map(q => '<li>' + esc(q) + '</li>').join("") + '</ol></details>').join("")
+  + '<p class="big-idea">Every 3 language mistakes cost 0.25, so keep 3 minutes at the end to check: capital letters, commas in the date, greeting and closing, full stops, and verb tense.</p></article>';
+const PROMPTS = (AFTER_QUIZ ? FINAL_TOPICS.map(x => x.t) : []).concat(["Thank a relative for a gift you love.", "Thank a friend who helped you with something hard.", "Tell a friend about the best day of your holiday.",
+  "Invite a cousin to visit, and tell him what you will do together.", "Thank your teacher for something special he did for the class.", "Write to a friend who moved away, and share your news."]);
 const WRITE_MC = [
   {q:"Which is <b>not</b> one of the five parts of a friendly letter?", o:["A title", "The greeting", "The signature"], w:"The five parts: heading, greeting, body, closing and signature."},
   {q:"Which greeting is written correctly?", o:["Dear Lina,", "Dear Lina", "dear lina,"], w:"Capital letters for Dear and the name, and a comma after the greeting."},
@@ -723,7 +739,7 @@ function result(){
 }
 
 /* ---------- THE LETTER CHECKER ----------
-   Looks for what the outline asks for (the date, a greeting, six complete sentences, eight after Quiz 2, a friendly closing, the name) and the
+   Looks for what the outline asks for (the date, a greeting, six complete sentences, ten after Quiz 2, a friendly closing, the name) and the
    commas and capitals of the lesson. It is a checklist, not a mark: the teacher marks the ideas and the handwriting. */
 const MONTHS = "(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)";
 const DATE_MDY = new RegExp("\\b" + MONTHS + "\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(\\s*,)?\\s*(\\d{4})\\b", "i");
@@ -814,11 +830,11 @@ function renderReport(text){
   if (r.pass && isModel(text)) verdict = '<p class="verdict no">That is the model letter. Write your own letter to earn ⭐.</p>';
   else if (r.pass){
     const hsh = hashText(text);
-    if (hsh !== S.lh){ S.lh = hsh; S.letters++; const pay = S.ld !== todayISO(); if (pay){ S.ld = todayISO(); addXP(30); } else save(); verdict = '<p class="verdict ok">Everything the quiz asks for is there!' + (pay ? ' ⭐ +30' : '') + '</p>' + (pay ? '' : '<p class="verdict">The ⭐ +30 for a letter comes once a day.</p>'); }
-    else verdict = '<p class="verdict ok">Everything the quiz asks for is there!</p>';
+    if (hsh !== S.lh){ S.lh = hsh; S.letters++; const pay = S.ld !== todayISO(); if (pay){ S.ld = todayISO(); addXP(30); } else save(); verdict = '<p class="verdict ok">Everything ' + LETTER.test + ' asks for is there!' + (pay ? ' ⭐ +30' : '') + '</p>' + (pay ? '' : '<p class="verdict">The ⭐ +30 for a letter comes once a day.</p>'); }
+    else verdict = '<p class="verdict ok">Everything ' + LETTER.test + ' asks for is there!</p>';
   } else verdict = '<p class="verdict no">Almost: fix the ✖ items, then check again.</p>';
   $("#report").innerHTML = verdict + h;
-  announce(r.pass ? "Everything the quiz asks for is there." : "Some items need fixing.");
+  announce(r.pass ? "Everything " + LETTER.test + " asks for is there." : "Some items need fixing.");
 }
 
 /* ---------- HOME ---------- */
@@ -886,7 +902,7 @@ function renderHome(){
     + '<div class="lp"><span>Heading</span><p>' + MODEL.heading + '</p></div><div class="lp"><span>Greeting</span><p>' + MODEL.greeting + '</p></div>'
     + '<div class="lp body"><span>Body</span><div>' + MODEL.body.map(p => '<p>' + esc(p) + '</p>').join("") + '</div></div>'
     + '<div class="lp"><span>Closing</span><p>' + MODEL.closing + '</p></div><div class="lp"><span>Signature</span><p>' + MODEL.signature + '</p></div></div>'
-    + '<p>Paragraph 1 tells what Uncle Khalid did and what happened; paragraph 2 tells how it made Sami feel. Eight complete sentences.</p></article>'
+    + '<p>' + MODEL.note + '</p></article>' + (AFTER_QUIZ ? topicsCard() : "")
     + '<article class="checker panel" id="letter"><h3 style="font-size:28px">Write a letter and check it</h3>'
     + '<div class="prompt"><p id="promptText">' + esc(PROMPTS[0]) + '</p><button class="btn sm" type="button" data-act="prompt">New topic</button></div>'
     + '<label for="letterIn" class="hint">Write the date, a greeting, your message (at least ' + LETTER.word + ' sentences), a closing and your name, each part on its own line. This stays on this device only.</label>'
