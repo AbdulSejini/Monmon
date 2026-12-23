@@ -42,6 +42,8 @@
   var AR = {a1: "همزتا الوصل والقطع", a2: "الهمزة المتوسطة", a3: "الهمزة المتطرفة", a4: "كان وأخواتها", dict: "قطعة الإملاء", mock: "الاختبار التجريبي"};
   var SCI = {l2: "Structure and Support", l3: "Energy and Waste", l4: "Moving Materials", l5: "Control and Information", test: "Practice test"};
   var SCF = {c2: "Cell Structure", r1: "Inheritance", r2: "Types of Reproduction", r3: "Animals", r4: "Plants", test: "Practice test"};   /* science/finals-t1 */
+  var VLB = {l81: "8.1 Verbs", l82: "8.2 Regular verbs", l83: "8.3 Irregular verbs", l84: "8.4 Tenses", lvb: "Verbals", ltest: "Best replacement", test: "Final check"};   /* english/verbs-lab */
+  var PLB = {la: "Particles on the move", lb: "Kinetic energy", lc: "Expansion and temperature", ld: "Solids, liquids and gases", le: "How much energy?", lf: "Real life", test: "Final check"};   /* science/particles-lab */
   var ARF = {a1: "المدح والذم", a2: "الإغراء والتحذير", a5: "إنّ وأخواتها", a6: "اسم الفاعل واسم المفعول", a7: "اسم الآلة", a8: "اختبار الوحدة الأولى", mock: "الاختبار التجريبي"};   /* arabic/finals-t1 */
   var WHZ = {c: "Cells & Life", d: "Digestion, Energy & Waste", r: "Blood & Breathing", m: "Support, Movement & Control", g: "Reproduction & Genetics",
              p: "Plants", e: "Energy & Heat", w: "Weather, Climate & Oceans", n: "Environment & Resources", final: "Grand Final test"};   /* science/whizz */
@@ -91,6 +93,9 @@
     {key: "english-g6-finals-t1-v1", page: "english/finals-t1/index.html", title: "الإنجليزي: مراجعة الاختبار النهائي", rule: "80% أو أكثر في جولة كاملة، أو 24 من 30 في الاختبار التجريبي",
      all: Object.keys(ENF).map(function (m) { return ["enf-" + m, "نهائي الإنجليزي: " + ENF[m]]; }),
      parts: function (v) { return keys(v && v.mastered).filter(function (m) { return ENF[m]; }).map(function (m) { return ["enf-" + m, "نهائي الإنجليزي: " + ENF[m]]; }); }},
+    {key: "english-g6-verbs-lab-v1", page: "english/verbs-lab/index.html", title: "الإنجليزي: مختبر الأفعال", rule: "80% أو أكثر في جولة الدرس، أو 20 من 25 في الاختبار الشامل",
+     all: Object.keys(VLB).map(function (m) { return ["vlb-" + m, "مختبر الأفعال: " + VLB[m]]; }),
+     parts: function (v) { return keys(v && v.mastered).filter(function (m) { return VLB[m]; }).map(function (m) { return ["vlb-" + m, "مختبر الأفعال: " + VLB[m]]; }); }},
     {key: "english-g6-tutor-v1", page: "english/tutor/index.html", title: "معلّم الإنجليزي", rule: "كل مهارات الجزء مفهومة (5 صح ورا بعض)، أو 80% في الاختبار التجريبي",
      all: Object.keys(TUT).map(function (m) { return ["tut-" + m, "معلّم الإنجليزي: " + TUT[m]]; }),
      parts: function (v) { return keys(v && v.mastered).filter(function (m) { return TUT[m]; }).map(function (m) { return ["tut-" + m, "معلّم الإنجليزي: " + TUT[m]]; }); }},
@@ -121,6 +126,9 @@
     {key: "science-g6-finals-t1-v1", page: "science/finals-t1/index.html", title: "العلوم: مراجعة الاختبار النهائي", rule: "80% أو أكثر في جولة كاملة، أو 24 من 30 في الاختبار التجريبي",
      all: Object.keys(SCF).map(function (m) { return ["scf-" + m, "نهائي العلوم: " + SCF[m]]; }),
      parts: function (v) { return keys(v && v.mastered).filter(function (m) { return SCF[m]; }).map(function (m) { return ["scf-" + m, "نهائي العلوم: " + SCF[m]]; }); }},
+    {key: "science-g6-particles-lab-v1", page: "science/particles-lab/index.html", title: "العلوم: مختبر الجسيمات", rule: "80% أو أكثر في جولة الجزء، أو 16 من 20 في الاختبار الشامل",
+     all: Object.keys(PLB).map(function (m) { return ["plb-" + m, "مختبر الجسيمات: " + PLB[m]]; }),
+     parts: function (v) { return keys(v && v.mastered).filter(function (m) { return PLB[m]; }).map(function (m) { return ["plb-" + m, "مختبر الجسيمات: " + PLB[m]]; }); }},
     {key: "science-g6-whizz-v1", page: "science/whizz/index.html", title: "العلوم: مسابقة Science Whizz", rule: "80% أو أكثر في اختبار الموضوع، أو في اختبار Grand Final",
      all: Object.keys(WHZ).map(function (m) { return ["whz-" + m, "Science Whizz: " + WHZ[m]]; }),
      parts: function (v) { return keys(v && v.mastered).filter(function (m) { return WHZ[m]; }).map(function (m) { return ["whz-" + m, "Science Whizz: " + WHZ[m]]; }); }},
