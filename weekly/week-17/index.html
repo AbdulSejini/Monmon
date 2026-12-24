@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Week 17 Planner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%23FFD23F%22 stroke=%22%2314163A%22 stroke-width=%225%22/%3E%3Cpath d=%22M18 33l9 9 19-20%22 fill=%22none%22 stroke=%22%2314163A%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Lexend:wght@400;500;700;800&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --ink:#14163A; --ink-2:#4A4D78; --ink-3:#8A8DB0;
+  --paper:#FFFFFF; --page:#E4F2FF; --dot:rgba(20,22,58,.07);
+  --sun:#FFD23F; --sun-2:#FFF3C4;
+  --good:#12A15E; --good-bg:#DCF7E9;
+  --bad:#E23D45; --bad-bg:#FFE1E2;
+  --warn:#C77700; --warn-bg:#FFF0D1;
+  --c1:#2F7DE1; --c1t:#DCEBFF;
+  --c2:#F39200; --c2t:#FFE8C2;
+  --c3:#9A4FE0; --c3t:#EEE0FF;
+  --c4:#119C77; --c4t:#D2F4E8;
+  --c5:#E23F66; --c5t:#FFDDE6;
+  --c6:#8C5A2B; --c6t:#F5E6D6;
+  --c7:#0E8C9E; --c7t:#D3F2F6;
+  --c8:#5B6270; --c8t:#E7E9EE;
+  --col:var(--c1); --tint:var(--c1t);
+  --shadow:4px 4px 0 var(--ink); --shadow-sm:3px 3px 0 var(--ink);
+  --r:14px; --r-sm:10px;
+  --display:"Bangers","Impact","Arial Black",sans-serif;
+  --body:"Lexend","Segoe UI",system-ui,-apple-system,sans-serif;
+  --arabic:"Tajawal","Segoe UI","Geeza Pro",Tahoma,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--page);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.7px);background-size:18px 18px;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.03em;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
+.ar{font-family:var(--arabic);direction:rtl;text-align:right;font-size:1.08em;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+.s-math{--col:var(--c1);--tint:var(--c1t)} .s-ar{--col:var(--c2);--tint:var(--c2t)} .s-isl{--col:var(--c3);--tint:var(--c3t)}
+.s-sci{--col:var(--c4);--tint:var(--c4t)} .s-eng{--col:var(--c5);--tint:var(--c5t)} .s-soc{--col:var(--c6);--tint:var(--c6t)}
+.s-quran{--col:#1E7A46;--tint:#D9F0E2} .s-pe{--col:var(--c7);--tint:var(--c7t)} .s-ict,.s-art,.s-well{--col:var(--c8);--tint:var(--c8t)}
+.s-trip{--col:var(--sun);--tint:var(--sun-2)} .s-ixl{--col:#12A15E;--tint:#DCF7E9}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:3px solid var(--ink)}
+.topbar-in{max-width:960px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.logo-mark{font-family:var(--display);font-size:28px;letter-spacing:.05em;color:var(--sun);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg);white-space:nowrap}
+.unit-chip{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:#fff;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.spacer{flex:1}
+.meter{display:flex;align-items:center;gap:8px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--good-bg);border:2px solid var(--ink);border-radius:999px;padding:3px 12px 3px 6px;white-space:nowrap}
+.meter svg{width:20px;height:20px}
+.meter.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{50%{transform:scale(1.15)}}
+.icon-btn{flex:none;width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:2px 2px 0 var(--ink);padding:0}
+.icon-btn svg{width:22px;height:22px}
+@media (max-width:520px){.unit-chip{display:none}.logo-mark{font-size:24px}}
+@media (max-width:360px){.logo-mark{display:none}}
+
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font-weight:800;font-size:15px;text-decoration:none;box-shadow:var(--shadow-sm);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-sm{min-height:36px;padding:5px 11px;font-size:13px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+.btn-col{background:var(--col);color:#fff;text-shadow:1px 1px 0 var(--ink)}
+
+/* hero */
+.hero{margin-top:20px;padding:20px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,68px)}
+.hero h1 span{color:var(--c2);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink)}
+.hero .sub{margin-top:8px;color:var(--ink-2);font-size:15px}
+.value{margin-top:14px;padding:12px 14px;border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--sun-2);display:grid;gap:6px}
+.value-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.value-head small{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.value-head b{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.04em}
+.value-head .ar{font-weight:800;font-size:20px;line-height:1.2}
+.value p{font-size:14px}
+.value p.ar{font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border:2px solid var(--ink);border-radius:10px;padding:10px 6px;background:var(--page);text-align:center}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.stats-note{grid-column:1 / -1;font-size:13px;color:var(--ink-2);text-align:center}
+@media (max-width:700px){.hero{grid-template-columns:1fr}}
+
+/* tonight banner */
+.tonight{margin-top:16px;padding:16px;background:var(--sun);display:grid;gap:10px}
+.tonight-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.tonight h2{font-size:30px}
+.tonight .when{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.tonight ol{display:grid;gap:8px;counter-reset:t}
+.tonight li{counter-increment:t;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:var(--paper);border:2px solid var(--ink);border-radius:var(--r-sm);padding:10px 12px}
+.tonight li::before{content:counter(t);width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.tonight li b{display:block}
+.tonight li span{font-size:14px;color:var(--ink-2)}
+.tonight li a{font-weight:700;display:inline-block;padding:9px 4px;margin:-9px -4px}
+
+.sec-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:34px 0 14px}
+.sec-title h2{font-size:36px}
+.sec-title .ar{font-weight:800;font-size:22px;line-height:1.2}
+.sec-title p{flex-basis:100%;color:var(--ink-2);font-size:14px}
+
+/* tests */
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.test{position:relative;padding:14px;background:var(--tint);display:grid;gap:8px;align-content:start}
+.test .date{display:flex;align-items:center;gap:10px}
+.cal{flex:none;width:54px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);text-align:center;overflow:hidden;box-shadow:2px 2px 0 var(--ink)}
+.cal small{display:block;background:var(--col);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 0}
+.cal b{display:block;font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1}
+.test h3{font-size:24px}
+.test .per{font-size:13px;font-weight:700;color:var(--ink-2)}
+.test .ar{font-size:16px}
+.test-lines{font-size:15px}
+.sticker{position:absolute;top:-14px;right:12px;font-family:var(--display);font-size:17px;letter-spacing:.05em;background:var(--bad);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:1px 8px;transform:rotate(3deg)}
+.sticker.soft{background:var(--warn)}
+.sticker.past{background:var(--ink-3)}
+
+/* homework */
+.due-group + .due-group{margin-top:22px}
+.due-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.due-head h3{font-size:24px}
+.due-tag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--warn-bg)}
+.due-tag.urgent{background:var(--bad);color:#fff}
+.due-tag.done{background:var(--good);color:#fff}
+.hw-list{display:grid;gap:12px}
+.hw{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 14px;border-left:10px solid var(--col);scroll-margin-top:76px}
+.hw.is-done{background:var(--good-bg)}
+.hw.is-done .hw-title{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--good)}
+.check{width:44px;height:44px;border:3px solid var(--ink);border-radius:10px;background:var(--paper);display:grid;place-items:center;padding:0;box-shadow:2px 2px 0 var(--ink)}
+.check svg{width:26px;height:26px;opacity:0;transform:scale(.4);transition:transform .2s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+.check[aria-checked="true"]{background:var(--good)}
+.check[aria-checked="true"] svg{opacity:1;transform:none}
+.hw-body{min-width:0;display:grid;gap:6px}
+.hw-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.subj{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border:2px solid var(--ink);border-radius:6px;background:var(--tint)}
+.hw-code{font-size:12px;font-weight:700;color:var(--ink-2)}
+.hw-title{font-weight:700;font-size:17px;line-height:1.4}
+.hw-detail{font-size:14px;color:var(--ink-2)}
+.hw-detail.ar{color:var(--ink);font-size:15px}
+.hw-warn{font-size:14px;font-weight:700;padding:7px 10px;border:2px dashed var(--ink);border-radius:8px;background:var(--warn-bg)}
+.hw-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+details.helper{margin-top:4px;border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--paper)}
+details.helper summary{cursor:pointer;padding:8px 12px;font-weight:800;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px}
+details.helper summary::-webkit-details-marker{display:none}
+details.helper summary::before{content:"+";flex:none;width:22px;height:22px;border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;font-size:15px;line-height:1}
+details.helper[open] summary::before{content:"−"}
+.helper-in{padding:0 12px 12px;display:grid;gap:10px;font-size:14px}
+.helper-in ul{display:grid;gap:6px}
+.helper-in li{padding-left:16px;position:relative}
+.helper-in li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--col)}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.kind{border:2px solid var(--ink);border-radius:8px;padding:8px 10px;background:var(--tint)}
+.kind b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.kind p{margin-top:4px}
+.math{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* a long worked example wraps between its steps on a narrow phone instead of pushing the page sideways */
+@media (max-width:420px){.math{white-space:normal}}
+
+/* timetable */
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tab{position:relative;padding:8px 4px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);text-align:center;box-shadow:var(--shadow-sm);display:grid;gap:0;line-height:1.15}
+.tab b{font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:.04em}
+.tab span{font-size:12px;font-weight:700;color:var(--ink-2)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.tab[aria-selected="true"] span{color:#fff}
+.tab .today-dot{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:0 6px;white-space:nowrap}
+.tab .flag{position:absolute;top:-8px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--bad);border:2px solid var(--ink);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+@media (max-width:520px){.tab b{font-size:20px}.tab span{font-size:11px}}
+.day-panel{margin-top:16px}
+.day-title{display:none;font-size:28px;margin:18px 0 10px}
+.periods{display:grid;gap:10px}
+.period{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px;align-items:start;border-left:10px solid var(--col)}
+.pno{width:52px;height:44px;border:2px solid var(--ink);border-radius:10px;background:var(--col);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;text-shadow:1px 1px 0 var(--ink)}
+.pno.span{font-size:12px;line-height:1.15;text-align:center}
+.s-trip .pno{color:var(--ink);text-shadow:none}
+.p-body{min-width:0;display:grid;gap:4px}
+.p-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
+.p-subj{font-weight:800;font-size:15px}
+.p-teacher{font-size:13px;color:var(--ink-2)}
+.p-topic{font-size:15px}
+.p-flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.flag-pill{font-size:12px;font-weight:800;padding:5px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--warn-bg)}
+.flag-pill.test{background:var(--bad);color:#fff}
+.flag-pill.link{background:var(--tint);text-decoration:none}
+
+/* evening plan */
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.plan-day{padding:14px;display:grid;gap:8px;align-content:start}
+.plan-day.is-today{background:var(--sun-2);box-shadow:0 0 0 4px var(--sun),var(--shadow)}
+.plan-day h3{font-size:24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plan-day h3 small{font-family:var(--body);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:2px 7px;border-radius:6px}
+.plan-day li{font-size:14px;padding-left:18px;position:relative}
+.plan-day li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.plan-day li.key::before{background:var(--bad);box-shadow:0 0 0 2px var(--ink)}
+.plan-day li a{font-weight:700}
+
+/* study pages */
+.study{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.study a{display:grid;gap:6px;padding:14px;text-decoration:none;background:var(--tint);transition:transform .12s}
+.study a:hover{transform:translateY(-3px) rotate(-.4deg)}
+.study h3{font-size:24px;color:var(--col);-webkit-text-stroke:1px var(--ink);text-shadow:2px 2px 0 var(--ink)}
+.study p{font-size:14px;color:var(--ink-2)}
+.study .go{font-weight:800;font-size:14px}
+
+.foot{margin-top:40px;font-size:13px;color:var(--ink-2);display:grid;gap:6px}
+.foot .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* print: two A4 pages built by renderPrint(): tests and homework, then the timetable grid and the evening plan */
+.print-sheet{display:none}
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important}
+  body{background-image:none!important;color:#000;font-size:9pt;line-height:1.35}
+  .topbar,main{display:none!important}
+  .print-sheet{display:block}
+  .print-sheet .ar{font-size:1em;line-height:1.4}
+  .ps-break{break-before:page}
+  .ps-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2pt 12pt;border-bottom:1.5pt solid #000;padding-bottom:3pt}
+  .ps-head h1,.ps-sec{font-family:var(--body);font-weight:800;letter-spacing:0}
+  .ps-head h1{font-size:17pt}
+  .ps-head p{font-size:9pt;font-weight:700;color:#333}
+  .ps-value{margin-top:3pt;font-size:8.5pt;color:#333}
+  .ps-sec{font-size:12pt;margin:8pt 0 3pt}
+  .ps-table{width:100%;border-collapse:collapse}
+  .ps-table th{text-align:start;font-size:8pt;border-bottom:1pt solid #000;padding:2pt 4pt}
+  .ps-table td{vertical-align:top;border-bottom:.75pt solid #999;padding:2pt 4pt}
+  .ps-table tr{break-inside:avoid}
+  .ps-box{display:inline-block;width:12pt;height:12pt;border:1.2pt solid #000;border-radius:2pt;text-align:center;line-height:11pt;font-weight:800}
+  .ps-subj{font-weight:800}
+  .ps-subj small,.ps-when small{display:block;font-size:7.5pt;font-weight:500;color:#444}
+  .ps-when{font-weight:800;white-space:nowrap}
+  .ps-url{font-size:7pt;color:#333;overflow-wrap:anywhere}
+  .ps-warn{font-size:8pt;font-weight:700}
+  .ps-done .ps-text{text-decoration:line-through;color:#555}
+  .ps-sec small{font-size:8pt;font-weight:500;color:#444;margin-inline-start:6pt}
+  .ps-plan td{font-size:8.6pt}
+  .ps-job{margin-inline-end:6pt}
+  .ps-job.key{font-weight:800}
+  .ps-grid{width:100%;border-collapse:collapse;table-layout:fixed;font-size:7.8pt;line-height:1.3;margin-top:8pt}
+  .ps-grid th,.ps-grid td{border:.75pt solid #777;padding:3pt;vertical-align:top}
+  .ps-grid thead th{font-size:8.5pt;text-align:center}
+  .ps-grid tbody th{text-align:center;font-size:8pt}
+  .ps-grid td b{display:block;font-size:8.2pt}
+  .ps-grid .ar{font-size:8.4pt}
+  .ps-grid .ps-trip{text-align:center;vertical-align:middle;background:#f2f2f2}
+  .ps-tag{display:inline-block;border:.75pt solid #000;border-radius:3pt;padding:0 2pt;margin-inline-start:3pt;font-size:6.8pt;font-weight:800}
+  .ps-foot{margin-top:8pt;padding-top:3pt;border-top:.75pt solid #999;font-size:7.5pt;color:#444}
+}
+</style>
+</head>
+<body>
+<script src="../../assets/sync.js"></script>
+<script src="../../assets/site-nav.js" data-root="../../"></script>
+<script src="../../assets/rewards.js" data-root="../../"></script>
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="logo-mark">WEEK 17</span>
+    <span class="unit-chip">Dec 27–31</span>
+    <span class="spacer"></span>
+    <span class="meter" id="meter" role="status" aria-live="polite">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#12A15E" stroke="#14163A" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="meterText">0/12 done</span>
+    </span>
+    <a class="icon-btn" href="../../index.html" aria-label="Home: homework dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#14163A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+    </a>
+    <button class="icon-btn" id="printBtn" type="button" aria-label="Print the week">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#14163A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero panel">
+    <div>
+      <h1>Week 17 <span>Plan</span></h1>
+      <p class="sub">Sunday 27 – Thursday 31 December 2026</p>
+      <div class="value">
+        <div class="value-head">
+          <small>Value of the week</small><b>Learning</b><span class="ar" lang="ar">التعلم</span>
+        </div>
+        <p>We believe learning is an ingrained culture and renewed awareness through which we achieve continued success.</p>
+        <p class="ar" lang="ar">نؤمن بأن التعلم ثقافة متأصلة ووعي متجدد نحقق به نجاحنا المتواصل.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statHw">12</b><span>Homework</span></div>
+      <div class="stat"><b id="statTests">5</b><span>Exams</span></div>
+      <div class="stat"><b id="statLeft">12</b><span>To do</span></div>
+      <p class="stats-note"><b>Exams start this week:</b> the English writing assessment on Wednesday (P2) and the Math final on Thursday (8:00–9:30). Science, Arabic and English follow on 3, 4 and 5 January. Sunday to Wednesday are short revision days: 6 periods, home at 12:00.</p>
+    </div>
+  </section>
+
+  <section class="tonight panel" id="tonight" aria-labelledby="tonightTitle"></section>
+
+  <div class="sec-title"><h2>Exams</h2><span class="ar" lang="ar">الاختبارات</span></div>
+  <div class="tests" id="tests"></div>
+
+  <div class="sec-title"><h2>Homework</h2><span class="ar" lang="ar">الواجبات</span>
+    <p>Tick each one when it's finished. Ticks are shared with the dashboard and the family's other devices.</p></div>
+  <div id="homework"></div>
+
+  <div class="sec-title"><h2>Timetable</h2><span class="ar" lang="ar">الجدول اليومي</span>
+    <p>The periods for each day, from the school's Weekly Study Plan. Sunday to Wednesday end at 12:00.</p></div>
+  <div class="tabs" role="tablist" aria-label="School days" id="tabs"></div>
+  <div id="days"></div>
+
+  <div class="sec-title"><h2>Evening plan</h2><span class="ar" lang="ar">خطة المذاكرة المسائية</span>
+    <p>A suggested order for each evening, so each exam gets its practice nights. The red dot marks the most important job.</p></div>
+  <div class="plan" id="plan"></div>
+
+  <div class="sec-title"><h2>Practice pages</h2><span class="ar" lang="ar">صفحات التدريب</span>
+    <p>Interactive practice for the exams, one page for each.</p></div>
+  <div class="study" id="study"></div>
+
+  <footer class="foot">
+    <p>Source: the school's Week 17 Weekly Study Plan and EduPage. If the school changes the plan, the school's version wins.</p>
+    <div class="row no-print">
+      <a class="btn btn-sm" href="../week-14/index.html">← Week 14 plan</a>
+      <button class="btn btn-sm" id="resetBtn" type="button">Clear this week's ticks</button>
+    </div>
+  </footer>
+</main>
+
+<section class="print-sheet" id="printSheet" aria-hidden="true"></section>
+
+<script>
+"use strict";
+/* Shared with the dashboard (index.html): ticks are keyed by EduPage item id (ep). */
+const KEY = "monmon-done-v1";
+const TZ = "Asia/Riyadh";
+const DAYS = [
+  {key:"sun", name:"Sunday", short:"Sun", date:"2026-12-27"},
+  {key:"mon", name:"Monday", short:"Mon", date:"2026-12-28"},
+  {key:"tue", name:"Tuesday", short:"Tue", date:"2026-12-29"},
+  {key:"wed", name:"Wednesday", short:"Wed", date:"2026-12-30"},
+  {key:"thu", name:"Thursday", short:"Thu", date:"2026-12-31"}
+];
+/* the weekend after the first two exams has its own jobs: Science is on Sunday */
+const WEEKEND = [
+  {key:"fri", name:"Friday", short:"Fri", date:"2027-01-01"},
+  {key:"sat", name:"Saturday", short:"Sat", date:"2027-01-02"}
+];
+const SUBJ = {
+  math:{label:"Math", cls:"s-math"}, eng:{label:"English", cls:"s-eng"}, sci:{label:"Science", cls:"s-sci"},
+  ar:{label:"Arabic", cls:"s-ar"}, isl:{label:"Islamic Studies", cls:"s-isl"}, quran:{label:"Qur'an", cls:"s-quran"},
+  soc:{label:"Social Studies", cls:"s-soc"}, well:{label:"Be Well", cls:"s-well"}, pe:{label:"PE", cls:"s-pe"},
+  art:{label:"Art", cls:"s-art"}, ict:{label:"ICT / MECHA", cls:"s-ict"}, ixl:{label:"IXL", cls:"s-ixl"}
+};
+/* the site does not show teachers' names */
+const T = {};
+
+/* practice pages; MATH: where each math lesson of the revision is practised */
+const M = "../../math/", F = M + "finals-t1/index.html";
+const MATH = {
+  "1-2":F + "#/zone/5", "1-5":F + "#/zone/2", "2-5":M + "coordinate-plane/index.html#/zone/4", "2-6":M + "coordinate-plane/index.html#/zone/5",
+  "3-2":M + "factors-expressions/index.html#/zone/1", "3-5":M + "algebraic-expressions/index.html#/zone/3", "3-7":M + "algebraic-expressions/index.html#/zone/6", "4-1":M + "equations/index.html#/zone/2",
+  "4-3":M + "equations/index.html#/zone/6", "4-4":M + "equations/index.html#/zone/7", "4-6":F + "#/zone/3", "4-7":F + "#/zone/4"
+};
+const PAGES = {
+  finals:{href:"../../review/finals-t1/index.html", label:"Finals checklist"},
+  mathfin:{href:F, label:"Math Final"},
+  mock:{href:F + "#/final", label:"Math mock exam"},
+  dec:{href:F + "#/zone/5", label:"Decimal Divider (1-2)"},
+  ineq:{href:F + "#/zone/4", label:"Inequality Solver"},
+  cp:{href:MATH["2-5"], label:"Coordinate Plane Quest"},
+  factor:{href:MATH["3-2"], label:"Factor Lab"},
+  eq6:{href:MATH["4-3"], label:"Equation Lab"},
+  letter:{href:"../../english/quiz-2/index.html#p-write", label:"Friendly letter page"},
+  verbs:{href:"../../english/verbs-lab/index.html", label:"Verb Lab"},
+  verbals:{href:"../../english/verbs-lab/index.html#lvb", label:"Verb Lab: Verbals"},
+  prog:{href:"../../english/verbs-lab/index.html#r-prog", label:"Verb Lab: be + -ing"},
+  engfin:{href:"../../english/finals-t1/index.html", label:"English Final"},
+  vocab:{href:"../../english/finals-t1/index.html#p-vocab", label:"Unit 6 vocabulary"},
+  jump:{href:"../../english/finals-t1/index.html#p-jump", label:"Everybody Jump"},
+  scifin:{href:"../../science/finals-t1/index.html", label:"Science Final"},
+  scic2:{href:"../../science/finals-t1/index.html#p-c2", label:"Cell Structure"},
+  scir1:{href:"../../science/finals-t1/index.html#p-r1", label:"Inheritance"},
+  scir2:{href:"../../science/finals-t1/index.html#p-r2", label:"Types of Reproduction"},
+  scien:{href:"../../science/quiz-2/index.html#p-l3", label:"Obtaining Energy"},
+  part:{href:"../../science/particles-lab/index.html", label:"Particles Lab"},
+  temp:{href:"../../science/particles-lab/index.html#r-temp", label:"Particles Lab: temperature"},
+  arfin:{href:"../../arabic/finals-t1/index.html", label:"Arabic Final"},
+  arunit:{href:"../../arabic/finals-t1/index.html#l-a8", label:"Unit 1 test practice"},
+  home:{href:"../../index.html", label:"Dashboard"}
+};
+/* \u2060 after the hyphen keeps a lesson number such as 4-6 on one line */
+const SCI = "Final Exam Revision: ", CARDS = "Final Exam Revision: EduPage Practice Cards";
+const MATH_A = "Review: Lessons 1-\u20602, 1-\u20605, 2-\u20605 and 2-\u20606", MATH_B = "Review: Lessons 3-\u20602, 3-\u20605, 3-\u20607 and 4-\u20601", MATH_C = "Review: Lessons 4-\u20603, 4-\u20604, 4-\u20606 and 4-\u20607";
+const HADITH = "الحديث / إحسان النبي ﷺ إلى الحيوان", QALAM = "مراجعة حفظ سورة القلم 1-52", AR_U1 = "اختبار الوحدة الأولى (قدوات ومثل عليا) ص ";
+
+/* topic: English text, or {ar:"..."} for Arabic text. hw: homework ids set in that period. bring: homework ids to bring
+   for that lesson. test: exam id. links: math lessons with a practice page. span: the number of periods it covers, and
+   time: what to show instead of the period names. paper: a shorter topic for the printed grid. */
+const TIMETABLE = {
+  sun:[
+    {s:"isl", topic:{ar:HADITH}},
+    {s:"sci", topic:SCI + "Cell Structure and Function", hw:["sci20"], bring:["sci162"], page:"scic2"},
+    {s:"sci", topic:SCI + "Obtaining Energy and Removing Waste", hw:["sci20"], page:"scien"},
+    {s:"soc", topic:{ar:"ملوك المملكة العربية السعودية (الملك سعود - الملك فيصل)"}},
+    {s:"math", topic:MATH_A, hw:["mathfin"], links:["1-2", "1-5", "2-5", "2-6"]},
+    {s:"ar", topic:{ar:AR_U1 + "156-157"}, hw:["arfin"], page:"arunit"}
+  ],
+  mon:[
+    {s:"math", topic:MATH_B, links:["3-2", "3-5", "3-7", "4-1"]},
+    {s:"isl", topic:{ar:"الفقه / الصلاة على الميت 2"}},
+    {s:"pe", topic:{ar:"أن يتعلم الطالب مهارات التحرك في الملعب"}, paper:{ar:"مهارات التحرك في الملعب"}},
+    {s:"quran", topic:{ar:QALAM}},
+    {s:"eng", topic:"Review: Reading Comprehension, StudySync “Everybody Jump”, pp. 62–65", hw:["engfin"], page:"jump"},
+    {s:"ar", topic:{ar:AR_U1 + "158-159"}, page:"arunit"}
+  ],
+  tue:[
+    {s:"isl", topic:{ar:HADITH}},
+    {s:"eng", topic:"Review: Unit 6 Vocabulary, pp. 70–79", page:"vocab"},
+    {s:"math", topic:MATH_C, links:["4-3", "4-4", "4-6", "4-7"]},
+    {s:"quran", topic:{ar:QALAM}},
+    {s:"art", topic:{ar:"إنتاج أعمال فنية بالنسيج"}},
+    {s:"sci", topic:SCI + "Inheritance", page:"scir1"}
+  ],
+  wed:[
+    {s:"ar", topic:{ar:AR_U1 + "160"}, page:"arunit"},
+    {s:"eng", topic:"Grade 6 Term 1 Writing Assessment: a friendly letter, ten complete sentences (Grammar for Writing, pp. 46–49)", test:"writing", page:"letter", paper:"Writing Assessment: a friendly letter (pp. 46–49)"},
+    {s:"eng", topic:CARDS, page:"engfin"},
+    {s:"sci", topic:SCI + "Types of Reproduction", hw:["scifin"], page:"scir2"},
+    {s:"eng", topic:CARDS, page:"verbs"},
+    {s:"math", topic:MATH_C, links:["4-3", "4-4", "4-6", "4-7"]}
+  ],
+  thu:[
+    {s:"math", topic:"Math Term 1 Final Exam. The school's plan lists no lessons for this day.", span:6, time:"8:00–9:30", test:"math", page:"mathfin", paper:"Term 1 Final Exam"}
+  ]
+};
+const PERIOD_NAMES = ["P1","P2","P3","P4","P5U","P6"];
+
+/* day: a day of this week, or date: an exam in the week after. en: the card's lines. note: a warning under them.
+   flag: label in the timetable; ps: tag on paper. page2: a second button on the card. */
+const TESTS = [
+  {id:"writing", s:"eng", day:"wed", per:"P2", title:"Writing assessment", flag:"Writing assessment", ps:"EXAM", kind:"3 marks",
+   en:["A friendly letter of ten complete sentences on a given topic, with the date, a greeting, a closing and your name. Every three language mistakes cost 0.25.",
+       "The school's practice topics: a spring break memory, inviting a friend to visit Saudi Arabia, and winning a spelling bee."],
+   note:"The plan prints it as an Arabic period, but it is the English writing test.",
+   page:"letter", pageLabel:"Model letter and checker", tag:"Exam"},
+  {id:"math", s:"math", day:"thu", per:"8:00–9:30", title:"Math final", flag:"Math final", ps:"EXAM", kind:"Final exam",
+   en:["Exam outline: Lessons 1-\u20603, 1-\u20605, 2-\u20605, 2-\u20606, 3-\u20602, 3-\u20605, 3-\u20607, 4-\u20601, 4-\u20603, 4-\u20604, 4-\u20606 and 4-\u20607."],
+   note:"This week's revision lists Lesson 1-\u20602 (dividing whole numbers and decimals), and the outline lists 1-\u20603 (multiplying fractions). Practice both until the teacher confirms.",
+   page:"mock", pageLabel:"26-question mock exam", page2:"mathfin", page2Label:"Math Final lessons", tag:"Exam"},
+  {id:"sci", s:"sci", date:"2027-01-03", per:"8:00–9:30", title:"Science final", kind:"Final exam",
+   en:["Cell Structure and Function; Obtaining Energy and Removing Wastes; Reproduction of Organisms, Lessons 1–4: Inheritance, Types of Reproduction, Animals and Plants."],
+   note:"Particles in Motion is in neither the outline nor this week's revision. Ask the teacher whether it is included.",
+   page:"scifin", pageLabel:"Science Final lessons", tag:"Next week", soft:true},
+  {id:"ar", s:"ar", date:"2027-01-04", per:"8:00–9:30", title:"Arabic final", kind:"Final exam",
+   en:["The grammar and spelling lessons of the outline, the Unit 1 test (pp. 156–160) that the class solves this week, and a dictation."],
+   page:"arfin", pageLabel:"Arabic Final lessons", tag:"Next week", soft:true},
+  {id:"eng", s:"eng", date:"2027-01-05", per:"8:00–9:30", title:"English final", kind:"Final exam",
+   en:["Unit 6 vocabulary, “Everybody Jump”, “The Puzzle of the Pyramids”, informational text structure, nouns (7.1) and verbs (8.2–8.4)."],
+   page:"engfin", pageLabel:"English Final lessons", tag:"Next week", soft:true}
+];
+
+/* ep: EduPage item id (shared ticks). day: the day it was set (none when it was set last week). links: [href, label] pairs.
+   short: what to bring, for the timetable. helper: extra panel under the item. The plan names the five practice tasks of
+   Week 17 without a due date: each is due here before its exam (as in DUE_FIX in index.html for Math). */
+const HW = [
+  {id:"math162", ep:"2026-12-24-F7D0C80DF989D9AE92D6", s:"math", code:"HW 16.2", day:null, when:"from Week 16", due:"2026-12-26",
+   title:"Notebook: Lesson 4-\u20605, Equations with Rational Numbers", detail:"Page 214 (Question 23), page 215 (Questions 26, 28, 30, 31) and page 216 (Questions 35, 38). Show the steps in the math notebook.",
+   helper:"rational"},
+  {id:"math161", ep:"2026-12-22-134E8B7F2ACB3974F492", s:"math", code:"HW 16.1", day:null, when:"from Week 16", due:"2026-12-26",
+   title:"IXL: Graph inequalities on number lines", detail:"Lesson 4-\u20607. Minimum score: 70%.",
+   links:[["https://www.ixl.com/math/grade-6/graph-inequalities-on-positive-number-lines", "Open on IXL"]], page:"ineq", pageLabel:"Practice inequalities"},
+  {id:"sci161", ep:"2026-12-21-3CEF4A66AA458C7202EE", s:"sci", code:"HW 16.1", day:null, when:"from Week 16", due:"2026-12-26",
+   title:"IXL: How does particle motion affect temperature?", detail:"Target: at least 70%.",
+   links:[["https://www.ixl.com/science/grade-6/how-does-particle-motion-affect-temperature", "Open on IXL"]], page:"temp", pageLabel:"Review in the Particles Lab"},
+  {id:"eng161", ep:"2026-12-22-05C0AC6D8B07B614DCED", s:"eng", code:"HWK 16.1", day:null, when:"from Week 16", due:"2026-12-26",
+   title:"IXL Grammar: Form the progressive verb tenses", detail:"Minimum score: 70%.",
+   links:[["https://www.ixl.com/ela/grade-6/form-the-progressive-verb-tenses", "Open on IXL"]], page:"prog", pageLabel:"Practice in the Verb Lab"},
+  {id:"eng162", ep:"2026-12-24-E4FCA517000431E326BB", s:"eng", code:"HWK 16.2", day:null, when:"from Week 16", due:"2026-12-26",
+   title:"EduPage cards: Verbals", detail:"Gerunds, participles and infinitives.", page:"verbals", pageLabel:"Practice Verbals"},
+  {id:"well", ep:"2026-12-20-6C57ED28DB886B83", s:"well", code:"Project", day:null, when:"from Week 16", due:"2026-12-26",
+   title:"Screen Smart, Life Smart: Mastering My Habits (or Building Strong Character & Resilience)", detail:"EduPage gives no due date for this project. Check with the teacher if it is not handed in yet."},
+  {id:"sci162", ep:"2026-12-23-82B47DE7BE1DB4343679", s:"sci", code:"HW 16.2", day:null, when:"from Week 16", due:"2026-12-27",
+   title:"Solve Worksheet 10 – Term 1", short:"Worksheet 10", detail:"Bring the completed worksheet to school on Sunday 27/12."},
+  {id:"mathfin", ep:"2026-12-27-5F6220975574F72998AD", s:"math", code:"Exam practice", day:"sun", due:"2026-12-30",
+   title:"Let's Practice for Math Term 1 Final Exam", detail:"On EduPage. The plan gives no due date, so finish it by Wednesday: the exam is on Thursday 31/12.", page:"mathfin"},
+  {id:"sci20", ep:"2026-12-27-CCA944C63791F7FDC41E", s:"sci", code:"Exam practice", day:"sun", due:"2027-01-02",
+   title:"Homework from 20. Dec 2026", detail:"The plan gives only this name. Open it on EduPage to see the task, and finish it before the Science exam on Sunday 3/1."},
+  {id:"scifin", ep:"2026-12-30-517FB6C13F5D7D34ABE1", s:"sci", code:"Exam practice", day:"wed", due:"2027-01-02",
+   title:"Let's Practice for the Science Final Exam", detail:"On EduPage. The exam is on Sunday 3/1.", page:"scifin"},
+  {id:"arfin", ep:"2026-12-27-EF4113764F671707D6B9", s:"ar", code:"Exam practice", day:"sun", due:"2027-01-02",
+   title:"Practice for the Arabic final exam", ar:"هيا بنا نتدرب على الاختبار النهائي لمادة لغتي الصف السادس", detail:"On EduPage. The exam is on Monday 4/1.", page:"arfin"},
+  {id:"engfin", ep:"2026-12-28-4865C25847B6451C379A", s:"eng", code:"Exam practice", day:"mon", due:"2027-01-02",
+   title:"Let's practice for English Term 1 Final Exam", detail:"On EduPage. The exam is on Tuesday 5/1.", page:"engfin"}
+];
+
+/* evening plan: items are [text, link key or null, isKey, screenOnly]; a screenOnly job is left off the printed sheet.
+   pre: the days before the week starts. fri and sat: the weekend after the math exam. */
+const PLAN = {
+  pre:[["Finish the Week 16 homework by Saturday 26/12: the Math notebook (pp. 214–216), the three IXL skills, the Verbals cards and the Be Well project.", null, true],
+       ["Science Worksheet 10: finish it and put it in the bag for Sunday 27/12.", null],
+       ["Start with the first exam, Math: read Lesson 1-\u20602 in Decimal Divider and win one round. Then one round each of 1-\u20603 and 1-\u20605.", "dec"],
+       ["Friendly letter: read the model and choose a topic for Sunday.", "letter"]],
+  sun:[["Math: one round each on distances (2-\u20605) and polygons (2-\u20606). Then start the Math practice homework on EduPage.", "cp", true],
+       ["Letter 1: write ten complete sentences on your first topic, then use the letter checker.", "letter"],
+       ["Recite Al-Qalam 1–52 from memory once: tomorrow's Qur'an lesson (P4) revises it.", null]],
+  mon:[["Math: one round each of 3-\u20602, 3-\u20605, 3-\u20607 and 4-\u20601. Then finish the Math practice homework.", "factor", true],
+       ["Letter 2, on another topic. Check spelling, capitals and punctuation.", "letter"],
+       ["Ten minutes of Unit 6 words for tomorrow's vocabulary review (P2).", "vocab"]],
+  tue:[["Writing assessment tomorrow (P2): write the third topic in one go, without help. Count ten sentences, then check the date, greeting, closing and name.", "letter", true],
+       ["Math: one round each of 4-\u20603 and 4-\u20604, then 4-\u20606 and 4-\u20607.", "eq6"],
+       ["Pack two pencils and an eraser, and sleep early.", null, false, true]],
+  wed:[["Math final tomorrow at 8:00: take the 26-question mock exam, then practice the two weakest skills in its study plan.", "mock", true],
+       ["Print the Math study sheet from the Math Final page and read the rules once.", "mathfin"],
+       ["Pack pencils, an eraser and a ruler, and sleep early.", null, false, true]],
+  thu:[["Rest first. Then Science for Sunday: Cell Structure and Function, and Obtaining Energy and Removing Wastes.", "scic2", true],
+       ["Science homework on EduPage: “Homework from 20. Dec 2026”.", null]],
+  fri:[["Science: Inheritance and Types of Reproduction, then Animals and Plants. One round of questions for each.", "scir1", true],
+       ["Let's Practice for the Science Final Exam (EduPage).", null],
+       ["The Arabic practice homework on EduPage.", "arfin"]],
+  sat:[["Science final tomorrow at 8:00: take the 30-question practice test, then review only the mistakes.", "scifin", true],
+       ["The English practice homework on EduPage, and tick everything that is finished.", "engfin"],
+       ["Arabic is on Monday 4/1 and English on Tuesday 5/1. The checklist shares out what is left.", "finals"]]
+};
+
+const ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function load(){ try { const raw = localStorage.getItem(KEY); if (raw) { const v = JSON.parse(raw); if (v && typeof v.done === "object") return v; } } catch (e) {} return {done:{}}; }
+let S = load();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+function todayISO(){
+  try { return new Intl.DateTimeFormat("en-CA", {timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); }
+  catch (e) { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+}
+function dayDiff(a, b){ const p = s => { const [y,m,d] = s.split("-").map(Number); return Date.UTC(y, m-1, d); }; return Math.round((p(b) - p(a)) / 864e5); }
+function fmtDate(iso){
+  const [y,m,d] = iso.split("-").map(Number);
+  const wd = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(Date.UTC(y, m-1, d)).getUTCDay()];
+  return wd + " " + d + "/" + m;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function topicHTML(t){ return typeof t === "string" ? '<p class="p-topic">' + esc(t) + '</p>' : '<p class="p-topic ar" lang="ar">' + esc(t.ar) + '</p>'; }
+/* a day's periods with their names; a period with span covers that many rows */
+function slots(key){
+  let j = 0;
+  return TIMETABLE[key].map(p => {
+    const n = p.span || 1, s = {p, row:j, n, name:p.time ? p.time : n > 1 ? PERIOD_NAMES[j] + "–" + PERIOD_NAMES[j + n - 1] : PERIOD_NAMES[j]};
+    j += n;
+    return s;
+  });
+}
+
+const TODAY = todayISO();
+const dayIndex = DAYS.findIndex(d => d.date === TODAY);
+const beforeWeek = dayDiff(TODAY, DAYS[0].date) > 0;
+const afterWeek = dayDiff(DAYS[DAYS.length-1].date, TODAY) > 0;
+const weekendDay = WEEKEND.find(d => d.date === TODAY);
+/* the day an exam is on: a day of this week, or a date in the week after */
+const LONG = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function dayOfTest(t){
+  if (t.day) return DAYS.find(d => d.key === t.day);
+  const [y,m,d] = t.date.split("-").map(Number), name = LONG[new Date(Date.UTC(y, m-1, d)).getUTCDay()];
+  return {name, short:name.slice(0, 3), date:t.date};
+}
+
+/* ---------- tonight ---------- */
+function planItemHTML(it){
+  const [text, page, key] = it;
+  const link = page && PAGES[page] ? ' <a href="' + PAGES[page].href + '">' + esc(PAGES[page].label) + ' →</a>' : "";
+  return { text, link, key: !!key };
+}
+function renderTonight(){
+  const el = document.getElementById("tonight");
+  let items, head, when;
+  if (dayIndex >= 0) { items = PLAN[DAYS[dayIndex].key]; head = "Tonight's jobs"; when = DAYS[dayIndex].name + " evening"; }
+  else if (beforeWeek) { items = PLAN.pre; head = "Before Sunday 27/12"; when = "Worksheet 10 on Sunday"; }
+  else if (weekendDay) { items = PLAN[weekendDay.key]; head = "Today's jobs"; when = weekendDay.name + ": Science is on Sunday"; }
+  else {
+    /* after the week: what is still open, soonest first */
+    const left = HW.filter(h => !S.done[h.ep] && dayDiff(TODAY, h.due) >= 0).sort((a, b) => a.due.localeCompare(b.due));
+    if (!afterWeek || !left.length) { el.hidden = true; return; }
+    items = left.map(h => [SUBJ[h.s].label + ": " + h.title + " (due " + fmtDate(h.due) + ")", null, h.due === left[0].due]);
+    head = "Weekend finish line"; when = "Still to do";
+  }
+  el.hidden = false;
+  el.innerHTML = '<div class="tonight-head"><h2 id="tonightTitle">' + esc(head) + '</h2><span class="when">' + esc(when) + '</span></div>' +
+    '<ol>' + items.map(planItemHTML).map(i => '<li><div><b>' + esc(i.text) + '</b>' + (i.link ? '<span>' + i.link + '</span>' : "") + '</div></li>').join("") + '</ol>';
+}
+
+/* ---------- tests ---------- */
+function renderTests(){
+  document.getElementById("statTests").textContent = TESTS.length;
+  document.getElementById("tests").innerHTML = TESTS.map(t => {
+    const d = dayOfTest(t);
+    const [, m, dd] = d.date.split("-").map(Number);
+    const diff = dayDiff(TODAY, d.date);
+    let sticker = t.tag, cls = t.soft ? "soft" : "";
+    if (diff < 0) { sticker = "Done"; cls = "past"; }
+    else if (diff === 0) sticker = "Today";
+    else if (diff === 1) sticker = "Tomorrow";
+    return '<article class="test panel ' + SUBJ[t.s].cls + '">' +
+      '<span class="sticker ' + cls + '">' + esc(sticker) + '</span>' +
+      '<div class="date"><div class="cal"><small>' + esc(d.short) + '</small><b>' + dd + '</b></div>' +
+      '<div><h3>' + esc(t.title) + '</h3><p class="per">' + esc(d.name) + ' ' + dd + '/' + m + ' · ' + esc(t.per) + ' · ' + esc(SUBJ[t.s].label) + '</p></div></div>' +
+      '<p class="test-lines">' + t.en.map(esc).join("<br>") + '</p>' +
+      (t.note ? '<p class="hw-warn">' + esc(t.note) + '</p>' : "") +
+      (t.page ? '<div class="hw-actions"><a class="btn btn-sm btn-col" href="' + PAGES[t.page].href + '">' + esc(t.pageLabel || PAGES[t.page].label) + ' →</a>' +
+        (t.page2 ? '<a class="btn btn-sm" href="' + PAGES[t.page2].href + '">' + esc(t.page2Label || PAGES[t.page2].label) + ' →</a>' : "") + '</div>' : "") +
+      '</article>';
+  }).join("");
+}
+
+/* ---------- homework ---------- */
+function rationalHelper(){
+  return '<details class="helper"><summary>Equations with fractions and decimals (Lesson 4-5)</summary><div class="helper-in"><ul>' +
+    '<li>The rule is the same as in Lessons 4-3 and 4-4: do the <b>opposite operation to both sides</b>, then check the answer in the equation.</li>' +
+    '<li>Addition: <span class="math">y + 3/4 = 2 1/2</span>, so <span class="math">y = 2 1/2 − 3/4 = 1 3/4</span>. Use a common denominator: <span class="math">10/4 − 3/4 = 7/4</span>.</li>' +
+    '<li>Subtraction: <span class="math">n − 1.6 = 4.25</span>, so <span class="math">n = 4.25 + 1.6 = 5.85</span>. Line up the decimal points.</li>' +
+    '<li>A fraction times the letter: multiply both sides by its <b>reciprocal</b>. <span class="math">2/3 x = 10</span>, so <span class="math">x = 10 × 3/2 = 15</span>. Check: <span class="math">2/3 × 15 = 10</span> ✓</li>' +
+    '<li>A decimal times the letter: divide both sides. <span class="math">2.5m = 11</span>, so <span class="math">m = 11 ÷ 2.5 = 110 ÷ 25 = 4.4</span>.</li>' +
+    '<li>Division: <span class="math">w ÷ 0.4 = 7</span>, so <span class="math">w = 7 × 0.4 = 2.8</span>.</li>' +
+    '</ul></div></details>';
+}
+const HELPERS = {rational:rationalHelper};
+function dueLabel(due, done){
+  if (done) return {text:"Done", cls:"done"};
+  const n = dayDiff(TODAY, due);
+  if (n < 0) return {text:"Overdue", cls:"urgent"};
+  if (n === 0) return {text:"Due today", cls:"urgent"};
+  if (n === 1) return {text:"Due tomorrow", cls:"urgent"};
+  return {text:"Due in " + n + " days", cls:""};
+}
+function hwHTML(h){
+  const done = !!S.done[h.ep];
+  const actions = (h.links || []).map(([href, label]) => '<a class="btn btn-sm" href="' + href + '" target="_blank" rel="noopener">' + esc(label) + ' ↗</a>');
+  if (h.page) actions.push('<a class="btn btn-sm btn-col" href="' + PAGES[h.page].href + '">' + esc(h.pageLabel || PAGES[h.page].label) + ' →</a>');
+  return '<li class="hw panel ' + SUBJ[h.s].cls + (done ? " is-done" : "") + '" id="hw-' + h.id + '">' +
+    '<button class="check" type="button" role="checkbox" aria-checked="' + done + '" data-id="' + h.ep + '" aria-label="Mark done: ' + esc(SUBJ[h.s].label + " " + h.title) + '">' + ICON_CHECK + '</button>' +
+    '<div class="hw-body"><div class="hw-top"><span class="subj">' + esc(SUBJ[h.s].label) + '</span><span class="hw-code">' + esc(h.code) + (h.day ? ' · set ' + esc(DAYS.find(d => d.key === h.day).name) : "") + '</span></div>' +
+    '<p class="hw-title">' + esc(h.title) + '</p>' +
+    (h.ar ? '<p class="hw-detail ar" lang="ar">' + esc(h.ar) + '</p>' : "") +
+    (h.detail ? '<p class="hw-detail">' + esc(h.detail) + '</p>' : "") +
+    (h.warn ? '<p class="hw-warn">' + esc(h.warn) + '</p>' : "") +
+    (actions.length ? '<div class="hw-actions">' + actions.join("") + '</div>' : "") +
+    (h.helper ? HELPERS[h.helper]() : "") +
+    '</div></li>';
+}
+function renderHomework(){
+  /* keep open helpers open when the list is drawn again */
+  const open = [...document.querySelectorAll("#homework details.helper[open]")].map(d => d.closest(".hw").id);
+  const groups = [...new Set(HW.map(h => h.due))].sort();
+  document.getElementById("homework").innerHTML = groups.map(due => {
+    const items = HW.filter(h => h.due === due);
+    const allDone = items.every(h => S.done[h.ep]);
+    const lab = dueLabel(due, allDone);
+    const [y,m,d] = due.split("-").map(Number);
+    const wd = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date(Date.UTC(y, m-1, d)).getUTCDay()];
+    return '<div class="due-group"><div class="due-head"><h3>Due ' + wd + ' ' + d + '/' + m + '</h3><span class="due-tag ' + lab.cls + '">' + esc(lab.text) + '</span></div>' +
+      '<ul class="hw-list">' + items.map(hwHTML).join("") + '</ul></div>';
+  }).join("");
+  open.forEach(id => { const d = document.querySelector("#" + id + " details.helper"); if (d) d.open = true; });
+}
+function updateMeter(bump){
+  const total = HW.length, n = HW.filter(h => S.done[h.ep]).length;
+  document.getElementById("meterText").textContent = n + "/" + total + " done";
+  document.getElementById("statHw").textContent = total;
+  document.getElementById("statLeft").textContent = total - n;
+  const m = document.getElementById("meter");
+  if (bump) { m.classList.remove("bump"); void m.offsetWidth; m.classList.add("bump"); }
+}
+document.getElementById("homework").addEventListener("click", e => {
+  const btn = e.target.closest(".check");
+  if (!btn) return;
+  const id = btn.dataset.id;
+  if (S.done[id]) delete S.done[id]; else S.done[id] = true;
+  save();
+  renderHomework();
+  updateMeter(true);
+  renderTonight();
+  renderPrint();
+  const again = document.querySelector('.check[data-id="' + id + '"]');
+  if (again) again.focus();
+});
+/* a link to one homework item (#hw-...) opens its helper; the list is drawn by this script, so the first scroll happens here */
+function showHash(scroll){
+  const el = /^#hw-[a-z0-9]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+  if (!el) return;
+  const d = el.querySelector("details.helper");
+  if (d) d.open = true;
+  if (scroll) el.scrollIntoView();
+}
+window.addEventListener("hashchange", () => showHash(false));
+
+/* ---------- timetable ---------- */
+function renderTimetable(initial){
+  const tabs = document.getElementById("tabs"), days = document.getElementById("days");
+  tabs.innerHTML = DAYS.map((d, i) => {
+    const [, m, dd] = d.date.split("-").map(Number);
+    const hasTest = TIMETABLE[d.key].some(p => p.test);
+    return '<button class="tab" type="button" role="tab" id="tab-' + d.key + '" aria-controls="day-' + d.key + '" aria-selected="' + (i === initial) + '" tabindex="' + (i === initial ? 0 : -1) + '">' +
+      (i === dayIndex ? '<span class="today-dot">Today</span>' : "") +
+      (hasTest ? '<span class="flag" title="Exam day" aria-label="Exam day">!</span>' : "") +
+      '<b>' + d.short + '</b><span>' + dd + '/' + m + '</span></button>';
+  }).join("");
+  days.innerHTML = DAYS.map((d, i) => {
+    const [, m, dd] = d.date.split("-").map(Number);
+    const body = '<ol class="periods">' + slots(d.key).map(({p, n, name}) => {
+      const sj = SUBJ[p.s];
+      const flags = [];
+      if (p.test) flags.push('<span class="flag-pill test">' + esc(TESTS.find(t => t.id === p.test).flag) + '</span>');
+      (p.hw || []).forEach(id => { const h = HW.find(x => x.id === id); flags.push('<a class="flag-pill" href="#hw-' + id + '">Homework: ' + esc(h.code) + '</a>'); });
+      (p.bring || []).forEach(id => { const h = HW.find(x => x.id === id); flags.push('<a class="flag-pill" href="#hw-' + id + '">Bring: ' + esc(h.short || h.title) + '</a>'); });
+      (p.links || []).forEach(l => flags.push('<a class="flag-pill link" href="' + MATH[l] + '">Practice ' + l + ' →</a>'));
+      if (p.page && PAGES[p.page]) flags.push('<a class="flag-pill link" href="' + PAGES[p.page].href + '">Practice →</a>');
+      return '<li class="period panel ' + sj.cls + '"><span class="pno' + (n > 1 ? " span" : "") + '">' + name + '</span><div class="p-body">' +
+        '<div class="p-top"><span class="p-subj">' + esc(sj.label) + '</span><span class="p-teacher">' + esc(T[p.s] || "") + '</span></div>' +
+        topicHTML(p.topic) + (flags.length ? '<div class="p-flags">' + flags.join("") + '</div>' : "") + '</div></li>';
+    }).join("") + '</ol>';
+    return '<section class="day-panel" role="tabpanel" id="day-' + d.key + '" aria-labelledby="tab-' + d.key + '"' + (i === initial ? "" : " hidden") + '>' +
+      '<h3 class="day-title">' + d.name + ' ' + dd + '/' + m + '</h3>' + body + '</section>';
+  }).join("");
+}
+function selectTab(i, focus){
+  DAYS.forEach((d, j) => {
+    const t = document.getElementById("tab-" + d.key), p = document.getElementById("day-" + d.key);
+    t.setAttribute("aria-selected", j === i); t.tabIndex = j === i ? 0 : -1; p.hidden = j !== i;
+  });
+  if (focus) document.getElementById("tab-" + DAYS[i].key).focus();
+}
+document.getElementById("tabs").addEventListener("click", e => {
+  const t = e.target.closest(".tab"); if (!t) return;
+  selectTab(DAYS.findIndex(d => "tab-" + d.key === t.id), false);
+});
+document.getElementById("tabs").addEventListener("keydown", e => {
+  const cur = DAYS.findIndex(d => document.getElementById("tab-" + d.key).getAttribute("aria-selected") === "true");
+  let n = null;
+  if (e.key === "ArrowRight") n = (cur + 1) % DAYS.length;
+  else if (e.key === "ArrowLeft") n = (cur - 1 + DAYS.length) % DAYS.length;
+  else if (e.key === "Home") n = 0;
+  else if (e.key === "End") n = DAYS.length - 1;
+  if (n !== null) { e.preventDefault(); selectTab(n, true); }
+});
+
+/* ---------- evening plan ---------- */
+const PRE = {key:"pre", title:"Before Sunday", tag:"This weekend"};
+function renderPlan(){
+  const card = (key, title, tags, isToday) => '<article class="plan-day panel' + (isToday ? " is-today" : "") + '"><h3>' + esc(title) + tags.map(t => ' <small>' + esc(t) + '</small>').join("") + '</h3><ul>' +
+    PLAN[key].map(planItemHTML).map(it => '<li' + (it.key ? ' class="key"' : "") + '>' + esc(it.text) + it.link + '</li>').join("") + '</ul></article>';
+  document.getElementById("plan").innerHTML = card(PRE.key, PRE.title, [PRE.tag].concat(beforeWeek ? ["Now"] : []), beforeWeek) +
+    DAYS.map((d, i) => card(d.key, d.name + " night", i === dayIndex ? ["Tonight"] : [], i === dayIndex)).join("") +
+    WEEKEND.map(d => card(d.key, d.name, [dm(d.date)].concat(d === weekendDay ? ["Today"] : []), d === weekendDay)).join("");
+}
+
+/* ---------- study pages ---------- */
+function renderStudy(){
+  const cards = [
+    {cls:"s-soc", page:"finals", title:"Finals checklist", text:"Every exam lesson by lesson, with its pages, two rounds of ticks and a list for today that shares out what is left."},
+    {cls:"s-math", page:"mathfin", title:"Math Final (Thu 31/12)", text:"Fractions, inequalities and, new this week, Lesson 1-\u20602 on dividing decimals. Then a 26-question mock exam and a study sheet to print."},
+    {cls:"s-eng", page:"letter", title:"Friendly letter (Wed 30/12)", text:"A model letter of ten sentences, a plan for each of the three school topics, and a checker for your own letter."},
+    {cls:"s-sci", page:"scifin", title:"Science Final (Sun 3/1)", text:"The cell and the four reproduction lessons, with questions for each and a 30-question practice test."},
+    {cls:"s-ar", page:"arfin", title:"Arabic Final (Mon 4/1)", text:"The outline's lessons, the Unit 1 text and its test, and a 30-question mock exam."},
+    {cls:"s-eng", page:"engfin", title:"English Final (Tue 5/1)", text:"Unit 6 words, the two reading texts, text structure and verbs. The Verb Lab goes deeper into every verb rule."}
+  ];
+  document.getElementById("study").innerHTML = cards.filter(c => PAGES[c.page]).map(c =>
+    '<a class="panel ' + c.cls + '" href="' + PAGES[c.page].href + '"><h3>' + esc(c.title) + '</h3><p>' + esc(c.text) + '</p><span class="go">Open →</span></a>').join("");
+}
+
+/* ---------- print ---------- */
+function dm(iso){ const [, m, d] = iso.split("-").map(Number); return d + "/" + m; }
+/* keep ranges such as 34-39 or 92 - 93 on one line */
+function arPrint(s){ return esc(s).replace(/\d+\s*-\s*\d+/g, m => '<span style="white-space:nowrap">' + m + '</span>'); }
+function gridTopic(p){
+  const t = p.paper || p.topic;
+  return typeof t === "string" ? '<div>' + esc(t) + '</div>' : '<div class="ar" lang="ar">' + arPrint(t.ar) + '</div>';
+}
+function renderPrint(){
+  const head = sub => '<div class="ps-head"><h1>Week 17 Plan</h1><p>Sun 27 – Thu 31 December 2026' + (sub ? " · " + sub : "") + '</p></div>';
+  const dayOf = key => DAYS.find(d => d.key === key);
+  const tests = TESTS.map(t => {
+    const d = dayOfTest(t);
+    return '<tr><td class="ps-when">' + d.short + ' ' + dm(d.date) + '<small>' + t.per + '</small></td>' +
+      '<td class="ps-subj">' + esc(SUBJ[t.s].label) + '<small>' + esc(t.kind) + '</small></td>' +
+      '<td><b>' + esc(t.title) + '.</b> ' + t.en.map(esc).join(" ") + (t.note ? ' <span class="ps-warn">' + esc(t.note) + '</span>' : "") + '</td></tr>';
+  }).join("");
+  const order = key => DAYS.findIndex(d => d.key === key);
+  const hw = HW.slice().sort((a, b) => a.due.localeCompare(b.due) || order(a.day) - order(b.day)).map(h => {
+    const done = !!S.done[h.ep];
+    return '<tr' + (done ? ' class="ps-done"' : "") + '><td><span class="ps-box">' + (done ? "✓" : "") + '</span></td>' +
+      '<td class="ps-subj">' + esc(SUBJ[h.s].label) + '<small>' + esc(h.code) + '</small></td>' +
+      '<td class="ps-text"><b>' + esc(h.title) + '.</b>' + (h.detail ? " " + esc(h.detail) : "") +
+      (h.ar ? '<div class="ar" lang="ar">' + esc(h.ar) + '</div>' : "") +
+      (h.warn ? '<div class="ps-warn">' + esc(h.warn) + '</div>' : "") +
+      (h.links && h.links.length ? '<div class="ps-url">' + esc(h.links[0][0]) + '</div>' : "") + '</td>' +
+      '<td class="ps-when">' + fmtDate(h.due) + '<small>' + (h.day ? "set " + dayOf(h.day).short : esc(h.when || "")) + '</small></td></tr>';
+  }).join("");
+  const planRow = (when, key) => '<tr><td class="ps-when">' + when + '</td><td>' +
+    PLAN[key].filter(j => !j[3]).map(([text, , k], n) => '<span class="ps-job' + (k ? " key" : "") + '">' + (n + 1) + '. ' + esc(text) + '</span>').join(" ") + '</td></tr>';
+  const plan = planRow('Before<small>Thu–Sat</small>', "pre") + DAYS.concat(WEEKEND).map(d => planRow(d.short + ' ' + dm(d.date), d.key)).join("");
+  /* rows covered by a period above them (a double period) get no cell */
+  const cells = DAYS.map(d => { const c = {}; slots(d.key).forEach(s => { c[s.row] = s; for (let k = 1; k < s.n; k++) c[s.row + k] = "covered"; }); return c; });
+  const grid = '<table class="ps-grid"><colgroup><col style="width:9mm">' + DAYS.map(() => '<col>').join("") + '</colgroup><thead><tr><th></th>' + DAYS.map(d => '<th>' + d.name + ' ' + dm(d.date) + '</th>').join("") + '</tr></thead><tbody>' +
+    PERIOD_NAMES.map((pn, j) => '<tr><th>' + pn + '</th>' + DAYS.map((d, i) => {
+      const s = cells[i][j];
+      if (s === "covered") return "";
+      if (!s) return '<td></td>';
+      const p = s.p;
+      const tags = (p.test ? '<span class="ps-tag">' + TESTS.find(t => t.id === p.test).ps + '</span>' : "") + (p.hw ? '<span class="ps-tag">HW</span>' : "") + (p.bring ? '<span class="ps-tag">BRING</span>' : "");
+      if (s.n > 1) return '<td rowspan="' + s.n + '" class="ps-trip"><b>' + esc(SUBJ[p.s].label) + tags + '</b>' + gridTopic(p) + '<div>' + esc(s.name) + '</div></td>';
+      return '<td><b>' + esc(SUBJ[p.s].label) + tags + '</b>' + gridTopic(p) + '</td>';
+    }).join("") + '</tr>').join("") + '</tbody></table>';
+  document.getElementById("printSheet").innerHTML =
+    head("") +
+    '<p class="ps-value"><b>Value of the week:</b> Learning · <span lang="ar">التعلم</span></p>' +
+    '<h2 class="ps-sec">Exams</h2><table class="ps-table"><colgroup><col style="width:15%"><col style="width:17%"><col></colgroup>' +
+    '<thead><tr><th>Day</th><th>Subject</th><th>What and what to study</th></tr></thead><tbody>' + tests + '</tbody></table>' +
+    '<h2 class="ps-sec">Homework</h2><table class="ps-table"><colgroup><col style="width:6%"><col style="width:17%"><col><col style="width:13%"></colgroup>' +
+    '<thead><tr><th>Done</th><th>Subject</th><th>Task</th><th>Due</th></tr></thead><tbody>' + hw + '</tbody></table>' +
+    '<p class="ps-foot">Source: the school\'s Week 17 Weekly Study Plan and EduPage. The timetable and the evening plan are on page 2.</p>' +
+    '<div class="ps-break">' + head("Timetable and evening plan") + grid +
+    '<p class="ps-foot">Sunday to Wednesday are short days and end at 12:00. EXAM = exam · HW = homework set in that lesson · BRING = something to bring.</p>' +
+    '<h2 class="ps-sec">Evening plan <small>Bold job = the most important one that evening</small></h2>' +
+    '<table class="ps-table ps-plan"><colgroup><col style="width:12%"><col></colgroup><tbody>' + plan + '</tbody></table></div>';
+}
+
+document.getElementById("printBtn").addEventListener("click", () => { renderPrint(); window.print(); });
+window.addEventListener("beforeprint", renderPrint);
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("Clear this week's homework ticks? On a linked device this clears them on the family's other devices too.")) return;
+  HW.forEach(h => delete S.done[h.ep]); save(); renderHomework(); updateMeter(false); renderTonight(); renderPrint();
+});
+/* another device's ticks arrived: show them here without reloading */
+window.addEventListener("monmon-sync", e => {
+  S = load(); renderHomework(); updateMeter(false); renderTonight(); renderPrint();
+  e.preventDefault();
+});
+
+/* before the week starts, open Sunday's timetable; after it, Thursday's */
+const firstTab = dayIndex >= 0 ? dayIndex : (afterWeek ? DAYS.length - 1 : 0);
+renderTonight();
+renderTests();
+renderHomework();
+renderTimetable(firstTab);
+renderPlan();
+renderStudy();
+updateMeter(false);
+renderPrint();
+showHash(true);
+</script>
+</body>
+</html>

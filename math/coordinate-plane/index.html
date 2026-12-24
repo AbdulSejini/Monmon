@@ -853,7 +853,7 @@ const ZONES = [
   {key:"z4", col:"c2", name:"Distance Dunes", tag:"Distance with absolute value", icon:"ruler", lesson:"Lesson 2-5 · pp. 99–104",
    intro:"How far apart are two points? Use what you learned in Lesson 2-3: absolute value is a distance from 0.",
    set:["absVal", "distSame", "distOpp", "distRat", "distRat", "distExpr"]},
-  {key:"z5", col:"c5", name:"Town Map", tag:"Word problems · perimeter", icon:"pin", lesson:"Lesson 2-5 · pp. 99–104",
+  {key:"z5", col:"c5", name:"Town Map", tag:"Word problems · perimeter", icon:"pin", lesson:"Lessons 2-5 and 2-6 · pp. 99–110",
    intro:"Put it all together on a town map: walking routes, scales, rectangle fences and a missing corner.",
    set:["mapDist", "route", "perim", "missing", "moveTo", "perimScale"]}
 ];
@@ -1549,5 +1549,12 @@ $("#xpVal").textContent = S.xp;
 renderSoundBtn();
 renderHome();
 renderPrintSheet();
+/* #/zone/1–5 in a link from another page (the weekly plan, the finals checklist) opens that lesson */
+function openFromHash(){
+  const m = /^#\/zone\/([1-5])$/.exec(location.hash);
+  if (m) openZone(+m[1] - 1);
+}
+window.addEventListener("hashchange", openFromHash);
+openFromHash();
 </script>
 </body></html>
