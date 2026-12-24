@@ -60,8 +60,8 @@ sup.qm{display:inline-block;font-size:.8em;min-width:1.2em;padding:0 .12em;borde
 :root{--c6:#0E8C9E;--c6t:#D3F2F6;--c7:#5E8E1C;--c7t:#E5F3CF}
 .land-c6{--col:var(--c6);--tint:var(--c6t)} .land-c7{--col:var(--c7);--tint:var(--c7t)}
 /* Math Final: a fourth review colour, number-line graphs, area models, the review tiles and the countdown */
-:root{--c8:#B8559A;--c8t:#F6E0F0}
-.land-c8{--col:var(--c8);--tint:var(--c8t)}
+:root{--c8:#B8559A;--c8t:#F6E0F0;--c9:#B4531A;--c9t:#FBE3D3}
+.land-c8{--col:var(--c8);--tint:var(--c8t)} .land-c9{--col:var(--c9);--tint:var(--c9t)}
 .viz .ray{stroke:var(--col);stroke-width:7;fill:none;stroke-linecap:round}
 .viz .rayh{fill:var(--col);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
 .viz .dotc{fill:var(--col);stroke:var(--ink);stroke-width:2.5}
@@ -438,9 +438,10 @@ sup.qm{display:inline-block;font-size:.8em;min-width:1.2em;padding:0 .12em;borde
 <script>
 "use strict";
 /* Math Final (math/finals-t1): the Term 1 final review for enVision Mathematics, Volume 1, built on Equation Lab's engine.
-   Four zones teach the lessons no other lab covers: 1-3 (Multiply Fractions), 1-5 (Divide Fractions by Fractions), 4-6 (Understand and Write
-   Inequalities) and 4-7 (Solve Inequalities). The mock exam has 24 questions on all twelve lessons of the final, in book order; the other eight
-   lessons link to their labs (REVIEW). Progress is saved in math-g6-finals-t1-v1 (synced by assets/sync.js; its xp counts towards the rewards,
+   Five zones teach the lessons no other lab covers: 1-3 (Multiply Fractions), 1-5 (Divide Fractions by Fractions), 4-6 (Understand and Write
+   Inequalities), 4-7 (Solve Inequalities) and 1-2 (Divide Whole Numbers and Decimals). The exam outline lists twelve lessons without 1-2; the
+   school's Week 17 revision names it, so it is here too, as zone 5 (added last, so the older zones keep their numbers and links).
+   The mock exam has 26 questions on the thirteen lessons, in book order; the other eight lessons link to their labs (REVIEW). Progress is saved in math-g6-finals-t1-v1 (synced by assets/sync.js; its xp counts towards the rewards,
    once per question). A zone at 3 stars and the mock exam at 80% are arcade parts (assets/arcade.js, prefix "mf"). */
 
 /* ---------- CORE HELPERS ---------- */
@@ -658,6 +659,27 @@ const FORMS = {
   mul:{e:(v, a) => a + v, s:(x, a) => a + " × " + x, undo:a => "divide both sides by " + a, f:(c, a) => c / a, ok:(c, a) => c % a === 0},
   div:{e:(v, a) => "{" + v + "/" + a + "}", s:(x, a) => x + " ÷ " + a, undo:a => "multiply both sides by " + a, f:(c, a) => c * a, ok:() => true}
 };
+/* ---------- DECIMALS (Lesson 1-2) ---------- */
+const r4 = x => Math.round(x * 1e4) / 1e4;                                        /* drops binary noise: 0.30000000000000004 → 0.3 */
+const dn = x => { x = r4(x); const [a, b] = String(x).split("."); return fmtInt(a) + (b ? "." + b : ""); };   /* 1104.5 → "1,104.5" */
+const places = x => (String(r4(x)).split(".")[1] || "").length;
+const slip10 = (g, q) => [10, 100, 1000, .1, .01, .001].some(f => near(g, r4(q * f)));   /* right digits, wrong place value */
+/* the long division of a whole number D by d, one entry per quotient digit; zeros are brought down after the point until it ends */
+function longDiv(D, d){
+  const ds = String(D).split("").map(Number), pt = ds.length, out = [];
+  let rem = 0, on = false;
+  for (let i = 0; i < pt || (rem && i < pt + 4); i++){
+    if (i >= pt) ds[i] = 0;
+    const cur = rem * 10 + ds[i], q = Math.floor(cur / d);
+    if (!on && !q && i < pt - 1){ rem = cur; continue; }
+    on = true; rem = cur - q * d; out.push({i, cur, q, prod:q * d, rem});
+  }
+  return {ds, pt, steps:out};
+}
+function divWords(D, d){
+  const L = longDiv(D, d);
+  return L.steps.map((s, n) => (s.i === L.pt ? "Write the point and bring down a 0: " : "") + s.cur + " ÷ " + d + " is " + s.q + (s.rem ? ", remainder " + s.rem : n === L.steps.length - 1 ? " exactly" : ", remainder 0") + ".").join(" ");
+}
 /* a one-step inequality with a whole-number solution boundary */
 function oneStep(kinds){
   let k, a, c, tries = 0;
@@ -668,6 +690,72 @@ function oneStep(kinds){
 }
 
 const G = {
+  /* ===== Zone 5 · Decimal Divider (Lesson 1-2) ===== */
+  divWholeNum(){
+    const d = pick([12, 14, 15, 16, 18, 22, 24, 25, 26, 28, 32, 35, 36, 45, 48]);
+    let q = rnd(13, 95);
+    if (Math.random() < .45 && d % 2 === 0) q = rnd(5, 60) + (d % 4 === 0 ? pick([.25, .5, .75]) : .5);
+    const D = r4(d * q), whole = isWhole(q);
+    return {skill:"dwhole", kind:"num", dec:true, num:q, text:"Divide." + (whole ? "" : " Write the quotient as a decimal, not with a remainder.") + " <span class=\"qx\">" + dn(D) + " ÷ " + d + "</span>",
+      hint:"Divide, multiply, subtract, bring down the next digit." + (whole ? "" : " When the digits run out, write a decimal point and a 0 in the dividend and go on."),
+      why:divWords(D, d) + " So " + dn(D) + " ÷ " + d + " = <b>" + dn(q) + "</b>. Check: " + dn(q) + " × " + d + " = " + dn(D) + ".",
+      diag:g => !whole && near(g, Math.floor(q)) ? "There is a remainder after " + Math.floor(q) + ". Write a decimal point, bring down a 0, and keep dividing." : slip10(g, q) ? "The digits are right, but the place value isn't. Check: " + dn(g) + " × " + d + " = " + dn(r4(g * d)) + ", not " + dn(D) + "." : near(g, D * d) ? "That is a product. Divide instead." : "",
+      ansText:dn(q)};
+  },
+  decByWholeNum(){
+    const d = pick([3, 4, 5, 6, 7, 8, 9, 12, 15]); let q; do { q = Math.random() < .6 ? rnd(11, 99) / 10 : rnd(105, 899) / 100; } while (isWhole(q) || isWhole(d * q));
+    const D = r4(d * q), k = places(D), N = Math.round(D * Math.pow(10, k));
+    return {skill:"ddec", kind:"num", dec:true, num:q, text:"Divide. <span class=\"qx\">" + dn(D) + " ÷ " + d + "</span>",
+      hint:"The divisor is a whole number, so the decimal point goes straight up: put it in the quotient above the point in " + dn(D) + ". Then divide as with whole numbers.",
+      why:"Without the point, " + dn(N) + " ÷ " + d + " = " + dn(N / d) + ". The point goes straight up from " + dn(D) + ", so " + dn(D) + " ÷ " + d + " = <b>" + dn(q) + "</b>. Check: " + dn(q) + " × " + d + " = " + dn(D) + ".",
+      diag:g => slip10(g, q) ? "The digits are right, but the decimal point is in the wrong place. It goes straight above the point in " + dn(D) + ". Check: " + dn(g) + " × " + d + " = " + dn(r4(g * d)) + "." : near(g, D * d) ? "That is a product. Divide instead." : "",
+      ansText:dn(q)};
+  },
+  divDecNum(){
+    const k = pick([1, 1, 1, 2, 2]), v = k === 1 ? pick([.2, .3, .4, .5, .6, .7, .8, .9, 1.2, 1.5, 1.6, 2.4, 2.5, 3.2]) : pick([.02, .04, .05, .06, .08, .12, .15, .25, .35]);
+    let q; do { q = Math.random() < .7 ? rnd(3, 48) : rnd(12, 95) / 10; } while (q === 10 || q === 20 || q === 30 || q === 40);
+    const D = r4(v * q), p = Math.pow(10, k);
+    return {skill:"ddec", kind:"num", dec:true, num:q, text:"Divide. <span class=\"qx\">" + dn(D) + " ÷ " + dn(v) + "</span>",
+      hint:"Make the divisor a whole number: multiply both numbers by " + p + ". Then divide.",
+      why:"Multiply both numbers by " + p + ": " + dn(D) + " ÷ " + dn(v) + " = " + dn(r4(D * p)) + " ÷ " + dn(r4(v * p)) + " = <b>" + dn(q) + "</b>. Check: " + dn(q) + " × " + dn(v) + " = " + dn(D) + ".",
+      diag:g => slip10(g, q) ? "Move the decimal point the same number of places in both numbers: " + dn(r4(D * p)) + " ÷ " + dn(r4(v * p)) + "." : near(g, D * v) ? "That is a product. Divide instead." : near(g, v / D) ? "You divided the other way round. " + dn(D) + " is the number being divided." : "",
+      ansText:dn(q)};
+  },
+  shiftMC(){
+    const k = pick([1, 1, 2]), v = k === 1 ? pick([.3, .6, .8, 1.2, 1.5, 2.4, 3.6]) : pick([.04, .06, .12, .15, .25]), p = Math.pow(10, k);
+    let q; do { q = rnd(21, 98) / 10; } while (isWhole(q));
+    const D = r4(v * q), e = (a, b) => dn(r4(a)) + " ÷ " + dn(r4(b));
+    return mcQ({skill:"dshift", text:"Which division has the same quotient as <b>" + e(D, v) + "</b>, with a whole-number divisor?",
+        hint:"Multiply the divisor by 10 or 100 to make it whole. Do exactly the same to the dividend.",
+        why:"Multiply both numbers by " + p + ": the decimal point moves " + (k === 1 ? "one place" : "two places") + " to the right in each, so the quotient stays the same: <b>" + e(D * p, v * p) + "</b>. (It is " + dn(q) + ".)", ansText:e(D * p, v * p)},
+      uniq([{h:e(D * p, v * p)}, {h:e(D, v * p), tip:"Only the divisor was multiplied by " + p + ". Do the same to " + dn(D) + "."}, {h:e(D * p, v), tip:"Only the dividend was multiplied by " + p + ", and the divisor is still a decimal."},
+        {h:e(D * p * 10, v * p), tip:"The points moved a different number of places. Multiply both numbers by the same power of 10, " + p + "."}]));
+  },
+  placeMC(){
+    let B, C; do { B = rnd(12, 48); C = rnd(12, 48); } while (B % 10 === 0 || C % 10 === 0 || B === C);
+    const A = B * C, [i, j] = pick([[2, 1], [1, 1], [1, 2], [2, 0], [1, 0], [0, 1]]), a = r4(A / Math.pow(10, i)), b = r4(B / Math.pow(10, j)), e = j - i, val = x => r4(C * Math.pow(10, x));
+    const opts = [e].concat(shuffle([e - 1, e + 1, e + 2, e - 2]).slice(0, 3));
+    return mcQ({skill:"dshift", text:dn(A) + " ÷ " + B + " = " + C + ". Use it to find <b>" + dn(a) + " ÷ " + dn(b) + "</b>.",
+        hint:"The digits are the same. Estimate to place the decimal point, or test an answer: quotient × " + dn(b) + " should give " + dn(a) + ".",
+        why:"<b>" + dn(val(e)) + "</b>, because " + dn(val(e)) + " × " + dn(b) + " = " + dn(a) + ".", ansText:dn(val(e))},
+      opts.map((x, n) => n ? {h:dn(val(x)), tip:"Check by multiplying: " + dn(val(x)) + " × " + dn(b) + " = " + dn(r4(val(x) * b)) + ", not " + dn(a) + "."} : {h:dn(val(x))}), "four");
+  },
+  decStoryNum(){
+    const who = pick(NAMES), T = pick([
+      () => { const v = pick([.3, .4, .6, .8, 1.2, 1.5]), n = rnd(6, 24); return {t:"{who} cuts a ribbon <b>" + dn(r4(v * n)) + " m</b> long into pieces of <b>" + dn(v) + " m</b>. How many pieces are there?", a:v * n, b:v, unit:"pieces"}; },
+      () => { const c = rnd(3, 15) + pick([.25, .5, .75]), n = rnd(4, 12); return {t:"<b>" + n + "</b> notebooks cost <b>" + dn(r4(c * n)) + " riyals</b> in all. They all have the same price. How much is one notebook?", a:c * n, b:n, unit:"riyals"}; },
+      () => { const v = pick([.25, .2, .15]), n = rnd(6, 30); return {t:"A jug holds <b>" + dn(r4(v * n)) + " litres</b> of juice. A cup holds <b>" + dn(v) + " litre</b>. How many cups can {who} fill?", a:v * n, b:v, unit:"cups"}; },
+      () => { let c; do { c = rnd(12, 48) / 10; } while (isWhole(c)); const n = rnd(3, 9); return {t:"{who} walks <b>" + dn(r4(c * n)) + " km</b> in <b>" + n + " days</b>, the same distance each day. How far is that each day?", a:c * n, b:n, unit:"km"}; },
+      () => { const w = pick([.5, .8, 1.2, 1.5, 2.5]), c = rnd(2, 9) * 2; return {t:"{who} pays <b>" + dn(r4(w * c)) + " riyals</b> for <b>" + dn(w) + " kg</b> of dates. What is the price of 1 kg?", a:w * c, b:w, unit:"riyals"}; }
+    ])();
+    const a = r4(T.a), q = r4(a / T.b), k = places(T.b), p = Math.pow(10, k);
+    return {skill:"dstory", kind:"num", dec:true, num:q, unit:T.unit, text:W(T.t, who),
+      hint:"Divide: " + dn(a) + " ÷ " + dn(T.b) + "." + (k ? " Make the divisor a whole number first." : ""),
+      why:dn(a) + " ÷ " + dn(T.b) + (k ? " = " + dn(r4(a * p)) + " ÷ " + dn(r4(T.b * p)) : "") + " = <b>" + dn(q) + " " + T.unit + "</b>. Check: " + dn(q) + " × " + dn(T.b) + " = " + dn(a) + ".",
+      diag:g => slip10(g, q) ? "The digits are right, but the decimal point isn't. Check: " + dn(g) + " × " + dn(T.b) + " = " + dn(r4(g * T.b)) + ", not " + dn(a) + "." : near(g, r4(a * T.b)) ? "That multiplies. Here you split " + dn(a) + " into equal parts, so divide." : "",
+      ansText:dn(q) + " " + T.unit};
+  },
+
   /* ===== Zone 1 · Fraction Times (Lesson 1-3) ===== */
   mulFracNum(){
     let a, b; do { a = prop(pick([2, 3, 4, 5, 6, 8])); b = prop(pick([2, 3, 4, 5, 6, 9, 10])); } while (a.n * b.n === a.d * b.d);
@@ -1140,6 +1228,10 @@ const gen = name => G[name.includes("|") ? pick(name.split("|")) : name]();
 /* ---------- SKILLS, ZONES AND THE MOCK EXAM ----------
    zone: the skill is taught in a zone here. rev: it is reviewed in another lab (REVIEW), and only appears in the mock exam. */
 const SKILLS = {
+  dwhole:{name:"Divide whole numbers", zone:4, tip:"Divide, multiply, subtract, bring down. If there is a remainder, write a decimal point and a 0, and keep dividing: 63 ÷ 12 = 5.25."},
+  ddec:{name:"Divide decimals", zone:4, tip:"Make the divisor a whole number: multiply both numbers by 10 or 100. 8.4 ÷ 0.7 = 84 ÷ 7 = 12. With a whole-number divisor, the point goes straight up: 18.6 ÷ 6 = 3.1."},
+  dshift:{name:"Place the decimal point", zone:4, tip:"Move the point the same number of places in both numbers and the quotient stays the same. Check by multiplying: quotient × divisor = dividend."},
+  dstory:{name:"Decimal stories (÷)", zone:4, tip:"“How many pieces of this size?” and “how much for one?” both divide the total: 7.2 m cut into 0.6 m pieces is 7.2 ÷ 0.6 = 72 ÷ 6 = 12 pieces."},
   mulfr:{name:"Multiply fractions", zone:0, tip:"Multiply the numerators and multiply the denominators, then simplify: 2/3 × 3/4 = 6/12 = 1/2. A whole number is a fraction over 1: 6 × 3/4 = 6/1 × 3/4 = 18/4 = 4 1/2."},
   mulmix:{name:"Multiply mixed numbers", zone:0, tip:"Rename each mixed number as an improper fraction first: 2 1/2 × 1 1/3 = 5/2 × 4/3 = 20/6 = 3 1/3. Never multiply the whole numbers and the fractions separately."},
   mulsize:{name:"Models and the size of a product", zone:0, tip:"In an area model the overlap is the product. Multiplying by a fraction less than 1 gives less than you started with; by a number greater than 1, more."},
@@ -1180,7 +1272,10 @@ const ZONES = [
    set:["symMC", "writeIneqMC", "writeIneqMC", "graphReadMC", "graphDescMC", "testValMC|infMC"]},
   {key:"z4", col:"c4", name:"Inequality Solver", tag:"Solve, graph and use inequalities", icon:"steps", lesson:"Lesson 4-7 · pp. 225–230",
    intro:"Find solutions by substituting, solve one-step inequalities the way you solve equations, graph the solutions, and answer story questions with whole numbers.",
-   set:["solveIneqMC", "solveIneqNum", "setIneqMC", "solGraphMC", "storyIneqNum", "storyIneqMC|leastWholeNum"]}
+   set:["solveIneqMC", "solveIneqNum", "setIneqMC", "solGraphMC", "storyIneqNum", "storyIneqMC|leastWholeNum"]},
+  {key:"z5", col:"c9", name:"Decimal Divider", tag:"Divide whole numbers and decimals", icon:"point", lesson:"Lesson 1-2 · pp. 15–20",
+   intro:"Not in the exam outline, but the school's revision week names it, so practice it too. Do long division, keep going past the decimal point, and make a decimal divisor whole before you divide.",
+   set:["divWholeNum", "decByWholeNum", "divDecNum", "shiftMC", "placeMC", "decStoryNum"]}
 ];
 /* the other eight lessons of the exam: each already has its own lab on the site */
 const REVIEW = [
@@ -1189,8 +1284,9 @@ const REVIEW = [
   {col:"c7", name:"Expression Lab", lessons:"Lessons 3-5 and 3-7", tag:"Evaluate and simplify algebraic expressions", links:[["Plug-In Station (3-5)", "../algebraic-expressions/index.html#/zone/3"], ["Like Terms Lab (3-7)", "../algebraic-expressions/index.html#/zone/6"]]},
   {col:"c8", name:"Equation Lab", lessons:"Lessons 4-1, 4-3 and 4-4", tag:"Solutions, and solving +, −, × and ÷ equations", links:[["Solution Checker (4-1)", "../equations/index.html#/zone/2"], ["Undo & Solve (4-3)", "../equations/index.html#/zone/6"], ["Divide & Conquer (4-4)", "../equations/index.html#/zone/7"]]}
 ];
-/* the mock exam: two questions per lesson, three for the four lessons taught here, in book order (24 in all) */
+/* the mock exam, in book order: three questions for each lesson taught here that is in the exam outline, one or two for the others (26 in all) */
 const MOCK = [
+  {lesson:"1-2", t:"Divide Whole Numbers and Decimals", set:["divWholeNum|decByWholeNum", "divDecNum|decStoryNum"]},
   {lesson:"1-3", t:"Multiply Fractions", set:["mulFracNum|mulWholeNum", "mulMixedNum", "mulStoryNum|mulAreaMC|mulSizeMC"]},
   {lesson:"1-5", t:"Divide Fractions by Fractions", set:["divFracNum", "divModelMC|divRelMC|recipMC", "divStoryNum"]},
   {lesson:"2-5", t:"Find Distances on the Coordinate Plane", set:["distNum"]},
@@ -1264,6 +1360,32 @@ function vizDivBar(k, m, c, ask){
   return svgBox(420, 134, s, "A number line from 0 to 1 in " + k + " equal parts. A bar covers " + m + " parts, and the arcs show jumps of " + c + " part" + (c > 1 ? "s" : "") + " each" + (ask ? "." : ": " + m / c + " jumps."));
 }
 
+/* a long division worked out: D ÷ d with the quotient on top, each product and each remainder under its own digits */
+function vizLong(D, d){
+  const L = longDiv(D, d), cw = 26, n = L.ds.length, dw = String(d).length * 15 + 16, x0 = Math.round((420 - n * cw - dw) / 2) + dw, X = i => x0 + (i + .5) * cw;
+  const row = (v, end, y, st) => String(v).split("").map((c, k, a) => tx(X(end - a.length + 1 + k), y, c, "vt", "middle", st)).join("");
+  const hot = ' style="fill:var(--col)"', dot = y => '<circle cx="' + (x0 + L.pt * cw) + '" cy="' + (y - 2) + '" r="3" fill="' + INK + '"/>', dec = n > L.pt;
+  let y = 66, s = tx(x0 - 12, y, d, "vt", "end") + '<path class="ln" d="M' + (x0 - 5) + ' ' + (y + 8) + ' Q' + (x0 + 3) + ' ' + (y - 8) + ' ' + (x0 - 5) + ' ' + (y - 24) + ' H' + (x0 + n * cw + 6) + '"/>';
+  s += L.ds.map((c, i) => tx(X(i), y, c, "vt", "middle", i >= L.pt ? hot : "")).join("") + (dec ? dot(y) + dot(32) : "");
+  L.steps.forEach((t, k) => {
+    s += tx(X(t.i), 32, t.q, "vt", "middle", hot);
+    y += 25; const w = String(t.prod).length;
+    s += tx(X(t.i - w) + 4, y, "−", "vt", "middle") + row(t.prod, t.i, y) + '<path class="ln" d="M' + (X(t.i - w) - 4) + ' ' + (y + 6) + ' H' + (x0 + (t.i + 1) * cw) + '"/>';
+    y += 27; const nx = L.steps[k + 1];
+    s += nx ? row(nx.cur, nx.i, y) : row(t.rem, t.i, y);
+  });
+  const q = L.steps.map(t => (t.i === L.pt ? "." : "") + t.q).join("");
+  return svgBox(420, y + 16, s, "Long division of " + fmtInt(D) + " by " + d + ". " + strip(divWords(D, d)) + " The quotient is " + q + ".");
+}
+/* moving the decimal point: a ÷ b on top, both multiplied by p underneath */
+function vizShift(a, b, p){
+  const A = dn(a * p), B = dn(b * p), arrow = x => '<path class="ln" d="M' + x + ' 52 V88 M' + x + ' 88 l-7 -9 M' + x + ' 88 l7 -9"/>' + tx(x + 12, 75, "× " + p, "vs", "start", ' style="fill:var(--col)"');
+  const box = (x, y, t, cls) => '<rect class="' + cls + '" x="' + (x - 48) + '" y="' + y + '" width="96" height="38" rx="9"/>' + tx(x, y + 26, t, "vt", "middle");
+  return svgBox(420, 140, box(96, 10, dn(a), "wht") + tx(178, 36, "÷", "vt", "middle") + box(260, 10, dn(b), "wht") + arrow(96) + arrow(260)
+    + box(96, 94, A, "tile") + tx(178, 120, "÷", "vt", "middle") + box(260, 94, B, "tile") + tx(330, 120, "=", "vt", "middle") + tx(350, 120, dn(r4(a / b)), "vt", "start"),
+    dn(a) + " divided by " + dn(b) + ": both numbers are multiplied by " + p + ", which gives " + A + " divided by " + B + ", and the quotient is " + dn(r4(a / b)) + ".");
+}
+
 /* ---------- LESSON CARDS ---------- */
 const LESSONS = [
   [
@@ -1314,6 +1436,22 @@ const LESSONS = [
     {t:"Inequalities in stories", b:"Write and solve the inequality, then <b>use the story</b>: often only whole numbers make sense.",
      ex:{h:"Story", q:"Tickets cost 6 riyals each. Sami has 40 riyals. How many tickets can Sami buy at most?", steps:[IQ("6t ≤ 40") + ", so " + IQ("t ≤ 6 2/3") + ".", "Part of a ticket can't be bought, so the greatest number is <b>6 tickets</b> (7 would cost 42 riyals)."]},
      note:"Watch the direction: an album page holds 8 photos and you need at least 50 photos. " + IQ("8p ≥ 50") + " gives " + IQ("p ≥ 6 1/4") + ", so you need 7 pages, not 6."}
+  ],
+  [
+    {t:"Long division", b:"Work from the left: <b>divide, multiply, subtract, bring down</b>. Each answer digit sits above the last digit you used.",
+     ex:{h:"Example", q:"1,104 ÷ 24", steps:["24 doesn't fit in 11, so start with 110: 110 ÷ 24 is <b>4</b>. 4 × 24 = 96, and 110 − 96 = 14.", "Bring down the 4: 144 ÷ 24 is <b>6</b> exactly.", "1,104 ÷ 24 = <b>46</b>. Check: 46 × 24 = 1,104."]},
+     viz:() => vizLong(1104, 24),
+     note:"Estimate first: 1,104 ÷ 24 is close to 1,000 ÷ 25 = 40, so 46 makes sense and 4.6 or 460 doesn't."},
+    {t:"A remainder? Keep going", b:"63 is the same as 63.00. When the digits run out and there is still a remainder, <b>write a decimal point in both places and bring down a 0</b>.",
+     ex:{h:"Example", q:"63 ÷ 12", steps:["63 ÷ 12 is 5, remainder 3.", "Point, bring down 0: 30 ÷ 12 is 2, remainder 6.", "Bring down 0: 60 ÷ 12 is 5 exactly. So 63 ÷ 12 = <b>5.25</b>."]},
+     viz:() => vizLong(63, 12)},
+    {t:"A decimal divided by a whole number", b:"The divisor is already whole, so <b>the decimal point goes straight up</b> into the quotient. Then divide as usual.",
+     table:[["Division", "Without the point", "Quotient"], ["18.6 ÷ 6", "186 ÷ 6 = 31", "3.1"], ["9.45 ÷ 7", "945 ÷ 7 = 135", "1.35"], ["0.96 ÷ 8", "96 ÷ 8 = 12", "0.12"]],
+     note:"In 0.96 ÷ 8, 8 doesn't fit in 0, so write 0 and the point first. Then 9 ÷ 8 is 1, remainder 1, and 16 ÷ 8 is 2: 0.12. Check: 0.12 × 8 = 0.96."},
+    {t:"Divide by a decimal", b:"Make the divisor a whole number: <b>multiply both numbers by 10 or 100</b>, so the point moves the same number of places in each. The quotient doesn't change.",
+     viz:() => vizShift(8.4, .7, 10),
+     table:[["Division", "Multiply both by", "Quotient"], ["8.4 ÷ 0.7", "10: 84 ÷ 7", "12"], ["6 ÷ 0.25", "100: 600 ÷ 25", "24"], ["0.78 ÷ 0.6", "10: 7.8 ÷ 6", "1.3"]],
+     note:"Dividing by a number less than 1 gives a quotient bigger than the number you started with: 6 ÷ 0.25 = 24, because 24 quarters fit in 6."}
   ]
 ];
 
@@ -1327,6 +1465,7 @@ const ICONS = {
   undo:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 12h12a7.5 7.5 0 0 1 0 15h-8" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/><path d="M12.5 4.5L4.5 12l8 7.5z" fill="#FFD23F" stroke="' + INK + '" stroke-width="2.3" stroke-linejoin="round"/></svg>',
   divide:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><path d="M9.5 16h13" stroke="' + INK + '" stroke-width="2.8" stroke-linecap="round"/><circle cx="16" cy="10.5" r="2.4" fill="#FFD23F" stroke="' + INK + '" stroke-width="1.8"/><circle cx="16" cy="21.5" r="2.4" fill="#FFD23F" stroke="' + INK + '" stroke-width="1.8"/></svg>',
   times:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><path d="M11 11l10 10M21 11L11 21" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="2.6" fill="#FFD23F" stroke="' + INK + '" stroke-width="1.6"/></svg>',
+  point:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><circle cx="10" cy="22" r="2.6" fill="#FFD23F" stroke="' + INK + '" stroke-width="1.8"/><path d="M10 15.5q6-7.5 12 0" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/><path d="M22.6 10.5l-.4 5.4-5.2-1" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="22" r="2.6" fill="#F39200" stroke="' + INK + '" stroke-width="1.8"/></svg>',
   ineq:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><path d="M20.5 8.5L11 14l9.5 5.5" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 23.5h9.5" stroke="#F39200" stroke-width="3.2" stroke-linecap="round"/></svg>',
   trophy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#FFD23F" stroke="#fff" stroke-width="1.8"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 14v4M8 20h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
 };
@@ -1443,11 +1582,11 @@ function renderHome(){
   const fs = finals(), best = fs.reduce((m, a) => Math.max(m, a.pct), 0), n = daysToExam();
   const when = n > 1 ? "In " + n + " days" : n === 1 ? "Tomorrow" : n === 0 ? "Today" : "Done";
   let h = '<div class="panel hero"><div><h1>Math <span>Final</span></h1>'
-    + '<p>The Term 1 final exam covers twelve lessons of enVision Mathematics, Volume 1. Four of them are taught here: <b>Multiply Fractions</b> (1-3), <b>Divide Fractions by Fractions</b> (1-5), <b>Understand and Write Inequalities</b> (4-6) and <b>Solve Inequalities</b> (4-7). The other eight have their own labs. Learn each zone, win its 6-question practice, then take the ' + MOCK_N + '-question mock exam on all twelve lessons.</p></div>'
+    + '<p>The Term 1 final exam covers enVision Mathematics, Volume 1: the twelve lessons in the exam outline, and Lesson 1-2, which the school\'s revision week adds. Five of them are taught here: <b>Multiply Fractions</b> (1-3), <b>Divide Fractions by Fractions</b> (1-5), <b>Understand and Write Inequalities</b> (4-6), <b>Solve Inequalities</b> (4-7) and <b>Divide Whole Numbers and Decimals</b> (1-2). The other eight have their own labs. Learn each zone, win its 6-question practice, then take the ' + MOCK_N + '-question mock exam on all thirteen lessons.</p></div>'
     + '<div class="stats"><div class="stat"><b>' + stars + '/' + ZONES.length * 3 + '</b><span>Stars</span></div><div class="stat"><b>' + S.xp + '</b><span>XP</span></div><div class="stat"><b>' + (fs.length ? best + "%" : "–") + '</b><span>Best mock</span></div></div></div>';
   h += '<div class="panel banner' + (S.last && S.last.pct < 70 ? " alert" : "") + '"><p><b>Exam: Thursday 31 December 2026</b> <span class="cd">' + when + '</span> ' + (S.last ? "Last mock exam: " + S.last.right + " of " + S.last.n + " (" + S.last.pct + "%)." : "Pass mark for the mock: " + MOCK_PASS + " of " + MOCK_N + ".") + '</p>'
     + '<div class="row"><button class="btn btn-sm btn-go" data-act="final">Mock exam</button>' + (S.last ? '<button class="btn btn-sm" data-act="lastreport">Last report</button>' : "") + '<a class="btn btn-sm" href="' + CHECKLIST + '">Exam checklist</a></div></div>';
-  h += '<div class="sec-title"><h2>The Lab Map</h2><p>' + ZONES.length + ' zones for the four new lessons. Read the lesson, then win the practice.</p></div><div class="trail">';
+  h += '<div class="sec-title"><h2>The Lab Map</h2><p>' + ZONES.length + ' zones, one for each lesson taught here. Read the lesson, then win the practice.</p></div><div class="trail">';
   ZONES.forEach((z, i) => {
     const Z = S.zones[z.key] || {}, st = zoneStatus(i);
     const sticker = st === "low" ? '<span class="sticker">Review me!</span>' : st === "good" ? '<span class="sticker ok">Mastered</span>' : "";
@@ -1456,8 +1595,8 @@ function renderHome(){
       + '<div class="land-foot">' + starRow(Z.stars || 0) + '<span class="progress-note">' + (Z.plays ? "Best: " + Z.best + "/6" : "Not started") + '</span>'
       + '<div class="row"><button class="btn btn-sm" data-act="zone" data-z="' + i + '">Lesson</button><button class="btn btn-sm ' + (Z.stars ? "" : "btn-go") + '" data-act="practice" data-z="' + i + '">' + (Z.plays ? "Practice again" : "Practice") + '</button></div></div></div>';
   });
-  h += '</div><div class="panel final"><div class="badge">' + ICONS.trophy + '</div><div><div class="land-num">All twelve lessons</div><h3>Mock Exam</h3>'
-    + '<p>' + MOCK_N + ' questions in book order, from Lesson 1-3 to Lesson 4-7, with new numbers each time and no hints. At the end you get a skill-by-skill report and a study plan.</p></div>'
+  h += '</div><div class="panel final"><div class="badge">' + ICONS.trophy + '</div><div><div class="land-num">All thirteen lessons</div><h3>Mock Exam</h3>'
+    + '<p>' + MOCK_N + ' questions in book order, from Lesson 1-2 to Lesson 4-7, with new numbers each time and no hints. At the end you get a skill-by-skill report and a study plan.</p></div>'
     + '<div class="row"><button class="btn btn-ink" data-act="final">Start the mock exam</button>' + (S.last ? '<button class="btn btn-sm" data-act="lastreport">See my last report</button>' : "") + '</div></div>';
   h += renderReview();
   h += '<div class="row foot-links"><a class="btn btn-sm" href="../../index.html">← Dashboard</a><a class="btn btn-sm" href="' + CHECKLIST + '">Exam checklist</a></div>';
@@ -1636,7 +1775,7 @@ function zoneResult(){
 /* ---------- MOCK EXAM ---------- */
 function renderFinalIntro(){
   $("#scr-final").innerHTML = keep('<div class="land-c1"><div class="lesson-top"><button class="btn btn-sm" data-act="home">← Map</button></div><div class="panel test-intro"><h2>Mock Exam</h2>'
-    + '<p>' + MOCK_N + ' questions on the twelve lessons of the final, in book order, with new numbers each time. There are no hints, but every answer comes with an explanation. ' + MOCK_PASS + ' right (80%) is a pass. At the end you\'ll see which skills are strong and what to practice before the exam.</p><ol class="rounds">'
+    + '<p>' + MOCK_N + ' questions on thirteen lessons, in book order, with new numbers each time. There are no hints, but every answer comes with an explanation. ' + MOCK_PASS + ' right (80%) is a pass. At the end you\'ll see which skills are strong and what to practice before the exam.</p><ol class="rounds">'
     + MOCK.map(r => '<li><span><b>Lesson ' + r.lesson + '</b><br><small>' + r.t + '</small></span><small>' + r.set.length + (r.set.length === 1 ? " Q" : " Qs") + '</small></li>').join("")
     + '</ol><div class="row"><button class="btn btn-go" data-act="startfinal">Start →</button></div></div></div>');
   show("final"); setHash("#/final");
@@ -1683,7 +1822,7 @@ function renderReport(rep){
       const zi = sk.zone;
       return '<li><b>' + sk.name + '</b> <span class="your">(' + Math.round(x.p * 100) + '%) · Zone ' + (zi + 1) + ': ' + ZONES[zi].name + '</span><p>' + M(sk.tip) + '</p><div class="row"><button class="btn btn-sm" data-act="zone" data-z="' + zi + '">Re-read ' + ZONES[zi].name + '</button><button class="btn btn-sm btn-go" data-act="practice" data-z="' + zi + '">Practice ' + ZONES[zi].name + '</button></div></li>';
     }).join("") + '</ol>';
-  } else h += '<ol class="plan"><li><b>Print the study sheet</b><p>The print button at the top gives a two-page sheet: the rules of the four new lessons, then a practice test on all twelve with an answer key.</p><div class="row"><a class="btn btn-sm btn-go" href="' + CHECKLIST + '">Exam checklist</a></div></li></ol>';
+  } else h += '<ol class="plan"><li><b>Print the study sheet</b><p>The print button at the top gives a two-page sheet: the rules of the five lessons taught here, then a practice test on all thirteen with an answer key.</p><div class="row"><a class="btn btn-sm btn-go" href="' + CHECKLIST + '">Exam checklist</a></div></li></ol>';
   const fs = finals().slice(-8);
   if (fs.length > 1) h += '<div class="sec-title"><h2>Progress</h2><p>Your last ' + fs.length + ' mock exams.</p></div><div class="panel history">'
     + fs.map(a => '<div class="hcol"><b>' + a.pct + '%</b><div class="hbar" style="height:' + Math.max(6, a.pct * 1.1) + 'px"></div><span>' + fmtDate(a.t).split(",")[0] + '</span></div>').join("") + '</div>';
@@ -1747,6 +1886,7 @@ addEventListener("hashchange", route);
 const X = s => '<span class="nw">' + AX(s) + '</span>';
 const XI = IQ;
 const PS_QS = [
+  {q:"Divide.", blanks:["a) 1,104 ÷ 24", "b) 18.6 ÷ 6", "c) 8.4 ÷ 0.07"], key:"a) 46 b) 3.1 c) 840 ÷ 7 = 120"},
   {q:"Multiply. Simplify.", blanks:["a) " + M("3/5") + " × " + M("2/3"), "b) 8 × " + M("3/4"), "c) 1 " + M("1/2") + " × 2 " + M("2/3")], key:"a) " + M("2/5") + " b) 6 c) 4"},
   {q:"A recipe needs " + M("3/4") + " cup of milk. Lina makes " + M("2/3") + " of the recipe. How much milk is needed?", line:true, key:M("3/4") + " × " + M("2/3") + " = " + M("6/12") + " = " + M("1/2") + " cup"},
   {q:"Without multiplying: is " + M("4/5") + " × 15 greater or less than 15? Why?", line:true, key:"Less: " + M("4/5") + " is less than 1 (it is 12)"},
@@ -1769,6 +1909,7 @@ function renderPrintSheet(){
   const head = (title, sub) => '<header class="ps-head"><div><h1>' + title + '</h1><p class="ps-sub">' + sub + '</p></div><p class="ps-meta">Grade 6 · Term 1 final · Thu 31/12/2026</p></header>';
   const box = (title, body) => '<div class="ps-box"><h3>' + title + '</h3>' + body + '</div>';
   const rules = [
+    ["Divide decimals (1-2)", "move the point the same number of places in both: 8.4 ÷ 0.7 = 84 ÷ 7 = 12. A remainder? Add a point and a 0: 63 ÷ 12 = 5.25"],
     ["Multiply fractions (1-3)", "multiply the numerators and the denominators, then simplify: " + M("2/3") + " × " + M("3/4") + " = " + M("6/12") + " = " + M("1/2")],
     ["Whole number × fraction", "write it over 1: 6 × " + M("3/4") + " = " + M("6/1") + " × " + M("3/4") + " = " + M("18/4") + " = 4 " + M("1/2")],
     ["Mixed numbers", "rename first: 2 " + M("1/2") + " × 1 " + M("1/3") + " = " + M("5/2") + " × " + M("4/3") + " = " + M("20/6") + " = 3 " + M("1/3")],
@@ -1782,7 +1923,7 @@ function renderPrintSheet(){
     ["Solve (4-7)", "do the same to both sides; the symbol stays: " + XI("x + 7 > 12") + " → " + XI("x > 5") + "; " + XI("3n ≥ 18") + " → " + XI("n ≥ 6")],
     ["Stories", "use the story: " + XI("6t ≤ 40") + " → " + XI("t ≤ 6 2/3") + ", so at most 6 tickets"]
   ];
-  el.innerHTML = keep(head("Math Final: Study Sheet", "enVision Mathematics, Volume 1 · the four lessons of the Math Final page, and a reminder of the other eight")
+  el.innerHTML = keep(head("Math Final: Study Sheet", "enVision Mathematics, Volume 1 · the five lessons of the Math Final page, and a reminder of the other eight")
     + '<div class="ps-row"><figure class="ps-fig">' + vizArea(2, 3, 3, 4, true) + '<figcaption>' + M("2/3") + ' × ' + M("3/4") + ': the overlap is 6 of 12 squares, ' + M("1/2") + '.</figcaption></figure>'
     + box("Words to know", '<ul><li><b>Reciprocal:</b> a number that multiplies with another to make 1.</li>'
       + '<li><b>Improper fraction:</b> the numerator is greater than or equal to the denominator, like ' + M("7/3") + '.</li>'
